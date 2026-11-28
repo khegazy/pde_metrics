@@ -39,8 +39,10 @@ on the same frame took 9.3 s of metric time (21 s wall with the ladder). On the 
 `kinet_isentropic_vortex_mu1em7` (512^2) and `kinet_oblique_riemann_45deg` (the 264^2 window), with
 no ladder, it took 1.4 s and 0.4 s per frame.
 
-On `kinet_forced_re40k` (2026-11-27), one frame (step 140 000) of density and vorticity with the
-default ladder did not finish within 900 s on the 64 analysis grid nor within 900 s on the 128
+On `kinet_forced_re40k` (2026-11-27, its earlier native $1024^2$ file; the $2048^2$ run
+block-averaged to the same grid that replaced it on 2026-11-28 has the same grid, frames and
+scales, so the cost is expected to be the same, not measured), one frame (step 140 000) of density
+and vorticity with the default ladder did not finish within 900 s on the 64 analysis grid nor within 900 s on the 128
 grid (both stopped by `timeout`;
 `/pscratch/sd/k/khegazy/fluid_metrics_results/build_datasets/forced_cost/logpw64.txt` and
 `logpw128.txt`; a second run at 64 stopped after 560 s, `logpw64b.txt`), which is at least 4.9 s per

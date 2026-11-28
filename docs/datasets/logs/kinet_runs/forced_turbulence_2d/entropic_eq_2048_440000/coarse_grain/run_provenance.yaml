@@ -1,0 +1,25 @@
+launches:
+- started_at: '2026-11-28T17:01:58.692571+00:00'
+  run_dir: /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence/outputs/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/coarse_grain/job_261128_090157_865725
+  case_path: homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d
+  case_id: Re-40k_Ma-1en1_forced_drag_2d
+  task: coarse_grain
+  hostname: nid001380
+  pid: 670354
+  stamp: null
+  resume_from: null
+  slurm_job_id: '62135614'
+  slurm_job_name: ft-enteq2048
+  slurm_submit_dir: /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence
+  slurm_stdout: /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence/outputs/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/coarse_grain/job_261128_090157_865725/logs/62135614/slurm.out
+  slurm_stderr: /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence/outputs/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/coarse_grain/job_261128_090157_865725/logs/62135614/slurm.err
+  hydra_overrides:
+  - task=coarse_grain
+  - case=homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d
+  - ++task.input_file=/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq_2048/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/d1528bc2/tiers/full/rollout.h5
+  - ++task.output_dir=/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq_2048/coarse_grained_1024
+  - ++task.tier_layout=flat
+  - ++task.targets_spatial=[1024,1024]
+  - ++task.temporal_factor=2000
+  - ++task.time_method=last
+  - ++distributed.is_distributed=false

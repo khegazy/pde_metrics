@@ -1,0 +1,28 @@
+launches:
+- started_at: '2026-11-28T10:20:04.813578+00:00'
+  run_dir: /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence/entropic_eq_220000/outputs/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/simulate/job_261128_022002_497513
+  case_path: homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d
+  case_id: Re-40k_Ma-1en1_forced_drag_2d
+  task: simulate
+  hostname: nid003776
+  pid: 783852
+  stamp: null
+  resume_from: null
+  slurm_job_id: '62135180'
+  slurm_job_name: ft-enteq-full
+  slurm_submit_dir: /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence
+  slurm_stdout: /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence/entropic_eq_220000/outputs/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/simulate/job_261128_022002_497513/logs/62135180/slurm.out
+  slurm_stderr: /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence/entropic_eq_220000/outputs/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/simulate/job_261128_022002_497513/logs/62135180/slurm.err
+  hydra_overrides:
+  - task=simulate
+  - case=homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d
+  - ++case.io.save_every_n=500
+  - ++case.io.record_populations=false
+  - ++case.io.record_equilibria=false
+  - ++case.runtime_logging.every_n=5000
+  - collision@case.collision=entropic_bgk
+  - +collision/stabilizer@case.collision.stabilizer=entropic
+  - equilibrium_closure/numeric@case.simulate_equilibrium_closure.F=entropic
+  - ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq
+  - ++distributed.is_distributed=false
+  - ++distributed.is_slurm=true

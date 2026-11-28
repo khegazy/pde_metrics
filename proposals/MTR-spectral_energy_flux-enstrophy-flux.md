@@ -45,7 +45,7 @@ randomisation) would test it as a triple correlation.
 
 Since 2026-11-27 the forced flow its definition refers to exists: `kinet_forced_re40k`
 (`docs/datasets/forced_turbulence_2d.md`) has a direct range above its forcing shell, short and
-steep (slope $-4.48$ over shells 40 to 120), on which the reference's own curve could be read
+steep (slope $-4.50$ over shells 40 to 120), on which the reference's own curve could be read
 against the enstrophy dissipation rate once the metric is built.
 
 ## Why it is helpful

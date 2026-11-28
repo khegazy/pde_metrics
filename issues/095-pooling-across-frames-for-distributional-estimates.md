@@ -44,12 +44,15 @@ evaluated period (steps 140 000 to 220 000, 21 frames), both on disk at 4 000-st
 (`docs/datasets/logs/forced_turbulence_2d.md`). What it lacks is this procedure in a slightly
 different form: a quantity computed once from the reference's base-period frames and handed to
 a per-frame metric on other frames, which neither the series-level contract above nor the
-per-frame `ctx.cache` provides. Its mean energies over the two periods are 1.525e-3 and
-1.548e-3 (1.5% apart), inside the slow wander of the total energy, whose correlation time,
-about 16 000 steps, leaves only about five independent samples of it per period
-(`checks/final_220000.txt` in `docs/datasets/logs/kinet_runs/forced_turbulence_2d/`); the
-velocity field decorrelates in about 2 150 steps, about 37 samples per period. Not built here
-(`dataset_specs/BUILD_ORDER.md`, "How code is written for this plan").
+per-frame `ctx.cache` provides. On the stored file (since 2026-11-28 a $2048^2$ run block-averaged
+to $1024^2$) its mean energies over the two periods are 1.549e-3 and 1.540e-3 (0.6% apart),
+inside the slow wander of the total energy, whose correlation time is uncertain (about 4 700
+steps on this run, 16 000 on the earlier native $1024^2$ run, which gave 1.525e-3 and 1.548e-3),
+so each period holds between about 5 and 17 independent samples of it
+(`checks/entropic_eq_2048_440000_coarse1024.txt` in
+`docs/datasets/logs/kinet_runs/forced_turbulence_2d/`); the velocity field decorrelates in about
+2 220 steps, about 36 samples per period. Not built here (`dataset_specs/BUILD_ORDER.md`, "How
+code is written for this plan").
 
 ## Related
 

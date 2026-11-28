@@ -27,68 +27,155 @@ turbulence with a scaling range (spec 04, Sect. 1). It serves:
 
 ## 2. How it is treated
 
-- **Source.** One kinet run, identity key `7a817df3`:
-  `/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/7a817df3/tiers/full/rollout.h5`
-  (22 266 408 068 bytes; 441 saved frames: step 1 and every 500th step, plus the initial
-  condition apart). D2Q9, plain BGK with the polynomial equilibrium, Mach 0.1, Reynolds number
-  40 000, $1024^2$ cells, doubly periodic, `random_modes` forcing in the shell
-  $31 \le |\mathbf n| \le 33$ (correlation time 10 steps, variance 2.55e-11, seed 1729), the
-  `linear` law at the constant rate -5e-5 (a drag), 220 000 steps. Job 62116382 on the regular
-  queue, one A100, kinet branch `datasets/forced-drag` at `55e7edfda` with no uncommitted
-  changes, 727.9 s of stepping. Every record, the kinet patches and the command are in
-  `docs/datasets/logs/kinet_runs/forced_turbulence_2d/` (its section in that folder's README
-  says what was left out).
-- **Not reproducible on unmodified kinet.** The run needs a negative rate on the `linear` law
-  and the `minimum_mode` key on `random_modes`, both refused by kinet's `perf/cleanup`. They are
-  three commits on the branch `datasets/forced-drag`, saved as patches in the archive. Without
-  the patches the case file does not even exist on `perf/cleanup`.
-- **The pull request (2026-11-27).** On Kareem's instruction the branch was pushed and opened
-  as pull request 289 of `khegazy/kinet`. Because `perf/cleanup` had been merged into `main`
-  as one squashed commit (`e67a1136e`), the three commits were replayed onto `main` first and
-  have new hashes there (`bdca26fe6`, `7e7cb7ee3`, `6126d8d4b`). One conflict, in the knob
-  table of kinet's forcing page, was resolved by keeping `main`'s citation keys and the
-  branch's `rate` row. The same kinet test files as before passed on the replayed branch
-  (789 passed, exit code 0); the simulation was not rerun on it, so the dataset is still the
-  run made at `55e7edfda`, which the patches reproduce.
-- **Reproducing it.** Rebuild the branch (`git checkout -b datasets/forced-drag d1cd353b8 && git am
-  docs/datasets/logs/kinet_runs/forced_turbulence_2d/kinet_patches/*.patch` in a kinet checkout),
-  make a worktree of it, point `env.sh` at the worktree, and submit the `sbatch` line of
-  `sbatch_final.txt` with a fresh data root: case
-  `homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d`, overrides
-  `io.save_every_n=500 io.record_distributions=false io.record_equilibria=false
-  runtime_logging.every_n=5000`. Not executed; whether a rerun is bitwise identical is not
-  known.
-- **Scratch is purged after about eight weeks.** With it go the raw 22.3 GB run (the 385 saved
-  frames not converted, at 500-step spacing), the 63.1 GB of the six pilots and the throughput
-  run (under `.../forced_turbulence/_pilot/`), the 2.1 GB debug test, the kinet logs and Slurm
-  output left out of the archive, and the worktree of the branch. What survives: the converted
-  file on CFS, the archive in this repository, and the branch in the kinet checkout on the home
-  file system.
-- **Conversion.** `python -m fmeval.data.convert_kinet <rollout> <destination> --every 8`, no code
-  change, 8.8 s on a login node. It drops step 1 (uneven spacing), keeps the initial condition and
-  every 8th saved frame counted back from the last, so steps 0, 4000, ..., 220 000 (56 frames,
-  frame i is step 4000 i), and carries density, velocity and vorticity. The pressure is not
-  carried: the run's `pressure_convention` is `fluctuation_referenced`, the gauge
-  $(\rho - 1)c_s^2$ (issue 101). The stability fields are dropped.
-- **Where.** `/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-40k_Ma-1en1_forced_drag/7a817df3.h5`,
-  1 879 077 104 bytes.
-- **Checked.** Every one of the 56 frames and three fields equal to its slot of the rollout
-  (`np.array_equal`), the clock equal to `time/time_convection`, the step index equal to
-  4000 i; read back by the `kinet_raw` reader; at step 220 000 the energy, enstrophy, largest
-  speed and density range equal the check's row to its printed digits (E 1.54250e-3, Z
-  1.81180e-5, max speed 0.19122, density 0.94239 to 1.01707). The data-marked test
-  `test_the_forced_run_reproduces_the_jobs_check_on_its_evaluated_frames` in
-  `tests/test_loader_contract.py` asserts E, Z and the density range on all 21 evaluated frames
-  through the pipeline against `checks/final_220000.txt`.
+Since 2026-11-28 the dataset is a $2048^2$ run block-averaged to $1024^2$ (decision 9). The
+$1024^2$ BGK run it replaces is described at the end of this section.
+
+- **Source.** One kinet run, identity key `d1528bc2`, on $2048^2$: D2Q9, entropic BGK with the
+  entropic stabiliser and the entropic equilibrium (decision 10), Mach 0.1, Reynolds number
+  40 000, doubly periodic, `random_modes` forcing in the shell $31 \le |\mathbf n| \le 33$
+  (correlation time 20 steps, variance 6.375e-12, seed 1729), the `linear` law at the constant
+  rate -2.5e-5 (a drag), 440 000 steps saved every 2000th, macroscopic observables only. Job
+  62135614 on the regular queue, one A100, 2026-11-28 04:01 to 09:07, 17 563 s of stepping
+  (39.9 ms per step); kinet branch `datasets/forced-drag` at `6126d8d4b` with no uncommitted
+  changes, the case's collision, equilibrium and grid set by command-line overrides. The record,
+  the command and the checks are in `docs/datasets/logs/kinet_runs/forced_turbulence_2d/`
+  (`entropic_eq_2048_440000/`, `sbatch_entropic_2048.txt`, `entropic_2048_job.sh`).
+- **Why these numbers on $2048^2$.** The physics is the $1024^2$ calibration's (decision 1) on
+  a grid refined by 2 at fixed Reynolds and Mach numbers. kinet takes Re on the domain, so the
+  lattice viscosity doubles (`nu = U N / Re`, kinet
+  `physics/weakly_compressible_isothermal_fluids/optimize_grid.py`; tau = 0.50887 recorded). The
+  lattice velocity stays the same (acoustic scaling), so the time step halves: per step the drag
+  halves, the acceleration (cell per step²) halves so its variance falls by four, the
+  correlation time doubles in steps, and 220 000 steps become 440 000. The lattice injection
+  rate, variance times correlation time, changes by 1/4 x 2 = 1/2, as energy per unit mass over a
+  halved step requires. The forcing shell is in integer Fourier indices (kinet
+  `forcing/laws/random_modes.py`), so it is the same physical wavelength, 64 cells of the run.
+  The run is a different realisation from the $1024^2$ runs from step 0: kinet draws the
+  initial phases over the whole grid (`simulations/homogeneous_isotropic_turbulence/initialize.py`,
+  `torch.rand` of the grid's shape) and keys the forcing noise by step.
+- **Reproducing it.** kinet commit `7111dc48f` on `datasets/forced-drag` (pull request 289 of
+  `khegazy/kinet`, not pushed by the agent) makes the case file this run:
+  `case=homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d io.save_every_n=2000
+  io.record_populations=false io.record_equilibria=false` composes to identity key `d1528bc2`,
+  computed by kinet's `Identity.from_run` on the composed run. On kinet `main`,
+  `io.record_distributions` is now `io.record_populations`. Whether a rerun is bitwise identical
+  was not checked.
+- **Coarse graining.** In the same job, by kinet: `python -m kinet.apps.coarse_grain
+  task=coarse_grain case=homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d
+  task.input_file=<rollout.h5> task.output_dir=<dir> task.tier_layout=flat
+  '++task.targets_spatial=[1024,1024]' task.temporal_factor=2000 task.time_method=last`, 5 min
+  42 s on the GPU node's CPUs. A temporal factor equal to the save interval with
+  `time_method=last` keeps every saved frame and reads no unsaved slot; `temporal_factor=1`
+  keeps the gapped time axis and walks all of its slots (a test wrote 54.9 GB of fill before it
+  was stopped). Vorticity is recomputed spectrally from the coarse velocity. Verified in the job:
+  220 coarse frames equal to the 220 saved fine steps after step 1, no non-finite value, and the
+  first frame equal to the $2 \times 2$ block mean of the fine one to 0.0
+  (`checks/entropic_eq_2048_440000_coarse_verify.txt`).
+- **The coarse file's clock.** `time/time` counts the $2048^2$ run's steps (2000, ..., 440 000),
+  `time/time_index` is the frame ordinal, `time/time_convection` is the physical clock (0.05638
+  per frame, the same as the $1024^2$ runs'), and its `discretization.temporal` claims one step
+  per frame. `onto_coarse_clock.py` (in the run folder) rewrites it into the layout a $1024^2$ run
+  writes, step $s$ of the stored grid in slot $s - 1$ and the unsaved slots NaN, keeping the
+  physical clock, the initial condition and every attribute but the step counts (decision 11).
+- **Conversion.** `python -m fmeval.data.convert_kinet <that file> <destination> --every 4`, no
+  change to the converter: the initial condition and steps 4000, 8000, ..., 220 000 of the stored
+  grid (56 frames, frame i is step 4000 i), density, velocity and vorticity. The pressure is the
+  gauge $(\rho - 1)c_s^2$ and is not carried (issue 101); the stability fields are dropped.
+- **Where.** `/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-40k_Ma-1en1_forced_drag/d1528bc2_coarse-1024-1024.h5`,
+  1 879 077 384 bytes, named after the run and kinet's suffix for a coarse-grained file, as the
+  double Mach reflection's `N240_coarse-480-120.h5` is.
+- **Checked.** Every one of the 56 frames and three fields equal to its frame of kinet's coarse
+  file (largest difference 0), `time_index` and the clock `time` equal to those of `7a817df3.h5`
+  (difference 0), no non-finite value; read back by `kinet_raw`; one `evaluate.py` run
+  (`'metrics=[rmse]' dataset=kinet_forced_re40k dataset.time.max_frames=2`, 9 s on a login node)
+  read steps 140 000 and 144 000 and wrote 546 finite rows (`checks/evaluate_smoke_rmse_new_file.log`).
+  The data-marked test `test_the_forced_run_reproduces_the_jobs_check_on_its_evaluated_frames`
+  in `tests/test_loader_contract.py` asserts E, Z and the density range on all 21 evaluated
+  frames through the pipeline against `checks/entropic_eq_2048_440000_coarse1024.txt`.
 - **Reader and options.** The existing `kinet_raw` reader with `cell: 1`, so the clock is the
-  solver step. Boundaries periodic on both axes (the reader's default). Vorticity is recomputed
-  from velocity on the analysis grid, as for every dataset.
+  stored grid's step. Boundaries periodic on both axes (the reader's default). Vorticity is
+  recomputed from velocity on the analysis grid, as for every dataset.
+- **Deleted from scratch (2026-11-28), by the owner's rule** that the fine output goes once it
+  is coarse-grained: the $2048^2$ rollout (52.1 GB, by the job after its checks), the coarse file
+  and its relabelled copy, the $1024^2$ entropic run, and every debug and control rollout of
+  this work (section 5 lists them with sizes). Every statistic they gave is kept as text in the
+  run folder's `checks/`.
+
+**The earlier source, 2026-11-27 to 2026-11-28.** One kinet run, identity key `7a817df3`, on
+$1024^2$ with plain BGK and the polynomial equilibrium, the drag at -5e-5 and the variance at
+2.55e-11 over 220 000 steps saved every 500th; job 62116382 at `55e7edfda`, stored as
+`7a817df3.h5` (1 879 077 104 bytes) in the same folder by `convert_kinet --every 8`. That file
+stays on CFS, read by no configuration; its raw rollout
+(`/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/7a817df3/tiers/full/rollout.h5`)
+stays on scratch until it is purged. Its records stay in the run folder (`final_220000/`,
+`final_debug_20000/`, `checks/final_220000.txt`), with the pilots and the three kinet patches
+that rebuild the branch it was run from (`git checkout -b datasets/forced-drag d1cd353b8 && git am
+kinet_patches/*.patch`). Its statistics are the first column of the three-run table in section 3.
 
 ## 3. What part is evaluated
 
 **Kept:** steps 140 000 to 220 000, frames 35 to 55 of the converted file, every one (21
 frames), on the $256^2$ analysis grid, with the default ladder (91 severity levels over 23
-axes), density, velocity and vorticity.
+axes), density, velocity and vorticity. Unchanged by the new file (2026-11-28): same grid, frames
+and clock.
+
+**On the stored file since 2026-11-28** (the paragraphs after this one were measured on the BGK
+file and hold for it; the costs depend only on the grid and the frames, so they stand):
+
+- *The window.* From step 50 000 on the energy stays between 1.52e-3 and 1.59e-3 with a standard
+  deviation 1.0% of its mean (`checks/entropic_eq_2048_440000_coarse1024.txt`, 171 rows 1000
+  steps apart). The base period (steps 52 000 to 128 000, 77 rows) and the evaluation period
+  (140 000 to 220 000, 81 rows) have mean energies 1.5492e-3 and 1.5400e-3, 0.6% apart. The
+  velocity field's correlation time is 2 220 steps (autocorrelation 0.054 at 4000 steps), about
+  36 per period; the energy's is 4 725 steps here against 15 970 on the BGK run, so the number of
+  independent energy samples per period is between about 5 and 17, not known.
+- *What the analysis grids keep* (`grid_keep.py` in the run folder over the 21 evaluated frames,
+  `checks/grid_keep_stored_files.txt`, which reproduces the BGK rows below to three digits):
+
+  | Grid | Energy kept | Enstrophy kept | Palinstrophy kept | Shell energy kept at 32, 40, 64, 96, 120, 128 | Slope 6–28 | Slope 40–120 |
+  |---|---|---|---|---|---|---|
+  | 1024 (stored) | 1 | 1 | 1 | 1 | −1.503 | −4.499 |
+  | 512 | 0.997 | 0.975 | 0.822 | 0.99, 0.985, 0.962, 0.916, 0.871, 0.854 | −1.508 | −4.611 |
+  | 256 | 0.986 | 0.898 | 0.513 | 0.953, 0.927, 0.822, 0.645, 0.568, 0.572 | −1.526 | −5.010 |
+
+- *How fine the grid is.* The same problem run three ways, statistics over steps 50 000 to
+  220 000 (`checks/three_way_50000_220000.txt`; over the evaluation period alone,
+  `checks/three_way_140000_220000.txt`; both by `stats_compare.py`, units of the stored grid):
+
+  | Statistic | 1024², plain BGK (`7a817df3`) | 1024², entropic (`300fb09d`) | 2048² entropic block-averaged to 1024² (`d1528bc2`, stored) |
+  |---|---|---|---|
+  | Energy, its standard deviation over its mean | 1.5354e-3, 1.17% | 1.5311e-3, 0.95% | 1.5455e-3, 0.98% |
+  | Energy, first and second half | 1.5243e-3, 1.5464e-3 | 1.5307e-3, 1.5315e-3 | 1.5499e-3, 1.5412e-3 |
+  | Enstrophy | 1.8312e-5 | 1.8404e-5 | 1.8459e-5 |
+  | rms Mach, largest local Mach | 0.0960, 0.374 | 0.0958, 0.377 | 0.0963, 0.389 |
+  | Density range | 0.935 to 1.028 | 0.935 to 1.025 | 0.933 to 1.024 |
+  | Injection $2\alpha E + 2\nu Z$; drag share | 2.077e-7; 0.739 | 2.075e-7; 0.738 | 2.091e-7; 0.739 |
+  | Slopes 6–28, 40–120 | −1.529, −4.478 | −1.548, −4.475 | −1.519, −4.497 |
+  | Energy flux at shells 8, 16, 29; 48, 64 | −6.92e-8, −1.241e-7, −1.598e-7; 1.46e-8, 8.2e-9 | −6.72e-8, −1.209e-7, −1.615e-7; 1.49e-8, 9.4e-9 | −6.94e-8, −1.223e-7, −1.636e-7; 1.52e-8, 8.9e-9 |
+  | E(512)/E(peak); energy above shell 256 | 2.2e-10; 8.2e-6 | 2.2e-10; 8.1e-6 | 3.1e-9; 8.6e-6 |
+  | Integral scale; velocity, energy correlation times | 141 cells; 2146, 15 970 steps | 139 cells; 2190, 3463 steps | 141 cells; 2220, 4725 steps |
+
+  Shell by shell, the two native runs differ from each other by 1.6% on average over shells 6 to
+  28 and 0.3 to 0.5% over 40 to 256 (1.5 to 3.5% over the 21-frame evaluation period). The BGK
+  run over the stored file: 1.00 over shells 40 to 128, 1.02 over 129 to 256, then 0.94 at 320,
+  0.58 at 384 and 0.06 to 0.07 at 448 to 512. Against the $2048^2$ field before block averaging
+  (`checks/entropic_eq_2048_440000_fine_stats.txt`, computed in the job before the fine file was
+  deleted) the BGK run reads 0.97 at shells 96 to 128, 0.96 at 160, 0.94 at 192, 0.87 at 256,
+  0.73 at 320, 0.40 at 384 and 0.04 at 448 to 512: the $2 \times 2$ block mean damps the fine
+  field near the stored grid's last shell by about what the native run loses there, so in cell
+  averages, the repository's way of comparing across meshes, the native run is converged to
+  shell 256 and short of energy above about 300. The $2048^2$ field's own last shell holds
+  1.6e-15 of the peak's energy.
+- *The criterion applied.* A statistic stored at resolution $N$ is taken as free of numerical
+  artifacts where the native $N$ run and the $2N$ run block-averaged to $N$ agree within the
+  spread of two independent realisations (here about 3% shell by shell), at every shell up to
+  the last shell of the analysis grid used. By it, either file is clean on the 256 and 512 grids,
+  and only the stored file is clean on the native 1024 grid above shell 300. That the stored file
+  is clean at every shell it holds is inferred from its fine field's tail, not checked against a
+  $4096^2$ run.
+- *Calibration* (the `evaluate.py` check above, two frames, steps 140 000 and 144 000, 256 grid):
+  characteristic scales 17.7, 19.5 and 7.7 cells for density, velocity and vorticity, against
+  17.8, 19.5 and 7.6 on the BGK file; the same smoothing levels collapse as listed below.
 
 **Why this window.** The check shows the spin-up over by step 50 000: the energy relaxes on
 $1/(2\alpha) = 10\,000$ steps, and from step 50 000 on the energy stays between 1.49e-3 and
@@ -212,7 +299,10 @@ list was changed.
    $5.64 \times 10^{-5}$ per step, and spacing and velocity are the same. To reverse: delete the
    `reader` block.
 5. **The 256 analysis grid and every frame of the evaluation period (the agent).** Section 3.
-   To reverse: `dataset.analysis_resolution=512` (about 3 hours) or `dataset.time.reduction=2`.
+   Since 2026-11-28 the 512 grid is as free of numerical artifacts as the 256 grid (section 3,
+   the criterion), so the choice between them is cost alone: 256 is kept, 512 costs 4.3 times as
+   much. To reverse: `dataset.analysis_resolution=512` (about 3 hours) or
+   `dataset.time.reduction=2`.
 6. **The base period is kept but not evaluated (the agent).** A threshold set from it needs a
    path the harness does not have (issue 095). Evaluating it as a second window would only
    double the cost of the same experiment.
@@ -225,6 +315,38 @@ list was changed.
 8. **Folder name `sys_Re-40k_Ma-1en1_forced_drag` (the agent),** after the `sys_Re-<Re>_Ma-1en1`
    folders beside it, with the forcing named; the file is the eight-character identity key kinet
    now writes.
+9. **A $2048^2$ run block-averaged to $1024^2$ replaces the native $1024^2$ run (the owner,
+   2026-11-28).** The owner's rules, verbatim: "For all simulations, you should simulate them at
+   fine enough resolution that the simulation is stable and so that the artifacts are quite small
+   to negligable."; "I want you to rerun simulations using a finer grid unless you are sure that
+   the current simulation is sufficiently free from artifacts. If artifacts exist then a metric
+   might pick up on that artifact rather than the physics and thus our measurement of the
+   metric's response will be tainted."; "Use the full entropic solver"; "Since the finer grids
+   take a lot of memory, after you downsample you should delete the fine grid simulation when you
+   are finished with it." A clean spectral tail did not establish freedom from artifacts here:
+   the native run's tail was clean because its dissipation range was damped, up to fifteen times
+   too little energy above shell 300 (section 3). The new run keeps every statistic the page
+   reports within about 1% (slopes within 0.03), so the drag, the variance and the Reynolds
+   number were not recalibrated. Cost: 4.9 GPU-hours of stepping and about an hour of checks and
+   coarse graining, against 13 minutes for the BGK run. To reverse: point `trajectory` back at
+   `7a817df3`, whose file stays on CFS.
+10. **"The full entropic solver" is the entropic stabiliser with the entropic equilibrium (the
+    agent; `judgements/020-the-full-entropic-solver-uses-the-entropic-equilibrium.md`).** With the
+    case's polynomial equilibrium the stabiliser created noise at the grid scale and locally
+    negative viscosity; with the entropic equilibrium, as every shipped weakly compressible kinet
+    case pairs them, it stays within $2 \pm 0.004$ and matches BGK. The case header's earlier
+    reason for plain BGK, that "its stabilizer measures the force", is false: kinet measures the
+    departure from the equilibrium of the populations' own moments, not from the force-shifted one
+    (`EntropicBGK.reads_state_equilibrium`, kinet `solver/lbm/collisions/common/base_stabilizer.py`,
+    `forward`). The judgement holds the evidence and how to reverse it.
+11. **A small archived script puts kinet's coarse file on the stored clock, and the converter is
+    unchanged (the agent).** `onto_coarse_clock.py` writes the layout a $1024^2$ run writes; the
+    converter then needs nothing new, as the isotropic set's `kinet_hit_launch/thin_every10.py`
+    did for its tier. An option in the converter (a step divisor) would have been about as long
+    and permanent; the relabel is needed once. To reverse: add that option and reconvert.
+12. **The new file is `d1528bc2_coarse-1024-1024.h5` beside `7a817df3.h5`, which is kept (the
+    coordinator's instruction).** The name is the run's identity key with kinet's suffix for a
+    coarse-grained file (`_coarse-<nx>-<ny>`), as the double Mach reflection's is.
 
 ## 5. Log entries
 
@@ -281,16 +403,74 @@ two runs agree value for value (`rmse_1795830083` and `rmse_1795830548`;
   the flux unchanged, as does the `uncorrelated` probe (a large translation, damage 6e-16); the Gaussian impostor scores 1.15, so the flux, unlike an energy
   spectrum, sees the randomised phases.
 
+### 2026-11-28: the dataset rerun on $2048^2$ with the entropic solver (dataset agent)
+
+The owner's rules that drove this are quoted in decision 9. What was done, in order; every run is
+in `docs/datasets/logs/kinet_runs/forced_turbulence_2d/` (the README section lists them):
+
+- **The case header's reason for plain BGK, read against kinet.** "entropic BGK with a body force
+  is much slower and its stabilizer measures the force." The first half holds only for the
+  collision itself: entropic BGK cost 18.9 ms per step with the polynomial equilibrium and 11.2
+  with the entropic one, against 3.3 for BGK, and the force adds 7% (17.6 ms per step unforced).
+  The second half is false at both kinet commits used: the stabiliser solves its entropy balance
+  against the equilibrium of the populations' own moments, not the force-shifted `Feq`, and
+  kinet's tests pin it (`tests/solver/lbm/forcing/test_collision_rule.py`, "a uniform force does
+  not move the entropic stabilizer"). The momentum a step delivers is the force whatever alpha is.
+- **The entropic stabiliser with the polynomial equilibrium** (20 000 steps on $1024^2$, job
+  62134018, everything else as the BGK run): numerically stable, but alpha ranged over 1.0 to
+  10.5, departed from 2 by more than 0.01 in about half the cells and passed 4 tau (a negative
+  local viscosity) in 17 to 20%, the viscous dissipation with the local viscosity was 1.8 to 2.7
+  times the nominal one, and the spectrum rose at the grid scale: E(512) 3e4 times the BGK value,
+  slope +0.45 over shells 448 to 512. Unforced (job 62134399, against unforced BGK, job 62134848)
+  it did the same, more so, so the force is not the cause. With the entropic equilibrium (job
+  62134867) alpha stayed within 1.9977 to 2.0012 and every statistic matched BGK
+  (`checks/stats_debug_eq_10000_20000.txt`). Decision 10 and judgement 020.
+- **How the entropic run departs from BGK.** BGK at the replayed commit `6126d8d4b` reproduced
+  the archived BGK debug run bitwise (job 62134019), so the code is not a confounder. The
+  entropic run's velocity differs from BGK's by 7.6e-6 after one step, 3.5e-3 at step 500, and
+  grows about 2.3 times per 1000 steps, the rate at which a 4e-9 perturbation of the forcing
+  variance grows in BGK (job 62135617), until the two are uncorrelated by about 12 000 steps:
+  chaotic amplification of a small difference, not a different flow.
+- **The full runs.** $1024^2$ entropic, 220 000 steps (job 62135180, 2492 s, 11.1 ms per step,
+  identity key `300fb09d`), and $2048^2$ entropic, 440 000 steps (job 62135614, section 2),
+  each checked in its job. Section 3 gives the three-run comparison and the criterion. No
+  statistic the page reports moved by more than about 1%, so nothing was recalibrated.
+- **The stored file**, written, verified and smoke-evaluated as section 2 says;
+  `configs/dataset/kinet_forced_re40k.yaml` reads it. The page's numbers were updated from the
+  new file's check; the label in `configs/cards/default.yaml` gives its slopes; the data test
+  reads its check; `python -m fmeval.cards catalog` and `python -m fmeval.cards dynamics
+  kinet_forced_re40k` were rerun. No metric card had cited a run on the earlier file, so no
+  recorded evidence describes it; the owner's evidence step will run on the new file.
+- **kinet.** Commit `7111dc48f` on `datasets/forced-drag`, local and not pushed: the case file
+  is now this run (2048², 440 000 steps, the scaled drag, variance and correlation time, the
+  entropic collision, stabiliser and equilibrium), its header corrected and given the
+  convergence finding; it composes to identity key `d1528bc2`. kinet's forcing, checkpoint, tagged
+  union and case smoke tests: 789 passed, exit code 0 (`kinet_tests_pytest_2048_case.txt` in the run folder).
+- **Deleted from scratch, every file by explicit path after listing it, all written by this
+  work** (169 880 347 079 bytes): a partial coarse-graining test, 54 890 332 884; a
+  coarse-graining test output, 523 308 852; the three $2048^2$ debug rollouts (`2c8368d8`
+  2 316 733 015, `3fa9e558` 2 014 743 127, `c4d5474b` 1 376 505 224); the $2048^2$ production
+  rollout `d1528bc2`, 52 149 035 099, by its job after the checks; the coarse file, 12 972 299 139,
+  and its relabelled copy, 7 437 678 936; the $1024^2$ entropic run `300fb09d`, 25 965 781 107; the
+  $1024^2$ debug and control rollouts `b2df7275` and `2452c2d6` (2 459 713 807 each), `2b880dc4`
+  and `c4f4d4bc` (2 115 781 207 each), `fbcc2e30` (579 218 570) and `87bbc0bd` (503 721 098). Each
+  `rollout.vtkhdf` beside a `rollout.h5` is a hard link to it, counted once. The BGK run's
+  rollout, the pilots and `7a817df3.h5` on CFS were not touched.
+- Not verified: whether a rerun of the committed case is bitwise identical to job 62135614; the
+  stored file against a $4096^2$ run.
+
 ## 6. Open points
 
-- Whether 256 or 512 should be the grid of record: 256 attenuates the direct range above shell
-  64 (slope −4.99 against −4.48), 512 costs four times as much.
 - The arrest scale exceeds the box; a larger box would give the inverse range room to end on the
   drag rather than the box.
-- The total energy's correlation time (15 970 steps here, 6 010 on a shorter pilot) is
-  uncertain, so the number of independent energy samples per period is roughly five, not known.
+- The total energy's correlation time (4 725 steps on the stored run, 15 970 on the BGK run, 6 010
+  on a shorter pilot) is uncertain, so the number of independent energy samples per period is
+  between about 5 and 17, not known.
+- The energy in the lowest shells is 16% higher in the second half of the window than in the
+  first on the stored run (the same in both halves on the BGK run); whether a slow condensate
+  begins or this is the energy's slow wander is not known.
 - No second realisation (spec 04 suggests a second forcing seed).
-- The effect of the weak compressibility (local Mach up to 0.37) on the incompressible scaling
+- The effect of the weak compressibility (local Mach up to 0.39) on the incompressible scaling
   laws is not quantified.
 - Issues 095 and 150 (the two known-answer tests the harness cannot run), 144
   (`persistence_wasserstein`).

@@ -15,15 +15,17 @@ $\Pi_E(k) = -\epsilon_\alpha$ with $\epsilon_\alpha = 2\alpha E$ (Boffetta 2007,
 Sect. 3.1). `spectral_energy_flux`'s field normalises the flux by the injection rate and reads
 its plateau and its sign change at the forcing scale (`metrics/spectral_energy_flux/card.md`,
 "How its field reports it"). `kinet_forced_re40k` (`docs/datasets/forced_turbulence_2d.md`) is
-the first dataset where that reading has a known answer: its check measured
-$\epsilon_\alpha = 1.535 \times 10^{-7}$ and $\epsilon_I = 2.077 \times 10^{-7}$ per step over
-steps 50 000 to 220 000, and $1.548 \times 10^{-7}$ for the drag over the evaluated steps
-140 000 to 220 000 (`docs/datasets/logs/kinet_runs/forced_turbulence_2d/checks/final_220000.txt`,
-the drag column averaged over those rows).
+the first dataset where that reading has a known answer. Since 2026-11-28 its file is a $2048^2$
+run block-averaged to $1024^2$, whose check measured $\epsilon_\alpha = 1.546 \times 10^{-7}$ and
+$\epsilon_I = 2.09 \times 10^{-7}$ per step over steps 50 000 to 220 000, and
+$1.541 \times 10^{-7}$ for the drag over the evaluated steps 140 000 to 220 000
+(`docs/datasets/logs/kinet_runs/forced_turbulence_2d/checks/three_way_50000_220000.txt` and
+`three_way_140000_220000.txt`); the earlier native $1024^2$ file gave $1.535$, $2.077$ and
+$1.548 \times 10^{-7}$ (`checks/final_220000.txt`, the drag column averaged over those rows).
 
 ## What the real run gave (an observation, not a pinned answer)
 
-Run `spectral_energy_flux_1795830149` under
+On the earlier native $1024^2$ file, run `spectral_energy_flux_1795830149` under
 `/pscratch/sd/k/khegazy/fluid_metrics_results/build_datasets/` (21 frames, steps 140 000 to
 220 000, $256^2$ analysis grid, 2026-11-27; rerun as `spectral_energy_flux_1795830583`, every
 value identical). The reference's own flux curve, the clean rows of
@@ -44,6 +46,12 @@ through the inverse range up to the forcing shell rather than standing on a plat
 of an inverse range of under a decade. Above the forcing shell the energy flux is 1.08e-8 at
 $K = 64$, about 5% of $\epsilon_I$. These are the flux of the velocity alone at uniform density
 (`judgements/003`) on the $256^2$ grid.
+
+The metric has not been run on the stored file yet (the owner's evidence step). The same
+velocity-only transfer computed on the native grid of both files by `stats_compare.py`, averaged
+over steps 50 000 to 220 000, gives the same picture: $\Pi(K)$ at $K$ = 8, 16, 24 and 29 is
+$-6.94$, $-12.23$, $-14.94$ and $-16.36 \times 10^{-8}$ on the stored file and $-6.92$, $-12.41$,
+$-15.06$ and $-15.98 \times 10^{-8}$ on the earlier one (`checks/three_way_50000_220000.txt`).
 
 ## Why it is not built
 

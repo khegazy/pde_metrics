@@ -1,0 +1,8 @@
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-40k_Ma-1en1_forced_drag/7a817df3.h5
+  1024: E 1.000 Z 1.000 P 1.000 shells32,40,64,96,120,128 1.000 1.000 1.000 1.000 1.000 1.000 slope6-28 -1.526 slope40-120 -4.478
+  512: E 0.997 Z 0.975 P 0.831 shells32,40,64,96,120,128 0.990 0.985 0.962 0.916 0.871 0.854 slope6-28 -1.531 slope40-120 -4.590
+  256: E 0.986 Z 0.897 P 0.515 shells32,40,64,96,120,128 0.953 0.927 0.822 0.643 0.567 0.578 slope6-28 -1.549 slope40-120 -4.988
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-40k_Ma-1en1_forced_drag/d1528bc2_coarse-1024-1024.h5
+  1024: E 1.000 Z 1.000 P 1.000 shells32,40,64,96,120,128 1.000 1.000 1.000 1.000 1.000 1.000 slope6-28 -1.503 slope40-120 -4.499
+  512: E 0.997 Z 0.975 P 0.822 shells32,40,64,96,120,128 0.990 0.985 0.962 0.916 0.871 0.854 slope6-28 -1.508 slope40-120 -4.611
+  256: E 0.986 Z 0.898 P 0.513 shells32,40,64,96,120,128 0.953 0.927 0.822 0.645 0.568 0.572 slope6-28 -1.526 slope40-120 -5.010

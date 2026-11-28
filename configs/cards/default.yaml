@@ -110,7 +110,10 @@
 #   cards cite were made on the native 480 x 120 file and describe it until they are rerun.
 # - `kinet_forced_re40k` is forced, statistically stationary two-dimensional turbulence with a
 #   linear drag, the first stationary flow here. Its label gives the measured slopes, so neither
-#   range is read as the textbook -5/3 or -3, and says that it is weakly compressible.
+#   range is read as the textbook -5/3 or -3, and says that it is weakly compressible. Since
+#   2026-11-28 its file is a 2048^2 entropic run block-averaged to the same 1024^2 grid, which
+#   holds the shells above 300 that a native 1024^2 run under-resolves; no card had cited a run
+#   on the earlier native 1024^2 BGK file, so no recorded evidence describes that file.
 evidence_datasets:
   kinet_re5e4: developed flow
   kinet_re1e6: >-
@@ -232,9 +235,10 @@ evidence_datasets:
     x < 3.2 with every face declared Neumann; nothing about turbulence
   kinet_forced_re40k: >-
     developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at
-    Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a
-    256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short
-    steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3
+    Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run
+    block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52
+    over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not
+    the textbook -5/3 and -3
 
 # What each evidence dataset offers a metric, so every metric card's "Across the experiments"
 # table and the site's coverage page can say why a metric is not run on a dataset without

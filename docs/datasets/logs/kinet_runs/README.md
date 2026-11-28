@@ -945,6 +945,12 @@ collected each run's record; the dataset agent copied the files below on 2026-11
 `shutil.copyfile` from `/pscratch/sd/k/khegazy/kinet_datasets/_provenance/forced_turbulence/`
 and compared each byte for byte with its source (88 files, 288 kB).
 
+**Since 2026-11-28 the dataset is the 2048² entropic run `entropic_eq_2048_440000/` (identity
+key `d1528bc2`), block-averaged to 1024²**; its section, "The rerun on 2048² with the entropic
+solver", is at the end of this one. The 1024² BGK run and its pilots below are kept as the record
+of the calibration and of the earlier file, `7a817df3.h5`, which stays on CFS and no configuration
+reads.
+
 **This run cannot be reproduced on unmodified kinet.** It needs two additions that kinet's
 `perf/cleanup` branch refuses: a negative rate on the `linear` forcing law under
 `rate_policy: constant`, which is a linear drag, and a `minimum_mode` key on `random_modes`,
@@ -1042,6 +1048,81 @@ checkout (not executed).
   eight weeks; with it go every frame not converted (385 of the 441) and every pilot. The worktree
   of the branch is on scratch too; the branch itself is in the kinet checkout on the home file
   system, and the patches are here.
+
+### The rerun on 2048² with the entropic solver (2026-11-28)
+
+The owner asked for the full entropic solver and for a grid fine enough that its artifacts are
+negligible (`docs/datasets/logs/forced_turbulence_2d.md`, decision 9). The runs below were made by
+the dataset agent from the same worktree, `/pscratch/sd/k/khegazy/kinet_worktrees/forced_drag`, on
+`datasets/forced-drag` at `6126d8d4b` (the three commits replayed onto kinet's `main`; pull request
+289) with no uncommitted changes, each job header recording the commit, the clean status,
+`kinet.__file__` in the worktree and torch `2.15.0+cu132`, CUDA 13.2, h5py 3.16.0, NumPy 2.5.4.
+Each ran on one A100 through `run_forced_job.sh` with `env.sh` (both beside this README's
+earlier subsection), from the working directory
+`/pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence`. Each folder holds `RUN.txt`
+(command, `sbatch` line or a pointer to it, `sacct` line, rollout path and size, last-step
+check), `config.yaml`, `resolved_config.yaml`, `run_provenance.yaml`, `manifest.yaml`, the command
+file and the job header. The collision, equilibrium and grid were set by command-line overrides;
+kinet commit `7111dc48f` (local on `datasets/forced-drag`, not pushed by the agent) then made the
+case file itself the production run, which composes to its identity key `d1528bc2`.
+
+Overrides common to every run: `case=homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d
+io.record_populations=false io.record_equilibria=false` (on kinet `main`, `io.record_distributions`
+is now `io.record_populations`; the first two submissions, jobs 62133964 and 62133966, were
+refused for the old name), with `io.save_every_n` and `runtime_logging.every_n` as listed. The
+entropic overrides are `collision@case.collision=entropic_bgk
++collision/stabilizer@case.collision.stabilizer=entropic`, plus
+`equilibrium_closure/numeric@case.simulate_equilibrium_closure.F=entropic` where the table says
+"entropic equilibrium". The 2048² overrides are `case.discretization.spatial.grid=[2048,2048]
+case.physics.forcing_term.terms.0.variance=6.375e-12
+case.physics.forcing_term.terms.0.correlation_time=20.0
+case.physics.forcing_term.terms.1.rate=-2.5e-5` with the step count. The exact `sbatch` lines are
+`sbatch_entropic_debug.txt`, `sbatch_entropic_debug_2.txt`, `sbatch_entropic_debug_3.txt`,
+`sbatch_entropic_full.txt` and `sbatch_entropic_2048.txt` (the run records name them by their
+scratch names, without `entropic_`).
+
+| Folder | Job | Grid, steps | Collision, equilibrium, other overrides | Identity | ms per step |
+|---|---|---|---|---|---|
+| `entropic_eq_2048_440000` | 62135614 (regular) | 2048², 440 000, saved every 2000 | entropic stabiliser, entropic equilibrium: **the dataset** | `d1528bc2` | 39.8 |
+| `entropic_eq_220000` | 62135180 (regular) | 1024², 220 000, every 500 | entropic stabiliser, entropic equilibrium | `300fb09d` | 11.1 |
+| `entropic_debug_20000_b` | 62134018 (debug) | 1024², 20 000, every 500 | entropic stabiliser, polynomial equilibrium | `b2df7275` | 18.9 |
+| `entropic_eq_debug_20000` | 62134867 (debug) | 1024², 20 000, every 500 | entropic stabiliser, entropic equilibrium | `2452c2d6` | 11.2 |
+| `entropic_ctrl_bgk_head_20000_b` | 62134019 (debug) | 1024², 20 000, every 500 | plain BGK, as the archived debug run | `2b880dc4` | 3.3 |
+| `entropic_ctrl_bgk_perturbed_20000` | 62135617 (debug) | 1024², 20 000, every 500 | plain BGK, `terms.0.variance=2.5500001e-11` | `c4f4d4bc` | 3.3 |
+| `entropic_ctrl_unforced_entropic_4000` | 62134399 (debug) | 1024², 4000, every 500 | entropic stabiliser, polynomial equilibrium, `~case.physics.forcing_term` | `fbcc2e30` | 17.6 |
+| `entropic_ctrl_unforced_bgk_4000` | 62134848 (debug) | 1024², 4000, every 500 | plain BGK, `~case.physics.forcing_term` | `87bbc0bd` | 1.45 |
+| `entropic_2048_debug_16000` | 62134397 (debug) | 2048², 16 000, every 2000 | entropic stabiliser, polynomial equilibrium | `2c8368d8` | 63.1 |
+| `entropic_ctrl_bgk_2048_debug_16000` | 62135097 (debug) | 2048², 16 000, every 2000 | plain BGK | `3fa9e558` | 9.1 |
+| `entropic_eq_2048_debug_8000` | 62135224 (debug) | 2048², 8000, every 2000 | entropic stabiliser, entropic equilibrium | `c4d5474b` | 39.8 |
+
+- **After the production run, in its job** (`entropic_2048_job.sh`): the checks that need the
+  2048² field (`checks/entropic_eq_2048_440000_fine.txt` by `check_forced.py` on the run's clock,
+  `checks/entropic_eq_2048_440000_fine_stats*.txt` by `stats_compare.py`), the run record, kinet's
+  coarse graining to 1024² (`python -m kinet.apps.coarse_grain task=coarse_grain
+  case=homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d task.input_file=<rollout>
+  task.output_dir=<dir> task.tier_layout=flat '++task.targets_spatial=[1024,1024]'
+  task.temporal_factor=2000 task.time_method=last`; its two files in
+  `entropic_eq_2048_440000/coarse_grain/`, its log as `coarse_grain_62135614.txt`), the
+  verification of the coarse file (`checks/entropic_eq_2048_440000_coarse_verify.txt`), the check
+  of the coarse file (`checks/entropic_eq_2048_440000_coarse1024.txt`, step labels the run's) and
+  then the deletion of the 2048² rollout, which the job does only when all of these passed.
+- **The stored file**: `onto_coarse_clock.py` (this folder) put the coarse file on the 1024² clock
+  and `python -m fmeval.data.convert_kinet <that> /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-40k_Ma-1en1_forced_drag/d1528bc2_coarse-1024-1024.h5
+  --every 4` stored it, run from the repository's `.venv` on a login node on 2026-11-28.
+- **Checks and comparisons** (`checks/`): `compare_runs.py` compares a run with a reference frame
+  by frame at common steps (velocity difference, decorrelation spectrum, alpha); `stats_compare.py`
+  compares runs on statistics over a window of physical time on the 1024² clock (the three-run
+  tables `three_way_*.txt`); `grid_keep.py` measures what the 512 and 256 analysis grids keep of
+  the stored files (`grid_keep_stored_files.txt`); `evaluate_smoke_rmse_new_file.log` is the smoke
+  evaluation of the stored file; `kinet_tests_pytest_2048_case.txt` is kinet's tests on the
+  committed case. The job scripts `entropic_full_job.sh` and `entropic_2048_job.sh` name the
+  scratch provenance folder they ran from, as `run_forced_job.sh` does.
+- **Left out**: each run's kinet log, `simulate.log` and Slurm output (their content is in
+  `RUN.txt`) and the check figures, as for the earlier runs. Every rollout above has been deleted
+  from scratch (the dataset log, 2026-11-28 entry, lists them with sizes); the stored file and the
+  text here are what remain. Nothing copied here is an email address, a token or a credential
+  (searched with regular expressions; the matches of an address pattern are Hydra's
+  `group@package` overrides).
 
 ## The shear layer rebuilt on a fine grid: `shear_layer_fine/` (2026-11-27 to 28)
 

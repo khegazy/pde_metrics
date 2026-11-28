@@ -55,8 +55,10 @@ bundle importing the same function, so no recorded number moves.
 
 `kinet_forced_re40k` (2026-11-27) is the first dataset with measured scales in cells: the
 forcing scale is $1024/32 = 32$ native cells, and its check measured an integral scale
-$L = 2\pi \sum_n E(n)/k_n / \sum_n E(n) = 141.3$ native cells
-(`docs/datasets/logs/kinet_runs/forced_turbulence_2d/checks/final_220000.txt`). On its
+$L = 2\pi \sum_n E(n)/k_n / \sum_n E(n) = 140.9$ stored cells on the file it reads since
+2026-11-28, a $2048^2$ run block-averaged to $1024^2$
+(`docs/datasets/logs/kinet_runs/forced_turbulence_2d/checks/entropic_eq_2048_440000_coarse1024.txt`;
+141.3 on the earlier native file, `checks/final_220000.txt`). On its
 $256^2$ analysis grid these are 8 and about 35 cells. Its viscous scale was not measured. This
 does not settle the issue: it gives a separation that could be stated physically on one
 dataset, not a convention for all of them.

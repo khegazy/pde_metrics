@@ -548,17 +548,20 @@ def test_the_isotropic_candidates_reproduce_the_jobs_distances(reynolds, kind, c
     assert (rows.loc[rows["lead_step"].notna(), "param_resolution"] == candidate_cells).all()
 
 
-#: The job's check of the forced run, one row per 1000 steps (``check_forced.py``).
-FORCED_CHECK = REPO / "docs/datasets/logs/kinet_runs/forced_turbulence_2d/checks/final_220000.txt"
+#: The job's check of the forced run's coarse-grained file, one row per 1000 steps of the stored
+#: grid (``check_forced.py``); its rows are labelled with the 2048^2 run's steps, two per stored step.
+FORCED_CHECK = (REPO / "docs/datasets/logs/kinet_runs/forced_turbulence_2d/checks/"
+                "entropic_eq_2048_440000_coarse1024.txt")
 
 
 @pytest.mark.data
 def test_the_forced_run_reproduces_the_jobs_check_on_its_evaluated_frames():
-    """On every evaluated frame of ``kinet_forced_re40k`` (steps 140 000 to 220 000, 4000 apart,
-    read in solver steps), ``kinetic_energy`` and ``enstrophy`` through the pipeline on the native
-    grid, vorticity recomputed spectrally as ``evaluate.py`` does, and the density's extremes are
-    the job's E, Z, rho_min and rho_max at that step. The job printed six significant figures
-    and removed the mean velocity, which is 6e-6 here, so 1e-5 relative bounds both."""
+    """On every evaluated frame of ``kinet_forced_re40k`` (steps 140 000 to 220 000 of the stored
+    1024^2 grid, 4000 apart, read in that grid's steps), ``kinetic_energy`` and ``enstrophy``
+    through the pipeline on the native grid, vorticity recomputed spectrally as ``evaluate.py``
+    does, and the density's extremes are the job's E, Z, rho_min and rho_max at that step, the
+    row labelled with twice the step. The job printed six significant figures and removed the
+    mean velocity, so 1e-5 relative bounds both."""
     job = build_job(compose_config("dataset=kinet_forced_re40k", "paths.data_url=null"))
     check = {int(row[0]): row for row in (
         [float(v) for v in line.split()] for line in FORCED_CHECK.read_text().splitlines()
@@ -574,7 +577,7 @@ def test_the_forced_run_reproduces_the_jobs_check_on_its_evaluated_frames():
     for t in frames:
         step = int(trajectory.times[t])
         assert step == 4000 * t and 140_000 <= step <= 220_000
-        _, energy, enstrophy, *_, rho_min, rho_max = check[step][:7]
+        _, energy, enstrophy, *_, rho_min, rho_max = check[2 * step][:7]
         assert value["kinetic_energy", t] == pytest.approx(energy, rel=1e-5)
         assert value["enstrophy", t] == pytest.approx(enstrophy, rel=1e-5)
         density = trajectory.frame(int(t), ["density"])["density"]

@@ -1,0 +1,5 @@
+fine saved steps after step 1: 220 2000.0 440000.0
+coarse frames: 220 2000.0 440000.0 convective clock 0.05638186222554938 12.404009689620866
+non-finite values in coarse velocity, density, vorticity: 0
+max |coarse frame 0 - block mean of fine|: 0.0
+VERIFIED

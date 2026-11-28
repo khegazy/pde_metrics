@@ -1,0 +1,59 @@
+[2026-11-28 09:01:58] Resolved run config: /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence/outputs/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/coarse_grain/job_261128_090157_865725/resolved_config.yaml
+[2026-11-28 09:01:58] [coarse-grain] start total input=/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq_2048/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/d1528bc2/tiers/full/rollout.h5 output=/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq_2048/coarse_grained_1024/rollout_coarse-1024-1024.h5
+[2026-11-28 09:01:58] [coarse-grain] start scan input=/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq_2048/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/d1528bc2/tiers/full/rollout.h5
+[2026-11-28 09:01:59] Dropping 'observables/vorticity' from the filter plan; vorticity is recomputed from velocity.
+[2026-11-28 09:01:59] Spatial reference: 'observables/velocity' shape=(1, 2, 440000, 2048, 2048) (T=440000)
+[2026-11-28 09:01:59] Spatial datasets: ['mesoscopic/momentum_time_scale', 'mesoscopic/stability_scale', 'observables/density', 'observables/pressure', 'observables/velocity']
+[2026-11-28 09:01:59] 1D time datasets: ['mesoscopic/viscous_time_F', 'time/time', 'time/time_convection', 'time/time_index']
+[2026-11-28 09:01:59] Constant-image datasets: ['observables/temperature']
+[2026-11-28 09:01:59] Copied unchanged: ['VTKHDF/CellData/density', 'VTKHDF/CellData/pressure', 'VTKHDF/CellData/temperature', 'VTKHDF/CellData/velocity_x', 'VTKHDF/CellData/velocity_y', 'VTKHDF/CellData/vorticity', 'VTKHDF/Steps/CellDataOffsets/density', 'VTKHDF/Steps/CellDataOffsets/pressure', 'VTKHDF/Steps/CellDataOffsets/temperature', 'VTKHDF/Steps/CellDataOffsets/velocity_x', 'VTKHDF/Steps/CellDataOffsets/velocity_y', 'VTKHDF/Steps/CellDataOffsets/vorticity', 'VTKHDF/Steps/Values', 'initial_conditions/observables/temperature', 'initial_conditions/time/time', 'initial_conditions/time/time_convection', 'initial_conditions/time/time_index']
+[2026-11-28 09:01:59] Geometry masks, coarsened by block extremum: ['geometry/masks/blanked', 'geometry/masks/fluid', 'geometry/masks/solid']
+[2026-11-28 09:01:59] dims=B|C|T|X0|X1 temporal_factor=2000 filter=box
+[2026-11-28 09:02:01] [coarse-grain] done scan elapsed_s=3.028 input=/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq_2048/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/d1528bc2/tiers/full/rollout.h5
+[2026-11-28 09:02:01] [coarse-grain] start process-and-finalize temporal_factor=2000 scheduler=sync filter=box
+[2026-11-28 09:02:01] Copied dataset VTKHDF/CellData/density unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/CellData/pressure unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/CellData/temperature unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/CellData/velocity_x unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/CellData/velocity_y unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/CellData/vorticity unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/Steps/CellDataOffsets/density unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/Steps/CellDataOffsets/pressure unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/Steps/CellDataOffsets/temperature unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/Steps/CellDataOffsets/velocity_x unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/Steps/CellDataOffsets/velocity_y unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/Steps/CellDataOffsets/vorticity unchanged.
+[2026-11-28 09:02:01] Copied dataset VTKHDF/Steps/Values unchanged.
+[2026-11-28 09:02:01] Copied dataset initial_conditions/observables/temperature unchanged.
+[2026-11-28 09:02:01] Copied dataset initial_conditions/time/time unchanged.
+[2026-11-28 09:02:01] Copied dataset initial_conditions/time/time_convection unchanged.
+[2026-11-28 09:02:01] Copied dataset initial_conditions/time/time_index unchanged.
+[2026-11-28 09:02:04] Coarsened geometry mask geometry/masks/blanked to (1024, 1024).
+[2026-11-28 09:02:05] Coarsened geometry mask geometry/masks/fluid to (1024, 1024).
+[2026-11-28 09:02:05] Coarsened geometry mask geometry/masks/solid to (1024, 1024).
+[2026-11-28 09:02:05] [coarse-grain] start coarsen dataset=mesoscopic/momentum_time_scale
+[2026-11-28 09:02:06] [coarse_graining] HDF5 async slab queue sized from memory: async_queue_memory_fraction=0.7, basis=available, ~8.0 MiB/slab -> effective_depth=19512
+[2026-11-28 09:03:13] [coarse-grain] done coarsen elapsed_s=68.452 dataset=mesoscopic/momentum_time_scale
+[2026-11-28 09:03:13] [coarse-grain] start coarsen dataset=mesoscopic/stability_scale
+[2026-11-28 09:04:19] [coarse-grain] done coarsen elapsed_s=66.135 dataset=mesoscopic/stability_scale
+[2026-11-28 09:04:19] [coarse-grain] start coarsen dataset=observables/density
+[2026-11-28 09:04:42] [coarse-grain] done coarsen elapsed_s=23.179 dataset=observables/density
+[2026-11-28 09:04:42] [coarse-grain] start coarsen dataset=observables/pressure
+[2026-11-28 09:05:50] [coarse-grain] done coarsen elapsed_s=67.247 dataset=observables/pressure
+[2026-11-28 09:05:50] [coarse-grain] start coarsen dataset=observables/velocity
+[2026-11-28 09:06:30] [coarse-grain] done coarsen elapsed_s=40.641 dataset=observables/velocity
+[2026-11-28 09:06:32] Constant-image 'observables/temperature': T=440000 -> T_out=220
+[2026-11-28 09:06:33] Time dataset mesoscopic/viscous_time_F: (440000,) -> (220,)
+[2026-11-28 09:06:34] Time dataset time/time: (440000,) -> (220,)
+[2026-11-28 09:06:35] Time dataset time/time_convection: (440000,) -> (220,)
+[2026-11-28 09:06:35] Time dataset time/time_index: (440000,) -> (220,)
+[2026-11-28 09:06:36] Recomputing vorticity from coarsened velocity using 'spectral' (spacing=[1.0, 1.0], shape=(1, 1, 1, 1024, 1024)).
+[2026-11-28 09:06:36] Vorticity recompute complete: 'initial_conditions/observables/vorticity' slabs=1 compute_s=0.102 read_s=0.003 write_s=0.004
+[2026-11-28 09:06:36] [coarse_graining] HDF5 async slab drain: wall=0.000 s, worker CPU=12.367 s over 1100 writes
+[2026-11-28 09:06:36] [coarse-grain] start merge-recompute-vorticity
+[2026-11-28 09:06:36] Recomputing vorticity from coarsened velocity using 'spectral' (spacing=[1.0, 1.0], shape=(1, 1, 220, 1024, 1024)).
+[2026-11-28 09:06:43] Vorticity recompute complete: 'observables/vorticity' slabs=220 compute_s=2.833 read_s=0.950 write_s=2.602
+[2026-11-28 09:06:43] [coarse-grain] done merge-recompute-vorticity elapsed_s=6.430
+[2026-11-28 09:06:43] Coarse-graining complete.
+[2026-11-28 09:06:43] [coarse-grain] done process-and-finalize elapsed_s=281.347 temporal_factor=2000 scheduler=sync filter=box
+[2026-11-28 09:06:43] [coarse-grain] done total elapsed_s=284.379 input=/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq_2048/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/d1528bc2/tiers/full/rollout.h5 output=/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq_2048/coarse_grained_1024/rollout_coarse-1024-1024.h5

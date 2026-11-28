@@ -1839,7 +1839,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -2290,7 +2290,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -4124,7 +4124,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -6199,7 +6199,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -6653,7 +6653,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -7503,7 +7503,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -9865,7 +9865,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -13405,7 +13405,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -16847,7 +16847,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -20343,7 +20343,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -23805,7 +23805,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -27290,7 +27290,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -29768,7 +29768,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -32594,7 +32594,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -37461,7 +37461,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -42296,7 +42296,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -45727,7 +45727,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -50590,7 +50590,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -54489,7 +54489,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -56411,7 +56411,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -57990,7 +57990,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -58459,7 +58459,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -58910,7 +58910,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -60723,7 +60723,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -65574,7 +65574,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -68018,7 +68018,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -68852,7 +68852,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -69686,7 +69686,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -70520,7 +70520,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -71354,7 +71354,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -72188,7 +72188,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -73064,7 +73064,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -75485,7 +75485,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -77566,7 +77566,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -79445,7 +79445,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -82961,7 +82961,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -85057,7 +85057,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -86860,7 +86860,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
@@ -90765,7 +90765,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag, read on a 256^2 grid; an inverse range of under a decade (slope -1.53 over shells 6 to 28) and a short steep direct range (slope -4.48 over shells 40 to 120), not the textbook -5/3 and -3",
+          "claim": "developed flow, statistically stationary: lattice-Boltzmann two-dimensional turbulence at Mach 0.1 forced at wavenumbers 31 to 33 of a 1024^2 box with a linear drag (a 2048^2 run block-averaged to it), read on a 256^2 grid; an inverse range of under a decade (slope -1.52 over shells 6 to 28) and a short steep direct range (slope -4.50 over shells 40 to 120), not the textbook -5/3 and -3",
           "dataset": "kinet_forced_re40k",
           "note": null,
           "primary": false,
