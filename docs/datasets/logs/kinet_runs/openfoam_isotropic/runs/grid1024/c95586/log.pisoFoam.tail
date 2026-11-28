@@ -1,0 +1,12 @@
+smoothSolver:  Solving for Uy, Initial residual = 0.00026618813026903671, Final residual = 1.5893579679194713e-13, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0016144639778226928, Final residual = 1.0945270273763506e-05, No Iterations 5
+time step continuity errors : sum local = 2.2144844290231073e-11, global = 1.6589486090420966e-21, cumulative = 9.6022607158537864e-20
+GAMG:  Solving for p, Initial residual = 2.7124528129733271e-05, Final residual = 2.4022121064553197e-07, No Iterations 19
+time step continuity errors : sum local = 4.8518538875727529e-13, global = -1.1676557939021262e-20, cumulative = 8.4346049219516602e-20
+GAMG:  Solving for p, Initial residual = 4.0776786271061906e-07, Final residual = 9.3422153017867626e-11, No Iterations 79
+time step continuity errors : sum local = 1.8925455578135375e-16, global = -4.0777276633398372e-21, cumulative = 8.0268321556176764e-20
+ExecutionTime = 163.46000000000001 s  ClockTime = 163 s
+
+End
+
+Finalising parallel run

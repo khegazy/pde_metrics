@@ -1,0 +1,22 @@
+python energy_budget.py /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic c95586 25k grid256 grid256_dthalf grid256_dtquarter grid256_pimple3 grid256_pimple3_dthalf grid256_pimple3_dtquarter grid512 grid512_dthalf
+grid256                      -dE/dt / (2 nu Z) = F10-20: 1.768; F140-160: 1.411; F540-560: 1.380
+grid256_dthalf               -dE/dt / (2 nu Z) = F10-20: 1.648; F140-160: 1.333; F540-560: 1.327
+grid256_dtquarter            -dE/dt / (2 nu Z) = F10-20: 1.521; F140-160: 1.260
+grid256_pimple3              -dE/dt / (2 nu Z) = F10-20: 1.767
+grid256_pimple3_dthalf       -dE/dt / (2 nu Z) = F10-20: 1.648
+grid256_pimple3_dtquarter    -dE/dt / (2 nu Z) = F10-20: 1.521
+grid512                      -dE/dt / (2 nu Z) = F10-20: 1.152; F140-160: 1.083; F540-560: 1.095
+grid512_dthalf               -dE/dt / (2 nu Z) = F10-20: 1.139; F140-160: 1.074
+kinet realisation (256^2)    -dE/dt / (2 nu Z) = F10-20: 1.049; F140-160: 1.021; F540-560: 0.904
+python energy_budget.py /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic 49a8ad 25k grid512
+grid512                      -dE/dt / (2 nu Z) = F10-20: 1.135; F140-160: 1.101; F540-560: 1.079
+kinet realisation (256^2)    -dE/dt / (2 nu Z) = F10-20: 1.054; F140-160: 1.000; F540-560: 0.914
+python energy_budget.py /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic 2bf18d 25k grid512
+grid512                      -dE/dt / (2 nu Z) = F10-20: 1.163; F140-160: 1.093; F540-560: 1.125
+kinet realisation (256^2)    -dE/dt / (2 nu Z) = F10-20: 1.017; F140-160: 0.937; F540-560: 1.073
+python energy_budget.py /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic 0789a4 25k grid512
+grid512                      -dE/dt / (2 nu Z) = F10-20: 1.120; F140-160: 1.095; F540-560: 1.059
+kinet realisation (256^2)    -dE/dt / (2 nu Z) = F10-20: 1.041; F140-160: 0.992; F540-560: 1.043
+python energy_budget.py /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic e72a16 25k grid512
+grid512                      -dE/dt / (2 nu Z) = F10-20: 1.132; F140-160: 1.073; F540-560: 1.071
+kinet realisation (256^2)    -dE/dt / (2 nu Z) = F10-20: 1.045; F140-160: 1.032; F540-560: 0.912

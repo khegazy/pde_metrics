@@ -1,0 +1,3 @@
+job 62167829 on nid008665 start 2026-11-28T11:59:34-08:00 Re 25k (25000.0) kind grid256_pimple3_dthalf cells 256 deltaT 0.625 np 16 end 1500 convert 0 opts '--outer 3'
+c95586 run+rollout rc=0 wall_s=1257 pimpleFoam np 16 wall_s 226.5 2026-11-28T12:16:16-08:00
+job end 2026-11-28T12:20:32-08:00

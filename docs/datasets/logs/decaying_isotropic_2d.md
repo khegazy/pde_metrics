@@ -1253,3 +1253,170 @@ run, reported through the coordinating session). Every run here was checked:
 - The OpenFOAM case of build-order step 25 was built against the old $256^2$ realisation of
   `c95586`; the $512^2$ step-0 fields it should now start from are in
   `sys_Re-<Re>_Ma-1en1_sim512_step0/`.
+
+## 9. The OpenFOAM candidate: run, measured, not made (2026-11-28)
+
+Build-order step 25 (spec 05, Sect. 4.2, Option C): the realisations' initial velocity run in an
+independent solver, OpenFOAM, as a candidate scored against them; the difference between a weakly
+compressible lattice-Boltzmann run and an incompressible finite-volume run of the same flow is a
+realistic candidate error no degradation operator imitates. **No candidate file exists.** The
+OpenFOAM solution does not meet the criterion of section 8 at a cost within the step's budget
+(about 20 node-hours), so the work stopped at the convergence study and handed the choice to Kareem;
+it is not yet made (the options are at the end). Scripts, job records and every check's output:
+`kinet_runs/openfoam_isotropic/` (its README section says what is where). Measured numbers are
+stated as measured; what is inferred is labelled so.
+
+### What was run
+
+- **Realisations.** The five evaluated ones at Re 2.5e4 (`c95586`, `49a8ad`, `2bf18d`, `0789a4`,
+  `e72a16`), so that an OpenFOAM kind would join the five-realisation sweep every kinet kind has; one
+  Reynolds number to bound the cost (the earlier plan's choice). The grid and time-step study used
+  `c95586`, with `49a8ad` also on $256^2$.
+- **Solver.** OpenFOAM v2406 `pisoFoam`, laminar, incompressible, on an $N \times N \times 1$ mesh
+  with `cyclic` patches on both axes; `backward` time scheme, `Gauss linear` for convection,
+  gradient and (corrected) Laplacian; PISO with a momentum predictor and three pressure correctors;
+  GAMG pressure to an absolute tolerance of 1e-10 (relative 0.01 before the last corrector), U to
+  1e-12. `pimpleFoam` with three outer correctors was tried as a variant.
+- **Same physical problem.** Every mesh runs in the lattice units of the stored $256^2$ grid: box
+  256, frame $F$ at $t = 10F$, velocity in cells per step, which is also the number kinet's $512^2$
+  run stores (kinet keeps the lattice velocity of a run the same on every grid). kinet sets
+  $\nu_N = u_l N / \mathrm{Re}$ on $N^2$ cells, $u_l = \mathrm{Ma}\, c_s = 0.1/\sqrt{3}
+  = 0.057735026918962574$; on $512^2$, $\nu_{512} = 0.0577350 \times 512 / 25\,000 =
+  1.1824133513003536 \times 10^{-3}$ cell²/step (the step-0 file's `normalization_plan.lattice.nu_l`).
+  A cell of the $256^2$ grid is two of the $512^2$ grid's and a step two of its steps, so
+  $\nu = \nu_{512} \times 2^2 / 2 = u_l \cdot 256 / \mathrm{Re} = 5.912066756501768 \times 10^{-4}$ on
+  every mesh; the setup takes $u_l$ and $\nu$ from the step-0 file and checks them against the formula
+  to 1e-12. The initial velocity is the realisation's own $512^2$ step-0 field
+  (`sys_Re-25k_Ma-1en1_sim512_step0/<key>.h5`): as stored on $512^2$, Fourier zero-padded on
+  $1024^2$ (the isotropic driver's `fourier_interpolate`), block-averaged on $256^2$. The clock is
+  kinet's, $t\, u_l / 256$ domain crossings (0.11276 at step 500, as the realisation). Density is the
+  constant 1 the solver assumes; no pressure is stored. The Mach-0.1 compressibility of the reference
+  is not corrected: kinet's velocity is 0.45% dilatational from step 10 on (norm fraction, measured
+  on `c95586`), which an incompressible run cannot reproduce, so about 0.0045 of the velocity
+  distance between the two is compressibility (my inference).
+- **Runs**, 23 debug jobs, 6.4 GPU-node hours (the regular queue started none of six submissions in
+  about four hours): $512^2$, $\Delta t = 0.625$ (Courant number 0.29 at step 0), to frame 1000 for the
+  five realisations; $256^2$ at $\Delta t$ 1.25, 0.625 and 0.3125; $512^2$ at 0.3125 to frame 550;
+  $1024^2$ at 0.3125 to frame 150; `pimpleFoam` on $256^2$ at the three steps to frame 150. A $512^2$
+  trajectory is about 19 minutes on 64 cores (0.07 s per step); a $1024^2$ step takes 0.49 to 0.54 s.
+
+### The study (measured; `c95586`, frame 150, the $128^2$ analysis grid)
+
+Relative $L^2$ distances $\lVert a - b\rVert / \lVert b \rVert$ of velocity and vorticity, as in
+section 8 (`kinet_runs/openfoam_isotropic/checks/`: `grid_512_1024.txt`, `grid_256_512.txt`,
+`timestep_256.txt`, `timestep_512.txt`, `pimple_256.txt`, `timing.txt`, `parallel_start.txt`).
+
+| Pair | $d_u$ | $d_\omega$ |
+|---|---|---|
+| $512^2$, $\Delta t$ 0.625 (production) against $1024^2$, $\Delta t$ 0.3125 | 0.0161 | 0.0760 |
+| $512^2$ against $1024^2$, both $\Delta t$ 0.3125 (grid only) | 0.0105 | 0.0652 |
+| $256^2$ against $512^2$, both $\Delta t$ 0.3125 | 0.0316 | 0.186 |
+| $512^2$, $\Delta t$ 0.625 against 0.3125 (time step only) | 0.0085 | 0.026 |
+| $256^2$, $\Delta t$ 1.25 against 0.625 | 0.0205 | 0.0615 |
+| $256^2$, $\Delta t$ 0.625 against 0.3125 | 0.0132 | 0.0389 |
+| $256^2$ `pimpleFoam`, $\Delta t$ 1.25 against 0.625 | 0.0080 | 0.024 |
+| $256^2$ `pimpleFoam`, $\Delta t$ 0.625 against 0.3125 | 0.0071 | 0.021 |
+| Criterion 3 at Re 2.5e4 (a fifth of the mildest velocity step 0.012; the mildest vorticity step) | 0.0024 | 0.024 |
+
+- **Grid.** The difference falls 3.0 to 3.8 times per halving (frames 50 to 150), about second order.
+  Criterion 3 fails at $512^2$ by 6.7 times in velocity and 3.2 in vorticity, and on the grid part
+  alone by 4.4 and 2.7.
+- **Statistics, $512^2$ against $1024^2$ at frame 150** pass criterion 2: $E$ 0.9981, $Z$ 0.9963,
+  flatness 0.9934, skewness 0.970 of 0.33 (0.010 absolute, against 0.05). On the stored grid every
+  band of shells up to $|k| = 64$ is within 1%; the band 97 to 128 is 12% high at frame 140 (above the
+  10% of criterion 2) and 5% at frame 150. On the $512^2$ grid itself the band 193 to 256 holds 1.36
+  to 1.67 times the $1024^2$ run's energy: a central scheme's pile-up below its Nyquist wavenumber,
+  small in absolute terms (the tail $E(256)/\max E$ is 1.2e-10) and removed by the block mean to the
+  analysis grid. $256^2$ piles up strongly: its band 97 to 128 is 2 to 3 times $512^2$'s.
+- **Time step.** The field depends on $\Delta t$ more than the time scheme's order suggests: on
+  $256^2$ the differences fall only 1.55 times per halving of $\Delta t$ (an observed order of about
+  0.6), and with `pimpleFoam`'s outer correctors 1.13 times, though its differences are smaller. At
+  $512^2$ the statistics barely depend on it ($E$ within 0.04%, $Z$ 0.5%, flatness up to 2.2% late in
+  the window) while the field at frame 150 moves by 0.0085 and 0.026. Reading (my inference, not
+  checked against OpenFOAM's source): the momentum interpolation of OpenFOAM's collocated scheme
+  ties its damping to the time step, so the solution keeps depending on $\Delta t$; outer correctors
+  converge the splitting within a step but not that dependence.
+- **Solver tolerances and decomposition.** Pressure relative tolerance 0.01 against 0: 6.4e-9 after
+  80 steps on $512^2$. 16 against 64 ranks: 4.4e-13.
+- **Energy budget** (`energy_budget.txt`). For incompressible flow on a periodic box
+  $\mathrm{d}E/\mathrm{d}t = -2\nu Z$ exactly, so $-\dot E / (2 \nu Z)$ above 1 is the fraction of
+  dissipation the scheme adds. $256^2$: 1.41 to 1.77; $512^2$: 1.07 to 1.16 over the five
+  realisations; kinet's realisations on their stored grid: 0.90 to 1.07. The added dissipation falls
+  about fourfold per halving of the grid (0.65 to 0.15 at $\Delta t$ 0.625 between frames 10 and 20)
+  and only slowly with the time step (1.77, 1.65, 1.52 on $256^2$); `pimpleFoam` leaves it unchanged.
+
+### How the $512^2$ runs sit against kinet (measured, median of the five realisations)
+
+`grid512_vs_kinet.txt`: frame 0, 0 exactly; frame 10, $d_u$ 0.0056, $d_\omega$ 0.0052; frame 150,
+0.065 and 0.21, energy 0.998 and enstrophy 0.991 of the realisation's; frame 550, 0.76 and 1.12. At
+frame 150 kinet's own reruns are at 0 (`control`), 0.0028 (`re0.9`), 0.0101 (`grid256`), 0.048 and
+0.244 (`grid128`) and 0.055 and 0.184 (`bgk`) (section 8), so the OpenFOAM runs sit beside `grid128`
+and `bgk`. Their own error at frame 150, estimated by the $1024^2$ comparison as about 0.016 and
+0.076, is roughly 25% and 35% of their distance from kinet (my inference): a candidate built from them
+would score OpenFOAM's truncation error together with the solver-to-solver difference.
+
+### Two things the parallel runs needed
+
+- **MPI in the image.** OpenFOAM's Open MPI 4.1.6 hangs at start-up inside the Shifter image until
+  hwloc's GL and GPU plugins are switched off (`HWLOC_COMPONENTS=-gl,-opencl,-cuda,-nvml,-rsmi,-levelzero`,
+  with shared-memory transport only); the image's `mpirun` then works on one node. `srun --mpi=pmix`
+  did not start in 420 s.
+- **decomposePar's periodic processor patches.** decomposePar gives each `processorCyclic` patch (a
+  processor cut that is also the periodic boundary) the values of the patch's own cells, where a
+  processor patch must hold the cells across it, and the solver computes its first face flux from
+  them. Uncorrected, a parallel run differed from the serial run by 6.2e-5 after 8 steps on $512^2$
+  and was not invariant under a translation of the field by half the box, while the serial run was
+  (2e-13). `foam_case.py coupled` writes the cells across into every such patch after decomposition;
+  the parallel run then equals the serial run to 1.4e-13. Neither `foamFormatConvert -parallel`,
+  `setFields -parallel` nor a `value` entry on the serial patch changes what decomposePar writes, and
+  stating the cyclic translation explicitly made no difference. Every run in the study used the
+  correction.
+
+### The kinet layout, verified
+
+On a 16-step $512^2$ test, the OpenFOAM output written as a kinet grouped rollout
+(`foam_case.py rollout`: `observables/velocity` and `observables/density`, `initial_conditions/`,
+`time/time_index` with step $s$ in slot $s-1$ and NaN elsewhere, `time/time_convection`, and the
+root attributes of the realisation's rollout that describe the data, `boundary_conditions` among
+them), reduced by `python -m kinet.apps.coarse_grain` with `task.temporal_factor=1` and converted by
+`python -m fmeval.data.convert_kinet`, equals the $2 \times 2$ block mean of what OpenFOAM wrote
+bitwise; kinet's recomputed vorticity matches the spectral curl to 5e-15; it is on the realisation's
+clock to the bit, opens with `KinetRawTrajectory`, is 0 from the realisation at step 0 and 1.54 from
+its own x-y transpose. A temporal factor above 1 would renumber `time_index` by frame and break the
+clock the candidate must share with `reference.h5`. No product was converted.
+
+### The options (Kareem's choice, not made)
+
+1. **Accept the $512^2$ runs as they are**, documented as OpenFOAM at a typical resolution: smooth
+   error, statistics and bands up to $|k| = 64$ converged within 1% on the analysis grid, its own
+   error about a quarter to a third of its distance from kinet, a small pile-up at its own grid
+   scale. Cost: no compute; coarse graining, conversion and checks take a few minutes on a login node
+   (`run_job.sh` with `CONVERT=1`, or the same steps by hand), then a kind `openfoam.h5` beside the
+   kinet kinds. It does not meet Kareem's rule that artifacts be negligible.
+2. **Drop the OpenFOAM candidate.** kinet's `bgk` rerun already supplies an error from a different
+   numerical scheme at about the same distance.
+3. **Run $1024^2$** for the five realisations: about 5 node-hours each, about 25 in all (the measured
+   step cost; the total is inferred), against the step's budget of 20. Projected from the measured
+   factor of about 3 per halving, its grid error alone at frame 150 would be about 0.0035 in velocity,
+   still above 0.0024, plus a time-step part; showing it would need a $2048^2$ run, about 8 times the
+   $1024^2$ cost per realisation on one node (inference).
+
+The agent leaned to 1 or 2 (its judgement); `pimpleFoam` does not change the picture.
+
+### Where the output is
+
+Nothing on CFS. On scratch, purged after about eight weeks:
+`/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/<kind>/` (each run's case and
+grouped rollout; the five $512^2$ rollouts are 3.18 GB, the cases about 60 GB), the job logs beside
+it, and the working copies under `/pscratch/sd/k/khegazy/kinet_datasets/_provenance/openfoam_isotropic/`.
+Deleted (`kinet_runs/openfoam_isotropic/deleted.txt`): the agent's own test, diagnostic and timing
+cases (8.7 GB) and two time folders a reconstruction cut off by a job's limit left partial. Option 1
+would convert the five $512^2$ rollouts and then delete the $512^2$ cases; options 2 and 3 make all
+of it deletable.
+
+### Open points
+
+- The choice above.
+- The convergence study used one realisation; the time-step and solver comparisons one each.
+- The earlier OpenFOAM case of 2026-11-27 (on the old $256^2$ realisation of `c95586`) is superseded;
+  its scratch folder `_provenance/openfoam_isotropic/` (outside `kinet_runs/`) was left as it was.

@@ -1231,6 +1231,62 @@ configuration against the archived reference's. The members were converted on a 
 `check_converted.py` (`checks/check_converted_ensemble.txt`). The amplitude-check run and the
 control stay on scratch only, coarse-grained.
 
+## OpenFOAM reruns of isotropic realisations: `openfoam_isotropic/` (2026-11-28)
+
+Build-order step 25: an independent solver, OpenFOAM v2406 (`pisoFoam`, laminar, incompressible,
+`cyclic` patches), run from the same $512^2$ step-0 velocity as the kinet reruns of the Re 2.5e4
+realisations, meant as a candidate scored against them. **No dataset reads these runs.** The grid and
+time-step study showed that the OpenFOAM solution does not meet the convergence criterion the
+isotropic reference passed at any cost within the step's budget, so no candidate file was made and
+nothing was written to CFS; whether to accept the $512^2$ runs as they are, drop the candidate or pay
+for $1024^2$ is Kareem's choice, not yet made. The measurement, the reasoning and the three options are
+in `docs/datasets/logs/decaying_isotropic_2d.md`, section 9. These are not kinet runs: they are kept
+here because they rerun kinet realisations, are written in kinet's rollout layout and would be
+reduced by kinet's coarse graining.
+
+- **Code.** OpenFOAM through the Shifter image `docker:opencfd/openfoam-default:2406` (image id in
+  `foam_case.py`; there is no OpenFOAM module), MPI by the image's own Open MPI 4.1.6 on one GPU node's
+  64 CPU cores (the GPU unused), with hwloc's GL and GPU plugins off, without which `mpirun` hangs at
+  start-up inside the image (`env.sh`). Python steps in kinet's `.venv` with kinet `e67a1136e` from the
+  worktree `/pscratch/sd/k/khegazy/kinet_worktrees/hit_fine` (`env.sh`), because the scripts borrow
+  `fourier_interpolate` and `block_average` from `isotropic_candidates/candidates_driver.py`.
+- **What is here.** `case_template/` (the OpenFOAM dictionaries, placeholders filled per case);
+  `foam_case.py` (case setup on any mesh in the units of the stored $256^2$ grid, the initial velocity,
+  the correction of the decomposed processor patches, and the writer of a kinet grouped rollout);
+  `run_case.sh` (one case: setup, mesh, decomposition, solver, reconstruction, rollout; resumes from
+  the last written time, optionally in chunks); `run_job.sh` (the Slurm script of every run;
+  `CONVERT=1` would add coarse graining, conversion and the round-trip check, never used for a product
+  here); `timing_job.sh` (the throughput job); the checks `roundtrip_check.py`,
+  `candidate_files_check.py`, `energy_budget.py` and `pair_distances.py`; `checks/` (their outputs,
+  with `parallel_start.txt` and `timing.txt`); `submitted.txt` (every `sbatch` and `scancel`, in
+  order); `jobs/job_<id>/` (each job's Slurm output as `slurm-<id>.txt` and its per-case logs); `runs/<kind>/<key>/` (each
+  case's `case_parameters.json`, `wall_time.txt`, `log.checkMesh` and the last lines of its solver log)
+  and `runs/summary_<kind>.json`; `deleted.txt`; `STATUS.txt` (the state at hand-back). 137 text
+  files, screened for email addresses and credentials (none). Left out: the solver logs (tens of MB
+  each) and the checks' `.json` outputs (every number is in the `.txt`). The two isotropic check
+  scripts were extended in place in `isotropic_candidates/`, not copied: `convergence_checks.py` takes
+  the kinds to compare and a reference folder as optional arguments and records each run's spectrum
+  up to its own grid's corner, and `candidates_checks.render` takes the kinds to show; called as
+  before, both do what they did.
+- **The runs** (Re 2.5e4; `c95586` unless named; units of the $256^2$ grid, frame $F$ at step $10F$):
+  $512^2$ at $\Delta t = 0.625$ to step 10 000 for the five evaluated realisations (`c95586`, `49a8ad`,
+  `2bf18d`, `0789a4`, `e72a16`); $256^2$ at $\Delta t$ 1.25 (also `49a8ad`), 0.625 and 0.3125; $512^2$
+  at 0.3125 to step 5500; $1024^2$ at 0.3125 to step 1500, in debug-job chunks; `pimpleFoam` with three
+  outer correctors on $256^2$ at the three steps to 1500. 23 jobs ran (debug queue; the regular queue
+  started none of six submissions in about four hours), 6.4 GPU-node hours.
+- **The kinet layout** was checked on a 16-step $512^2$ test: `foam_case.py rollout`,
+  `python -m kinet.apps.coarse_grain ... ++task.temporal_factor=1` (any factor above 1 renumbers
+  `time_index` by frame and breaks the clock the candidate shares with its realisation) and
+  `python -m fmeval.data.convert_kinet` gave a file whose velocity equals the $2 \times 2$ block mean
+  of OpenFOAM's bitwise, whose recomputed vorticity matches the spectral curl to 5e-15, on the
+  realisation's clock to the bit, readable by `KinetRawTrajectory`, 1.54 from its own x-y transpose,
+  and 0 from the realisation at step 0.
+- **Kept on scratch, not here**, and purged with scratch after about eight weeks:
+  `/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/<kind>/` (the five $512^2$
+  rollouts, 3.18 GB, which a decision to accept them would convert; the cases, about 60 GB) and the
+  working copies under `/pscratch/sd/k/khegazy/kinet_datasets/_provenance/openfoam_isotropic/`. Every
+  run is regenerated from this folder's scripts and its job's line in `submitted.txt`.
+
 ## Other kinet data on CFS that no dataset here reads
 
 Not copied, because no configuration of this repository reads them; listed so that nothing

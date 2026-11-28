@@ -19,10 +19,16 @@ of that velocity per 256^2 cell (candidates_checks.curl). At reference frames F 
   shells |k| = 1, ..., 181 (E(k) = sum over the shell of |u_hat|^2 / 2, normalised by N^4), on the stored
   grid and, as spectra_native, on the run's own grid, where shells up to 128 carry no block-mean filter:
   the 2 x 2 and 4 x 4 block means of one field differ by up to 17% per axis in amplitude at |k| = 128.
+  The native spectrum runs to the run's own grid corner, so energy piling up below its Nyquist
+  wavenumber N / 2 (the grid-scale ripple of a scheme with too little dissipation) shows as a band
+  ratio above one against a finer run and as the tail E(N / 2) / max E(k).
 
-Usage: python convergence_checks.py OUT_DIR RESULT_PREFIX   (writes RESULT_PREFIX.json and .txt; a run's
-summary is read from OUT_DIR/<key>/Re-<re>/<kind>/ or OUT_DIR/Re-<re>/<kind>/, the driver's --out being
-OUT_DIR/<key> or OUT_DIR)
+Usage: python convergence_checks.py OUT_DIR RESULT_PREFIX [KINDS [REFERENCES]]   (writes RESULT_PREFIX.json
+and .txt; a run's summary is read from OUT_DIR/<key>/Re-<re>/<kind>/ or OUT_DIR/Re-<re>/<kind>/, the
+driver's --out being OUT_DIR/<key> or OUT_DIR). KINDS is a comma list of the runs to compare, coarsest
+first, so the last is the one the others are measured against (default control,grid512,grid1024).
+REFERENCES is a folder of flat files <key>.h5 with {re} for the Reynolds-number tag, set beside the
+runs as "kinet" (default: the archive, DATA/sys_Re-<re>_Ma-1en1, as "archived").
 """
 
 from __future__ import annotations
@@ -43,15 +49,16 @@ GRIDS = ("control", "grid512", "grid1024")
 FRAMES = list(range(0, 1001, 5))
 REPORT = [0, 5, 10, 20, 50, 100] + EVALUATED + [600, 800, 1000]
 BANDS = [(1, 8), (9, 32), (33, 64), (65, 96), (97, 128), (129, 181)]
+NATIVE_BANDS = BANDS[:5] + [(129, 192), (193, 256), (257, 384), (385, 512)]
 
 
-def spectrum(u: np.ndarray) -> np.ndarray:
-    """Energy in integer shells |k| = 0, ..., 181 of a periodic (2, N, N) velocity, sum |u_hat|^2 / (2 N^4)."""
+def spectrum(u: np.ndarray, shells: int = 182) -> np.ndarray:
+    """Energy in integer shells |k| = 0, ..., shells - 1 of a periodic (2, N, N) velocity, sum |u_hat|^2 / (2 N^4)."""
     n = u.shape[-1]
     k = np.fft.fftfreq(n, d=1.0 / n)
     shell = np.rint(np.hypot(*np.meshgrid(k, k, indexing="ij"))).astype(int)
     power = 0.5 * np.sum(np.abs(np.fft.fft2(u)) ** 2, axis=0) / n**4
-    return np.bincount(shell.ravel(), weights=power.ravel(), minlength=182)[:182]
+    return np.bincount(shell.ravel(), weights=power.ravel(), minlength=shells)[:shells]
 
 
 def statistics(u: np.ndarray) -> dict:
@@ -62,11 +69,12 @@ def statistics(u: np.ndarray) -> dict:
             "S": float(np.mean(w**3) / w2**1.5), "F": float(np.mean(w**4) / w2**2)}
 
 
-def load(out_dir: Path, re_key: str, key: str) -> tuple[dict, dict]:
-    """Velocity on the stored grid at every saved reference frame, per run (and the archived realisation),
-    and each run's spectrum on its own grid at the evaluated frames."""
+def load(out_dir: Path, re_key: str, key: str, kinds: tuple = GRIDS,
+         references: str | None = None) -> tuple[dict, dict]:
+    """Velocity on the stored grid at every saved reference frame, per run (and the archived realisation,
+    or the one in REFERENCES), and each run's spectrum on its own grid, to its corner, at the evaluated frames."""
     runs, native = {}, {}
-    for kind in GRIDS:
+    for kind in kinds:
         found = [sp for sp in (out_dir / key / f"Re-{re_key}" / kind / "summary.json",
                                out_dir / f"Re-{re_key}" / kind / "summary.json") if sp.exists()]
         rec = json.loads(found[0].read_text())["runs"].get(key) if found else None
@@ -86,23 +94,27 @@ def load(out_dir: Path, re_key: str, key: str) -> tuple[dict, dict]:
                     continue
                 frames[F] = block_average(u, grid // REF_GRID)
                 if F in EVALUATED:
-                    native.setdefault(kind, {})[F] = spectrum(u).tolist()
+                    native.setdefault(kind, {})[F] = spectrum(u, round(grid / np.sqrt(2)) + 1).tolist()
         runs[kind] = frames
-    with h5py.File(f"{DATA}/sys_Re-{re_key}_Ma-1en1/{key}.h5", "r") as f:
-        runs["archived"] = {F: f["velocity"][0, :, F] for F in FRAMES if F < f["velocity"].shape[2]}
+    folder = f"{DATA}/sys_Re-{re_key}_Ma-1en1" if references is None else references.format(re=re_key)
+    with h5py.File(f"{folder}/{key}.h5", "r") as f:
+        runs["archived" if references is None else "kinet"] = {
+            F: f["velocity"][0, :, F] for F in FRAMES if F < f["velocity"].shape[2]}
     return runs, native
 
 
 def main() -> None:
     out_dir, prefix = Path(sys.argv[1]), sys.argv[2]
+    kinds = tuple(sys.argv[3].split(",")) if len(sys.argv) > 3 else GRIDS
+    references = sys.argv[4] if len(sys.argv) > 4 else None
     result = {"frames": FRAMES, "definitions": __doc__.split("\n\n")[1:3], "Re": {}}
     for re_key, (_, keys) in REFERENCES.items():
         for key in keys:
-            runs, native = load(out_dir, re_key, key)
-            if len([k for k in runs if k != "archived"]) < 2:
+            runs, native = load(out_dir, re_key, key, kinds, references)
+            if len([k for k in runs if k in kinds]) < 2:
                 continue
             entry = {"pairs": {}, "stats": {}, "spectra": {}, "spectra_native": native}
-            names = [k for k in ("archived",) + GRIDS if k in runs]
+            names = [k for k in ("archived", "kinet") + kinds if k in runs]
             for a, b in combinations(names, 2):
                 series = {}
                 for F in FRAMES:
@@ -164,15 +176,17 @@ def render(result: dict) -> str:
                     parts.append(f"{n}: tail {s[128] / s.max():.2e}" + ("" if n == finest else f" [{band}]"))
                 lines.append(f"  F{F:4d} " + "; ".join(parts))
             nat = e["spectra_native"]
-            lines.append(f"-- energy spectrum on each run's own grid, shells up to 128: band energy ratio to {finest}")
+            lines.append(f"-- energy spectrum on each run's own grid: band energy ratio to {finest} (bands within "
+                         "both grids' Nyquist); tail E(N/2) / max E(k)")
             for F in EVALUATED:
                 if F not in nat.get(finest, {}):
                     continue
                 sf = np.array(nat[finest][F])
                 lines.append(f"  F{F:4d} " + "; ".join(
-                    f"{n}: " + " ".join(f"{lo}-{hi}:{np.sum(nat[n][F][lo:hi + 1]) / sf[lo:hi + 1].sum():.3f}"
-                                        for lo, hi in BANDS[:5])
-                    for n in nat if n != finest and F in nat[n]))
+                    f"{n}: tail {nat[n][F][round((len(nat[n][F]) - 1) / np.sqrt(2))] / max(nat[n][F]):.2e}"
+                    + "".join(f" {lo}-{hi}:{np.sum(nat[n][F][lo:hi + 1]) / sf[lo:hi + 1].sum():.3f}"
+                              for lo, hi in NATIVE_BANDS if n != finest and np.sqrt(2) * hi < len(nat[n][F]))
+                    for n in nat if F in nat[n]))
             lines.append("")
     return "\n".join(lines)
 

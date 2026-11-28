@@ -1,0 +1,33 @@
+Serial against parallel OpenFOAM, and the processorCyclic start values (2026-11-28, login node and debug
+job 62160210). Realisation c95586 (Re 2.5e4), 512^2, deltaT 0.625, 8 time steps to t = 5 (steps of the
+256^2 grid); relative L2 distance of the velocity at t = 5, ||a - b|| / ||b||.
+
+Measured
+  p relTol 0.01 against 0, both 64 ranks, at t = 50 (80 steps)        6.42e-09
+  16 ranks against 64 ranks, p relTol 0, at t = 50                   4.35e-13
+  serial against 4 ranks (and against 64 ranks), at t = 5            6.21e-05   <- not round-off
+  serial run of the field rolled by half the box, rolled back,
+    against the serial run                                           2.12e-13   (translation-invariant)
+  4-rank run of the rolled field, rolled back, against the 4-rank run 8.35e-05  (not invariant)
+  the difference serial - 4 ranks, averaged along each row/column, on the domain's edge cells
+    (x or y = 0, 511) against its median: 30 to 120 times larger; present at the first step
+    (Courant mean 0.079315569 serial, 0.079315578 parallel)
+  explicit "transform translational; separationVector" on the cyclic patches: no change (bitwise)
+
+Cause
+  decomposePar gives each processorCyclic patch (a processor cut that is also the periodic boundary)
+  the values of the patch's own cells, e.g. processor0/0/U procBoundary0to1throughleft, first face:
+  (0.011672857849959653 0.049826168595486692) = own cell (x 0, y 0); the cell across the boundary
+  (x 511, y 0) holds (0.010399910458697008 0.04907865831089094). A processor patch must hold the cells
+  across it (the interior cuts do), and pisoFoam computes its first face flux from these values before
+  it updates them. Neither foamFormatConvert -parallel nor setFields -parallel re-evaluates them, and
+  decomposePar ignores a "value" entry on the serial cyclic patch.
+
+Fix (foam_case.py coupled, run after decomposePar by run_case.sh)
+  each processorCyclic face's owner -> global cell (cellProcAddressing) -> the cell at the other end of
+  its row or column; that cell's velocity is written as the patch value.
+  serial against 4 ranks with the fix, at t = 5                     1.45e-13
+  4 ranks with the fix against 4 ranks without                      6.21e-05
+
+The timing cases of debug job 62160210 ran before the fix; only their cost is used.
+mpirun --bind-to core fails on the login node (hwloc_set_cpubind) and works on the compute node.

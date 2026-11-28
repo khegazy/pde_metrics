@@ -100,7 +100,9 @@ was not drawn. It was rerun with the others and reads as `dataset.trajectory=004
 part of the subset. Each realisation's step-0 density and velocity on $512^2$, the field its run
 started from, is kept in `<folder>_step0/<key>.h5` (the rollout's `initial_conditions` group and
 root attributes, 8.4 MB), for the reruns below and for an independent solver started from the same
-field (build-order step 25).
+field (build-order step 25). OpenFOAM was run from these fields on 2026-11-28 but is not a candidate:
+its solution did not converge to the criterion the realisations met within the step's budget, and
+whether to use it anyway is open (section 9 of the log).
 
 ## Degraded solver runs scored against their realisations
 

@@ -136,11 +136,12 @@ def ordering(result: dict) -> dict:
     return out
 
 
-def render(result: dict) -> str:
-    """Text tables: per Re, the median over references of d_u, d_w, d/d_sat, and the ordering counts."""
+def render(result: dict, order: tuple = tuple(KINDS)) -> str:
+    """Text tables: per Re, the median over references of d_u, d_w, d/d_sat, and the ordering counts,
+    for the kinds of `order` present (another solver's runs are named in it by their caller)."""
     lines = []
     for re_key, per in result["Re"].items():
-        kinds = [k for k in KINDS if any(k in per[key] for key in per)]
+        kinds = [k for k in order if any(k in per[key] for key in per)]
         lines.append(f"== Re {re_key}: {len(per)} references; median over references (n = references with that frame)")
         for q in ("u", "w"):
             lines.append(f"-- relative L2 distance d_{q} [median d/d_sat in brackets]")

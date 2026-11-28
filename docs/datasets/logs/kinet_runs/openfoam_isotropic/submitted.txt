@@ -1,0 +1,68 @@
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=regular --time=07:00:00 --export=ALL,RE=25k,KIND=grid1024,CELLS=1024,DELTAT=0.3125,NP=64,CONVERT=0 run_job.sh c95586
+Submitted batch job 62161863
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=regular --time=07:00:00 --export=ALL,RE=25k,KIND=grid1024,CELLS=1024,DELTAT=0.3125,NP=64,CONVERT=0 run_job.sh 49a8ad
+Submitted batch job 62161865
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=regular --time=01:40:00 --export=ALL,RE=25k,KIND=grid512,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0 run_job.sh c95586 49a8ad
+Submitted batch job 62161867
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=regular --time=02:20:00 --export=ALL,RE=25k,KIND=grid512,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0 run_job.sh 2bf18d 0789a4 e72a16
+Submitted batch job 62161869
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=regular --time=01:30:00 --export=ALL,RE=25k,KIND=grid512_dthalf,CELLS=512,DELTAT=0.3125,NP=64,CONVERT=0 run_job.sh c95586
+Submitted batch job 62161871
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=regular --time=01:30:00 --export=ALL,RE=25k,KIND=grid512_tight,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0,OPTS='--p-reltol 0 --p-tol 1e-12 --u-tol 1e-14' run_job.sh c95586
+Submitted batch job 62161874
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid256,CELLS=256,DELTAT=1.25,NP=16,CONVERT=0 run_job.sh c95586 49a8ad
+Submitted batch job 62162049
+scancel 62161867 62161869 (pending on regular since 09:22; moved to debug)
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid512,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0 run_job.sh c95586
+Submitted batch job 62163044
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid512,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0 run_job.sh 49a8ad
+Submitted batch job 62163045
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid512,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0 run_job.sh 2bf18d
+Submitted batch job 62163622
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid512,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0 run_job.sh 0789a4
+Submitted batch job 62163623
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid512,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0 run_job.sh c95586   # resume after TIMEOUT in reconstructPar
+Submitted batch job 62164918
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid512,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0 run_job.sh 49a8ad   # resume after TIMEOUT in reconstructPar
+Submitted batch job 62164922
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid512,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0 run_job.sh 2bf18d   # resume after TIMEOUT in reconstructPar/rollout
+Submitted batch job 62166610
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid512,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0 run_job.sh 0789a4   # resume after TIMEOUT in reconstructPar/rollout
+Submitted batch job 62166611
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid256_dthalf,CELLS=256,DELTAT=0.625,NP=16,CONVERT=0 run_job.sh c95586
+Submitted batch job 62167071
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid256_dtquarter,CELLS=256,DELTAT=0.3125,NP=16,CONVERT=0,END=5500 run_job.sh c95586
+Submitted batch job 62167072
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid512,CELLS=512,DELTAT=0.625,NP=64,CONVERT=0 run_job.sh e72a16
+Submitted batch job 62167097
+scancel 62161863 62161871 62161874 (pending on regular since 09:22; 1024^2 c95586, 512^2 dthalf and tight moved to debug, stopped at step 5500 = frame 550)
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid512_dthalf,CELLS=512,DELTAT=0.3125,NP=64,CONVERT=0,END=5500 run_job.sh c95586
+Submitted batch job 62167470
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid1024,CELLS=1024,DELTAT=0.3125,NP=64,CONVERT=0,END=5500,CHUNK=700 run_job.sh c95586
+Submitted batch job 62167471
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid256_pimple3,CELLS=256,DELTAT=1.25,NP=16,CONVERT=0,END=1500,OPTS=--outer 3 run_job.sh c95586
+Submitted batch job 62167828
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid256_pimple3_dthalf,CELLS=256,DELTAT=0.625,NP=16,CONVERT=0,END=1500,OPTS=--outer 3 run_job.sh c95586
+Submitted batch job 62167829
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid256_pimple3_dtquarter,CELLS=256,DELTAT=0.3125,NP=16,CONVERT=0,END=1500,OPTS=--outer 3 run_job.sh c95586
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+  (the line above was refused: QOSMaxSubmitJobPerUserLimit; resubmitted below)
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid256_pimple3_dtquarter,CELLS=256,DELTAT=0.3125,NP=16,CONVERT=0,END=1500,OPTS=--outer 3 run_job.sh c95586
+Submitted batch job 62169606
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --dependency=afterany:62167471 --export=ALL,RE=25k,KIND=grid1024,CELLS=1024,DELTAT=0.3125,NP=64,CONVERT=0,END=5500,CHUNK=700 run_job.sh c95586   # chunk 2
+Submitted batch job 62169877
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --dependency=afterany:62169877 --export=ALL,RE=25k,KIND=grid1024,CELLS=1024,DELTAT=0.3125,NP=64,CONVERT=0,END=5500,CHUNK=700 run_job.sh c95586   # chunk 3
+Submitted batch job 62169878
+scancel 62169877 62169878 (chunk 1, job 62167471, failed in foam_case.py coupled; the chain would have run on uncorrected processor patches)
+2026-11-28T12:04:41-08:00 foam_case.py coupled fixed for inline lists of 1-10 values (decomposePar's simple method leaves 2-face processorCyclic patches on 1024^2/64 ranks); rerun by hand on grid1024/cases/c95586: python foam_case.py coupled <case>
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00  --export=ALL,RE=25k,KIND=grid1024,CELLS=1024,DELTAT=0.3125,NP=64,CONVERT=0,END=5500,CHUNK=700 run_job.sh c95586   # chunk 1
+Submitted batch job 62170213
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --dependency=afterok:62170213 --export=ALL,RE=25k,KIND=grid1024,CELLS=1024,DELTAT=0.3125,NP=64,CONVERT=0,END=5500,CHUNK=700 run_job.sh c95586   # chunk 2
+Submitted batch job 62170214
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --dependency=afterok:62170214 --export=ALL,RE=25k,KIND=grid1024,CELLS=1024,DELTAT=0.3125,NP=64,CONVERT=0,END=5500,CHUNK=700 run_job.sh c95586   # chunk 3
+Submitted batch job 62170215
+scancel 62161865 (1024^2 49a8ad on regular, never started; a second convergence key would not change the verdict, and it could have started unattended)
+  (chunk 3, job 62170215, failed at once: shifter 'FAILED to lookup docker image' on nid003820; resubmitted to stop at frame 150)
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid1024,CELLS=1024,DELTAT=0.3125,NP=64,CONVERT=0,END=5500,CHUNK=100 run_job.sh c95586
+Submitted batch job 62174544

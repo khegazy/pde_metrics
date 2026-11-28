@@ -1,0 +1,49 @@
+OpenFOAM candidate of the decaying 2D isotropic realisations (dataset_specs/BUILD_ORDER.md step 25),
+state on 2026-11-28 afternoon. Handed back at step 3: the grid and time-step study shows OpenFOAM does
+not meet the isotropic reference's convergence criterion at an affordable cost. No dataset file was
+written to CFS; nothing in the repository was changed.
+
+Layout (this folder mirrors docs/datasets/logs/kinet_runs/ of the metrics repository, so the scripts'
+imports of ../isotropic_candidates/ work here and there)
+  openfoam_isotropic/            the scripts, case template, check outputs (checks/), this file
+  isotropic_candidates/          copies of the isotropic agent's candidates_driver.py,
+                                 candidates_checks.py, convergence_checks.py; the last two extended
+                                 (convergence_checks: KINDS and REFERENCES arguments, native spectra to
+                                 each run's own grid corner with tails and bands to its Nyquist;
+                                 candidates_checks.render: an `order` argument naming the kinds shown).
+                                 In the repository the extensions are folded into its own copies of
+                                 those two scripts (commit on branch openfoam_record)
+Raw output: /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/<kind>/{cases/<key>/,<key>/rollout.h5,summary.json}
+Job logs:   /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/logs/ (slurm-<id>.out, submitted.txt)
+Job working folders: /pscratch/sd/k/khegazy/kinet_datasets/_work/openfoam_isotropic/job_<id>/
+
+Runs (realisation c95586 unless named; Re 2.5e4; units of the stored 256^2 grid)
+  grid256            256^2, dt 1.25, to step 10000           c95586, 49a8ad
+  grid256_dthalf     256^2, dt 0.625, to 10000
+  grid256_dtquarter  256^2, dt 0.3125, to 5500
+  grid256_pimple3*   256^2, pimpleFoam 3 outer correctors, dt 1.25 / 0.625 / 0.3125, to 1500
+  grid512            512^2, dt 0.625, to 10000               c95586, 49a8ad, 2bf18d, 0789a4, e72a16
+  grid512_dthalf     512^2, dt 0.3125, to 5500
+  grid1024           1024^2, dt 0.3125, chunks of 700 steps (debug jobs), see submitted.txt
+
+Not done: coarse graining and conversion of the 512^2 rollouts (run_job.sh with CONVERT=1 does it, or
+by hand: kinet.apps.coarse_grain with ++task.temporal_factor=1, then fmeval.data.convert_kinet --every 5
+into <CFS>/sys_Re-25k_Ma-1en1_sim512_candidates/<key>/openfoam.h5, then roundtrip_check.py and
+candidate_files_check.py); no fine output deleted except the test cases listed in deleted.txt.
+
+Result (measured; checks/ holds every table)
+  frame 150, 128^2 analysis grid, d_u / d_w           criterion 3: <= 0.0024 / < 0.024
+    512^2 dt 0.625 (production) | 1024^2 dt 0.3125    0.0161 / 0.0760    (grid_512_1024.txt)
+    512^2 dt 0.3125 | 1024^2 dt 0.3125 (grid only)    0.0105 / 0.0652
+    256^2 | 512^2, both dt 0.3125                     0.0316 / 0.1860    -> about 3x per halving
+    512^2 dt 0.625 | dt 0.3125 (time step only)       0.0085 / 0.0260    (timestep_512.txt)
+    256^2 dt 0.625 | dt 0.3125, pisoFoam              0.0132 / 0.0389    (timestep_256.txt)
+    256^2 dt 0.625 | dt 0.3125, pimpleFoam 3 outer    0.0071 / 0.0207    (pimple_256.txt)
+  statistics 512^2 | 1024^2 at frame 150: E 0.9981, Z 0.9963, S 0.9701 (0.010 absolute), F 0.9934
+  spectrum 512^2 | 1024^2, stored grid: bands to |k| 64 within 1%; 97-128 at 1.05-1.12 (frames 140-150);
+    on 512^2's own grid the band 193-256 is 1.36-1.67 times 1024^2's (energy piling up below its Nyquist)
+  energy budget -dE/dt / (2 nu Z): 256^2 1.41-1.77, 512^2 1.07-1.16, kinet 0.90-1.07 (energy_budget.txt)
+  512^2 against kinet, median of five, frame 150: d_u 0.065, d_w 0.21; E 0.998, Z 0.991 (grid512_vs_kinet.txt)
+Node-hours, every OpenFOAM job of this work: 6.40 (sacct).
+Kept on scratch: everything under openfoam_isotropic/Re-25k/ (the five 512^2 rollouts are 3.18 GB; the
+512^2 cases about 44 GB; the 1024^2 case to t = 1500, 4.4 GB), pending the owner's decision.

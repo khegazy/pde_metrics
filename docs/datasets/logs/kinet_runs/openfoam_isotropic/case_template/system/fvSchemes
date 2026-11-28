@@ -1,0 +1,25 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v2406 (opencfd/openfoam-default:2406). Decaying 2D turbulence rerun of a kinet
+  lattice-Boltzmann realisation, in the lattice units of its stored 256^2 grid (cell, solver
+  step); the PLACEHOLDER entries are filled by ../foam_case.py setup.
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+// Second order in time (backward, BDF2; Euler on the first step) and in space (central,
+// Gauss linear) on a uniform orthogonal mesh.
+ddtSchemes      { default backward; }
+gradSchemes     { default Gauss linear; }
+divSchemes
+{
+    default         none;
+    div(phi,U)      Gauss linear;
+    div((nuEff*dev2(T(grad(U))))) Gauss linear;
+}
+laplacianSchemes     { default Gauss linear corrected; }
+interpolationSchemes { default linear; }
+snGradSchemes        { default corrected; }

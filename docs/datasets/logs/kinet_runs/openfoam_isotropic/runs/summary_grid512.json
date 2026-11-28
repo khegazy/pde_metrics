@@ -1,0 +1,57 @@
+{
+ "runs": {
+  "49a8ad": {
+   "reference": "/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-25k_Ma-1en1_sim512_step0/49a8ad.h5",
+   "kind": "grid512",
+   "grid": 512,
+   "reached_last_step": true,
+   "last_saved_step": 20000,
+   "path": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/49a8ad/rollout.h5",
+   "case": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/cases/49a8ad",
+   "bytes": 635723776
+  },
+  "c95586": {
+   "reference": "/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-25k_Ma-1en1_sim512_step0/c95586.h5",
+   "kind": "grid512",
+   "grid": 512,
+   "reached_last_step": true,
+   "last_saved_step": 20000,
+   "path": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/c95586/rollout.h5",
+   "case": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/cases/c95586",
+   "bytes": 635723776
+  },
+  "2bf18d": {
+   "reference": "/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-25k_Ma-1en1_sim512_step0/2bf18d.h5",
+   "kind": "grid512",
+   "grid": 512,
+   "reached_last_step": true,
+   "last_saved_step": 20000,
+   "path": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/2bf18d/rollout.h5",
+   "case": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/cases/2bf18d",
+   "bytes": 635723776
+  },
+  "0789a4": {
+   "reference": "/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-25k_Ma-1en1_sim512_step0/0789a4.h5",
+   "kind": "grid512",
+   "grid": 512,
+   "reached_last_step": true,
+   "last_saved_step": 20000,
+   "path": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/0789a4/rollout.h5",
+   "case": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/cases/0789a4",
+   "bytes": 635723776
+  },
+  "e72a16": {
+   "reference": "/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-25k_Ma-1en1_sim512_step0/e72a16.h5",
+   "kind": "grid512",
+   "grid": 512,
+   "reached_last_step": true,
+   "last_saved_step": 20000,
+   "path": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/e72a16/rollout.h5",
+   "case": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/cases/e72a16",
+   "bytes": 635723776
+  }
+ },
+ "grid": 512,
+ "kind": "grid512",
+ "save_every_n": 200
+}
