@@ -83,7 +83,7 @@
 # - `kinet_shear_layer_ensemble` is the first physical ensemble: 16 perturbed kinet runs of the
 #   shear layer against a 17th, fixed as the truth, from each of three start states. Its label
 #   says it is three cases and that one truth's calibration scatters (velocity error-to-variance
-#   ratio 0.46 to 1.93 at the longest lead over the 51 possible truths), so a calibration score on
+#   ratio 0.64 to 2.00 at the longest lead over the 51 possible truths), so a calibration score on
 #   it is read against that scatter; pooling over every choice of truth would make the ratio 17/16
 #   identically (dataset_specs/01_physical_ensemble.md, Section 3, correction).
 # - `kinet_supersonic_cylinder` is the bow shock of a steady supersonic flow, read in a window
@@ -92,9 +92,9 @@
 # - `kinet_hit_re12p5k_candidates`, `kinet_hit_re25k_candidates` and `kinet_hit_re50k_candidates`
 #   score kinet reruns of the isotropic realisations, degraded on purpose (a coarser grid, a wrong
 #   viscosity, plain BGK collision), against the realisation each started from; the kind of rerun
-#   is a reader option, so one configuration holds every kind. At Re = 5e4 the realisation ran on
-#   512^2 cells and every rerun on 256^2 or coarser, so even its control carries a grid error; its
-#   label says so, and its wrong-viscosity reruns are left out (its config says why).
+#   is a reader option, so one configuration holds every kind. The realisations ran on 512^2 cells;
+#   the control, wrong-viscosity and plain-BGK reruns ran on 512^2 too, so each differs from its
+#   realisation in one way, and the grid reruns on 256^2, 128^2 and 64^2.
 # - `kinet_isentropic_vortex_mu1em5` and `kinet_isentropic_vortex_mu1em7` are grid sequences of
 #   a finite-volume solver's isentropic vortex against the exact solution, read by
 #   `observed_order` at the one time each sequence's grids share, the end time; at mu = 1e-7 the
@@ -115,7 +115,8 @@ evidence_datasets:
   kinet_re5e4: developed flow
   kinet_re1e6: >-
     developed flow at Re = 1e6, twenty times the Reynolds number of kinet_re5e4, from the same
-    initial condition
+    shear layers; simulated on 1024^2 cells, where its vorticity departs from a 2048^2 run by up
+    to 0.16 of its rms on the 128^2 analysis grid, so its small scales carry solver error
   synthetic_ensemble: >-
     a calibrated null: evidence that the estimator computes what it claims to compute,
     and nothing about turbulence
@@ -126,12 +127,14 @@ evidence_datasets:
     real predictions scored against their targets at each prediction step; who produced
     the predictions, a trained model or a coarser solver, is not recorded
   kinet_re5e4_512: >-
-    the developed flow of kinet_re5e4 simulated on 512^2 cells, at the same times; not a nested
-    refinement of it, since both runs place their nodes at i / (N - 1)
+    the developed flow of kinet_re5e4 stored on 512^2 cells: the same 2048^2 simulation,
+    block-averaged by four instead of eight, at the same times
   kinet_hit_re12p5k: >-
-    decaying two-dimensional isotropic turbulence at Re = 1.25e4, one realisation per run
+    decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and
+    stored coarse-grained to 256^2, one realisation per run
   kinet_hit_re25k: >-
-    decaying two-dimensional isotropic turbulence at Re = 2.5e4, one realisation per run
+    decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and
+    stored coarse-grained to 256^2, one realisation per run
   kinet_hit_re50k: >-
     decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and
     stored coarse-grained to 256^2, one realisation per run
@@ -182,7 +185,7 @@ evidence_datasets:
     a physical ensemble of three cases: 16 perturbed lattice-Boltzmann runs of the Re = 5e4 shear
     layer scored against a 17th, fixed as the truth, from each of three start states, along lead
     times over which the spread grows 2- to 16-fold; one truth's calibration scatters (over the
-    51 possible truths the velocity error-to-variance ratio spans 0.46 to 1.93 at the longest
+    51 possible truths the velocity error-to-variance ratio spans 0.64 to 2.00 at the longest
     lead), so a calibration score here is one case of that scatter, not a test of calibration
   kinet_supersonic_cylinder: >-
     the bow shock of a steady Mach 1.8 lattice-Boltzmann flow past a cylinder, read in a window
@@ -191,18 +194,18 @@ evidence_datasets:
   kinet_hit_re12p5k_candidates: >-
     decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun
     degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the
-    run's candidate file) scored against the realisation it started from, whose undegraded rerun
-    matches it to round-off
+    run's candidate file) scored against the 512^2 realisation it started from, whose undegraded
+    rerun on 512^2 reproduces it to the bit
   kinet_hit_re25k_candidates: >-
     decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun
     degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the
-    run's candidate file) scored against the realisation it started from, whose undegraded rerun
-    matches it to round-off
+    run's candidate file) scored against the 512^2 realisation it started from, whose undegraded
+    rerun on 512^2 reproduces it to the bit
   kinet_hit_re50k_candidates: >-
-    decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun on
-    256^2 cells or coarser, or with plain BGK collision, scored against the 512^2 realisation it
-    started from; there is no control, since even the rerun with the realisation's own settings
-    departs from it by its coarser grid (velocity distance 0.011 at the first evaluated frame)
+    decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun
+    degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the
+    run's candidate file) scored against the 512^2 realisation it started from, whose undegraded
+    rerun on 512^2 reproduces it to the bit
   kinet_isentropic_vortex_mu1em5: >-
     a grid sequence: a finite-volume solver's isentropic vortex (viscosity 1e-5) scored against
     the inviscid exact solution on its own 64^2, 128^2 and 256^2 cells after one period, where the
@@ -281,8 +284,8 @@ evidence_dataset_properties:
 # records the frames its run actually used.
 #
 # It is one window, kinet_re5e4's, and it also holds for kinet_re1e6 (same clock); kinet_re5e4_512
-# reads the same window at every 400th frame (`frame_stride: 2` puts its frames at the times of
-# kinet_re5e4's; its config states the start and stride). Every other evidence dataset's
+# reads the same window at every 400th frame (it stores kinet_re5e4's clock; its config states
+# the start and stride). Every other evidence dataset's
 # evaluated part is the `time:` selection, reader options, `analysis_resolution` and
 # `exclude_degradations` of its own configs/dataset/<name>.yaml, chosen and measured in its log
 # (docs/datasets/logs/), and a run cited from it uses those, as Sod's runs use the reader's own

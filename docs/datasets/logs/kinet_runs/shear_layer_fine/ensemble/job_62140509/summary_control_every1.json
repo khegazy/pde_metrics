@@ -1,0 +1,61 @@
+{
+ "grid": 2048,
+ "start_step_256": 2000,
+ "reference": null,
+ "u_rms": 0.05619803848759616,
+ "kmax": 16.0,
+ "save_every_256": 1,
+ "kinet_commit": "e67a1136e8a0312d21070b6ccd48c2de195afa1c",
+ "consistency": {
+  "start_state": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/_start_states/start_state_N2048_step02000.npz",
+  "spinup_steps": 16000,
+  "spinup_wall_s": 0.5,
+  "max_abs_u": 0.08138561712407025,
+  "max_abs_u_minus_moment_of_F": 4.163336342344337e-17
+ },
+ "device": "NVIDIA A100-SXM4-40GB",
+ "runs": [
+  {
+   "name": "control_amp0",
+   "member": -1,
+   "seed": [
+    20261127,
+    2000,
+    -1
+   ],
+   "amplitude": 0.0,
+   "steps_256": 100,
+   "stop_reason": "completed",
+   "accepted_steps": 800,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 800,
+   "reached_last_step": true,
+   "rollout_wall_s": 74.52,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/_validation/control_every1/start_02000/control_amp0/rollout.h5",
+   "fine_bytes": 23890879557,
+   "perturbation_checks": {
+    "rms": 0.0
+   },
+   "momentum_err": 1.1102230246251565e-16,
+   "density_err": 6.661338147750939e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/_validation/control_every1/start_02000/control_amp0/rollout_coarse-256-256.h5",
+   "coarse_bytes": 212089530,
+   "coarse_frames": 100,
+   "coarse_shape": [
+    1,
+    2,
+    100,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999959194455426,
+    2.0000043205067546
+   ],
+   "coarse_grain_wall_s": 8.23,
+   "fine_deleted": true
+  }
+ ]
+}

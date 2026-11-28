@@ -1,0 +1,6 @@
+12p5k c5ccb2: converted file against the 2 x 2 block mean of the convergence grid512 run, density and velocity at every 5th frame (402 comparisons): max abs difference 0
+12p5k 6f3450: converted file against the 2 x 2 block mean of the convergence grid512 run, density and velocity at every 5th frame (402 comparisons): max abs difference 0
+25k c95586: converted file against the 2 x 2 block mean of the convergence grid512 run, density and velocity at every 5th frame (402 comparisons): max abs difference 0
+25k 49a8ad: converted file against the 2 x 2 block mean of the convergence grid512 run, density and velocity at every 5th frame (402 comparisons): max abs difference 0
+50k cf7333: converted file against the 2 x 2 block mean of the convergence grid512 run, density and velocity at every 5th frame (402 comparisons): max abs difference 0
+50k 6729a8: converted file against the 2 x 2 block mean of the convergence grid512 run, density and velocity at every 5th frame (402 comparisons): max abs difference 0

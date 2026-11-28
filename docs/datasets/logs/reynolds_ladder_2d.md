@@ -458,3 +458,322 @@ metrics score the member mean.
 - The deterministic panel on the member mean costs about 70 minutes on the evaluated part; if
   that is too much, those metrics could run on fewer leads (`dataset.time.reduction=100`).
 - No dynamics figure.
+
+## The reference rebuilt on a fine grid (2026-11-27 to 28)
+
+Kareem's rules of 2026-11-27 for every simulation: run it fine enough that it is stable and its
+artifacts are small to negligible, rerun on a finer grid unless the current run is shown to be
+free of artifacts, simulate the Re 5e4 shear layer on at least 512^2, use the full entropic
+solver (`entropic_BGK` with the `entropic` stabiliser), and downsample a fine kinet run with
+kinet's coarse graining, deleting the fine run afterwards. This section records how the grid was
+chosen and what was rebuilt. Every script, configuration, run record and check output is in
+`docs/datasets/logs/kinet_runs/shear_layer_fine/`.
+
+### 1. The measurement
+
+- **Runs.** One initial condition, the shipped case `doubly_periodic/shear_layer` of kinet
+  `origin/main` (`e67a1136e`; Re 5e4, Ma 0.1, lambda 80, epsilon 0.05, `use_static_weights=false`
+  as the archived run had, cell centres at (i + 1/2)/N), on 256^2, 512^2, 1024^2 and 2048^2 for
+  10000, 20000, 40000 and 80000 steps, so all four end at t = 2.2553 as `kinet_re5e4` does, each
+  saved every 50 steps of the 256^2 clock (201 frames). Jobs 62135914 (256, 512, 1024) and
+  62136446 (2048), one A100 each.
+- **The solver is the consistent entropic one.** Every run's resolved configuration has
+  `collision.type: entropic_BGK`, `collision.stabilizer.type: entropic` (`max_iterations: 50`)
+  and `simulate_equilibrium_closure.F.type: entropic`, kinet's entropic equilibrium (the
+  `collision` and `simulate_equilibrium_closure` blocks of each `runs/<run>/resolved_config_*.yaml`). The stabiliser is consistent only
+  with that equilibrium; paired with the polynomial one it lets the relaxation factor alpha
+  wander and fills the grid scale with energy (another agent's measurement of 2026-11-28, relayed
+  by the coordinator). The recorded alpha (`mesoscopic/stability_scale`, 2 being plain BGK) over
+  every saved frame stays in [1.99777, 2.00141] on 256^2, [1.99956, 2.00018] on 512^2,
+  [1.99997, 2.00003] on 1024^2 and [1.99999, 2.00001] on 2048^2, and in [1.99925, 2.00063] and
+  [1.99985, 2.00012] for the Re 1e6 runs on 1024^2 and 2048^2 (`stability_range.py`,
+  `checks/stability_range_conv.txt`).
+- **Comparison** (`compare_shear_grids.py`). Every run block-averaged onto the stored grids 256^2
+  and 512^2, vorticity recomputed spectrally from that velocity as the pipeline does; relative L2
+  difference rms(a - b) / rms(b - <b>) frame by frame, as `fmeval.context` measures a
+  fluctuation; energy, enstrophy, the velocity energy in the octave shells `spectrum_l2` reads,
+  and the position and circulation of the two vortex cores. Output `checks/conv_re5e4.txt` and
+  `.json`.
+- **The error is a grid error at every time.** The ratio of successive differences
+  d(N/2, N) / d(N, 2N), which is 4 for a second-order error, is 4.0 to 4.3 for d(512,1024) /
+  d(1024,2048) on every field at every time from step 1000 to 10000, and 3.9 to 6.1 one level
+  coarser (`checks/criterion_re5e4.txt`). The differences grow about fiftyfold from the start to
+  step 6000 (velocity d(1024,2048): 3.2e-5 at step 50, 1.8e-3 at step 6000) while the ratio stays
+  at 4.2. So the flow amplifies the grid error through the roll-up, but linearly: the late-time
+  difference between two grids is the early grid error amplified, still falling fourfold per
+  halving of the cell, and no part of it is the saturated, grid-independent difference that
+  sensitive dependence would leave (my reading of the ratios). This holds over the whole stored
+  trajectory; nothing was measured beyond t = 2.2553.
+- **Measured differences on 256^2** (relative L2, density / velocity / vorticity):
+
+  | step (t) | 256 vs 512 | 512 vs 1024 | 1024 vs 2048 |
+  |---|---|---|---|
+  | 50 (0.011) | 6.8e-4 / 8.9e-4 / 8.5e-3 | 1.7e-4 / 1.7e-4 / 1.6e-3 | 4.2e-5 / 3.2e-5 / 2.9e-4 |
+  | 2000 (0.451) | 6.8e-3 / 2.1e-3 / 1.2e-2 | 1.5e-3 / 4.4e-4 / 2.0e-3 | 3.7e-4 / 1.1e-4 / 4.7e-4 |
+  | 4000 (0.902) | 4.6e-3 / 7.5e-3 / 0.14 | 8.9e-4 / 1.4e-3 / 3.2e-2 | 2.1e-4 / 3.4e-4 / 7.3e-3 |
+  | 6000 (1.353) | 2.2e-2 / 3.4e-2 / 0.30 | 4.5e-3 / 7.4e-3 / 7.4e-2 | 1.1e-3 / 1.8e-3 / 1.8e-2 |
+  | 7000 (1.579) | 1.6e-2 / 3.2e-2 / 0.37 | 3.3e-3 / 6.6e-3 / 9.6e-2 | 7.7e-4 / 1.6e-3 / 2.3e-2 |
+  | 10000 (2.255) | 1.6e-2 / 3.0e-2 / 0.25 | 3.5e-3 / 6.2e-3 / 6.0e-2 | 8.3e-4 / 1.5e-3 / 1.4e-2 |
+
+  The 256 vs 512 row at step 2000 reproduces the earlier batch-2 comparison (0.21% and 1.2%).
+  Density at step 0 is uniform, so its relative difference there is not defined.
+- **Estimated error of each grid** (Richardson, second order: e_2048 = d(1024,2048) / 3, and
+  e_N = d(N, 2048) + e_2048), on 256^2 over the evaluated window, frames 2000 to 10000 every 50th,
+  median / largest:
+
+  | grid | density | velocity | vorticity |
+  |---|---|---|---|
+  | 256^2 (what `kinet_re5e4` was) | 1.5e-2 / 3.0e-2 | 2.8e-2 / 4.7e-2 | 0.28 / 0.42 |
+  | 512^2 | 3.4e-3 / 6.7e-3 | 6.4e-3 / 1.1e-2 | 7.2e-2 / 0.13 |
+  | 1024^2 | 8.1e-4 / 1.6e-3 | 1.6e-3 / 2.6e-3 | 1.8e-2 / 3.1e-2 |
+  | 2048^2 | 2.0e-4 / 4.1e-4 | 3.9e-4 / 6.5e-4 | 4.4e-3 / 7.8e-3 |
+
+  On 512^2 the numbers are the same to two figures.
+- **Statistics** against 2048^2 on 256^2 over the window, median / largest: energy 3.7e-4 /
+  4.3e-4 (256), 8.2e-5 / 9.4e-5 (512), 1.6e-5 / 1.9e-5 (1024); enstrophy 1.7e-3 / 5.8e-3,
+  5.8e-4 / 1.4e-3, 1.2e-4 / 2.9e-4; vortex cores within 0.07 / 1.7, 0.02 / 1.7 and 0.00 / 0.5
+  cells of the 256 grid (the largest at step 2000, before the cores are compact), circulation
+  5.4e-3 / 2.3e-2, 6.4e-4 / 3.1e-3, 1.3e-4 / 1.1e-3. The velocity energy per octave shell agrees
+  to 1e-3 or better at |k| <= 4 on every grid, but at |k| = 64 and 128 the 256^2 run is off by
+  0.19 and 0.88 (median; up to 1.3 and 22), 512^2 by 0.04 and 0.15, 1024^2 by 0.007 and 0.03.
+  The 256^2 run's spectral tail is clean but wrong: its grid-scale shells hold far less energy
+  than the converged flow's.
+- **The archived reference against the new runs** (`dc804f`, an older kinet with nodes at
+  i/(N - 1)). At step 0 it differs from the new 256^2 run by 1.5e-2 in velocity and 7.0e-2 in
+  vorticity, the node placement alone; over the window by up to 5.5e-2 and 0.47. Against the
+  new 1024^2 run it is no closer (up to 6.4e-2 and 0.48). Its vortex cores sit within 0.3 to
+  2.7 cells of the new 256^2 run's, with circulation 0.2% to 6% higher; the new runs keep both
+  cores at the symmetric points (63.5, 63.5) and (191.5, 191.5) to 0.2 cells, the old run
+  does not. Seen side by side at steps 2000, 5000, 8000 and 10000 it is the same vortex pair with
+  the same filament topology, its filaments differing in detail by as much as two grids of the
+  new solver differ. The agent judged this the same flow, not a visibly different one, and went
+  on; the old file stays on CFS.
+
+### 2. The criterion and the grid chosen
+
+- **Criterion.** The estimated solver error of every stored field, at every evaluated frame, must
+  be below the change that the mildest level of each degradation axis makes to that field at
+  that frame, for every axis except the two noise axes. A metric must respond to the
+  degradation and not to the solver, so the solver's own departure from the converged flow must
+  be smaller than the smallest change the ladder asks a metric to see. The changes are read from
+  the recorded evidence run on `kinet_re5e4` (`results/comparison_1793302178`, frames 2000 to
+  10000 every 50th, `energy_changed`, whose square root is the same relative L2 change); gain
+  and bias change every field by exactly 0.01 of its fluctuation rms at their mildest strength,
+  by construction. The two noise axes are excluded: their mildest levels (additive 1e-3,
+  multiplicative 1e-4 of the fluctuation rms on velocity and vorticity) are set below anything a
+  solver grid reaches on vorticity (2048^2 is at 4.4e-3, and 1e-3 would need about 4096^2 and
+  1e-4 about 16384^2), and their change is white noise at the grid scale, a different kind of
+  change from a smooth solver error. `checks/criterion_re5e4.txt` has every axis.
+- **The mildest levels** (median change over the window): density, `coarsen_bandlimited` 2 at
+  1.7e-3, `highpass_ideal` 0.45 at 4.4e-3, `translate_subpixel` 0.125 at 4.6e-3, gain and bias
+  1e-2, the blurs 1.6e-2 to 1.9e-2; velocity, `coarsen_bandlimited` 1.5e-3, `translate_subpixel`
+  3.8e-3, gain and bias 1e-2, the rest above 2e-2; vorticity, gain and bias 1e-2,
+  `translate_subpixel` 3.3e-2, `coarsen_bandlimited` 6.7e-2, the blurs 6.8e-2 to 0.12.
+- **Result.** 512^2 fails on all three fields (vorticity error above gain at 94% of the frames
+  and above the sub-cell shift at 91%; velocity above `coarsen_bandlimited` at 81%). 1024^2
+  fails on vorticity against gain and bias (error above 1e-2 at 73% of the frames, up to 3.1
+  times it) and on velocity against `coarsen_bandlimited` (54% of the frames, up to 3.1 times).
+  2048^2 passes on velocity and vorticity at every frame and on density at 94% of them.
+- **Where it is marginal.** (1) Vorticity on 2048^2 against gain and bias: the error is 0.44 of
+  the 1% change at the median frame and 0.78 at the worst, so below it but within a factor of
+  two. (2) Density on 2048^2 against `coarsen_bandlimited` 2: below it at 94% of the frames; at
+  the other 6% that level changes density by less than 1e-4, because density keeps almost no
+  energy at the scales a factor-two coarsening removes, and the ratio reaches 3.4. (3) The noise
+  axes are excluded, as said. (4) The estimate assumes the finest run's error is a third of its
+  difference from 1024^2, which the measured ratios of 4.0 to 4.3 support but do not prove for
+  the finest grid itself.
+- **Chosen: 2048^2**, coarse-grained to the stored grids. Cost: 15 ms a step on one A100 (1.2e9
+  cell-steps a second with the entropic solver), 20 minutes for the 80000 steps of the trajectory
+  without the saving of every step.
+
+### 3. The Re = 1e6 run measured, not rerun (2026-11-28)
+
+- **Runs.** The same case at Re 1e6 on 1024^2 (the grid `kinet_re1e6` was simulated on) and on
+  2048^2, 40000 and 80000 steps, saved every 50 steps of the 256^2 clock; jobs 62136447 (both)
+  and 62137318 (the 2048^2 run resumed at step 71214 after kinet's walltime guard stopped it).
+  A resumed run restarts its save cadence at the resume, so the 2048^2 run's frames after step
+  71214 of its clock fall 14 steps off the common clock until its last; the comparison uses the
+  140 of the window's 161 frames that both runs hold (frames 2000 to 8900 and 10000).
+- **Measured** (relative L2, median / largest over those frames; `checks/conv_re1e6.txt`,
+  `checks/re1e6_summary.txt`): 1024^2 against 2048^2 differs on the 128^2 analysis grid of the
+  Reynolds-ladder sweep by 8.9e-4 / 6.8e-3 in density, 2.3e-3 / 1.2e-2 in velocity and 3.3e-2 /
+  0.16 in vorticity; on 256^2 by 9.3e-4 / 6.9e-3, 2.8e-3 / 1.2e-2 and 7.7e-2 / 0.26; on the stored
+  1024^2 by 1.1e-3 / 6.9e-3, 3.4e-3 / 1.3e-2 and 0.18 / 0.39. The difference grows with time, to
+  1.2e-2 in velocity and 0.16 to 0.39 in vorticity at the end. On 256^2 it is 2.3 times the
+  Re 5e4 difference between the same two grids in velocity and 5.7 times in vorticity at the
+  median frame, and 8 and 18 times at the last. The archived `kinet_re1e6` file (`85db0e`, the older kinet, nodes at
+  i/(N - 1)) differs from the new 1024^2 run on 256^2 by 3.6e-3 in velocity at step 0 and up to
+  3.1e-2 in velocity and 0.50 in vorticity late.
+- **What it means (inference).** With two grids only, the order is not measured; if the error is
+  second order as at Re 5e4, the 2048^2 run's own vorticity error is about a third of its
+  difference from 1024^2, that is up to 5e-2 on 128^2, 9e-2 on 256^2 and 0.13 on 1024^2, which
+  fails the criterion above on every grid it is read on. Meeting it on vorticity against gain
+  and bias (1e-2) would need about 4096^2 on the 128^2 analysis grid and about 8192^2 on the
+  stored 1024^2 grid (each halving of the cell dividing the error by four; my arithmetic).
+- **Cost of a compliant rerun** (my arithmetic from the measured 15 ms a step on 2048^2 and the
+  cell count): 4096^2 is about 60 ms a step, 160000 steps, 2.7 GPU-hours of stepping, plus the
+  saving of every 16th step for a 1024^2 file on the 256 clock, 8 TB of fine output that kinet's
+  coarse graining reads at about 0.1 s per saved frame and field (another 2 to 3 GPU-hours);
+  8192^2 is about 0.24 s a step, 320000 steps, 21 GPU-hours of stepping alone. The 4096^2 run
+  measured against the 2048^2 one would settle the order first, about 3 GPU-hours with sparse
+  saving. None of this fitted the twenty GPU-hours of this work after the Re 5e4 reference and
+  its ensemble, so `kinet_re1e6` is unchanged and its grid error is an open point.
+
+### 4. The new reference and the files it replaces (2026-11-28)
+
+- **The run.** `ref_N2048`: the convergence configuration on 2048^2 for 80000 steps, saving
+  every 8th step (every step of the 256^2 clock), with `case.physics.output_variables=[]` (kinet's
+  coarse graining recomputes vorticity anyway) and no VTKHDF copy; job 62138338 (regular queue,
+  1 h 47 min of job time: 64 min of stepping and writing, 23 min of it stepping, then 36 min
+  coarse-graining to 512^2 and 5 min from 512^2 to 256^2). Identity key `3534c871`. It is the same
+  simulation as the 2048^2 convergence run: its 256^2 tier equals that run block-averaged to
+  5e-16 at all 201 shared frames (`checks/check_reference.txt`), so every number of sections 1
+  and 2 describes this file. Its relaxation factor stayed in [1.999991, 2.000011].
+- **Coarse graining** (`kinet.apps.coarse_grain`, block mean, `time_method=last`): the fine
+  rollout to 512^2 with `task.temporal_factor=8` (the save cadence, so each coarse frame is one
+  saved step) and `task.chunks={T:8}`, then the 512^2 tier to 256^2 with `temporal_factor=1` and
+  `source_tier=512`. Reading one window per chunk matters: with kinet's automatic chunks the
+  coarse graining of a thinned rollout reads the unsaved slots through strided selections and
+  did not finish one field of a one-tenth test in 18 minutes (job 62137233). Both tiers were
+  checked against the fine rollout before it was deleted (`check_coarse.py`: every saved step
+  present, the clock's last entry equal, the block mean at the initial state and three frames
+  to 4e-16), and against each other (equal at every 500th frame).
+- **The dev run.** `dev_N2048`, the same configuration for 800 steps, coarse-grained the same way
+  (job 62137233); its 101 frames equal the reference's first 101 to 5e-16 in density and
+  velocity and 7e-15 in vorticity, on the same clock.
+- **Converted** (`python -m fmeval.data.convert_kinet`, login node, about a minute each) into
+  `/global/cfs/cdirs/m4790/Data/kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1/`:
+  `D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048.h5` (20 976 046 824 bytes, 10001 frames),
+  `D2Q9_shape-512-512_T-10000_H-3534c871_cg-2048.h5` (83 896 898 280 bytes, 10001 frames), and `D2Q9_shape-256-256_T-100_H-7e761ca2_cg-2048.h5`
+  (211 866 600 bytes, 101 frames). `write_well_copy.py` wrote
+  `D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048_well-format.h5` (10 486 912 744 bytes) from the
+  256^2 file. Each flat file reads back equal to its tier at every 100th frame and on the whole
+  clock (`checks/check_converted.txt`); the 256^2 clock equals the archived file's to 4.4e-16 at
+  all 10001 frames, so the stored clock and frames are unchanged. The Well copy reads equal to the
+  raw file to float32 rounding (`test_raw_and_well_readers_agree_on_the_same_simulation`).
+- **Configurations.** `kinet_re5e4`, `kinet_re5e4_dev`, `kinet_re5e4_512` and `well_re5e4` now
+  name these files. `kinet_re5e4_512` loses `reader.frame_stride: 2`: the new file stores
+  kinet_re5e4's clock, every second 512^2 step, because saving every fourth 2048^2 step to keep
+  every 512^2 step would have doubled the 2 TB of fine output; its evaluated frames, every 400th
+  of 2000 to 10000, are the same physical times as before. The stored frames of the other three
+  are unchanged. This supersedes, for `kinet_re5e4_512`, the source, `frame_stride` and clock of
+  its section above and the consequence drawn in the node-placement entry: the configuration now
+  reads the same simulation as `kinet_re5e4`, so the two are nested exactly, and its evidence label
+  in `configs/cards/default.yaml` says so.
+- **What a consumer reads, and why every step of the 256^2 clock is still stored.** The default
+  selection reads frames 1, 51, 101, ... (start 1, reduction 50), the evidence window frames
+  2000, 2050, ..., the web test frames 5000 and 5001, the documented `dataset.time.reduction=1`
+  every frame, and `kinet_re5e4_dev` frames 0 to 100. Storing every 50th step would have broken
+  the first and the last two; storing every step costs 21 GB on CFS and 2 TB of fine output on
+  scratch for an hour, which was affordable. The ensemble no longer reads populations from this
+  file (section 5).
+- **Smoke runs** (`python evaluate.py 'metrics=[mse]' degradation=quick` on a login node, each a
+  few frames, under `/pscratch/sd/k/khegazy/fluid_metrics_results/build_datasets/shear_fine_smoke`):
+  `kinet_re5e4` (frames 5000, 7500, 10000), `kinet_re5e4_dev`, `kinet_re5e4_512` and `well_re5e4`
+  each ran and exited 0. The calibration resolved real scales: 132, 197 and 34 cells for density,
+  velocity and vorticity.
+- **What each old file now is.** Nothing on CFS was deleted or overwritten.
+  `D2Q9_shape-256-256_T-10000_H-dc804f.h5` (167 GiB) is the archived 256^2 run: still the target
+  file of `forecast_re5e4`, whose predictions were made against it, and the file
+  `tests/test_forecast.py` and `tests/test_capabilities.py` read by path; no configuration names
+  it now. `..._dc804f_well-format.h5` and its `_first_half`, `_testing` and `data/` siblings are
+  its Well copies, read by nothing. `D2Q9_shape-256-256_T-100_H-04a8a1.h5` (the old dev file) and
+  `D2Q9_shape-512-512_T-20000_H-56d32e.h5` (1.43 TB, the old 512^2 run) are read by nothing; the
+  shear-layer ensemble of step 21 under `sys_Re-5e4_Ma-1en1_ensemble/` started from `dc804f`'s
+  populations and is superseded by section 5. `latest.h5` still points at the old dev file.
+- **Deleted** (each listed first, by explicit path, all written by this work on scratch):
+  the reference's fine rollout (2 013 641 873 699 bytes), the dev run's (20 501 873 543), the
+  one-tenth test's (201 696 418 673, with its unfinished 256^2 tier of 428 104 193), and the six
+  convergence rollouts (741 915 145; 2 965 254 974; 11 856 853 550; 47 419 515 991; and at
+  Re 1e6 11 856 668 206 and 47 889 282 215), each after its comparisons were saved as text.
+- **Not published.** The published copy under `/global/cfs/cdirs/m4790/www/Data/` (served at
+  `paths.data_url`) still holds only `dc804f` and `04a8a1`. Copying the new 256^2 file and the new
+  dev file there was refused by the agent's permission check, so a machine without CFS cannot read
+  `kinet_re5e4` or `kinet_re5e4_dev` until a person copies
+  `D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048.h5` and `D2Q9_shape-256-256_T-100_H-7e761ca2_cg-2048.h5`
+  into that folder. `tests/test_web_data.py` (marked `web`, skipped by default) names the new
+  files and fails until then.
+
+### 5. The ensemble rerun on 2048^2 (2026-11-28)
+
+- **Runs.** The step-21 recipe on the new reference: from each of its states at steps 2000, 5000
+  and 8000 of the 256^2 clock, 17 runs of 5000 steps (40000 steps on 2048^2), each from its own
+  solenoidal velocity perturbation of rms 1e-3 u_rms on 1 <= |k| <= 16, entered as
+  F + Feq(rho, u + du) - Feq(rho, u), seeds `SeedSequence([20261127, start, member])` as before,
+  saved every 10 steps of the 256^2 clock; plus, from step 2000, member 0's seed at amplitude 1e-2
+  (the amplitude check) and a 100-step continuation with du = 0 saved every step (the control).
+  Jobs 62140509, 62140510 and 62140511 (regular queue, 3 h 53 min, 3 h 47 min and 3 h 36 min),
+  driver `shear_layer_fine/ensemble_driver.py`, the step-21 driver changed in four ways: the grid
+  and the clock are arguments; the start state is the case's initial condition stepped f * S
+  steps in the same process (the archived 256^2 file held populations, the new reference stores
+  none), kept as one state file per start until the ensemble was done; each member's fine rollout
+  is coarse-grained to 256^2 by kinet's block mean in a worker process while the next member
+  runs, checked, and deleted; and the reference check is made afterwards by
+  `ensemble_checks.py validate` when the reference file does not yet exist. Each member took
+  12 to 13 minutes of stepping (18 to 20 ms a step, writing 118 GB) and 1 to 4 minutes of
+  coarse graining.
+- **Checks** (`checks/validation.txt`, `checks/ensemble_results.txt`, the archived checks script
+  adapted to read the coarse files and lead in steps of the 256^2 clock):
+  - every start state, block-averaged, equals the reference file's frame to 4.6e-16 of the
+    largest velocity and 4.4e-16 in density, so the ensemble continues the reference itself;
+  - the du = 0 control reproduces the reference's next 100 frames to 7.2e-13 in density and
+    7.0e-13 in velocity (the step-21 control reached 2e-10);
+  - every perturbation, block-averaged to 256^2: rms 0.9967 to 0.9970 of its target (the block
+    mean damps |k| = 16 by 0.3%), spectral divergence over vorticity below 2.3e-12, energy
+    outside the band below 5.5e-26, density untouched to 6.7e-16;
+  - two members of different seeds differ by 0.983 of sqrt(2) times the amplitude at lead 0;
+  - the 1e-2 run departs from the reference ten times as far as the 1e-3 run of the same seed to
+    lead 1000 (ratio 1.000 to 1.001) and less beyond, as nonlinearity sets in (0.67 to 0.89);
+  - every member reached its last step, its coarse file holds all 500 saved steps and the fine
+    run's last time, its last frame is the block mean of the fine one exactly, and its relaxation
+    factor stayed within [1.999990, 2.000011].
+- **What changed against the 256^2 ensemble.** From start 2000 the velocity spread grows 1.12,
+  1.89, 7.98, 14.7, 16.1 and 15.1 times its lead-0 value at leads 500, 1000, 2000, 3000, 4000
+  and 5000 (step 21: 1.11, 1.92, 7.6, 13.9, 16, 16.2), doubling about every 480 steps between
+  leads 1000 and 2000; from 5000 and 8000 it grows 3.09 and 2.10 times by lead 5000 (3.0 and 2.0).
+  The member variance over the mean velocity energy at start 2000 and lead 5000 is 0.34 at
+  64 < |k| <= 182 and 4.5e-5 at |k| <= 4 (0.37 and 5.7e-5). Over the 51 single truths the
+  velocity error-to-variance ratio spans 1.03 to 1.11 at leads 0 and 10 and 0.64 to 2.00 at lead
+  5000 (step 21: 1.02 to 1.12 and 0.46 to 1.93). The fixed truth, member 0, has at leads 500, 1000,
+  2000, 3000, 4000 and 5000 the velocity ratio 0.995, 0.845, 0.691, 0.660, 0.681, 0.648 (start
+  2000), 1.066, 0.977, 0.845, 1.156, 0.990, 1.017 (start 5000) and 1.055, 1.047, 0.983, 0.838,
+  0.909, 0.835 (start 8000). Recorded, not tuned.
+- **Converted** (`convert_kinet_grouped`, login node, about a minute a start) into
+  `/global/cfs/cdirs/m4790/Data/kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1_ensemble_cg-2048/start_<step>/member_<i>_amp1e-03.h5`:
+  51 files of 1 050 820 784 bytes, 53.6 GB, 501 frames each, frame k at lead 10 k on the clock
+  zeroed at the start. Every file reads back equal to its coarse file at frames 0, 250 and 500 and
+  on its whole clock (`checks/check_converted_ensemble.txt`). One difference from the step-21
+  files: `time_index` counts frames (0 to 500), not solver steps, because a coarse-grained file
+  numbers its frames; nothing reads it for this dataset (only the `cell` reader option does).
+  The amplitude-check run and the control are not converted and stay on scratch.
+- **Configuration.** `kinet_shear_layer_ensemble` now reads `sys_Re-5e4_Ma-1en1_ensemble_cg-2048`;
+  its frames, leads, reader options and evaluated part are unchanged, and its comments and the
+  page carry the new numbers. The data test
+  `test_the_shear_layer_ensemble_reproduces_the_jobs_spread_and_single_truth_ratios` reads the new
+  checks file and pins the fixed truth's 0.6482.
+- **Superseded files.** `sys_Re-5e4_Ma-1en1_ensemble/` (the 51 step-21 runs from the archived
+  256^2 run's populations, 53.6 GB) stays on CFS, read by nothing.
+- **Deleted.** The 53 fine member rollouts (6 151 922 434 293 bytes in all), each by the driver
+  after its coarse file passed the checks; the 51 converted coarse files on scratch (53 605 931 190
+  bytes); and the three start states (402 653 934 bytes each).
+
+### 6. GPU time, and what stays open (2026-11-28)
+
+- **GPU time** (Slurm elapsed, one A100 a job): 14.7 GPU-hours. The convergence set 1.6
+  (jobs 62135914, 62136446, 62136447, 62137318 and the dev and timing test 62137233), the
+  reference 1.8 (62138338), the ensemble 11.3 (62140509 to 62140511) and two failed driver tests
+  0.1 (62138849, 62139313: a scrambled velocity layout and a renamed kinet method, both fixed
+  before the regular jobs). Job 62136564 was cancelled before it started.
+- **Open.**
+  - `kinet_re1e6` carries a solver error of the order of a tenth of its vorticity on the grids it
+    is read on (section 3); a compliant rerun needs a 4096^2 or 8192^2 run and the measurement of
+    4096^2 against 2048^2 first.
+  - The new files are not published under `paths.data_url` (section 4).
+  - The recorded evidence on every metric card, and the degradation exemplars drawn from frame
+    5000 of `kinet_re5e4`, still describe the archived 256^2 run until the evidence step is run
+    again (`docs/recipes/add-a-dataset.md`, step 5; reserved for the owner).
+  - `kinet_shear_layer_refinement` was left as it is. Its finest member is a 512^2 run of the
+    older `perf/cleanup` kinet; a 2048^2 run to t = 0.451 with its cadence (16000 steps saved every
+    160) would cost about five GPU-minutes and make the sequence 128, 256, 512, 1024 against
+    2048, if the refinement dataset is to measure the solver's error against a converged run
+    rather than against a grid only four times finer than its coarsest candidate.

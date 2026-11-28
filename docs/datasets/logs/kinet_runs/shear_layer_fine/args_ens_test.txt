@@ -1,0 +1,2 @@
+# Debug test of the fine-grid ensemble driver against the dev run (frames 0 to 100 of the 256 clock).
+--grid 2048 --start 50 --members 0 --steps 20 --save-every 10 --control 10 --reference /pscratch/sd/k/khegazy/kinet_datasets/shear_fine/_convert_test/dev.h5 --state-dir /pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble_test/_start_states --out /pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble_test

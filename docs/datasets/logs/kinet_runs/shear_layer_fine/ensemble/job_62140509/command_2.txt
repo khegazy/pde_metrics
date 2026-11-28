@@ -1,0 +1,1 @@
+python -u -B /pscratch/sd/k/khegazy/kinet_datasets/_provenance/shear_fine/ensemble_driver.py --grid 2048 --start 2000 --members none --control 100 --steps 100 --save-every 1 --state-dir /pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/_start_states --out /pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/_validation/control_every1 

@@ -904,3 +904,352 @@ the condensate) cost about 2 GB and keep those stretches readable with `dataset.
 - Not run: any metric on every kind, realisation and Reynolds number; only the cost runs and
   `mse`, `nrmse` and `rmse` on Re 2.5e4.
 
+## 8. The simulation grid, measured, and the reruns on 512^2 (2026-11-28)
+
+Added on 2026-11-28 by the agent that reran this family. It supersedes the statements in sections 2,
+3 and 7 about how the realisations and the reruns were simulated, which describe the files of
+2026-11-26 and 2026-11-27; those files stay on CFS, untouched, and are listed at the end of this
+section.
+
+### Why it was redone
+
+- **Kareem's rule of 2026-11-27**, given to the agent through the coordinating session: "For all
+  simulations, you should simulate them at fine enough resolution that the simulation is stable and
+  so that the artifacts are quite small to negligable. For kinet, you can simulate at a fine
+  resolution and then use the downsampling capability." And: "I want you to rerun simulations using
+  a finer grid unless you are sure that the current simulation is sufficiently free from artifacts.
+  If artifacts exist then a metric might pick up on that artifact rather than the physics and thus
+  our measurement of the metric's response will be tainted." He also asked for the full entropic
+  solver (`entropic_BGK` with the `entropic` stabiliser, the Newton solve) and allowed reruns that
+  change numbers on a metric's card.
+- **What was known before.** The realisations at Re 1.25e4 and 2.5e4 were simulated on $256^2$ and
+  stored on $256^2$, with no finer run to compare with. The Re 5e4 realisations were simulated on
+  $512^2$ and coarse-grained to $256^2$, the pattern the rule asks for, but $512^2$ had not been
+  compared with a finer grid. The archived runs already used the full entropic solver: their
+  `config.yaml` sets `simulate_stability: {type: entropic, max_iterations: 50}`, and the step-20
+  reruns compose the same stabiliser.
+
+### How fine is fine enough: the measurement
+
+- **Design.** The same physical initial field, run on two grids and reduced to the stored grid, is
+  the comparison that answers the question; a seed gives a different field on a different grid. So
+  the initial field was carried across grids by the step-20 driver
+  (`kinet_runs/isotropic_candidates/candidates_driver.py`), extended by one function,
+  `fourier_interpolate`. It takes a realisation's stored step-0 density and velocity on $256^2$ and
+  puts them on the finer grid by Fourier zero-padding: the fine field holds exactly the stored
+  field's modes and nothing above $|k| = 128$. kinet stores cell-centre values, at $(i + 1/2)h$, so
+  each mode is also shifted by the phase that places fine node $j$ at its own cell centre;
+  without that shift the fine field sits a quarter of a coarse cell off the coarse one, which
+  showed as a 2.7% relative difference in velocity at step 0 before it was corrected. A single
+  Fourier mode on 16 cells is reproduced on 32 and 64 cells to 1e-14. The Nyquist row and column of
+  the stored field are refused unless they hold less than 1e-20 of the fluctuation energy; the
+  stored step-0 fields hold none above $|k| = 32$ (section 3). Populations start at equilibrium,
+  $F = F^{eq}(\rho, u)$, as the archived runs did.
+- **Runs.** kinet `origin/main` at `e67a1136e` (a detached worktree, no uncommitted changes), one
+  A100, the full entropic solver, macroscopic observables only. Per Reynolds number two
+  realisations (the first two of the five evaluated): $256^2$ (the driver's `control`), $512^2$ and,
+  for one or both, $1024^2$, every 50 frames' worth of steps saved; 16 runs in 7 debug jobs
+  (62134509, 62135807, 62135809, 62135810, 62136181, 62136182, 62136220). Lattice velocity is held
+  fixed on every grid (acoustic scaling), so grid $N$ takes $10\,000 N / 256$ steps to the same
+  dimensionless time 2.2553. Wall time per run: 56 to 83 s at $256^2$, 106 to 116 s at $512^2$, 368
+  to 378 s at $1024^2$.
+- **Comparison** (`kinet_runs/isotropic_candidates/convergence_checks.py`, output
+  `kinet_runs/isotropic_fine/convergence_checks.txt`). Every run is
+  reduced to $256^2$ by the block mean that kinet's coarse graining applies, vorticity is the
+  spectral curl of that velocity, and at every 5th frame the relative $L^2$ difference of velocity
+  and vorticity, energy, enstrophy, vorticity skewness and flatness and the shell spectrum are
+  compared, on $256^2$ and again on the $128^2$ analysis grid.
+- **The new kinet reproduces the archive.** The $256^2$ rerun on `e67a1136e` matches the archived
+  realisation to round-off at Re 1.25e4 and 2.5e4 (velocity difference 2e-11 at frame 150, 1.2e-10
+  at frame 550 for `c95586`). The full entropic solver therefore does not change the flow against
+  the archived runs.
+
+**Measured** (frames 150 and 550 are the first and last evaluated; $d_u$ and $d_w$ are the relative
+$L^2$ differences of velocity and vorticity; "bands" is the largest relative difference of the energy
+in the shell bands 1-8, 9-32, 33-64, 65-96, 97-128 over the evaluated frames, with the bands up to 64
+in brackets; "native bands" is the same on each run's own grid, where no block mean filters the
+shells; E, Z, F are the largest relative differences of energy, enstrophy and vorticity flatness,
+and S the largest absolute difference of vorticity skewness, over the evaluated frames):
+
+| Re | Realisation | Pair | $d_u$ / $d_w$ at 150, stored grid | at 550 | $d_u$ / $d_w$ at 150, $128^2$ | at 550 | Bands | Native bands | E / Z / F | S |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1.25e4 | `c5ccb2` | 256 vs 512 | 0.0061 / 0.048 | 0.11 / 0.38 | 0.0058 / 0.032 | 0.11 / 0.37 | 0.816 (0.053) | 0.879 (0.054) | 0.0014 / 0.0026 / 0.0042 | 0.008 |
+| 1.25e4 | `c5ccb2` | 512 vs 1024 | 0.0014 / 0.0096 | 0.018 / 0.078 | 0.0014 / 0.0073 | 0.017 / 0.072 | 0.083 (0.014) | 0.173 (0.012) | 0.0003 / 0.0005 / 0.0004 | 0.001 |
+| 1.25e4 | `6f3450` | 256 vs 512 | 0.0058 / 0.043 | 0.044 / 0.16 | 0.0054 / 0.030 | 0.044 / 0.15 | 0.823 (0.056) | 0.885 (0.061) | 0.0014 / 0.0014 / 0.0055 | 0.008 |
+| 2.5e4 | `c95586` | 256 vs 512 | 0.011 / 0.10 | 0.15 / 0.55 | 0.0097 / 0.064 | 0.15 / 0.52 | 0.749 (0.048) | 0.838 (0.051) | 0.0014 / 0.0036 / 0.0157 | 0.041 |
+| 2.5e4 | `c95586` | 512 vs 1024 | 0.0023 / 0.024 | 0.038 / 0.20 | 0.0021 / 0.014 | 0.037 / 0.18 | 0.034 (0.018) | 0.119 (0.019) | 0.0003 / 0.0008 / 0.0008 | 0.012 |
+| 2.5e4 | `49a8ad` | 256 vs 512 | 0.0068 / 0.067 | 0.081 / 0.34 | 0.0061 / 0.042 | 0.080 / 0.31 | 0.727 (0.047) | 0.824 (0.046) | 0.0014 / 0.0034 / 0.0124 | 0.002 |
+| 5e4 | `cf7333` | 256 vs 512 | 0.0098 / 0.11 | 0.18 / 0.56 | 0.0086 / 0.064 | 0.18 / 0.52 | 0.604 (0.079) | 0.745 (0.043) | 0.0015 / 0.0041 / 0.0198 | 0.011 |
+| 5e4 | `cf7333` | 512 vs 1024 | 0.0024 / 0.029 | 0.069 / 0.26 | 0.0020 / 0.015 | 0.068 / 0.22 | 0.032 (0.020) | 0.088 (0.011) | 0.0003 / 0.0016 / 0.0031 | 0.004 |
+| 5e4 | `6729a8` | 256 vs 512 | 0.010 / 0.12 | 0.16 / 0.61 | 0.0087 / 0.068 | 0.16 / 0.56 | 0.617 (0.121) | 0.752 (0.178) | 0.0016 / 0.0070 / 0.0301 | 0.044 |
+| 5e4 | `6729a8` | 512 vs 1024 | 0.0023 / 0.029 | 0.045 / 0.29 | 0.0020 / 0.015 | 0.044 / 0.25 | 0.047 (0.023) | 0.092 (0.025) | 0.0003 / 0.0020 / 0.0046 | 0.003 |
+
+**What the numbers show.**
+
+- **Second order.** Halving the cell cuts the difference by 4.0 to 5.7 in velocity and 3.8 to 14
+  in vorticity at every 5th frame from 20 to 150, where the three grids are available (the ratio of
+  the 256-512 difference to the 512-1024 difference; the largest vorticity ratios come early, while
+  the 512-1024 difference is still near its frame-0 floor). The solver is second order, so the 512-1024
+  difference estimates the error of the $512^2$ run (about four thirds of it, by Richardson's
+  argument, my inference). At frame 0 the ratio is exactly 4.00 in every case: there the
+  difference is only the block mean itself, which reduces one band-limited field differently from
+  $512^2$ and from $1024^2$ (1.1e-4 in velocity between $512^2$ and $1024^2$, 4.3e-4 to 4.6e-4
+  between $256^2$ and $512^2$); it is a property of the stored representation, not of the solver.
+- **Chaos at the late frames.** From frame 350 on the ratio falls (to 2.1 to 3.5 at frame 550 at
+  Re 5e4): any difference is amplified by the flow, so late-frame differences shrink more slowly
+  than the grid error. How fast a small perturbation grows was measured at Re 5e4, where the
+  archived realisation and the $512^2$ rerun differ only in their initial field (the archived run
+  started from its own $512^2$ field, the rerun from that field's stored $256^2$ block mean,
+  re-interpolated, a difference of 4.3e-4 in velocity at step 0): the velocity difference grows to
+  1.5e-3 at frame 150 and 2.2e-2 at frame 550, vorticity to 5.3e-3 and 9.5e-2.
+- **$256^2$ has a grid artifact.** On its own grid the $256^2$ run holds 10 to 38% of the energy of
+  the $1024^2$ solution in the shells 97 to 128 and 68 to 96% in the shells 65 to 96: the scales
+  near the grid are over-damped (the entropic stabiliser and the lattice's own dissipation; my
+  reading of where the damping sits). On the stored grid the band 97-128 is off by 60 to 82%, the
+  vorticity skewness by up to 0.044, and the velocity difference at frame 150 (0.0058 to 0.011) is
+  as large as the mildest ladder steps in velocity (below).
+- **$512^2$ is close to converged where the metrics look.** Against $1024^2$, energy, enstrophy and
+  flatness change by at most 0.03%, 0.2% and 0.5%, skewness by at most 0.012, and every band of
+  shells up to 64 (the $128^2$ analysis grid) by at most 2.3% on the stored grid. The band 97-128 of
+  the stored grid differs by 3.2 to 8.3%; on the runs' own grids the $512^2$ solution holds 7 to 17%
+  less energy there than the $1024^2$ solution (1 to 5% less in the shells 65 to 96), and on the stored grid the $2 \times 2$ block mean
+  keeps more of those shells than the $4 \times 4$ one, which partly offsets it.
+
+### The mildest steps of the degradation ladder
+
+From the three `mse` pilot runs of section 3 (the default realisation of each Reynolds number, the
+$128^2$ grid), the median over frames 150 to 550 of the relative $L^2$ distance of each degradation's
+lowest non-degenerate level from the clean field, normalised by the fluctuation's rms as the
+convergence differences are (`kinet_runs/isotropic_candidates/ladder_mildest_levels.py`, output
+`kinet_runs/isotropic_fine/ladder_mildest_levels.txt`). These are the archived $256^2$ fields; the new ones were not run through the
+ladder (the evidence step is reserved).
+
+| Degradation (mildest level) | Velocity, Re 1.25e4 / 2.5e4 / 5e4 | Vorticity |
+|---|---|---|
+| `band_attenuate` | 0.011 / 0.012 / 0.012 | 0.069 / 0.079 / 0.075 |
+| `translate_subpixel` (1/8 cell) | 0.013 / 0.016 / 0.016 | 0.049 / 0.060 / 0.060 |
+| `coarsen_bandlimited` | 0.014 / 0.018 / 0.019 | 0.16 / 0.22 / 0.23 |
+| `median_blur` | 0.020 / 0.023 / 0.024 | 0.13 / 0.18 / 0.20 |
+| `gaussian_blur` | 0.039 / 0.041 / 0.036 | 0.038 / 0.024 / 0.017 |
+| `bias`, `gain` | 0.010 | 0.010 |
+| `additive_noise` | 0.001 | 0.001 |
+| `multiplicative_noise` | 1e-4 | 1e-4 |
+
+The structural degradations (smoothing, spectral, displacement, resolution) start at 0.011 in
+velocity and 0.017 in vorticity. The pointwise noise, bias and gain levels start far lower, at 1e-4
+to 1e-2, by design (their cards: the weakest levels are below what any eye sees); no affordable grid
+brings a solver's error below 1e-4, and a smooth solver error is not what those operators add.
+
+### The criterion, and the grid chosen
+
+**Criterion** (the agent's; the coordinating session records it as a judgement for the whole repository).
+A simulation grid is fine enough when the same initial field run on a grid with twice the cells per
+side, both reduced to the stored grid the way the dataset is stored, shows, at every evaluated
+frame:
+
+1. the solver's order of convergence (here the difference falls about fourfold per halving), so
+   that the difference is a trustworthy estimate of the coarser run's error;
+2. no statistic a metric reads changed beyond a small tolerance: energy, enstrophy and vorticity
+   flatness by at most 1%, vorticity skewness by at most 0.05, and the energy of every band of
+   shells up to the analysis grid's Nyquist wavenumber by at most 5% (here $|k| \le 64$), and up to
+   the stored grid's Nyquist wavenumber by at most 10%;
+3. at the first evaluated frame, before chaotic amplification dominates, a field difference on the
+   analysis grid below the mildest structural ladder step of the same field: at most a fifth of it
+   in velocity, and below it in vorticity.
+
+Late frames are not held to criterion 3: from frame 350 on the difference is dominated by the
+amplification of any perturbation, which refinement shrinks only slowly, and a realisation that has
+drifted from another but keeps converged statistics is another valid sample of the same flow, not an
+artifact (my reasoning). The ladder applies its degradations to the stored field itself, so what can
+taint a metric's response there is an artifact in that field (criterion 2), not its drift from an
+exact trajectory.
+
+**Applied.**
+
+- $256^2$ fails criteria 2 and 3 at all three Reynolds numbers: the band 97-128 is off by 60 to 82%,
+  and its velocity difference at frame 150 on the analysis grid (0.0054 to 0.0097) is a half to four
+  fifths of the mildest velocity step (0.011 to 0.012).
+- $512^2$ passes criteria 1 and 2 at all three: the ratios above; E, Z, F within 0.5%; S within
+  0.012; bands up to 64 within 2.3%; bands up to 128 within 8.3%. Criterion 3 passes in velocity
+  (0.0014 to 0.0021 on the analysis grid at frame 150, 0.13 to 0.17 of the mildest step of its
+  Reynolds number) and passes in vorticity with a margin that shrinks with the Reynolds number
+  (0.0073, 0.014 and 0.015 at Re 1.25e4, 2.5e4 and 5e4, which is 0.19, 0.61 and 0.90 of the
+  mildest vorticity step, `gaussian_blur`, 0.038, 0.024 and 0.017).
+- **Chosen: $512^2$ at every Reynolds number**, stored on $256^2$ by kinet's coarse graining.
+- **Where it was marginal.** (a) At Re 5e4 the vorticity field difference at frame 150 is 0.90 of
+  the mildest vorticity step (`gaussian_blur`) on the analysis grid, and on the stored $256^2$ grid
+  it is 0.0096 to 0.029, at or above that step at Re 2.5e4 and 5e4. (b) The $512^2$ solution holds 7
+  to 17% too little energy in
+  the shells 97 to 128, the last octave of the stored grid; a metric run at
+  `dataset.analysis_resolution=256` sees it, one run at the configured 128 does not. (c) $1024^2$
+  would cut both about fourfold. It was not chosen on cost: with the coarse graining route below, a
+  $1024^2$ realisation would write about 335 GB of dense output and coarse-grain it on the CPU in
+  about 45 to 60 minutes (extrapolated from the measured 14 minutes for 84 GB at $512^2$, not run),
+  about 70 minutes per realisation and 36 GPU-hours for the 31, against the 20 GPU-hours set for
+  this task.
+
+### The decisions that followed
+
+1. **Every realisation is rerun from its own stored step-0 field.** Who: this agent. Why: the
+   identity of a realisation (its key, its row in the drawn tables, the five evaluated keys in each
+   configuration) is its initial field, and carrying that field across grids is exactly what the
+   measurement above did; a seeded run on $512^2$ would give an unrelated field. The rerun's initial
+   field is the stored field interpolated to $512^2$, so at Re 1.25e4 and 2.5e4 it is the archived
+   run's own initial field (stored native, band-limited), and at Re 5e4 it is the archived $512^2$
+   field after one $2 \times 2$ block mean and re-interpolation (a 4.3e-4 difference at step 0,
+   grown to 2.2e-2 in velocity at frame 550; above). The Re 5e4 realisations were already on
+   $512^2$ and pass the criterion; they were rerun anyway so that all three Reynolds numbers come
+   from one pipeline and so that their degraded reruns can include an exact control (decision 3).
+   Reverse: point the configurations back at the old folders.
+2. **The Re 5e4 tool chain, kept exactly.** Simulate on $512^2$ saving every second step; coarse-grain
+   with `python -m kinet.apps.coarse_grain ... task.targets_spatial=[256,256]` (block mean,
+   `temporal_factor` auto = 2, `time_method` last, vorticity recomputed spectrally); keep coarse
+   steps 1, 10, ..., 10 000 with `thin_every10.py`; convert with `python -m
+   fmeval.data.convert_kinet`. The converted files have the layout, frame count, clock and
+   `discretization` of the old ones (1001 frames on $256^2$, `temporal: {grid: 1000, resolution:
+   10.0, length: 10000.0}`, `time_stride: 2`, ending at 2.2553). Why not a temporal factor of 20 with
+   a save every 20 steps, which would have written ten times less: kinet's coarse graining then
+   records the frame ordinal, not the step, as `time_index`, and keeps the fine run's lattice
+   velocity under a time step 20 times longer, so the coarse file's units would no longer be those of
+   a coarse run; the dense route is what the tool documents for acoustic scaling. The `processes`
+   scheduler, which might have been faster, fails on this rollout ("h5py objects cannot be
+   pickled"), and kinet's `.venv` has no `mpi4py` for the `mpi` one. Cost, measured on the first run:
+   5 to 6 minutes of simulation with the dense output, 14 minutes of coarse graining, 1.3 minutes of
+   thinning, under a minute to convert and check; about 21 minutes per realisation.
+3. **The degraded reruns that differ from the realisation in one physical way run on $512^2$.**
+   Who: this agent; the brief expected the Re 5e4 arrangement, with no control, at every Reynolds
+   number. Why: on $512^2$ realisations, a $256^2$ rerun departs from its realisation by the $256^2$
+   grid error (velocity 0.0058 to 0.011 at frame 150), which is larger than the own error of
+   `re0.9` (0.0028 to 0.0051 at frame 150 at the two lower Reynolds numbers, section 7). The
+   viscosity axis would have been hidden under the grid error at all three Reynolds numbers, as it
+   was at Re 5e4, and dropped. So `control`, `re0.9`, `re0.75`, `re0.5` and `bgk` now run on the
+   realisation's own grid ($512^2$, the driver's new `--grid 512`), started from the same
+   interpolated field as the realisation, and are stored on $512^2$; `grid256` (new), `grid128` and
+   `grid64` start from the new realisation's stored step-0 field and keep their grids. The `kinet_raw`
+   reader already scales a candidate's cell to its grid (section 7, decision 4), so a $512^2$ rerun is
+   read on the realisation's domain and clock with no code change, and the harness block-averages it
+   to the analysis grid as kinet's coarse graining does. Reverse: run those kinds with `--grid 256`.
+4. **Fine-grid output deleted** on Kareem's instruction of 2026-11-28 ("Since the finer grids take a
+   lot of memory, after you downsample you should delete the fine grid simulation when you are
+   finished with it"): each realisation's $512^2$ rollout (84 GB) is deleted by the job once its
+   coarse-grained file is converted and checked, before the next realisation starts, and the
+   convergence runs' $512^2$ and $1024^2$ rollouts once the comparison was written. The archived
+   driver, configuration and Slurm lines regenerate every one of them
+   (`kinet_runs/README.md`, "Fine-grid isotropic realisations"). Kept, at the simulated
+   resolution: each realisation's step-0 fields, one frame, because the degraded reruns and the
+   OpenFOAM candidate of build-order step 25 start from them.
+
+### Which equilibrium the entropic stabiliser ran with
+
+On 2026-11-28 another agent found that kinet's `entropic` stabiliser is consistent only with
+kinet's `entropic` equilibrium: paired with the polynomial equilibrium it stays stable but lets the
+relaxation factor $\alpha$ range from 1.0 to 10.5, gives negative local viscosity in 17 to 20% of
+cells and raises the spectrum at the grid scale by about 30 000 against plain BGK (a $1024^2$ forced
+run, reported through the coordinating session). Every run here was checked:
+
+- **Configuration.** Every composed configuration of the convergence runs, the realisations and the
+  degraded reruns other than `bgk` reads
+  `simulate_equilibrium_closure: {F: {type: entropic}}` with
+  `collision: {type: entropic_BGK, stabilizer: {type: entropic, max_iterations: 50, input_dists: [F, Feq]}}`
+  (each job's `Re-<re>_<kind>.json` in `kinet_runs/isotropic_fine/job_<id>/`); the case
+  `homogeneous_isotropic_turbulence/Re-50k_Ma-1en1` pairs them in its defaults. `bgk` swaps both,
+  to plain BGK with the polynomial equilibrium, as step 20 did. No run used the stabiliser with the
+  polynomial equilibrium, so none was redone.
+- **The recorded $\alpha$** (`mesoscopic/stability_scale`, written with the driver's new
+  `--record-stability`; `alpha_range.py`, output `kinet_runs/isotropic_fine/alpha_range.txt`): a $1024^2$ run at Re 5e4
+  (`cf7333`, job 62140199) stays in [1.99992, 2.00009]; over the 15 runs of each kind and every saved
+  frame, `control`, `re0.9`, `re0.75` and `re0.5` on $512^2$ stay in [1.99842, 2.00096] (the
+  realisations run the configuration of `control`), `grid256` in [1.98909, 2.00793], `grid128` in
+  [1.97397, 2.02286] and `grid64` in [1.91339, 2.07067]. $\alpha = 2$ is plain BGK, so the
+  stabiliser corrects the relaxation by at most 0.05% on $512^2$ and by more as the grid coarsens.
+  The step-20 rollouts of kinet `d1cd353b8`, which recorded $\alpha$ by default, show the same at
+  $256^2$ and coarser (Re 2.5e4 `c95586`: [1.9941, 2.0035] at $256^2$, [1.951, 2.048] at $64^2$).
+- **The spectra agree.** The tail of the $512^2$ runs matches $1024^2$ within the band differences
+  above, and no run shows a rise at its grid scale; the $256^2$ runs are over-damped there instead.
+- **Cost** (reported by the same agent): the consistent entropic collision costs 3.4 times plain BGK
+  per step on $1024^2$. The measured wall times above include it.
+
+### The reruns (2026-11-28)
+
+- **Realisations.** All 31 (the ten drawn per Reynolds number and `004ae2`), one debug job each
+  (31 jobs, 62136669 to 62151104, listed with their keys in `kinet_runs/isotropic_fine/submitted.txt`), 11.2 GPU-node hours in all, kinet `e67a1136e`. Per realisation: simulation
+  291 to 423 s, coarse graining 792 to 907 s, thinning 76 to 80 s, conversion and check 14 to 31 s.
+  Every run reached step 20 000; every converted file opens with `KinetRawTrajectory`, holds 1001
+  frames at steps 0, 10, ..., 10 000 and no non-finite value. Six of them (the convergence keys)
+  were also compared with their convergence runs, which were simulated separately with another
+  save cadence: equal to the bit at every 5th frame in density and velocity (`pipeline_check.py`,
+  output `kinet_runs/isotropic_fine/pipeline_check.txt`). Against the archived files the new realisations differ by 4.3e-4 to
+  4.4e-4 in velocity at frame 0 (the block mean of the interpolated field against its point values),
+  by 0.0016 to 0.0092 at frame 150 and 0.031 to 0.087 at frame 550, for `e81d9c`, `004ae2` and
+  `e47e04`, with the energy within 0.13%, and on the same clock to the bit.
+- **The stored step-0 fields on $512^2$**, one file per realisation in
+  `sys_Re-<Re>_Ma-1en1_sim512_step0/<key>.h5`, 8 402 968 bytes each (260 MB for the 31): the
+  rollout's `initial_conditions` group (density, velocity and kinet's vorticity on $512^2$, with the
+  clocks) and its root attributes.
+- **The jobs were moved to the debug queue** after the regular queue started none of nine jobs in
+  about two hours; `kinet_runs/isotropic_fine/submitted.txt` lists every submission, the cancelled
+  ones marked.
+- **Degraded reruns.** 120 runs (the five evaluated realisations of each Reynolds number times
+  `control`, `re0.9`, `re0.75`, `re0.5`, `bgk` on $512^2$ and `grid256`, `grid128`, `grid64`), 12 debug
+  jobs, 2.1 GPU-node hours; every run reached its last step. Converted by `convert_candidates.py` to
+  `sys_Re-<Re>_Ma-1en1_sim512_candidates/` (135 files with the 15 `reference.h5`, 14.7 GB), every
+  kept frame checked equal to its rollout slot and every `reference.h5` equal to its realisation at
+  stride 50. One short `evaluate.py` run (`mse`, `nrmse`; `kinet_hit_re12p5k_candidates`,
+  `control.h5`) read a $512^2$ candidate against its $256^2$ realisation on the $128^2$ grid and
+  scored it at 1e-32 or below, on the clock of solver steps 1500 to 5500. The step-20 checks,
+  repeated (`kinet_runs/isotropic_fine/candidates_checks.txt`, median over the five realisations):
+
+| Re | Field | Frame | control | grid256 | grid128 | grid64 | re0.9 | re0.75 | re0.5 | bgk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $1.25 \times 10^4$ | $u$ | 150 | 0 | 0.00725 | 0.0363 | 0.148 | 0.00513 | 0.0151 | 0.0435 | 0.0494 |
+|  |  | 550 | 0 | 0.0955 | 0.386 | 0.775 | 0.0554 | 0.15 | 0.349 | 0.489 |
+|  | $\omega$ | 150 | 0 | 0.0473 | 0.172 | 0.428 | 0.018 | 0.0512 | 0.133 | 0.128 |
+|  |  | 550 | 0 | 0.313 | 0.772 | 1.14 | 0.188 | 0.407 | 0.661 | 0.925 |
+| $2.5 \times 10^4$ | $u$ | 150 | 0 | 0.0101 | 0.0481 | 0.16 | 0.00279 | 0.00825 | 0.0238 | 0.0549 |
+|  |  | 550 | 0 | 0.127 | 0.416 | 0.804 | 0.0442 | 0.121 | 0.277 | 0.733 |
+|  | $\omega$ | 150 | 0 | 0.088 | 0.244 | 0.504 | 0.0128 | 0.0364 | 0.0962 | 0.184 |
+|  |  | 550 | 0 | 0.465 | 0.964 | 1.24 | 0.19 | 0.43 | 0.689 | 1.12 |
+| $5 \times 10^4$ | $u$ | 150 | 0 | 0.011 | 0.0456 | 0.153 | 0.00143 | 0.00425 | 0.0124 | 0.0474 |
+|  |  | 550 | 0 | 0.153 | 0.382 | 0.831 | 0.0219 | 0.0592 | 0.161 | 0.542 |
+|  | $\omega$ | 150 | 0 | 0.122 | 0.277 | 0.486 | 0.00814 | 0.0234 | 0.0633 | 0.169 |
+|  |  | 550 | 0 | 0.542 | 0.908 | 1.28 | 0.12 | 0.291 | 0.518 | 0.999 |
+
+  The control is 0 at every frame of every realisation. Four orderings hold for 5 of 5
+  realisations at all 9 evaluated frames, in velocity and vorticity, at all three Reynolds numbers:
+  the control below every other kind, `grid64` above `grid128` above `grid256`, and `re0.5` above
+  `re0.75` above `re0.9`. At Re 5e4 the viscosity axis is back (it was dropped in section 7 because
+  the grid error hid it): `re0.9` is 0.0014 in velocity at frame 150 where the old $256^2$ control
+  was 0.011. `re0.9` on $512^2$ matches its step-20 value on $256^2$ at the two lower Reynolds
+  numbers (0.0051 and 0.0028 against 0.0051 and 0.0028 at frame 150), as a difference between two
+  runs on one grid should; `bgk` does not shrink with the grid (0.047 to 0.055 at frame 150 on both
+  grids), because it changes the equilibrium as well as the collision. The plain-BGK runs took 17 s
+  of stepping on $512^2$ against 80 s for the entropic ones.
+- **Deleted from scratch** (`kinet_runs/isotropic_fine/deleted.txt`, one line per file with its size):
+  the 31 realisation rollouts on $512^2$ (83 910 136 668 bytes each, 2.60 TB in all, each deleted by
+  its job once its file was converted and checked); the 75 degraded reruns on $512^2$ (77.0 GB, once
+  converted and checked); the convergence runs on $512^2$ and $1024^2$ (37.3 GB, once the comparison
+  and the pipeline check were written); and the test runs (89.8 GB). Nothing that existed before
+  this work was deleted, on scratch or on CFS. Every deleted run is regenerated by its job's command
+  in `kinet_runs/isotropic_fine/` on kinet `e67a1136e`.
+- **What the old files on CFS now are.** `sys_Re-<Re>_Ma-1en1/<key>.h5` (the 31 realisations of
+  2026-11-26, 65.1 GB) and `sys_Re-<Re>_Ma-1en1_candidates/` (the 105 files of 2026-11-27, 3.51 GB)
+  are unchanged and read by no configuration. The old realisations remain the source of every
+  realisation's initial field (each rerun starts from frame 0 of the old file), the converter's test
+  file (`004ae2`, `tests/test_loader_contract.py`) and a record of the $256^2$ runs; at Re 1.25e4 and
+  2.5e4 they carry the $256^2$ grid error measured above, and at Re 5e4 they are the earlier $512^2$
+  runs from the seeded fields. The old reruns are scored against those old realisations only.
+  Deleting either set is Kareem's decision.
+
+### Open points
+
+- The vorticity margin at Re 5e4 (criterion 3) and the 7 to 17% energy deficit of the $512^2$
+  solution in the stored grid's last octave are the cost of not using $1024^2$ (above).
+- No metric has been run on the new files for a card; the evidence step is reserved.
+- The criterion was measured on two realisations per Reynolds number; the other 25 were rerun on
+  the grid it chose without their own comparison.
+- The root attributes of a rerun are those the driver writes: `identity_key` is the rerun's own
+  kinet key, `candidate_reference_key` names the archive key the file is named by, and
+  `candidate_kind` reads `grid512` on a realisation. The reader uses none of them.
+- The OpenFOAM case of build-order step 25 was built against the old $256^2$ realisation of
+  `c95586`; the $512^2$ step-0 fields it should now start from are in
+  `sys_Re-<Re>_Ma-1en1_sim512_step0/`.

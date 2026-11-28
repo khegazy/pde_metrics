@@ -1,0 +1,1 @@
+python -u -B /pscratch/sd/k/khegazy/kinet_datasets/_provenance/shear_fine/ensemble_driver.py --grid 2048 --start 5000 --members 0-16 --amplitude 1e-3 --steps 5000 --save-every 10 --state-dir /pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/_start_states --out /pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble 

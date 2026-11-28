@@ -462,7 +462,7 @@ def test_the_shear_layer_refinement_reproduces_the_jobs_differences(cells):
 
 
 #: The ensemble job's table (``ensemble_checks.py ensemble``), over the 17 runs of each start.
-ENSEMBLE = REPO / "docs/datasets/logs/kinet_runs/shear_layer_ensemble/ensemble_results.txt"
+ENSEMBLE = REPO / "docs/datasets/logs/kinet_runs/shear_layer_fine/checks/ensemble_results.txt"
 
 
 @pytest.mark.data
@@ -473,7 +473,7 @@ def test_the_shear_layer_ensemble_reproduces_the_jobs_spread_and_single_truth_ra
     significant figures, as printed); over the 51 single truths of the three starts at lead 5000
     the ratio of each one's squared error from the mean of the other 16 to their mean variance
     spans the job's range; pooled over the 17 truths of a start it is 17/16, the identity that
-    makes the pooled check vacuous; and the fixed truth's own ratio there is 0.5807 at start 2000
+    makes the pooled check vacuous; and the fixed truth's own ratio there is 0.6482 at start 2000
     (recorded in docs/datasets/logs/reynolds_ladder_2d.md)."""
     text = ENSEMBLE.read_text()
     printed = dict(re.findall(r"(\d+):([\d.e+-]+)\(", re.search(
@@ -503,22 +503,23 @@ def test_the_shear_layer_ensemble_reproduces_the_jobs_spread_and_single_truth_ra
         own[start] = ratios[-len(x)]
         assert error.mean() / np.mean(variance) == pytest.approx(17 / 16, rel=1e-9)
     assert (round(min(ratios), 3), round(max(ratios), 3)) == (low, high)
-    assert own["start_02000"] == pytest.approx(0.5807, abs=1e-4)
+    assert own["start_02000"] == pytest.approx(0.6482, abs=1e-4)
 
 
-#: The candidate job's distances (``candidates_checks.py``), per realisation, kind and frame.
-CANDIDATES = REPO / "docs/datasets/logs/kinet_runs/isotropic_candidates/candidates_checks.json"
+#: The candidate jobs' distances (``candidates_checks.py``), per realisation, kind and frame.
+CANDIDATES = REPO / "docs/datasets/logs/kinet_runs/isotropic_fine/candidates_checks.json"
 
 
 @pytest.mark.data
 @pytest.mark.parametrize("reynolds,kind,cells", [
     ("25k", "grid64", 64), ("25k", "grid128", 128), ("25k", "re0.5", 256), ("25k", "bgk", 256),
-    ("50k", "control", 256)])
+    ("50k", "grid256", 256)])
 def test_the_isotropic_candidates_reproduce_the_jobs_distances(reynolds, kind, cells):
     """On the evaluated frames of ``kinet_hit_re<Re>_candidates`` (frames 3 to 11, the
     realisation's frames 150 to 550), the candidate scored through the pipeline on its own grid,
-    derived fields recomputed as ``evaluate.py`` does, is at the job's relative L2 distances from
-    the realisation block-averaged onto that grid: ``nrmse`` on vorticity is d_w, and ``mse`` on
+    or on the realisation's 256 grid for a rerun on the realisation's 512 grid, derived fields
+    recomputed as ``evaluate.py`` does, is at the job's relative L2 distances from the realisation
+    block-averaged onto that grid: ``nrmse`` on vorticity is d_w, and ``mse`` on
     velocity times the two channels and the cells, over the reference's squared norm, is d_u
     squared (the job printed five significant figures; asserted 1e-4)."""
     job = build_job(compose_config(f"dataset=kinet_hit_re{reynolds}_candidates",
@@ -541,7 +542,10 @@ def test_the_isotropic_candidates_reproduce_the_jobs_distances(reynolds, kind, c
         assert np.sqrt(scored["mse", "velocity", t] * 2 * cells**2 / norm) == pytest.approx(
             want["d_u"], rel=1e-4)
         assert scored["nrmse", "vorticity", t] == pytest.approx(want["d_w"], rel=1e-4)
-    assert (rows.loc[rows["lead_step"].notna(), "param_resolution"] == cells).all()
+    # Rows carry the candidate's own resolution: its grid, 512 for a rerun on the realisation's grid.
+    candidate_cells = reference.predictions().grid.shape[0]
+    assert candidate_cells == (512 if kind in ("re0.5", "bgk") else cells)
+    assert (rows.loc[rows["lead_step"].notna(), "param_resolution"] == candidate_cells).all()
 
 
 #: The job's check of the forced run, one row per 1000 steps (``check_forced.py``).
@@ -898,8 +902,8 @@ def test_a_gauge_pressure_is_not_converted(tmp_path):
 
 
 DATA_ROOT = "datasets/kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1"
-RAW = f"{DATA_ROOT}/D2Q9_shape-256-256_T-10000_H-dc804f.h5"
-WELL = f"{DATA_ROOT}/D2Q9_shape-256-256_T-10000_H-dc804f_well-format.h5"
+RAW = f"{DATA_ROOT}/D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048.h5"
+WELL = f"{DATA_ROOT}/D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048_well-format.h5"
 
 
 @pytest.mark.data

@@ -1,0 +1,181 @@
+"""Grid convergence of the decaying 2D isotropic runs on the stored 256^2 grid.
+
+Research-grade (kept for reproducing the grid choice of the isotropic realisations,
+docs/datasets/logs/decaying_isotropic_2d.md, section 8). Reads the runs that candidates_driver.py
+made of one realisation on several grids (kinds control = 256^2, grid512, grid1024), all started from
+the realisation's stored step-0 fields (block-averaged or Fourier-interpolated to the grid, so every
+grid starts from one physical field), and the archived realisation itself (CFS, read-only).
+
+Every run is reduced to the stored grid by the block mean kinet's coarse graining applies (exact cell
+averages over factor x factor cells; a 256^2 run is taken as it is), and vorticity is the spectral curl
+of that velocity per 256^2 cell (candidates_checks.curl). At reference frames F (solver step 10 F at
+256^2, 10 F N / 256 on grid N) it writes:
+
+* for each pair of grids, the relative L2 distances d_u = ||u_a - u_b|| / ||u_b|| and d_w (b the finer),
+  on the stored grid and, as d_u128 and d_w128, on the 128^2 analysis grid of the datasets (a further
+  2 x 2 block mean, as the metrics repository's remap takes it);
+* for each run, energy E = <|u|^2> / 2, enstrophy Z = <w^2> / 2, vorticity skewness <w^3> / <w^2>^1.5
+  and flatness <w^4> / <w^2>^2 (cell means), and at the evaluated frames the energy spectrum in integer
+  shells |k| = 1, ..., 181 (E(k) = sum over the shell of |u_hat|^2 / 2, normalised by N^4), on the stored
+  grid and, as spectra_native, on the run's own grid, where shells up to 128 carry no block-mean filter:
+  the 2 x 2 and 4 x 4 block means of one field differ by up to 17% per axis in amplitude at |k| = 128.
+
+Usage: python convergence_checks.py OUT_DIR RESULT_PREFIX   (writes RESULT_PREFIX.json and .txt; a run's
+summary is read from OUT_DIR/<key>/Re-<re>/<kind>/ or OUT_DIR/Re-<re>/<kind>/, the driver's --out being
+OUT_DIR/<key> or OUT_DIR)
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from itertools import combinations
+from pathlib import Path
+
+import h5py
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent))
+from candidates_checks import EVALUATED, curl  # noqa: E402
+from candidates_driver import DATA, REF_GRID, REFERENCES, block_average  # noqa: E402
+
+GRIDS = ("control", "grid512", "grid1024")
+FRAMES = list(range(0, 1001, 5))
+REPORT = [0, 5, 10, 20, 50, 100] + EVALUATED + [600, 800, 1000]
+BANDS = [(1, 8), (9, 32), (33, 64), (65, 96), (97, 128), (129, 181)]
+
+
+def spectrum(u: np.ndarray) -> np.ndarray:
+    """Energy in integer shells |k| = 0, ..., 181 of a periodic (2, N, N) velocity, sum |u_hat|^2 / (2 N^4)."""
+    n = u.shape[-1]
+    k = np.fft.fftfreq(n, d=1.0 / n)
+    shell = np.rint(np.hypot(*np.meshgrid(k, k, indexing="ij"))).astype(int)
+    power = 0.5 * np.sum(np.abs(np.fft.fft2(u)) ** 2, axis=0) / n**4
+    return np.bincount(shell.ravel(), weights=power.ravel(), minlength=182)[:182]
+
+
+def statistics(u: np.ndarray) -> dict:
+    """Energy, enstrophy, vorticity skewness and flatness of a (2, 256, 256) velocity."""
+    w = curl(u)
+    w2 = np.mean(w**2)
+    return {"E": float(0.5 * np.mean(np.sum(u**2, 0))), "Z": float(0.5 * w2),
+            "S": float(np.mean(w**3) / w2**1.5), "F": float(np.mean(w**4) / w2**2)}
+
+
+def load(out_dir: Path, re_key: str, key: str) -> tuple[dict, dict]:
+    """Velocity on the stored grid at every saved reference frame, per run (and the archived realisation),
+    and each run's spectrum on its own grid at the evaluated frames."""
+    runs, native = {}, {}
+    for kind in GRIDS:
+        found = [sp for sp in (out_dir / key / f"Re-{re_key}" / kind / "summary.json",
+                               out_dir / f"Re-{re_key}" / kind / "summary.json") if sp.exists()]
+        rec = json.loads(found[0].read_text())["runs"].get(key) if found else None
+        if rec is None or not rec["reached_last_step"]:
+            continue
+        grid = rec["grid"]
+        frames = {}
+        with h5py.File(rec["path"], "r") as f:
+            index = {int(v): i for i, v in enumerate(f["time/time"][:]) if np.isfinite(v)}
+            for F in FRAMES:
+                step = 10 * F * grid // REF_GRID
+                if step == 0:
+                    u = f["initial_conditions/observables/velocity"][0, :, 0]
+                elif step in index:
+                    u = f["observables/velocity"][0, :, index[step]]
+                else:
+                    continue
+                frames[F] = block_average(u, grid // REF_GRID)
+                if F in EVALUATED:
+                    native.setdefault(kind, {})[F] = spectrum(u).tolist()
+        runs[kind] = frames
+    with h5py.File(f"{DATA}/sys_Re-{re_key}_Ma-1en1/{key}.h5", "r") as f:
+        runs["archived"] = {F: f["velocity"][0, :, F] for F in FRAMES if F < f["velocity"].shape[2]}
+    return runs, native
+
+
+def main() -> None:
+    out_dir, prefix = Path(sys.argv[1]), sys.argv[2]
+    result = {"frames": FRAMES, "definitions": __doc__.split("\n\n")[1:3], "Re": {}}
+    for re_key, (_, keys) in REFERENCES.items():
+        for key in keys:
+            runs, native = load(out_dir, re_key, key)
+            if len([k for k in runs if k != "archived"]) < 2:
+                continue
+            entry = {"pairs": {}, "stats": {}, "spectra": {}, "spectra_native": native}
+            names = [k for k in ("archived",) + GRIDS if k in runs]
+            for a, b in combinations(names, 2):
+                series = {}
+                for F in FRAMES:
+                    if F in runs[a] and F in runs[b]:
+                        series[F] = {}
+                        for suffix, factor in (("", 1), ("128", 2)):
+                            ua, ub = block_average(runs[a][F], factor), block_average(runs[b][F], factor)
+                            wa, wb = curl(ua), curl(ub)
+                            series[F][f"d_u{suffix}"] = float(np.linalg.norm(ua - ub) / np.linalg.norm(ub))
+                            series[F][f"d_w{suffix}"] = float(np.linalg.norm(wa - wb) / np.linalg.norm(wb))
+                entry["pairs"][f"{a}|{b}"] = series
+            for name in names:
+                entry["stats"][name] = {F: statistics(u) for F, u in runs[name].items()}
+                entry["spectra"][name] = {F: spectrum(runs[name][F]).tolist() for F in EVALUATED + [0]
+                                          if F in runs[name]}
+            result["Re"].setdefault(re_key, {})[key] = entry
+    Path(prefix + ".json").write_text(json.dumps(result, separators=(",", ":")))
+    Path(prefix + ".txt").write_text(render(result))
+    print(render(result))
+
+
+def render(result: dict) -> str:
+    """Text tables per realisation: pair distances, statistics ratios, spectrum band ratios and tails."""
+    lines = []
+    for re_key, per in result["Re"].items():
+        for key, e in per.items():
+            lines.append(f"== Re {re_key}, realisation {key}")
+            pairs = list(e["pairs"])
+            for suffix, grid in (("", "the stored grid"), ("128", "the 128^2 analysis grid")):
+                lines.append(f"-- relative L2 distance on {grid}, d_u / d_w (pair a|b, b the finer)")
+                lines.append("frame " + "".join(f"{p:>28s}" for p in pairs))
+                for F in REPORT:
+                    cells = [f"{e['pairs'][p][F]['d_u' + suffix]:.3e} / {e['pairs'][p][F]['d_w' + suffix]:.3e}"
+                             if F in e["pairs"][p] else "-" for p in pairs]
+                    lines.append(f"{F:5d} " + "".join(f"{c:>28s}" for c in cells))
+            names = list(e["stats"])
+            finest = names[-1]
+            lines.append(f"-- statistics: value on the finest grid ({finest}) and each run's ratio to it")
+            for F in [0] + EVALUATED:
+                if F not in e["stats"][finest]:
+                    continue
+                ref = e["stats"][finest][F]
+                row = " ".join(f"{q}={ref[q]:.5g}" for q in ("E", "Z", "S", "F"))
+                ratios = "; ".join(f"{n}: " + " ".join(f"{q} {e['stats'][n][F][q] / ref[q]:.4f}"
+                                                         for q in ("E", "Z", "S", "F"))
+                                   for n in names[:-1] if F in e["stats"][n])
+                lines.append(f"  F{F:4d} {row} | {ratios}")
+            lines.append(f"-- energy spectrum: band energy ratio to {finest}; tail E(128) / max E(k)")
+            for F in EVALUATED:
+                if F not in e["spectra"][finest]:
+                    continue
+                sf = np.array(e["spectra"][finest][F])
+                parts = []
+                for n in names:
+                    s = np.array(e["spectra"][n].get(F, []))
+                    if not s.size:
+                        continue
+                    band = " ".join(f"{lo}-{hi}:{s[lo:hi + 1].sum() / sf[lo:hi + 1].sum():.3f}" for lo, hi in BANDS)
+                    parts.append(f"{n}: tail {s[128] / s.max():.2e}" + ("" if n == finest else f" [{band}]"))
+                lines.append(f"  F{F:4d} " + "; ".join(parts))
+            nat = e["spectra_native"]
+            lines.append(f"-- energy spectrum on each run's own grid, shells up to 128: band energy ratio to {finest}")
+            for F in EVALUATED:
+                if F not in nat.get(finest, {}):
+                    continue
+                sf = np.array(nat[finest][F])
+                lines.append(f"  F{F:4d} " + "; ".join(
+                    f"{n}: " + " ".join(f"{lo}-{hi}:{np.sum(nat[n][F][lo:hi + 1]) / sf[lo:hi + 1].sum():.3f}"
+                                        for lo, hi in BANDS[:5])
+                    for n in nat if n != finest and F in nat[n]))
+            lines.append("")
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    main()

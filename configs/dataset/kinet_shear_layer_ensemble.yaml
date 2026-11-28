@@ -1,9 +1,10 @@
 # A physical ensemble of the Re = 5e4 shear layer of kinet_re5e4: from each of three start states,
-# the reference's stored solver steps 2000, 5000 and 8000, 17 runs of 5000 steps, every one from
-# an independent solenoidal velocity perturbation of rms 1e-3 u_rms on 1 <= |k| <= 16 (none
-# unperturbed), saved every 10th step: 501 frames per run, frame k at lead 10 k steps, the clock
-# (time_convection) zero at the start. Converted by `python -m fmeval.data.convert_kinet`; the
-# runs' driver, records and checks are under docs/datasets/logs/kinet_runs/shear_layer_ensemble/.
+# the reference's steps 2000, 5000 and 8000, 17 runs of 5000 steps, every one from an independent
+# solenoidal velocity perturbation of rms 1e-3 u_rms on 1 <= |k| <= 16 (none unperturbed), saved
+# every 10th step: 501 frames per run, frame k at lead 10 k steps, the clock (time_convection)
+# zero at the start. Simulated on 2048^2 like the reference, continuing its own state, and
+# coarse-grained to 256^2; converted by `python -m fmeval.data.convert_kinet`. The runs' driver,
+# records and checks are under docs/datasets/logs/kinet_runs/shear_layer_fine/.
 #
 # ONE FIXED TRUTH PER START. The truth is member_00 (the lowest seed index, fixed before any score
 # was computed; the members are exchangeable, so the choice is a rule, never tuned) and the other
@@ -11,7 +12,7 @@
 # make the ratio of the ensemble mean's squared error to the mean variance (N + 1)/N identically,
 # for any data (dataset_specs/01_physical_ensemble.md, Sect. 3, correction of 2026-11-27). One
 # truth's calibration scatters: over the 51 possible single truths the velocity ratio spans
-# 1.02-1.12 at short leads and 0.46-1.93 at lead 5000 (ensemble_results.txt), so a spread_skill
+# 1.03-1.11 at short leads and 0.64-2.00 at lead 5000 (ensemble_results.txt), so a spread_skill
 # or a rank histogram of one start is one case of that scatter, and three starts are three cases.
 #
 # The start is chosen by dataset.trajectory (start_02000 default, start_05000, start_08000); the
@@ -29,8 +30,8 @@
 # out: the perturbation does not touch density, so the density members are identical there and
 # every ensemble score is degenerate. The leads are
 # the axis the ensemble metrics' field reports along (spread and error against lead time): from
-# start 2000 the velocity spread doubles every 455 steps, so one lead per 500 steps is one per
-# doubling. The 501 stored frames are kept on CFS because scratch is purged and the runs are the
+# start 2000 the velocity spread doubles about every 480 steps, so one lead per 500 steps is about
+# one per doubling. The 501 stored frames are kept on CFS because scratch is purged and the runs are the
 # only copy.
 defaults:
   - _reynolds_ladder_2d
@@ -39,7 +40,7 @@ defaults:
 name: kinet_shear_layer_ensemble
 format: kinet_raw
 trajectory: start_02000
-path: ${paths.data}/kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1_ensemble/${.trajectory}/member_00_amp1e-03.h5
+path: ${paths.data}/kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1_ensemble_cg-2048/${.trajectory}/member_00_amp1e-03.h5
 
 reader:
   members: member_*_amp1e-03.h5

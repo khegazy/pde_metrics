@@ -1,0 +1,5 @@
+ isothermal_consistency            0.33333  gamma*R*theta == lat_ref_temperature        PASS
+[2026-11-28 02:00:10] start-state consistency: {'start_state': '/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble_test/_start_states/start_state_N2048_step00050.npz', 'spinup_steps': 400, 'spinup_wall_s': 57.0, 'max_abs_u': 0.05775949241076603, 'max_abs_u_minus_moment_of_F': 0.11550003204254924, 'max_abs_block_rho_minus_reference': 0.0, 'max_abs_block_u_minus_reference': 0.1154992854982052
+Traceback (most recent call last):
+    raise RuntimeError(f"the start state is not the reference's: {consistency}")
+RuntimeError: the start state is not the reference's: {'start_state': '/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble_test/_start_states/start_state_N2048_step00050.npz', 'spinup_steps': 400, 'spinup_wall_s': 57.0, 'max_abs_u': 0.05775949241076603, 'max_abs_u_minus_moment_of_F': 0.11550003204254924, 'max_abs_block_rho_minus_reference': 0.0, 'max_abs_block_u_minus_reference': 0.115499285

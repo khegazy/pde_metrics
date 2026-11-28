@@ -5,13 +5,15 @@
 # set, caches on scratch, nothing written to $HOME or the kinet tree.
 # Usage: sbatch --account=m4790 --constraint=gpu --qos=debug --nodes=1 --ntasks=1 \
 #   --cpus-per-task=32 --gpus-per-node=1 --time=00:30:00 run_candidates_job.sh ARGS_FILE
+# P (the folder holding candidates_driver.py) and ENV_SH (the environment script) may be set in the
+# environment of sbatch; the defaults are those of the step-20 runs.
 set -uo pipefail
 ARGS_FILE=${1:?args file required}
-P=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_candidates
-source /pscratch/sd/k/khegazy/kinet_datasets/_work/env.sh
+P=${P:-/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_candidates}
+source "${ENV_SH:-/pscratch/sd/k/khegazy/kinet_datasets/_work/env.sh}"
 nplace="${SLURM_CPUS_PER_TASK:-32}"
 export OMP_NUM_THREADS="${nplace}" OMP_PLACES=threads OMP_PROC_BIND=spread
-wd=$W/_work/isotropic_candidates/job_${SLURM_JOB_ID}
+wd=$W/_work/$(basename "$P")/job_${SLURM_JOB_ID}
 mkdir -p "$wd" && cd "$wd" || exit 1
 echo "job ${SLURM_JOB_ID} on $(hostname) start $(date -Is)"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv

@@ -138,7 +138,8 @@ an operator author must do about it, is in `AGENTS.md` §4.
 
 Two limits of the kinet data that calibration does not remove, because they are properties of
 the fields rather than of the config: 69% of density's fluctuation energy sits in the four
-diagonal modes at |k| = √2 and only 3e-5 of it in the axis modes at |k| = 1, so the cutoffs
+diagonal modes at |k| = √2 and almost none in the axis modes at |k| = 1 (3e-5 on the archived
+256² run, round-off on the 2048² reference, whose initial condition is exactly symmetric), so the cutoffs
 available there are few and far apart and a *sharp* filter cannot resolve four severity levels.
 The high-pass axis is squeezed between a no-op below those diagonal modes and near-total damage
 above them, so it alone does not reach the factor-five damage range the other axes do.

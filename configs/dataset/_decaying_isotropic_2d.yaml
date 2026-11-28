@@ -1,9 +1,13 @@
 # Shared by every realisation of decaying two-dimensional isotropic turbulence: Ma = 0.1, D2Q9
-# entropic BGK, doubly periodic, kinet's random-mode initial condition (k0 = 4) from each run's
-# own seed, stored on 256^2 cells as 1001 frames (every 10th of 10000 steps at 256^2, with the
-# initial condition as frame 0; Re = 5e4 differs in how, see its config), ending at the same
-# dimensionless time 2.2553. Each was converted from the grouped archive
-# neurde/hit_scaling/Re-<Re>_Ma-1en1_2d/<key> by `python -m fmeval.data.convert_kinet`.
+# entropic BGK with kinet's entropic stabiliser, doubly periodic. Each realisation is simulated on
+# 512^2 cells for 20000 steps, started from the stored step-0 field of the archive run of the same
+# key (kinet's random-mode initial condition, k0 = 4, from that run's seed), and stored by kinet's
+# coarse graining (block mean over 2 x 2 cells, every second step; root attribute
+# `time_stride: 2`) on 256^2 cells as 1001 frames, every 10th coarse step with the initial
+# condition as frame 0, ending at dimensionless time 2.2553; converted by
+# `python -m fmeval.data.convert_kinet`. 512^2 was chosen against 1024^2 on 2026-11-28
+# (docs/datasets/logs/decaying_isotropic_2d.md, section 8): energy, enstrophy and vorticity
+# flatness within 0.5%, and every band of shells up to |k| = 64 within 2.3%, on the stored grid.
 # One option per Reynolds number states its folder and a default realisation; any other
 # converted realisation is chosen with `dataset.trajectory=<key>` (docs/datasets/decaying_isotropic_2d.md).
 #
@@ -56,4 +60,4 @@ time:
   stop: 600
   reduction: 50
 
-notes: "Decaying 2D isotropic turbulence, Ma=0.1, D2Q9 entropic BGK, 256^2, one seed per trajectory, dimensionless units."
+notes: "Decaying 2D isotropic turbulence, Ma=0.1, D2Q9 entropic BGK, simulated on 512^2 and stored on 256^2, one initial field per trajectory, dimensionless units."

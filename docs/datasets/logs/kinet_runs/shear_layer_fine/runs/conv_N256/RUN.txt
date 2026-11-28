@@ -1,0 +1,14 @@
+# Run conv_N256
+rollout: /pscratch/sd/k/khegazy/kinet_datasets/shear_fine/conv/doubly_periodic/shear_layer/bbb3b35e/tiers/full/rollout.h5
+rollout_bytes: 741915145
+last_step_check: kinet_rollout_status=complete kinet_last_completed_step=10000 total_pred_length=10000 last_saved_step=10000 saved_frames=201 reached_last_step=True
+kinet: worktree /pscratch/sd/k/khegazy/kinet_worktrees/shear_fine (detached, origin/main) commit e67a1136e8a0312d21070b6ccd48c2de195afa1c; uncommitted changes: 0 files
+environment: source /pscratch/sd/k/khegazy/kinet_datasets/_provenance/shear_fine/env.sh   # kinet .venv unchanged, worktree first on PYTHONPATH, caches on scratch
+working_directory: /pscratch/sd/k/khegazy/kinet_datasets/_work/shear_fine/conv_N256
+launch: sbatch --account=m4790 --constraint=gpu --qos=<debug|regular> --nodes=1 --ntasks=1 --cpus-per-task=32 --gpus-per-node=1 --time=<limit> /pscratch/sd/k/khegazy/kinet_datasets/_provenance/shear_fine/run_shear_job.sh <runs file>
+job 62135914:
+  sacct: 62135914|sl-conv|gpu_ss11|gpu_debug|2026-11-27T23:48:28|2026-11-28T00:02:16|2026-11-28T00:14:19|00:12:03|COMPLETED|0:0|nid001524
+  in_job: conv_N256 simulate job=62135914 rc=0 wall_s=141.32 start=2026-11-28T00:02:43-08:00
+  header: NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07 NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07 NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07 NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07 torch 2.15.0+cu132 cuda 13.2 h5py 3.16.0 numpy 2.5.4 
+  stop: [2026-11-28 00:05:02] Rollout finished in 81.4 s (stop_reason=completed, accepted=10000, rejects=0) 
+  command: python -m kinet.apps.simulate task=simulate case=doubly_periodic/shear_layer ++case.discretization.spatial.grid=\[256\,256\] ++case.discretization.temporal.grid=10000 ++case.physics.parameters.reynolds=50000 ++case.lattice.use_static_weights=false ++io.save_every_n=50 ++io.record_populations=false ++io.record_equilibria=false paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/conv distributed.is_distributed=false distributed.is_slurm=true 

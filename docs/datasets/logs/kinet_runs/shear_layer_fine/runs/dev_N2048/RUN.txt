@@ -1,0 +1,14 @@
+# Run dev_N2048
+rollout: /pscratch/sd/k/khegazy/kinet_datasets/shear_fine/dev/doubly_periodic/shear_layer/7e761ca2/tiers/full/rollout.h5
+rollout_bytes: 20501873543
+last_step_check: kinet_rollout_status=complete kinet_last_completed_step=800 total_pred_length=800 last_saved_step=800 saved_frames=101 reached_last_step=True
+kinet: worktree /pscratch/sd/k/khegazy/kinet_worktrees/shear_fine (detached, origin/main) commit e67a1136e8a0312d21070b6ccd48c2de195afa1c; uncommitted changes: 0 files
+environment: source /pscratch/sd/k/khegazy/kinet_datasets/_provenance/shear_fine/env.sh   # kinet .venv unchanged, worktree first on PYTHONPATH, caches on scratch
+working_directory: /pscratch/sd/k/khegazy/kinet_datasets/_work/shear_fine/dev_N2048
+launch: sbatch --account=m4790 --constraint=gpu --qos=<debug|regular> --nodes=1 --ntasks=1 --cpus-per-task=32 --gpus-per-node=1 --time=<limit> /pscratch/sd/k/khegazy/kinet_datasets/_provenance/shear_fine/run_shear_job.sh <runs file>
+job 62137233:
+  sacct: 62137233|sl-reftest|gpu_ss11|gpu_debug|2026-11-28T00:49:14|2026-11-28T01:15:42|Unknown|00:18:28|RUNNING|0:0|nid001372
+  in_job: dev_N2048 simulate job=62137233 rc=0 wall_s=126.93 start=2026-11-28T01:16:05-08:00
+  header: NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07 torch 2.15.0+cu132 cuda 13.2 h5py 3.16.0 numpy 2.5.4 
+  stop: [2026-11-28 01:18:09] Rollout finished in 64.4 s (stop_reason=completed, accepted=800, rejects=0) 
+  command: python -m kinet.apps.simulate task=simulate case=doubly_periodic/shear_layer ++case.discretization.spatial.grid=\[2048\,2048\] ++case.physics.parameters.reynolds=50000 ++case.lattice.use_static_weights=false ++case.physics.output_variables=\[\] ++io.save_every_n=8 ++io.record_populations=false ++io.record_equilibria=false ++io.viz.vtkhdf_sidecar=false ++case.discretization.temporal.grid=800 paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/dev distributed.is_distributed=false distributed.is_slurm=true 

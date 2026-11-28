@@ -1,0 +1,30 @@
+launches:
+- started_at: '2026-11-28T09:16:43.582123+00:00'
+  run_dir: /pscratch/sd/k/khegazy/kinet_datasets/_work/shear_fine/dev_N2048/outputs/doubly_periodic/shear_layer/simulate/job_261128_011641_208600
+  case_path: doubly_periodic/shear_layer
+  case_id: shear_layer
+  task: simulate
+  hostname: nid001372
+  pid: 720880
+  stamp: null
+  resume_from: null
+  slurm_job_id: '62137233'
+  slurm_job_name: sl-reftest
+  slurm_submit_dir: /pscratch/sd/k/khegazy/kinet_datasets/_work/shear_fine
+  slurm_stdout: /pscratch/sd/k/khegazy/kinet_datasets/_work/shear_fine/dev_N2048/outputs/doubly_periodic/shear_layer/simulate/job_261128_011641_208600/logs/62137233/slurm.out
+  slurm_stderr: /pscratch/sd/k/khegazy/kinet_datasets/_work/shear_fine/dev_N2048/outputs/doubly_periodic/shear_layer/simulate/job_261128_011641_208600/logs/62137233/slurm.err
+  hydra_overrides:
+  - task=simulate
+  - case=doubly_periodic/shear_layer
+  - ++case.discretization.spatial.grid=[2048,2048]
+  - ++case.physics.parameters.reynolds=50000
+  - ++case.lattice.use_static_weights=false
+  - ++case.physics.output_variables=[]
+  - ++case.io.save_every_n=8
+  - ++case.io.record_populations=false
+  - ++case.io.record_equilibria=false
+  - ++case.io.viz.vtkhdf_sidecar=false
+  - ++case.discretization.temporal.grid=800
+  - ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/dev
+  - ++distributed.is_distributed=false
+  - ++distributed.is_slurm=true

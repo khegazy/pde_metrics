@@ -1,0 +1,1 @@
+--re 12p5k --kinds grid512 --keys e81d9c --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_e81d9c

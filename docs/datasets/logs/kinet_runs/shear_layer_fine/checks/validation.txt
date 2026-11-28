@@ -1,0 +1,30 @@
+2a step, max|drho|, max|du|, rms du:
+     1 1.816e-13 1.677e-13 1.338e-14
+     2 2.139e-13 2.189e-13 1.832e-14
+     5 3.515e-13 4.503e-13 2.594e-14
+    10 3.013e-13 4.011e-13 3.241e-14
+    20 3.655e-13 4.567e-13 3.979e-14
+    50 3.746e-13 6.073e-13 5.097e-14
+   100 7.220e-13 7.036e-13 6.083e-14
+2b over 52 members: min / max
+  amplitude                            1.000e-03 1.000e-02
+  max_abs_density_change               4.441e-16 6.661e-16
+  rms_over_u_rms                       9.967e-04 9.970e-03
+  max_div_over_max_vort_spectral       2.265e-13 2.352e-12
+  max_div_over_max_vort_central        2.374e-03 4.042e-03
+  max_div_over_max_vort_d2q9           1.019e-05 1.626e-05
+  energy_fraction_outside_band         5.371e-28 5.489e-26
+  energy_weighted_mean_k               1.027e+01 1.094e+01
+2c ratio at lead 0: 0.9826474196664755
+2d start state at step 2000: block mean against the reference, velocity 3.41e-16 of max |u|, density 4.44e-16
+2d start state at step 5000: block mean against the reference, velocity 2.94e-16 of max |u|, density 4.44e-16
+2d start state at step 8000: block mean against the reference, velocity 4.58e-16 of max |u|, density 4.44e-16
+  lead     0 rms|u_a - u_b| = 7.810e-05 (0.983 x sqrt2 A)
+  lead    10 rms|u_a - u_b| = 7.812e-05 (0.983 x sqrt2 A)
+  lead   100 rms|u_a - u_b| = 7.865e-05 (0.990 x sqrt2 A)
+  lead   500 rms|u_a - u_b| = 8.972e-05 (1.129 x sqrt2 A)
+  lead  1000 rms|u_a - u_b| = 1.699e-04 (2.138 x sqrt2 A)
+  lead  2000 rms|u_a - u_b| = 8.676e-04 (10.916 x sqrt2 A)
+  lead  3000 rms|u_a - u_b| = 1.588e-03 (19.975 x sqrt2 A)
+  lead  4000 rms|u_a - u_b| = 1.751e-03 (22.034 x sqrt2 A)
+  lead  5000 rms|u_a - u_b| = 1.393e-03 (17.532 x sqrt2 A)

@@ -88,6 +88,12 @@ reproduction.
 
 ## The shear layer (`kinet_re5e4`, `kinet_re5e4_dev`, `kinet_re5e4_512`, `kinet_re1e6`)
 
+**Superseded for the Re 5e4 configurations on 2026-11-28.** `kinet_re5e4`, `kinet_re5e4_dev`,
+`kinet_re5e4_512` and `well_re5e4` now read a 2048^2 run of current kinet coarse-grained to the
+stored grids; its records are in `shear_layer_fine/` (the section "The shear layer rebuilt on a
+fine grid" below). This section stays as the record of the archived runs, whose files remain on
+CFS; `kinet_re1e6` still reads `85db0e`.
+
 These runs share one physics: the doubly periodic double shear layer (`lambda: 80`,
 `epsilon: 0.05`, density 1), weakly compressible and isothermal, Mach 0.1, D2Q9, entropic BGK
 with the entropic stabilizer (`max_iterations: 50`), the entropic equilibrium closure for F,
@@ -256,6 +262,10 @@ not copied.
   machine-learning model is run here).
 
 ## Decaying isotropic turbulence (`kinet_hit_re12p5k`, `kinet_hit_re25k`, `kinet_hit_re50k`)
+
+Since 2026-11-28 these datasets read reruns of the same realisations on $512^2$ (section
+"Fine-grid isotropic realisations" below); this section records the archived runs of 2026-11-06 to
+11-08, whose initial fields those reruns start from, and whose converted files stay on CFS unread.
 
 - **Data:** the archive `/global/cfs/cdirs/m4790/Data/neurde/hit_scaling/Re-{12p5k,25k,50k}_Ma-1en1_2d/<key>/`
   (`config.yaml`, `manifest.yaml`, `tiers/<tier>/rollout.h5`), and the 31 converted files under
@@ -563,6 +573,10 @@ read by no configuration (`docs/datasets/logs/supersonic_cylinder.md`).
 
 ## The shear-layer ensemble: `shear_layer_ensemble/` (2026-11-27)
 
+**Superseded on 2026-11-28.** `kinet_shear_layer_ensemble` now reads the ensemble rerun on 2048^2
+from the new reference (the section "The shear layer rebuilt on a fine grid" below). This section
+stays as the record of the first ensemble, whose files remain on CFS.
+
 The perturbed-initial-condition ensemble of build-order step 21, archived by the job agent in
 commit `88af352`: the driver (`ensemble_driver.py`, which continues every member of one start in
 one process from the populations `kinet_re5e4` stores, reordered from the old D2Q9 order), the
@@ -593,6 +607,15 @@ at both ends of its clock. The dataset that reads them is `kinet_shear_layer_ens
 on scratch only and will be purged with it; what they showed is in the archived tables.
 
 ## Degraded reruns of the isotropic realisations: `isotropic_candidates/` (2026-11-27)
+
+Since 2026-11-28 the `_candidates` datasets read the reruns of section "Fine-grid isotropic
+realisations" below, made against the $512^2$ realisations by the same driver, extended; the scripts
+in `isotropic_candidates/` are that extended version, and the step-20 runs below are reproduced
+with `--grid 256` (the default), apart from two things: the io option was renamed on the way to kinet
+`e67a1136e` (`io.record_distributions`, now `io.record_populations`, so the driver as it stands
+composes only on the newer kinet), and the driver now writes only density, velocity, vorticity and
+the clocks, where the step-20 rollouts also hold the gauge pressure, the temperature and the
+mesoscopic fields (the simulation is the same).
 
 Build-order step 20: 105 kinet runs, each a rerun of one of the five evaluated realisations of
 `kinet_hit_re12p5k`, `kinet_hit_re25k` or `kinet_hit_re50k`, started from that realisation's
@@ -650,6 +673,122 @@ for byte with its source under `/pscratch/sd/k/khegazy/kinet_datasets/_provenanc
 
 The datasets that read them are `kinet_hit_re12p5k_candidates`, `kinet_hit_re25k_candidates` and
 `kinet_hit_re50k_candidates` (`docs/datasets/logs/decaying_isotropic_2d.md`, section 7).
+
+## Fine-grid isotropic realisations and their degraded reruns: `isotropic_fine/` (2026-11-28)
+
+The realisations of `kinet_hit_re12p5k`, `kinet_hit_re25k` and `kinet_hit_re50k` and the degraded
+reruns of the three `_candidates` datasets, all simulated again on 2026-11-28 after Kareem's rule
+that every simulation be fine enough for its artifacts to be negligible
+(`docs/datasets/logs/decaying_isotropic_2d.md`, section 8, which holds the measurement, the
+criterion and the decisions). They replace, as what the configurations read, the runs of the two
+sections above, whose records stay as they are. The files below were copied with `shutil.copyfile`
+from `/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/` and compared byte for byte
+with their sources.
+
+- **Code.** kinet `origin/main` at `e67a1136e8a0312d21070b6ccd48c2de195afa1c`, run from a detached
+  worktree `/pscratch/sd/k/khegazy/kinet_worktrees/hit_fine` with no uncommitted changes, through
+  kinet's own `.venv` with `PYTHONPATH` and `KINET_PROJECT` pointing at the worktree (`env.sh`); torch
+  `2.15.0+cu132`; every run on one NVIDIA A100-SXM4-40GB. The scripts are the step-20 ones in
+  `isotropic_candidates/`, extended rather than copied: `candidates_driver.py` gained the kinds
+  `grid256`, `grid512` and `grid1024`, the option `--grid` (the reference's simulation grid, on which
+  `control`, `re*` and `bgk` run), `--save-every`, `--refs` (the folder whose frame 0 starts each
+  run), `fourier_interpolate` (a stored step-0 field put on a finer grid) and a record policy that
+  writes density, velocity, vorticity and the clocks only; `run_candidates_job.sh` takes its folder
+  and environment script from `P` and `ENV_SH`; `write_run_txt.py` serves both job scripts;
+  `candidates_checks.py` reads a run's grid from its summary and its references from a named folder.
+  New: `run_realisations_job.sh` (the realisation pipeline), `convergence_checks.py` (the grid
+  comparison), `convert_candidates.py` (the conversion and its checks), `ladder_mildest_levels.py`
+  (the mildest ladder steps), `alpha_range.py` (the recorded relaxation factor) and
+  `pipeline_check.py` (a converted realisation against its separately run convergence run). kinet's current io option
+  `io.record_populations` was named `io.record_distributions` on the commit of the step-20 runs; the
+  driver now writes the new name, so it no longer composes on that older commit as it stands. The
+  jobs ran the driver from the provenance folder as it grew during the work (the kinds `grid256`
+  and `--grid` came before the candidate jobs, `--record-stability` before the candidate jobs and
+  after the realisation jobs had started); each version only added options and kinds and left the
+  earlier kinds' runs unchanged, and the archived file is the last, byte-identical to the
+  provenance copy.
+- **Initial fields.** Every run starts from a realisation's stored step-0 density and velocity:
+  block-averaged for a coarser grid, Fourier-interpolated (zero-padded, phase-shifted to kinet's cell
+  centres) for a finer one, with equilibrium populations. The realisations themselves start from the
+  step-0 fields of the archived files of 2026-11-26 (`sys_Re-<Re>_Ma-1en1/<key>.h5`), so a key keeps
+  its initial field.
+- **What is here.** `env.sh`; `submitted.txt` (every `sbatch` line, with the jobs cancelled while
+  pending marked); one argument file per job (`args_*.txt`); one folder per job, `job_<id>/`, with
+  `RUN.txt` (the `sbatch` line, `sacct`, the kinet commit and its state, torch, the environment, the
+  working directory, each step's return code and wall time, and per run the stop reason, rollout
+  status, last saved step, saved frames, the largest difference between the stored initial condition
+  and the fields handed in, wall time, size and path), each kind's composed configuration
+  (`Re-<re>_<kind>.json`) and kinet's saved `config.yaml` of its first run; and, for each
+  realisation, `coarse_grain/job_<id>_<key>/` with the `resolved_config.yaml` and
+  `run_provenance.yaml` of its `kinet.apps.coarse_grain` run (32 folders: the 31 and the pipeline
+  test). 380 files, 1.33 MB. The text outputs of the checks: `convergence_checks.txt`,
+  `ladder_mildest_levels.txt`, `alpha_range.txt`, `pipeline_check.txt`, `candidates_checks.txt` and
+  `.json`, and the conversion logs `convert_candidates_<re>.txt`; `deleted.txt` lists every file this
+  work deleted from scratch, with its size and why. Left out: kinet's logs (`log_<i>.txt`, `sim_<key>.txt`, 100 to 300
+  kB each), the raw Slurm output (its content is in `RUN.txt`) and `convergence_checks.json`
+  (2.7 MB; every number in it is in the `.txt`); they stay in the provenance folder until scratch is
+  purged. Nothing in the copied files is an email address, a token or a credential (searched with
+  regular expressions).
+- **The relaxation factor.** Every configuration but `bgk` pairs the `entropic` stabiliser with
+  kinet's `entropic` equilibrium (`simulate_equilibrium_closure: {F: {type: entropic}}` in each
+  `Re-<re>_<kind>.json`); the recorded $\alpha$ stays within [1.9984, 2.0010] on $512^2$ and
+  [1.99992, 2.00009] on $1024^2$ (`alpha_range.txt`).
+- **Convergence runs** (`convergence/<key>/Re-<re>/<kind>/`, and `c95586`'s first two runs in
+  `convergence/Re-25k/`): two realisations per Reynolds number on $256^2$ (`control`) and $512^2$,
+  one or both also on $1024^2$, saved every 50 frames' worth of steps; debug jobs 62134509 (with a
+  $1024^2$ throughput test of 4000 steps), 62135807, 62135809, 62135810, 62136181, 62136182 and
+  62136220.
+- **Realisations.** For each key, `run_realisations_job.sh RE 512 OUT DEST STEP0 KEY...`:
+  1. simulate: `python -u -B candidates_driver.py --re RE --kinds grid512 --keys KEY --save-every 2
+     --out OUT --force` (20 000 steps, every second saved, 84 GB);
+  2. coarse-grain: `python -m kinet.apps.coarse_grain case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1
+     task=coarse_grain '++task.targets_spatial=[256,256]' ++task.input_file=<rollout.h5>
+     ++task.tier_layout=flat ++task.output_dir=<run>/tier256 ++task.scheduler=threads
+     '++case.discretization.spatial.grid=[512,512]' ++case.discretization.temporal.grid=20000
+     ++case.physics.parameters.reynolds=<Re> ++launch.device=cpu ++paths.data_root=<run>/_cg_root`
+     (block mean, temporal factor 2, `time_method` last, vorticity recomputed spectrally);
+  3. thin: `python thin_every10.py <tier>` (`kinet_hit_launch/thin_every10.py`, unchanged);
+  4. keep the step-0 fields: the rollout's `initial_conditions` group and root attributes copied by
+     h5py to `STEP0/<key>.h5`;
+  5. convert: `python -m fmeval.data.convert_kinet <tier> DEST/<key>.h5` from this repository's
+     `.venv`, then check that it opens with `KinetRawTrajectory`, holds 1001 frames at steps 0, 10,
+     ..., 10 000 and no non-finite value;
+  6. delete the $512^2$ rollout (`rollout.h5` and its hard link `rollout.vtkhdf`), on Kareem's
+     instruction of 2026-11-28; the thinned tier (2.1 GB) stays on scratch.
+
+  31 debug jobs, one realisation each, 62136669, 62136675, 62136677, 62137729, 62138014, 62138359, 62139251, 62139473, 62139480, 62140358, 62140398, 62141383, 62141384, 62141385, 62142157, 62142335, 62142743, 62142813, 62143343, 62143398, 62143866, 62144052, 62144680, 62144901, 62145734, 62146759, 62147845, 62147977, 62149198, 62150029 and 62151104; the
+  pipeline test of job 62135133 ran the same chain on `c5ccb2` into a test folder, deleted since. The pipeline's product was checked once against an independent route: the converted
+  file of a test run of `c5ccb2` was bitwise equal, at frames 0, 5, 100, 150, 550 and 1000, to the
+  $2 \times 2$ block mean of the separately run $512^2$ convergence run of `c5ccb2` (saved every 100
+  steps instead of every 2), so the GPU run did not depend on its save cadence and kinet's coarse
+  graining is exactly a block mean here.
+- **Degraded reruns** (`candidates/Re-<re>/<kind>/<key>/`): `control`, `re0.9`, `re0.75`, `re0.5` and
+  `bgk` with `--grid 512 --save-every 200` from the archived step-0 fields (the realisations' own
+  start); `grid256`, `grid128` and `grid64` with `--refs <DEST>` from the new realisations' stored
+  step-0 fields, saved as in step 20; all with `--record-stability`, which also writes the entropic
+  relaxation factor. 12 debug jobs (62149369, 62150414, 62151215, 62151492, 62152320, 62152323,
+  62152953, 62153450, 62153797, 62154408, 62155099, 62155310), 120 runs, 2.1 GPU-node hours; every run
+  reached its last step. Converted by `python convert_candidates.py RE
+  <OUT> <CFS>/sys_Re-<re>_Ma-1en1_sim512_candidates <tier pattern> <DEST>`, which keeps the
+  realisation's frames 0, 50, ..., 1000 of every run (`every` 5 at $512^2$, 50 at $256^2$ and
+  $128^2$, 25 at $64^2$), writes `reference.h5` from the realisation's thinned tier, and checks every
+  kept frame against its rollout slot and `reference.h5` against the realisation's full file at
+  stride 50. The checks of step 20 were repeated with `python candidates_checks.py <OUT>
+  candidates_checks 12p5k=<DEST 12p5k> 25k=<DEST 25k> 50k=<DEST 50k>`.
+- **Files on CFS**, under `/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/`:
+  `sys_Re-<Re>_Ma-1en1_sim512/<key>.h5` (31 realisations, 2 099 517 536 bytes each),
+  `sys_Re-<Re>_Ma-1en1_sim512_step0/<key>.h5` (31 step-0 fields on $512^2$, 8 402 968 bytes each) and
+  `sys_Re-<Re>_Ma-1en1_sim512_candidates/<key>/<kind>.h5` (135 files, 14 743 604 880 bytes: 75 reruns on
+  $512^2$ of 176 189 680 bytes, 15 each on $256^2$, $128^2$ and $64^2$ of 44 069 104, 11 038 960 and
+  2 781 424 bytes, and 15 `reference.h5` of 44 069 104 bytes). Nothing that existed there
+  before was changed or deleted.
+- **Raw output on scratch**, under `/pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/`: the
+  thinned $256^2$ tiers of the realisations (`realisations/dbg_<key>/Re-<re>/grid512/<key>/tier256/`,
+  2.1 GB each, 65.1 GB), the rollouts of the $256^2$, $128^2$ and $64^2$ reruns (`candidates/`) and the
+  $256^2$ convergence runs; every $512^2$ and $1024^2$ rollout was deleted (`deleted.txt` in the provenance folder lists each with
+  its size). Every deleted run is regenerated by its `RUN.txt` command and this folder's scripts on
+  the same kinet commit; for the realisations that was shown bitwise (the check above), for the others
+  it is expected (my inference from the same check).
 
 ## Two-dimensional shock cases of the PonD solver: `shocks_2d/` (2026-11-27)
 
@@ -903,6 +1042,113 @@ checkout (not executed).
   eight weeks; with it go every frame not converted (385 of the 441) and every pilot. The worktree
   of the branch is on scratch too; the branch itself is in the kinet checkout on the home file
   system, and the patches are here.
+
+## The shear layer rebuilt on a fine grid: `shear_layer_fine/` (2026-11-27 to 28)
+
+Kareem's rules of 2026-11-27 (simulate fine enough that artifacts are negligible, at least
+512^2 for the Re 5e4 shear layer, the full entropic solver, kinet's coarse graining for the
+stored grids, the fine run deleted afterwards) led to a grid-convergence measurement of the
+shear layer, a new reference simulated on 2048^2 and coarse-grained to the stored grids, and the
+ensemble rerun from it. Why 2048^2, with the numbers, is in
+`docs/datasets/logs/reynolds_ladder_2d.md` ("The reference rebuilt on a fine grid"). The dataset
+agent ran every job and copied the files here from
+`/pscratch/sd/k/khegazy/kinet_datasets/_provenance/shear_fine/`.
+
+**Code, device, environment.** Every run used a detached worktree of kinet `origin/main` at
+`e67a1136e8a0312d21070b6ccd48c2de195afa1c` (`/pscratch/sd/k/khegazy/kinet_worktrees/shear_fine`),
+with no uncommitted changes, through kinet's own `.venv` with the worktree first on `PYTHONPATH`
+(`env.sh`); torch `2.15.0+cu132`, h5py 3.16.0, NumPy 2.5.4; one NVIDIA A100-SXM4-40GB per job.
+The archived runs of this flow used older kinet commits. On `main` the populations switch is
+`io.record_populations` (formerly `io.record_distributions`), and the case file is
+`simulations/doubly_periodic/shear_layer.yaml`, still selected by `case=doubly_periodic/shear_layer`.
+Every run sets `case.lattice.use_static_weights=false`, as the archived reference had it (the
+shipped case has `true`), and Re by `case.physics.parameters.reynolds`. The resolved configuration
+of every run has `collision.type: entropic_BGK`, `collision.stabilizer.type: entropic` and
+`simulate_equilibrium_closure.F.type: entropic`: the stabiliser with kinet's own entropic
+equilibrium, the consistent pairing; the relaxation factor it records stays within 2.2e-3 of 2 in
+every run read (`checks/stability_range_*.txt`).
+
+**What is here.**
+
+- Scripts: `env.sh`; `run_shear_job.sh`, which runs one kinet app per line of a runs file in one
+  Slurm job (simulate, `coarse_grain`, or a shell line for a check); `run_ensemble_job.sh`, which
+  runs `ensemble_driver.py` once per line of an argument file; `collect_shear_run.sh`, which wrote
+  each `runs/<run>/` record; `compare_shear_grids.py` and `criterion_table.py` (the measurement and
+  the grid choice); `check_coarse.py` (a coarse file against its fine rollout, run before each
+  deletion); `check_reference.py` (the reference's tiers against each other, the convergence run and
+  the dev run); `stability_range.py` (the recorded relaxation factor); `write_well_copy.py` (the Well
+  copy); `ensemble_driver.py` and `ensemble_checks.py` (the step-21 driver and checks adapted to a
+  fine grid; the originals stay in `shear_layer_ensemble/` as the record of those runs).
+- The runs files and argument files each job was given (`runs_*.txt`, `args_*.txt`), and
+  `sbatch_lines.txt`, every submission in order, with the one cancelled before it started.
+- `runs/<run>/`: kinet's `config.yaml` and `manifest.yaml`, the `resolved_config_*.yaml` and
+  `run_provenance_*.yaml` of each Hydra job of the run, and `RUN.txt` (the rollout and its size, the
+  last-step check, the commit, the environment, and per Slurm job the `sacct` line, the GPU, the stop
+  line and the exact command).
+- `ensemble/`: per job, the driver's `summary.json` of each start (every member's seed, amplitude,
+  stop reason, last step, wall times, fine and coarse sizes, the checks of its coarse file and the
+  range of its relaxation factor), its `composed_config.json`, the job header and the invocations.
+- `checks/`: every check's text output.
+- Left out: kinet's logs and the raw Slurm output (on scratch until it is purged, under
+  `/pscratch/sd/k/khegazy/kinet_datasets/_work/shear_fine/`). Nothing copied here holds an email
+  address, a token or a credential (searched with regular expressions); the paths into a home
+  directory are kinet's `.venv` and checkout, as in this README's environment block.
+
+**The runs.** All with the environment above, from a working directory
+`/pscratch/sd/k/khegazy/kinet_datasets/_work/shear_fine/<run>`, by `run_shear_job.sh` with the
+runs file named, or `run_ensemble_job.sh` with the argument file named:
+
+| Run (folder in `runs/`) | Job | Grid, Re, steps, saved every | Runs file | Rollout | After the run |
+|---|---|---|---|---|---|
+| `conv_N256`, `conv_N512`, `conv_N1024` | 62135914 (debug) | 256^2, 512^2, 1024^2; Re 5e4; 10000, 20000, 40000; 50 steps of the 256^2 clock | `runs_conv.txt` | `shear_fine/conv/.../{bbb3b35e,33f3c6e2,9688aa48}` | compared, then deleted |
+| `conv_N2048` | 62136446 (debug) | 2048^2, Re 5e4, 80000, every 400 | `runs_conv2048.txt` | `.../6336a2b6` | compared, checked against the reference, deleted |
+| `re1e6_N1024`, `re1e6_N2048` | 62136447 and 62137318 (debug; the second resumed the 2048^2 run at step 71214) | 1024^2 and 2048^2, Re 1e6, 40000 and 80000, every 50 steps of the 256^2 clock | `runs_conv_re1e6.txt`, `runs_conv_re1e6_resume.txt` | `shear_fine/conv_re1e6/.../{13ba1a02,bc14162b}` | compared, deleted |
+| `dev_N2048` | 62137233 (debug) | 2048^2, Re 5e4, 800, every 8 | `runs_ref_test.txt` | `shear_fine/dev/.../7e761ca2` | coarse-grained to 256^2, converted to `kinet_re5e4_dev`'s file, deleted |
+| (`test_N2048_8000`) | 62137233 (debug) | 2048^2, Re 5e4, 8000, every 8: a timing test | `runs_ref_test.txt` | `shear_fine/test/.../c450d92d` | ended by the job's time limit during the coarse graining; deleted, not archived |
+| `ref_N2048` | 62138338 (regular) | 2048^2, Re 5e4, 80000, every 8 | `runs_ref.txt` | `shear_fine/ref/.../3534c871` | coarse-grained to 512^2 and 256^2 in the same job, checked, converted, deleted |
+
+The coarse-graining command, run in the same job as the simulation (`runs_ref.txt`):
+`python -m kinet.apps.coarse_grain task=coarse_grain <the simulate overrides>
+'++task.targets_spatial=[512,512]' ++task.temporal_factor=8 '++task.chunks={T:8}'
+'++task.ignore_datasets=[stability_scale,momentum_time_scale,pressure]' ++task.scheduler=threads
+++io.compression=null`, then the same with `'++task.targets_spatial=[256,256]'
+++task.temporal_factor=1 ++task.source_tier=512`. Each tier was checked by `check_coarse.py`
+in the same job and by `check_reference.py` afterwards, then converted on a login node from the
+repository's `.venv`:
+
+| Converted with `python -m fmeval.data.convert_kinet`, under `/global/cfs/cdirs/m4790/Data/kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1/` | From | Bytes | Read by |
+|---|---|---|---|
+| `D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048.h5` | `ref_N2048`, 256^2 tier | 20 976 046 824 | `kinet_re5e4` |
+| `D2Q9_shape-512-512_T-10000_H-3534c871_cg-2048.h5` | `ref_N2048`, 512^2 tier | 83 896 898 280 | `kinet_re5e4_512` |
+| `D2Q9_shape-256-256_T-100_H-7e761ca2_cg-2048.h5` | `dev_N2048`, 256^2 tier | 211 866 600 | `kinet_re5e4_dev` |
+| `D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048_well-format.h5` (by `write_well_copy.py`) | the first file above | 10 486 912 744 | `well_re5e4` |
+
+`checks/check_converted.txt` records the read-back of each, `checks/check_reference.txt` the
+agreement of the tiers with the convergence run and the dev run, and the deletions are listed in
+`deletions.txt`.
+
+**The ensemble.** Three regular-queue jobs ran `ensemble_driver.py` from
+`/pscratch/sd/k/khegazy/kinet_datasets/_work/shear_fine/ensemble/job_<id>`, one start each, with
+the argument files `args_start02000.txt` (17 members, member 0's seed at amplitude 1e-2, then the
+100-step du = 0 control), `args_start05000.txt` and `args_start08000.txt` (17 members): jobs
+62140509, 62140510 and 62140511, 3 h 53 min, 3 h 47 min and 3 h 36 min. Each member's fine
+rollout went to `/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_<step>/<member>/rollout.h5`
+(118 GB), was coarse-grained beside it to `rollout_coarse-256-256.h5` by kinet's
+`coarse_grain_data` (temporal factor 80, one window per chunk), checked, and deleted by the
+driver; the start states were kept in `ensemble/_start_states/` until the ensemble was checked,
+then deleted. Two debug tests of the driver against the dev run failed and were fixed before the
+regular jobs (62138849: the velocity was read in the wrong layout; 62139313: kinet's
+`compute_equilibrium_distributions` is `compute_equilibrium_populations` on `main`); their
+excerpts are in `ensemble/test_job_*`. `ensemble/job_<id>/` holds each job's header, invocations,
+commands, `sacct` line, the driver's `summary.json` and the composed configuration; the checks are
+`checks/validation.txt` and `checks/ensemble_results.txt` (and their JSON), written by
+`ensemble_checks.py validate` and `ensemble`, and `checks/config_vs_dc804f.txt`, the composed
+configuration against the archived reference's. The members were converted on a login node by
+`fmeval.data.convert_kinet.convert_kinet_grouped(<coarse file>, <destination>)` to
+`/global/cfs/cdirs/m4790/Data/kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1_ensemble_cg-2048/start_<step>/member_<i>_amp1e-03.h5`
+(51 files of 1 050 820 784 bytes), read by `kinet_shear_layer_ensemble`, and checked by
+`check_converted.py` (`checks/check_converted_ensemble.txt`). The amplitude-check run and the
+control stay on scratch only, coarse-grained.
 
 ## Other kinet data on CFS that no dataset here reads
 

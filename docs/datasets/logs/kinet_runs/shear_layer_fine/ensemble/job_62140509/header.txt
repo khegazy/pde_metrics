@@ -1,0 +1,9 @@
+job 62140509 on nid001865 start 2026-11-28T07:21:55-08:00
+name, memory.total [MiB], driver_version
+NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+kinet worktree /pscratch/sd/k/khegazy/kinet_worktrees/shear_fine commit e67a1136e8a0312d21070b6ccd48c2de195afa1c
+kinet worktree status (empty means clean):
+torch 2.15.0+cu132 cuda 13.2 h5py 3.16.0 numpy 2.5.4
