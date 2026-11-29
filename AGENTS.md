@@ -103,9 +103,9 @@ did not evaluate it the way that field does.
   ladder on `kinet_re5e4` (`configs/degradation/default.yaml`), the miscalibration ladder on
   `synthetic_ensemble`, `sod_shock_tube` as an analytic check, the real forecasts of
   `forecast_re5e4`, scored against their targets at each prediction step
-  (`docs/datasets/reynolds_ladder_2d.md`, "Forecast pairs"), and the Reynolds ladder
-  (`dataset_family=reynolds_ladder_2d` with `-m`: `kinet_re5e4` and `kinet_re1e6` on one
-  128^2 grid, compared in report section 12; issue 011 holds its unreadable members).
+  (`docs/datasets/reynolds_ladder_2d.md`, "Forecast pairs"). The Reynolds ladder, a family
+  sweep compared in report section 12, has no second member since `kinet_re1e6` was withdrawn
+  on 2026-11-28, so it is not an experiment today (issue 011).
   Every dataset built under `dataset_specs/BUILD_ORDER.md` is an experiment too, registered in
   `evidence_datasets` with its claim label (Kareem, 2026-11-26): the decaying isotropic
   turbulence `kinet_hit_re12p5k`, `kinet_hit_re25k`, `kinet_hit_re50k`; the shear layer on

@@ -107,8 +107,8 @@ standard way to compare two functions.
   Lipschitz functions, the Wasserstein Stability Theorem of [@cohensteiner2010], Sect. 3. No
   interval or decomposition is standard.
 - **The experiment.** The theorems are tested on perturbed functions, which here would be the
-  noise and smoothing axes of the degradation ladder on `kinet_re5e4` and the Reynolds ladder.
-  Both are held back because the metric is too slow on them for now
+  noise and smoothing axes of the degradation ladder on `kinet_re5e4`.
+  It is held back because the metric is too slow on it for now
   ([issue 144](https://github.com/khegazy/pde_metrics/blob/main/issues/144-persistence-wasserstein-too-slow-on-turbulence-runs.md)),
   so the real forecasts of `forecast_re5e4`, on a 64 by 64 grid, are its evidence. Fields with a
   known feature population, with one feature added, removed, moved or rescaled by a known amount,
@@ -240,7 +240,7 @@ names; the `companion_points` figure draws it over the reference's.
 
 <!-- GENERATED run: written by `python -m fmeval.cards evidence persistence_wasserstein --results results/comparison_1793811840`, do not edit -->
 
-Measured on `forecast_re5e4`, frames 0 to 59 (60 frames of real predictions scored against their targets at each prediction step; who produced the predictions, a trained model or a coarser solver, is not recorded), on the 64 analysis grid, seed 20260807, at commit `adbdc88e4950`. Run `comparison_1793811840`.
+Measured on `forecast_re5e4`, frames 0 to 59 (60 frames of real predictions scored against their targets at each prediction step; the targets are the archived 256^2 run of this flow, which differs from the 2048^2 run kinet_re5e4 now reads by up to 6% of the rms velocity and half the rms vorticity, so a score says how well a prediction reproduces that run; who produced the predictions, a trained model or a coarser solver, is not recorded), on the 64 analysis grid, seed 20260807, at commit `adbdc88e4950`. Run `comparison_1793811840`.
 
 Every number in this section comes from that one run. Regenerate with `python -m fmeval.cards evidence <name> --results results/comparison_1793811840`.
 
@@ -256,10 +256,9 @@ do, and what their strength numbers mean, is documented on their own pages.
 | experiment | what a run on it is evidence of | on this card |
 |---|---|---|
 | `kinet_re5e4` | developed flow | not applicable: too slow for the evidence pass at 256 x 256, 5 to 25 s per vorticity comparison; held back on Kareem's instruction until issue 144 is settled |
-| `kinet_re1e6` | developed flow at Re = 1e6, twenty times the Reynolds number of kinet_re5e4, from the same shear layers; simulated on 1024^2 cells, where its vorticity departs from a 2048^2 run by up to 0.16 of its rms on the 128^2 analysis grid, so its small scales carry solver error | not applicable: too slow for the evidence pass, whose shards had not finished after about ten hours; held back on Kareem's instruction until issue 144 is settled |
 | `synthetic_ensemble` | a calibrated null: evidence that the estimator computes what it claims to compute, and nothing about turbulence | not applicable: its dispersion axes leave the member mean, the field this metric reads, unchanged by construction, and its bias axis moves every point of the candidate's diagram by the offset, a response test_metric.py pins exactly |
 | `sod_shock_tube` | an analytic check: evidence that the metric locates and scores a known shock correctly, and nothing about turbulence | not applicable: Sod's exact density never rises along the tube, so its diagram is one point, born at the minimum, and the distance only compares two minima |
-| `forecast_re5e4` | real predictions scored against their targets at each prediction step; who produced the predictions, a trained model or a coarser solver, is not recorded | measured, run `comparison_1793811840`: the main results |
+| `forecast_re5e4` | real predictions scored against their targets at each prediction step; the targets are the archived 256^2 run of this flow, which differs from the 2048^2 run kinet_re5e4 now reads by up to 6% of the rms velocity and half the rms vorticity, so a score says how well a prediction reproduces that run; who produced the predictions, a trained model or a coarser solver, is not recorded | measured, run `comparison_1793811840`: the main results |
 | `kinet_re5e4_512` | the developed flow of kinet_re5e4 stored on 512^2 cells: the same 2048^2 simulation, block-averaged by four instead of eight, at the same times | not yet run |
 | `kinet_hit_re12p5k` | decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run | not yet run |
 | `kinet_hit_re25k` | decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run | not yet run |
@@ -340,7 +339,7 @@ No measurements for this test in the recorded run.
 
 <!-- END GENERATED results_smoothing -->
 
-Not measured. This family is tested by the degradation ladders of `kinet_re5e4` and `kinet_re1e6`,
+Not measured. This family is tested by the degradation ladder of `kinet_re5e4`,
 on which the metric is held back until issue 144 is settled; `forecast_re5e4`, this card's
 only run, has no ladder.
 
@@ -357,7 +356,7 @@ No measurements for this test in the recorded run.
 
 <!-- END GENERATED results_spectral -->
 
-Not measured. This family is tested by the degradation ladders of `kinet_re5e4` and `kinet_re1e6`,
+Not measured. This family is tested by the degradation ladder of `kinet_re5e4`,
 on which the metric is held back until issue 144 is settled; `forecast_re5e4`, this card's
 only run, has no ladder.
 
@@ -372,7 +371,7 @@ No measurements for this test in the recorded run.
 
 <!-- END GENERATED results_geometric -->
 
-Not measured. This family is tested by the degradation ladders of `kinet_re5e4` and `kinet_re1e6`,
+Not measured. This family is tested by the degradation ladder of `kinet_re5e4`,
 on which the metric is held back until issue 144 is settled; `forecast_re5e4`, this card's
 only run, has no ladder.
 
@@ -387,7 +386,7 @@ No measurements for this test in the recorded run.
 
 <!-- END GENERATED results_resolution -->
 
-Not measured. This family is tested by the degradation ladders of `kinet_re5e4` and `kinet_re1e6`,
+Not measured. This family is tested by the degradation ladder of `kinet_re5e4`,
 on which the metric is held back until issue 144 is settled; `forecast_re5e4`, this card's
 only run, has no ladder.
 
@@ -401,7 +400,7 @@ No measurements for this test in the recorded run.
 
 <!-- END GENERATED results_stochastic -->
 
-Not measured. This family is tested by the degradation ladders of `kinet_re5e4` and `kinet_re1e6`,
+Not measured. This family is tested by the degradation ladder of `kinet_re5e4`,
 on which the metric is held back until issue 144 is settled; `forecast_re5e4`, this card's
 only run, has no ladder.
 
@@ -416,7 +415,7 @@ No measurements for this test in the recorded run.
 
 <!-- END GENERATED results_pointwise -->
 
-Not measured. This family is tested by the degradation ladders of `kinet_re5e4` and `kinet_re1e6`,
+Not measured. This family is tested by the degradation ladder of `kinet_re5e4`,
 on which the metric is held back until issue 144 is settled; `forecast_re5e4`, this card's
 only run, has no ladder. The response to an offset is pinned in `test_metric.py`, not
 measured on a run: an offset moves every point of the diagram by its size and each point

@@ -73,8 +73,6 @@ it. Cluster IDs are the ones used in Section 2.
 
 ### Fixes that cost a configuration change or a unit test
 
-- Run the `kinet_re1e6` comparison every card cites at `analysis_grid.resolution=256`, so
-  the two Reynolds numbers are compared on one grid (24 cards carry the confound).
 - Tabulate the curve companions on `forecast_re5e4` (6 cards read only the registered
   number).
 - Pin the three single-field bundles against `taylor_green_2d`, where dE/dt = −2νΩ holds
@@ -164,7 +162,7 @@ From `AGENTS.md` §1, "How every metric is evaluated": the degradation ladder on
 `synthetic_ensemble` (`spread_inflate`, `spread_deflate`, `bias`, the anchor), `sod_shock_tube`
 as an analytic check, the real forecasts of `forecast_re5e4` at ten prediction steps from two
 starts in three runs, and the Reynolds ladder (`kinet_re5e4` and `kinet_re1e6` on one 128²
-grid). `advecting_blobs` and `taylor_green_2d` are fixtures, never evidence
+grid; `kinet_re1e6` was withdrawn on 2026-11-28). `advecting_blobs` and `taylor_green_2d` are fixtures, never evidence
 (`docs/decisions.md`).
 
 ### 1.2 Degradations (25 operators, `python -m degradations`)
@@ -190,12 +188,12 @@ exists under `datasets/` without a reader.
 
 | On disk | What it is | What it bears on |
 |---|---|---|
-| `kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1/D2Q9_shape-512-512_T-20000_H-56d32e.h5` (1.43 TB, readable) | **The reference shear layer at 512².** Its config `56d32e.yaml` has the same deterministic initial condition as `kinet_re5e4` (`lambda: 80`, `epsilon: 0.05`, Re 5e4, Ma 0.1; no random seed, so the initial field is resolution-independent). Step 2n is at the physical time of step n of the 256² run. The reviewer measured the 2 by 2 block average of its velocity against `kinet_re5e4`: relative L2 of 7e-3 at steps 0, 500 and 2000, 2.4e-2 at 5000, 3.9e-2 at 10000. Block-averaged copies at 128, 64, 32 and 16 sit beside it. Issue 011 and judgement 009 call the 512² Re 5e4 runs unreadable, but they mean the ones under `old/`; this one is not under `old/` | A two-level solver refinement comparison of the reference flow itself (issue 126, the grid-convergence proposal (built in `dataset_specs/BUILD_ORDER.md`, steps 5, 16, 17 and 32)). The 7e-3 difference at step 0 is the remap of a pointwise initial condition onto cell averages, so an observed order must be read at a time where the difference has grown past it, and on each grid's own cells. A third level needs one 128² rerun from t = 0 |
+| `kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1/D2Q9_shape-512-512_T-20000_H-56d32e.h5` (1.43 TB, readable) | **The reference shear layer at 512².** Its config `56d32e.yaml` has the same deterministic initial condition as `kinet_re5e4` (`lambda: 80`, `epsilon: 0.05`, Re 5e4, Ma 0.1; no random seed, so the initial field is resolution-independent). Step 2n is at the physical time of step n of the 256² run. The reviewer measured the 2 by 2 block average of its velocity against `kinet_re5e4`: relative L2 of 7e-3 at steps 0, 500 and 2000, 2.4e-2 at 5000, 3.9e-2 at 10000. Block-averaged copies at 128, 64, 32 and 16 sit beside it. Issue 011 calls the 512² Re 5e4 runs unreadable, but it means the ones under `old/`; this one is not under `old/` | A two-level solver refinement comparison of the reference flow itself (issue 126, the grid-convergence proposal (built in `dataset_specs/BUILD_ORDER.md`, steps 5, 16, 17 and 32)). The 7e-3 difference at step 0 is the remap of a pointwise initial condition onto cell averages, so an observed order must be read at a time where the difference has grown past it, and on each grid's own cells. A third level needs one 128² rerun from t = 0 |
 | `.../sys_Re-5e4_Ma-1en1/prev_256/D2Q9_shape-256-256_T-20000_H-131010.h5` (readable) | The same flow at 256² for 20 000 steps, to physical time 4.51, twice the horizon of `kinet_re5e4` | A longer record of the reference; later frames are further decayed |
 | `kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1/` (1.6 TB) | Despite the folder name, a **two-dimensional** D2Q9 run: random-mode initial condition (`k0: 4`, `random_seed: 42`), Re 5e4, Ma 0.1, unforced and decaying, periodic, stored at 128², 256² and 512² for 5 000, 10 000 and 20 000 steps (the same physical end time, 2.2553, as `kinet_re5e4`), with pressure stored as density / 3. **Not** one flow at three resolutions: the seeded generator draws per cell, so the three runs start from different fields. The reviewer measured the initial x-velocity correlation after block-averaging onto 128² at 0.12 (256² against 128²) and 0.005 (512² against 128²), and the overlap of the modes with |k| ≤ 8 at 0.03 to 0.16. The downsampled copies of the 512² run are also averaged over 4 time steps, and the stored vorticity is in lattice units and must be recomputed from velocity | Three statistically equivalent, mutually independent realisations of an isotropic flow, each at a different resolution: the nearest thing on disk to the independent realisations of issue 004 (cluster D1), and an isotropic reference for the isotropy half of issue 001 (not its Reynolds number). Not a refinement sequence |
 | `kinet/flow_around_objects/compressible_fluids/Pr-71en2_vuy-1.4_Re-3e2/` (12 GB) | A compressible (γ = 1.4) obstacle flow at inlet Mach 1.8 (`a92b16.yaml`), inlet plus Neumann boundaries, 500 by 300 cells, 1 000 frames | Issue 002 names it as shocked data that exists elsewhere. Not periodic and not a shocklet field, but a two-dimensional supersonic pressure field with curved fronts for the shock-set metrics (cluster D3). It also shows kinet's compressible solver runs supersonic flow, which bears on the feasibility of B2 |
 | `kinet/sod/compressible_fluids/` (two configurations, 7 and 15 GB) | Lattice-Boltzmann Sod runs at γ = 1.4 and γ = 2, 3 001 by 5 cells, 1 000 frames | Scoring a solver against the exact Sod solution; `docs/datasets/sod_shock_tube.md` says they wait on a reader and issue 046 on a wavenumber definition for non-square domains |
-| `kinet/doubly_periodic/old/` (five runs, 1.3 to 2.0 TB each) | Re 5e4, 6.25e4, 7.5e4, 8.75e4, 1e5, same shear-layer initial condition | The four unreadable Reynolds-ladder members (issue 011, judgement 009) |
+| `kinet/doubly_periodic/old/` (five runs, 1.3 to 2.0 TB each) | Re 5e4, 6.25e4, 7.5e4, 8.75e4, 1e5, same shear-layer initial condition | The four unreadable Reynolds-ladder members (issue 011) |
 | `well/datasets/` | The Well: `rayleigh_taylor_instability` (three-dimensional, 128³, periodic in x and y with a wall in z), `turbulent_radiative_layer_2D` (one open axis) and `_3D` (open in z), `turbulence_gravity_cooling` (all axes open), `MHD_64`, `MHD_256`, `supernova_explosion_64` and `_128`, `rayleigh_benard`, `planetswe`, `convective_envelope_rsg`, `post_neutron_star_merger`, `gray_scott_reaction_diffusion`. The reviewer read the boundary groups: `pressure` is stored in `turbulence_gravity_cooling`, both supernova sets and both turbulent-radiative-layer sets | The existing Well reader (`fmeval/data/well.py`, lines 99 to 106) refuses any non-periodic axis, so each of these needs a boundary mapping first, and three need three-dimensional support (issues 005, 117). Rayleigh–Taylor is the variable-density mixing data of issue 090. `turbulent_radiative_layer_2D` is a two-dimensional dataset that stores pressure, so it is a candidate for the shock metrics' first non-Sod run once its open axis is mapped |
 | `acoustic/dipole/` | An acoustic dipole run (config and manifest present; not inspected further) | A purely dilatational field: a natural known answer for the Helmholtz family (cluster G6) |
 | `kinet/mhd/` and `mhd/orszag_tang_vortex_test/` | A 1024² isothermal MHD Orszag–Tang run at Mach 0.043 (reviewer's reading of the config) | Too slow for shocks; not useful here |
@@ -730,14 +728,8 @@ dataset to store it.
 - Six cards (`increment_flatness`, `increment_w1_by_separation`, `spectral_energy_flux`,
   `spectrum_l2`, `tail_exceedance`, `tail_index`) say only the registered number, not the
   curve companion, is tabulated on `forecast_re5e4`.
-- Every card that reports `kinet_re1e6` (24) cites run `comparison_1793846600` on the 128²
-  analysis grid against its primary run `comparison_1793846511` on the 256² grid
-  (`results/comparison_1793846600/data/config.yaml`), so their sentence "the two runs differ
-  in both Reynolds number and analysis grid" is literally true of what they compare; the
-  explicit caveat appears on 8 to 10 cards depending on phrasing, and the confound on all 24.
-  The fix is one override, `analysis_grid.resolution=256` on `kinet_re1e6` (1024 to 256 is an
-  integer factor), or citing the 128² ladder sweep for both members. The first draft of this
-  catalog misread this as a complaint about the ladder sweep.
+- (Closed 2026-11-28: the 24 cards that reported `kinet_re1e6` on a 128² grid against a 256²
+  primary run no longer do; the dataset was withdrawn and its sections removed.)
 - Six pointwise cards say "the trap tests are not run on" `synthetic_ensemble`, and eleven
   cards skip that dataset because the miscalibration ladder leaves the member mean's
   increments, spectrum or gradient unchanged. Running the default ladder through the
@@ -1040,7 +1032,7 @@ run's cost by n.
    normalisations against dE/dt = −2νΩ, which holds exactly on that fixture, before any
    budget residual is read on real data.
 4. **Configuration-only evidence fixes (H3)**: the curve companions tabulated on
-   `forecast_re5e4`; `analysis_grid.resolution=256` on the `kinet_re1e6` run every card cites;
+   `forecast_re5e4`;
    damage per change measured on the member stack (issue 111). The default ladder on
    `synthetic_ensemble` is *not* recommended (H3).
 5. **Statistics (H4)**: the estimated block length in the rank-correlation interval (issue

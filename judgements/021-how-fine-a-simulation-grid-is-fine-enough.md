@@ -61,5 +61,6 @@ decided stays on 500 × 300 with the `piecewise` stabiliser (`docs/datasets/logs
 - **No reference passes against the noise axes.** Their mildest levels (1e-3 additive, 1e-4
   multiplicative) are below every grid's vorticity error, so a metric's reading at those levels
   is not separated from solver error by this judgement.
-- **Not rebuilt:** `kinet_re1e6`, whose 1024² grid differs from 2048² by up to 39% in vorticity
-  on the stored grid; its registration label says its small scales carry solver error.
+- **Withdrawn, not rebuilt:** `kinet_re1e6`, whose 1024² grid differs from 2048² by up to 39%
+  in vorticity on the stored grid (Kareem, 2026-11-28; `dataset_specs/BUILD_ORDER.md`,
+  decision 19).

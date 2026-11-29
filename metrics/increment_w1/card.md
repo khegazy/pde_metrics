@@ -108,13 +108,13 @@ range, does not exist here:
 writes it up, and
 [EXP-energy_distance-tail-only-degradation](https://github.com/khegazy/pde_metrics/blob/main/proposals/EXP-energy_distance-tail-only-degradation.md)
 a degradation that changes only the tails of the increment distribution. The metric runs on
-the degradation ladder on `kinet_re5e4`, on the forecasts of `forecast_re5e4` against their
-targets and on the Reynolds ladder. It is not run on the member mean of `synthetic_ensemble`
+the degradation ladder on `kinet_re5e4` and on the forecasts of `forecast_re5e4` against
+their targets. It is not run on the member mean of `synthetic_ensemble`
 (reason under Results) or on `sod_shock_tube`, whose walls rule out a periodic increment.
 
 ## Performance
 
-<!-- GENERATED performance: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED performance: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
 ![the curve behind the number against its coordinate, as its field draws it, at every strength of each degradation, the clean curve in black](_generated/companion_curves__field-velocity__companion-transverse.svg)
 
@@ -304,11 +304,11 @@ damage columns in the evaluation are comparable between fields.
 
 ## Results
 
-<!-- GENERATED run: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED run: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
 Measured on `kinet_re5e4`, frames 2000 to 10000 (161 frames of developed flow), on the 256 analysis grid, seed 20260807, at commit `adbdc88e4950`. Run `comparison_1793846511`.
 
-Every number in this section comes from that run, except in the subsections headed with another experiment and in a figure whose caption names another run, each of which names its own run. Regenerate with `python -m fmeval.cards evidence <name> --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`.
+Every number in this section comes from that run, except in the subsections headed with another experiment and in a figure whose caption names another run, each of which names its own run. Regenerate with `python -m fmeval.cards evidence <name> --results results/comparison_1793846511 --results results/comparison_1793811840`.
 
 <!-- END GENERATED run -->
 
@@ -319,10 +319,9 @@ Every number in this section comes from that run, except in the subsections head
 | experiment | what a run on it is evidence of | on this card |
 |---|---|---|
 | `kinet_re5e4` | developed flow | measured, run `comparison_1793846511`: the main results |
-| `kinet_re1e6` | developed flow at Re = 1e6, twenty times the Reynolds number of kinet_re5e4, from the same shear layers; simulated on 1024^2 cells, where its vorticity departs from a 2048^2 run by up to 0.16 of its rms on the 128^2 analysis grid, so its small scales carry solver error | measured, run `comparison_1793846600`: under *On `kinet_re1e6`* |
 | `synthetic_ensemble` | a calibrated null: evidence that the estimator computes what it claims to compute, and nothing about turbulence | not applicable: every axis there leaves the member mean's increments unchanged (dispersion scales members about their mean; a bias cancels in an increment) |
 | `sod_shock_tube` | an analytic check: evidence that the metric locates and scores a known shock correctly, and nothing about turbulence | not applicable: needs a periodic domain, and this dataset is not periodic |
-| `forecast_re5e4` | real predictions scored against their targets at each prediction step; who produced the predictions, a trained model or a coarser solver, is not recorded | measured, run `comparison_1793811840`: under *On `forecast_re5e4`* |
+| `forecast_re5e4` | real predictions scored against their targets at each prediction step; the targets are the archived 256^2 run of this flow, which differs from the 2048^2 run kinet_re5e4 now reads by up to 6% of the rms velocity and half the rms vorticity, so a score says how well a prediction reproduces that run; who produced the predictions, a trained model or a coarser solver, is not recorded | measured, run `comparison_1793811840`: under *On `forecast_re5e4`* |
 | `kinet_re5e4_512` | the developed flow of kinet_re5e4 stored on 512^2 cells: the same 2048^2 simulation, block-averaged by four instead of eight, at the same times | not yet run |
 | `kinet_hit_re12p5k` | decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run | not yet run |
 | `kinet_hit_re25k` | decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run | not yet run |
@@ -360,7 +359,7 @@ One row per dataset a card may cite (`configs/cards/default.yaml`). *Measured* n
 [gaussian_blur](../../degradations/gaussian_blur/card.md) ·
 [box_blur](../../degradations/box_blur/card.md)
 
-<!-- GENERATED results_smoothing: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED results_smoothing: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
 | degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
 |---|---|---|---|---|---|
@@ -394,7 +393,7 @@ of [increment_w1_by_separation](../../metrics/increment_w1_by_separation/card.md
 [lowpass_ideal](../../degradations/lowpass_ideal/card.md) ·
 [highpass_ideal](../../degradations/highpass_ideal/card.md)
 
-<!-- GENERATED results_spectral: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED results_spectral: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
 | degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
 |---|---|---|---|---|---|
@@ -429,7 +428,7 @@ is perfect.
 [translate_x](../../degradations/translate/card.md) ·
 [translate_subpixel](../../degradations/translate_subpixel/card.md)
 
-<!-- GENERATED results_geometric: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED results_geometric: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
 | degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
 |---|---|---|---|---|---|
@@ -466,7 +465,7 @@ in the Reactivity table's sense, by level 3 at the latest on every field.
 [coarsen](../../degradations/coarsen/card.md) ·
 [coarsen_bandlimited](../../degradations/coarsen_bandlimited/card.md)
 
-<!-- GENERATED results_resolution: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED results_resolution: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
 | degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
 |---|---|---|---|---|---|
@@ -496,7 +495,7 @@ coarse grid cannot hold vorticity's structure under either reconstruction.
 
 [additive_noise](../../degradations/additive_noise/card.md)
 
-<!-- GENERATED results_stochastic: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED results_stochastic: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
 | degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
 |---|---|---|---|---|---|
@@ -522,7 +521,7 @@ than its fluctuation, which sets the anchor.
 [gain](../../degradations/gain/card.md) ·
 [bias](../../degradations/bias/card.md)
 
-<!-- GENERATED results_pointwise: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED results_pointwise: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
 | degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
 |---|---|---|---|---|---|
@@ -545,14 +544,14 @@ the whole run while the size of the increments varies from frame to frame. The s
 why neighbouring strengths overlap in a few frames on density and vorticity (weakest gaps 0.972
 and 0.996). `bias` cancels in every increment of Equation (1): its largest damage is 1.13e-13 on
 density, 3.8e-15 on velocity and 3.39e-16 on vorticity, round-off, and every ordering statistic is
-withheld. On `kinet_re1e6` `gain` reaches 0.538, 0.53 and 0.554 and `bias` at most 2.91e-13.
+withheld.
 
 ### Trap tests
 
 [gaussian_impostor](../../degradations/gaussian_impostor/card.md) ·
 [uncorrelated](../../degradations/random_large_translation/card.md)
 
-<!-- GENERATED results_canaries: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED results_canaries: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
 | field | damage assigned to the fake prediction | closest real degradation | damage of the reference moved far away | value on the anchor |
 |---|---|---|---|---|
@@ -572,7 +571,7 @@ field, for the reason given under Displacement.
 
 ### Compared with the other metrics
 
-<!-- GENERATED results_summary: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED results_summary: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
 | compared with | density | velocity | vorticity |
 |---|---|---|---|
@@ -617,7 +616,7 @@ vorticity, the sign change that metric shows under smoothing. The table gives th
 
 ### Damage beside the other metrics
 
-<!-- GENERATED results_damage_by_level: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED results_damage_by_level: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
 ![damage against applied strength for this metric beside the pointwise controls, log-log, one panel per displacement degradation and field](_generated/damage_beside_controls.svg)
 
@@ -725,11 +724,11 @@ the controls' lines rise with it.
 
 ### On `forecast_re5e4`
 
-<!-- GENERATED results_on_forecast_re5e4: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
+<!-- GENERATED results_on_forecast_re5e4: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840`, do not edit -->
 
-**Real predictions scored against their targets at each prediction step; who produced the predictions, a trained model or a coarser solver, is not recorded.**
+**Real predictions scored against their targets at each prediction step; the targets are the archived 256^2 run of this flow, which differs from the 2048^2 run kinet_re5e4 now reads by up to 6% of the rms velocity and half the rms vorticity, so a score says how well a prediction reproduces that run; who produced the predictions, a trained model or a coarser solver, is not recorded.**
 
-Measured on `forecast_re5e4`, frames 0 to 59 (60 frames of real predictions scored against their targets at each prediction step; who produced the predictions, a trained model or a coarser solver, is not recorded), on the 64 analysis grid, seed 20260807, at commit `adbdc88e4950`. Run `comparison_1793811840`.
+Measured on `forecast_re5e4`, frames 0 to 59 (60 frames of real predictions scored against their targets at each prediction step; the targets are the archived 256^2 run of this flow, which differs from the 2048^2 run kinet_re5e4 now reads by up to 6% of the rms velocity and half the rms vorticity, so a score says how well a prediction reproduces that run; who produced the predictions, a trained model or a coarser solver, is not recorded), on the 64 analysis grid, seed 20260807, at commit `adbdc88e4950`. Run `comparison_1793811840`.
 
 [mean_field](../../degradations/mean_field/card.md)
 
@@ -856,155 +855,6 @@ cell only).
 - **Vorticity is charged most.** The largest damage of each 64² and 128² forecast on
   vorticity lies between 0.511 and 0.696, against at most 0.465 on density and 0.408 on
   velocity.
-
-### On `kinet_re1e6`
-
-<!-- GENERATED results_on_kinet_re1e6: written by `python -m fmeval.cards evidence increment_w1 --results results/comparison_1793846511 --results results/comparison_1793811840 --results results/comparison_1793846600`, do not edit -->
-
-**Developed flow at Re = 1e6, twenty times the Reynolds number of kinet_re5e4, from the same initial condition.**
-
-Measured on `kinet_re1e6`, frames 2000 to 10000 (161 frames of developed flow at Re = 1e6, twenty times the Reynolds number of kinet_re5e4, from the same initial condition), on the 128 analysis grid, seed 20260807, at commit `adbdc88e4950`. Run `comparison_1793846600`.
-
-[additive_noise](../../degradations/additive_noise/card.md) ·
-[band_attenuate](../../degradations/band_attenuate/card.md) ·
-[bias](../../degradations/bias/card.md) ·
-[box_blur](../../degradations/box_blur/card.md) ·
-[coarsen](../../degradations/coarsen/card.md) ·
-[coarsen_bandlimited](../../degradations/coarsen_bandlimited/card.md) ·
-[disk_blur](../../degradations/disk_blur/card.md) ·
-[epanechnikov_blur](../../degradations/epanechnikov_blur/card.md) ·
-[gain](../../degradations/gain/card.md) ·
-[gaussian_blur](../../degradations/gaussian_blur/card.md) ·
-[gaussian_impostor](../../degradations/gaussian_impostor/card.md) ·
-[highpass_butterworth](../../degradations/highpass_butterworth/card.md) ·
-[highpass_ideal](../../degradations/highpass_ideal/card.md) ·
-[lowpass_butterworth](../../degradations/lowpass_butterworth/card.md) ·
-[lowpass_ideal](../../degradations/lowpass_ideal/card.md) ·
-[mean_field](../../degradations/mean_field/card.md) ·
-[median_blur](../../degradations/median_blur/card.md) ·
-[multiplicative_noise](../../degradations/multiplicative_noise/card.md) ·
-[subsample](../../degradations/subsample/card.md) ·
-[translate_subpixel](../../degradations/translate_subpixel/card.md) ·
-[translate_x](../../degradations/translate/card.md) ·
-[translate_y](../../degradations/translate/card.md) ·
-[uncorrelated](../../degradations/random_large_translation/card.md)
-
-**Smoothing.**
-
-| degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
-|---|---|---|---|---|---|
-| `box_blur` | density | 4 | 1 | 1 | 0.964 |
-| `box_blur` | velocity | 4 | 1 | 1 | 0.938 |
-| `box_blur` | vorticity | 2 | 1 | 1 | 0.791 |
-| `disk_blur` | density | 3 | 1 | 1 | 0.965 |
-| `disk_blur` | velocity | 3 | 1 | 1 | 0.95 |
-| `disk_blur` | vorticity | 2 | 1 | 1 | 0.78 |
-| `epanechnikov_blur` | density | 3 | 1 | 1 | 0.971 |
-| `epanechnikov_blur` | velocity | 3 | 1 | 1 | 0.953 |
-| `epanechnikov_blur` | vorticity | 2 | 1 | 1 | 0.785 |
-| `gaussian_blur` | density | 4 | 1 | 1 | 0.968 |
-| `gaussian_blur` | velocity | 4 | 1 | 1 | 0.943 |
-| `gaussian_blur` | vorticity | 4 | 1 | 1 | 0.777 |
-| `median_blur` | density | 3 | 1 | 1 | 0.99 |
-| `median_blur` | velocity | 3 | 1 | 1 | 0.892 |
-| `median_blur` | vorticity | 1 | — | — | — |
-
-**Spectral filtering.**
-
-| degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
-|---|---|---|---|---|---|
-| `band_attenuate` | density | 4 | 1 | 1 | 0.659 |
-| `band_attenuate` | velocity | 4 | 1 | 1 | 0.647 |
-| `band_attenuate` | vorticity | 4 | 1 | 1 | 0.771 |
-| `highpass_butterworth` | density | 4 | 1 | 1 | 0.834 |
-| `highpass_butterworth` | velocity | 3 | 1 | 1 | 0.94 |
-| `highpass_butterworth` | vorticity | 4 | 1 | 1 | 0.909 |
-| `highpass_ideal` | density | 3 | 1 | 1 | 0.821 |
-| `highpass_ideal` | velocity | 2 | 1 | 1 | 0.988 |
-| `highpass_ideal` | vorticity | 4 | 1 | 1 | 0.877 |
-| `lowpass_butterworth` | density | 4 | 1 | 1 | 0.867 |
-| `lowpass_butterworth` | velocity | 3 | 1 | 1 | 0.931 |
-| `lowpass_butterworth` | vorticity | 4 | 1 | 1 | 0.659 |
-| `lowpass_ideal` | density | 3 | 1 | 1 | 0.954 |
-| `lowpass_ideal` | velocity | 3 | 1 | 0.894 | 0.817 |
-| `lowpass_ideal` | vorticity | 4 | 1 | 1 | 0.654 |
-
-**Displacement.**
-
-| degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
-|---|---|---|---|---|---|
-| `translate_subpixel` | density | 6 | -0.657 | 0 | 0 |
-| `translate_subpixel` | velocity | 6 | -0.6 | 0 | 0 |
-| `translate_subpixel` | vorticity | 6 | -0.543 | 0 | 0 |
-| `translate_x` | density | 5 | — | — | — |
-| `translate_x` | velocity | 5 | — | — | — |
-| `translate_x` | vorticity | 5 | — | — | — |
-| `translate_y` | density | 5 | — | — | — |
-| `translate_y` | velocity | 5 | — | — | — |
-| `translate_y` | vorticity | 5 | — | — | — |
-
-**Resolution loss.**
-
-| degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
-|---|---|---|---|---|---|
-| `coarsen` | density | 4 | 1 | 1 | 0.754 |
-| `coarsen` | velocity | 4 | 1 | 1 | 0.876 |
-| `coarsen` | vorticity | 4 | 1 | 1 | 0.61 |
-| `coarsen_bandlimited` | density | 4 | 1 | 1 | 0.97 |
-| `coarsen_bandlimited` | velocity | 4 | 1 | 1 | 0.935 |
-| `coarsen_bandlimited` | vorticity | 4 | 1 | 0.95 | 0.702 |
-| `subsample` | density | 4 | 1 | 1 | 0.878 |
-| `subsample` | velocity | 4 | 1 | 0.975 | 0.796 |
-| `subsample` | vorticity | 4 | 1 | 1 | 0.726 |
-
-**Noise.**
-
-| degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
-|---|---|---|---|---|---|
-| `additive_noise` | density | 4 | 1 | 1 | 1 |
-| `additive_noise` | velocity | 4 | 1 | 1 | 1 |
-| `additive_noise` | vorticity | 4 | 1 | 1 | 1 |
-| `multiplicative_noise` | density | 5 | 1 | 1 | 1 |
-| `multiplicative_noise` | velocity | 5 | 1 | 1 | 1 |
-| `multiplicative_noise` | vorticity | 5 | 1 | 1 | 1 |
-
-**Cell-value distortion.**
-
-| degradation | field | strengths | rank correlation | fraction of frames in the right order | weakest gap between neighbouring strengths |
-|---|---|---|---|---|---|
-| `bias` | density | 4 | — | — | — |
-| `bias` | velocity | 4 | — | — | — |
-| `bias` | vorticity | 4 | — | — | — |
-| `gain` | density | 4 | 1 | 1 | 0.973 |
-| `gain` | velocity | 4 | 1 | 1 | 1 |
-| `gain` | vorticity | 4 | 1 | 1 | 0.974 |
-
-**Trap tests.**
-
-| field | damage assigned to the fake prediction | closest real degradation | damage of the reference moved far away | value on the anchor |
-|---|---|---|---|---|
-| density | 0.781 | `subsample=4` | 0 | 0.000279 |
-| velocity | 0.458 | `lowpass_ideal=2.99748` | 0 | 0.00105 |
-| vorticity | 0.823 | `coarsen_bandlimited=8` | 0 | 0.000218 |
-
-The fake prediction here has exactly the reference field's amplitude spectrum and completely scrambled structure. Damage 1 is what the anchor scores, by default the reference's own spatial mean, a prediction that knows the mean and nothing else. The damage column therefore says how close to useless this metric considers that fake prediction: a low number means the metric was fooled. The third column translates the same number into an ordinary degradation whose damage the fake prediction matches, which is easier to picture. The fourth is the reference moved by a large random offset, the right statistics in the wrong place; where a field's energy sits in its largest scales that copy stays partly correlated with the reference, so it is not the score of an unrelated field.
-
-<!-- END GENERATED results_on_kinet_re1e6 -->
-
-At twenty times the Reynolds number, on a 128² grid instead of 256², the metric again follows
-every blur, filter, coarsening, noise and gain that has more than one usable strength with a
-rank correlation of 1 on every field, and is again exactly blind to the whole-cell shifts and to `bias`. The grid differs between the
-two runs as well as the Reynolds number, and one cell is twice the physical separation here.
-What differs:
-
-- **The fake prediction is charged more on density and velocity and less on vorticity**:
-  damage 0.781, 0.458 and 0.823, against 0.702, 0.385 and 0.937 on `kinet_re5e4`. Velocity is
-  again the lowest.
-- **`coarsen_bandlimited` costs more on density**: a largest damage of 0.271, against 0.0681.
-- **The sub-pixel shift costs more on vorticity**, a largest damage of 0.128 against 0.01, and
-  vorticity no longer lists it among the degradations with a provably small response; it is
-  still unordered (rank correlation -0.543).
-- **Fewer usable blur strengths on vorticity**: `median_blur` has one, so no ordering.
 
 ## References
 

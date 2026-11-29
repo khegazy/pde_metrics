@@ -41,8 +41,8 @@ metric is evaluated"), and its page is read in the same order.
 3. **Last, check what it was run on.** *Across the experiments*, at the top of Results, and the
    [coverage page](coverage.md) say which experiments the page cites, which cannot apply and
    why, and which proposed experiments name the metric. The experiments are the degradation
-   ladder on the developed flow `kinet_re5e4`, the same flow at a higher Reynolds number
-   `kinet_re1e6`, the real forecasts `forecast_re5e4`, the Sod shock tube `sod_shock_tube`,
+   ladder on the developed flow `kinet_re5e4`, the real forecasts `forecast_re5e4`, the Sod
+   shock tube `sod_shock_tube`,
    the synthetic ensemble `synthetic_ensemble`, and the datasets added for the evaluation plan:
    decaying isotropic turbulence at three Reynolds numbers, the shear layer on $512^2$, a
    solver's Sod runs scored against the exact solution, and analytic checks with known answers

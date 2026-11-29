@@ -1,10 +1,11 @@
 # `persistence_wasserstein` is too slow to run on the turbulence evidence datasets
 
 **Category:** compute
-**Priority:** medium. The card cites only `forecast_re5e4`, so its numbers on the two turbulence
-ladders (`kinet_re5e4`, `kinet_re1e6`) are missing.
-**Status:** open. On Kareem's instruction (2026-11-04) the metric is not run on `kinet_re5e4` or
-`kinet_re1e6` for now; both are listed under `not_run` in its `card.yaml`, citing this issue.
+**Priority:** medium. The card cites only `forecast_re5e4`, so its numbers on the turbulence
+ladder of `kinet_re5e4` are missing.
+**Status:** open. On Kareem's instruction (2026-11-04) the metric is not run on `kinet_re5e4`
+for now; it is listed under `not_run` in its `card.yaml`, citing this issue. (`kinet_re1e6`,
+held back with it, was withdrawn as a dataset on 2026-11-28.)
 
 ## Context
 

@@ -418,7 +418,8 @@ def test_a_run_records_the_reader_options_its_config_leaves_out(tmp_path):
 
 def test_a_dataset_states_its_analysis_grid_and_a_family_or_the_command_line_replaces_it():
     """`dataset.analysis_resolution` is the grid of the dataset's evaluated part; the run's
-    `analysis_grid.resolution` follows it unless a family option or an override says otherwise."""
+    `analysis_grid.resolution` follows it unless a family option or an override says otherwise.
+    No family option exists to check the first with (issues/011); the override is checked."""
     def grid(*overrides: str) -> int | None:
         return build_job(compose_config(*overrides)).analysis_grid.resolution
     assert grid("dataset=kinet_re5e4") is None
@@ -427,8 +428,6 @@ def test_a_dataset_states_its_analysis_grid_and_a_family_or_the_command_line_rep
                 "analysis_grid.resolution=64") == 64
     assert grid("dataset=kinet_re5e4", "dataset.analysis_resolution=128",
                 "analysis_grid.resolution=null") is None
-    assert grid("dataset_family=reynolds_ladder_2d", "dataset=kinet_re5e4",
-                "dataset.analysis_resolution=64") == 128
 
 
 def test_every_dataset_exclusion_and_slow_metric_names_something_real():

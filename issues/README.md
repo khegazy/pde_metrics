@@ -30,7 +30,7 @@ These block criteria that are designed and implemented but cannot be exercised.
 | [037](037-increment-flatness-has-no-damage-scale.md) | The increment flatness is zero over zero on the mean-field anchor, so it alone has no damage scale | low |
 | [005](005-3d-and-cost-extrapolation.md) | All data is two-dimensional | low |
 | [034](034-the-well-format-copy-is-not-published.md) | The Well-format copy is not published, so that reader's HTTP path is only covered by a fixture | low |
-| [011](011-cross-dataset-comparison.md) | Four members of the Reynolds ladder cannot be read; the ladder runs on Re = 5e4 and 1e6 | medium |
+| [011](011-cross-dataset-comparison.md) | The Reynolds ladder has one member, Re = 5e4: four cannot be read and Re = 1e6 was withdrawn | medium |
 | [084](084-weak-residual-needs-consecutive-states.md) | Residual of the equations in weak form needs states one solver step apart | high |
 | [085](085-inviscid-invariants-need-other-data.md) | Helicity, potential vorticity and information transfer need data the repository does not have | unset |
 | [087](087-velocity-channel-analysis-needs-a-projected-reference.md) | Velocity channel analysis needs a projected reference | unset |

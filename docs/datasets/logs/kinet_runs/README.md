@@ -92,7 +92,9 @@ reproduction.
 `kinet_re5e4_512` and `well_re5e4` now read a 2048^2 run of current kinet coarse-grained to the
 stored grids; its records are in `shear_layer_fine/` (the section "The shear layer rebuilt on a
 fine grid" below). This section stays as the record of the archived runs, whose files remain on
-CFS; `kinet_re1e6` still reads `85db0e`.
+CFS. `kinet_re1e6` was withdrawn as a dataset the same day
+(`docs/datasets/logs/reynolds_ladder_2d.md`, "The reference rebuilt on a fine grid", section 7);
+its file `85db0e` is on CFS and its record below is kept so the run can be rebuilt.
 
 These runs share one physics: the doubly periodic double shear layer (`lambda: 80`,
 `epsilon: 0.05`, density 1), weakly compressible and isothermal, Mach 0.1, D2Q9, entropic BGK
@@ -193,6 +195,8 @@ but not verified (my reasoning). Bit-identity is not expected.
 - **Reproducible exactly:** no, for the common obstacles above.
 
 ### `kinet_re1e6`: `85db0e`
+
+**Withdrawn on 2026-11-28; no configuration reads this file.**
 
 - **Data:** `/global/cfs/cdirs/m4790/Data/kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-1e6_Ma-1en1/D2Q9_shape-1024-1024_T-40000_H-85db0e.h5`
   (1024², 40 000 steps, 11.4 TB, dated 2026-04-26). Resumed (last segment 964 steps).

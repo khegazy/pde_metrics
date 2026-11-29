@@ -7,12 +7,11 @@ entries at the end, and never rewrite an old one; supersede it with a new entry 
 ## Configurations that existed before this log
 
 `kinet_re5e4`, `kinet_re5e4_dev`, `well_re5e4`, `kinet_re1e6` and `forecast_re5e4` predate this
-log, and their history is not repeated here. It is recorded in these places:
+log, and their history is not repeated here. `kinet_re1e6` was withdrawn on 2026-11-28
+("The reference rebuilt on a fine grid", section 7). The history is recorded in these places:
 
 - the dataset page, `docs/datasets/reynolds_ladder_2d.md`;
 - `issues/011-cross-dataset-comparison.md`, on the ladder members that cannot be read;
-- `judgements/009-reynolds-ladder-members-are-the-readable-runs.md`, on why the ladder runs on
-  Re 5e4 and Re 1e6;
 - the git log of `configs/dataset/` and of the page.
 
 ## `kinet_re5e4_512`
@@ -39,7 +38,7 @@ against grid refinement of the same flow. No test or card uses it yet.
 - **Clock.** At a fixed Mach number the solver step halves with the cell size, and the run ends
   at the same time as the 256² run (2.2552744890219754, as read). `frame_stride: 2` therefore
   puts frame $i$ at the time of frame $i$ of `kinet_re5e4`, so one `dataset.time` selection
-  serves both. This is the pattern `kinet_re1e6` uses with stride 4.
+  serves both. This is the pattern `kinet_re1e6` used with stride 4 until it was withdrawn.
 - **Grid and boundaries.** The grid is 512 × 512 with spacing 1, periodic on both axes, which is
   the reader's default.
 
@@ -617,7 +616,8 @@ chosen and what was rebuilt. Every script, configuration, run record and check o
   8192^2 is about 0.24 s a step, 320000 steps, 21 GPU-hours of stepping alone. The 4096^2 run
   measured against the 2048^2 one would settle the order first, about 3 GPU-hours with sparse
   saving. None of this fitted the twenty GPU-hours of this work after the Re 5e4 reference and
-  its ensemble, so `kinet_re1e6` is unchanged and its grid error is an open point.
+  its ensemble, so `kinet_re1e6` was left unchanged with its grid error an open point, until it was
+  withdrawn the same day (section 7).
 
 ### 4. The new reference and the files it replaces (2026-11-28)
 
@@ -767,9 +767,8 @@ chosen and what was rebuilt. Every script, configuration, run record and check o
   0.1 (62138849, 62139313: a scrambled velocity layout and a renamed kinet method, both fixed
   before the regular jobs). Job 62136564 was cancelled before it started.
 - **Open.**
-  - `kinet_re1e6` carries a solver error of the order of a tenth of its vorticity on the grids it
-    is read on (section 3); a compliant rerun needs a 4096^2 or 8192^2 run and the measurement of
-    4096^2 against 2048^2 first.
+  - `kinet_re1e6` carried a solver error of the order of a tenth of its vorticity on the grids it
+    was read on (section 3). Closed on 2026-11-28 by withdrawing it (section 7).
   - The new files are not published under `paths.data_url` (section 4).
   - The recorded evidence on every metric card, and the degradation exemplars drawn from frame
     5000 of `kinet_re5e4`, still describe the archived 256^2 run until the evidence step is run
@@ -779,3 +778,40 @@ chosen and what was rebuilt. Every script, configuration, run record and check o
     160) would cost about five GPU-minutes and make the sequence 128, 256, 512, 1024 against
     2048, if the refinement dataset is to measure the solver's error against a converged run
     rather than against a grid only four times finer than its coarsest candidate.
+
+### 7. `kinet_re1e6` withdrawn, `forecast_re5e4` kept under a label (2026-11-28)
+
+Kareem, on the two points section 6 and section 4 left open: "withdraw kinet_re1e6 and keep the
+forecast dataset with a label". Earlier the same day, on the cost of a compliant Re 1e6 run:
+"why do you need to get to Re=1e6? That is very high".
+
+- **`kinet_re1e6` withdrawn.** Removed: `configs/dataset/kinet_re1e6.yaml`; the sweep option
+  `configs/dataset_family/reynolds_ladder_2d.yaml` (below); its entries in `evidence_datasets`
+  and `evidence_dataset_properties`; its four dynamics figures under `docs/datasets/_generated/`;
+  its row, figure and comparison on the dataset page; `judgements/009`, whose choice (run the
+  ladder on Re 5e4 and Re 1e6) this reverses; and its `not_run` entry on
+  `persistence_wasserstein`. Kept: the file on CFS (`sys_Re-1e6_Ma-1en1/`, 11.4 TB, made before
+  this project), its solver configuration under `docs/datasets/logs/kinet_runs/kinet_re1e6/`,
+  and the convergence measurement of section 3 with its records in
+  `kinet_runs/shear_layer_fine/`, which is the reason for the withdrawal.
+- **What the metric cards lose.** 24 cards cited run `comparison_1793846600` on it (161 frames
+  on the 128^2 analysis grid, code at `adbdc88`). Each card's subsection "On `kinet_re1e6`",
+  the reading under it, the sentences elsewhere that quoted its numbers, and its record in the
+  card's fingerprint were removed; the run folder stays in the results archive on scratch.
+  Nothing else on a card came from that run. The removal was done by deleting the subsection
+  and the run from each card's regeneration command, not by regenerating the cards, so every
+  other recorded number is unchanged.
+- **The family's sweep option went with it** (agent's choice). `reynolds_ladder_2d` is left
+  with one member, `kinet_re5e4`, and `tests/test_configs.py` requires two of a sweep, since
+  one member compares nothing. The option was deleted and the test kept, not loosened. The
+  family tag on the shear-layer configurations (`_reynolds_ladder_2d.yaml`), the sweep's code
+  (`fmeval.io.FamilyComparison`) and report section 12 stay for the next member; `issues/011`
+  says what one needs: a run simulated fine enough for its Reynolds number, a lower one being
+  the cheaper choice, and the option restored from the git history.
+- **`forecast_re5e4` kept as it is.** Its targets are the archived 256^2 run (`dc804f`, section
+  4), which differs from the 2048^2 run `kinet_re5e4` now reads by up to 6% of the rms velocity
+  and half the rms vorticity over frames 2000 to 10000. Its label in `evidence_datasets` now
+  says so, and that a score on it says how well a prediction reproduces that run. No file,
+  reader option or recorded number changed; the label appears in every card's
+  "Across the experiments" table through `python -m fmeval.cards catalog`. The alternatives
+  not taken were withdrawing it and replacing its predictions, which needs whoever made them.

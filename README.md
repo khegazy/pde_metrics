@@ -100,13 +100,13 @@ one option from each **config group**, and every value can be overridden from th
 ```
 configs/
 ├── config.yaml            top level: metrics, seed, paths, analysis anchor
-├── dataset/               kinet_re5e4_dev · kinet_re5e4 · well_re5e4 · kinet_re1e6
+├── dataset/               kinet_re5e4_dev · kinet_re5e4 · well_re5e4
 │                          · synthetic_ensemble · sod_shock_tube · taylor_green_2d
 │                          (_re5e4_simulation.yaml: shared by the first three;
-│                          _reynolds_ladder_2d.yaml: shared by all four; not choices)
+│                          _reynolds_ladder_2d.yaml: inherited by it; not choices)
 ├── degradation/           default · quick · ensemble_miscalibration
 ├── report/                default · none
-└── dataset_family/        reynolds_ladder_2d   (a sweep over a family's members, with -m)
+└── dataset_family/        a sweep over a family's members, with -m (none today: issues/011)
 ```
 
 There are two different ways to change something, and the distinction matters:
@@ -197,13 +197,10 @@ python evaluate.py -m metrics=[mse] dataset=kinet_re5e4_dev,well_re5e4
 Each run writes its own folder. `fmeval.io.load_runs(Path("results").glob("mse_*"))`
 concatenates them into one frame when you want to compare across datasets.
 
-A family of datasets that differ in one physical parameter is run as one sweep, which also
-gathers its members into one folder for report section 12:
-
-```bash
-python evaluate.py -m dataset_family=reynolds_ladder_2d 'metrics=[mse]' dataset.time.start=2000
-python make_report.py results/reynolds_ladder_2d_<time>
-```
+A family of datasets that differ in one physical parameter is run as one sweep
+(`python evaluate.py -m dataset_family=<name> ...`), which also gathers its members into one
+folder for report section 12. No family has two members today, so no sweep is declared
+(`issues/011`).
 
 ### Sizing a run
 

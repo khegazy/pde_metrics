@@ -40,16 +40,10 @@ the numbers behind each are in the JSON beside it under `docs/datasets/_generate
 | `kinet_re5e4` | The production trajectory: a $2048^2$ simulation stored on $256^2$ cells, every step of the $256^2$ clock, 10001 frames, 21 GB. Evaluated by default on every 50th frame. A run that a metric's page cites starts at frame 2000, where the flow is developed |
 | `kinet_re5e4_dev` | The first 101 frames of the same run, 0.2 GB, for checking that code runs. **Not physically representative**: the shear layers have not yet rolled up (figure below) |
 | `well_re5e4` | The same simulation in the PolymathicAI Well format, in float32, density, velocity and vorticity only. A data-marked test reads it beside `kinet_re5e4` and requires identical values, so it is not drawn separately |
-| `forecast_re5e4` | Real predictions of this flow paired with their targets, at ten prediction steps from two starting times, in three runs at $256^2$, $128^2$ and $64^2$. The targets are frames of the archived $256^2$ run, not of the current `kinet_re5e4`. Who produced the predictions is not recorded. Described under [Forecast pairs](#forecast-pairs) below |
-| `kinet_re1e6` | The same flow at $\mathrm{Re} = 10^6$, on $1024^2$ cells: 40001 frames, 11.4 TB. Read every fourth stored frame, so its frame $i$ is the same physical time as frame $i$ of `kinet_re5e4` (below). Made by the older kinet and not yet rebuilt: on this grid its vorticity carries a solver error of the order of a tenth of its rms late in the run ([below](#the-grid)) |
+| `forecast_re5e4` | Real predictions of this flow paired with their targets, at ten prediction steps from two starting times, in three runs at $256^2$, $128^2$ and $64^2$. The targets are frames of the archived $256^2$ run, not of the current `kinet_re5e4`, so a score says how well a prediction reproduces that run. Who produced the predictions is not recorded. Described under [Forecast pairs](#forecast-pairs) below |
 | `kinet_re5e4_512` | The same $2048^2$ simulation as `kinet_re5e4`, stored on $512^2$ cells: 10001 frames on the same clock, 84 GB, so `kinet_re5e4` is exactly its block mean by two. Evaluated on 21 frames, every 400th of frames 2000 to 10000, on the $256^2$ analysis grid its configuration states (`docs/datasets/logs/reynolds_ladder_2d.md`) |
 | `kinet_shear_layer_refinement` | The same shear layer rerun on $128^2$, $256^2$ and $512^2$ cells to $t = 0.451$ with nested cells; the $128^2$ or $256^2$ run (`dataset.trajectory=128` or `256`) scored against the $512^2$ run block-averaged onto its cells, on 10 frames. Described [below](#the-shear-layer-on-three-nested-grids) |
 | `kinet_shear_layer_ensemble` | A physical ensemble: from each of three start states of `kinet_re5e4` (solver steps 2000, 5000, 8000, by `dataset.trajectory`), 17 runs of 5000 steps from independent small velocity perturbations, one fixed as the truth and 16 as the members, evaluated at 10 lead times per start. Described [below](#a-physical-ensemble-from-three-start-states) |
-
-![Vorticity at Re = 10^6 at five times](_generated/kinet_re1e6_vorticity.png)
-
-*The $\mathrm{Re} = 10^6$ run at the same five times as `kinet_re5e4` above. The other fields
-of `kinet_re1e6` are drawn beside these figures under `docs/datasets/_generated/`.*
 
 ![Vorticity of the development dataset at five times](_generated/kinet_re5e4_dev_vorticity.png)
 
@@ -59,33 +53,21 @@ straight.* The other fields of `kinet_re5e4_dev` are drawn beside these figures 
 
 ## The Reynolds ladder
 
-`kinet_re5e4` and `kinet_re1e6` have the same two shear layers ($\lambda = 80$,
-$\epsilon = 0.05$, density 1), the same Mach number and the same dimensionless end time, 2.2553.
-They differ in Reynolds number and grid, and since 2026-11-28 also in the solver that made them:
-`kinet_re5e4` is the current kinet on $2048^2$ cells with cell-centred nodes, `kinet_re1e6` the
-older kinet on $1024^2$ with nodes at $i/(N-1)$ ([below](#the-grid)). They are run together, as one sweep, with
+The Reynolds ladder is the family `reynolds_ladder_2d`: runs of this flow that differ only in
+Reynolds number, with the same two shear layers ($\lambda = 80$, $\epsilon = 0.05$, density 1),
+the same Mach number and the same dimensionless end time, 2.2553. A family's members are run as
+one sweep, remapped onto one analysis grid at the same physical times and gathered into one
+folder, whose report draws section 12: each member's rank correlation, Gaussian-impostor damage
+and sensitivity level against its rank. Raw values are not compared across members.
 
-```bash
-python evaluate.py -m dataset_family=reynolds_ladder_2d 'metrics=[mse]' dataset.time.start=2000
-```
-
-which remaps both onto one $128^2$ analysis grid, evaluates the same 161 physical times on each
-(frames 2000 to 10000, every 50th, on `kinet_re5e4`'s clock), and gathers them into one
-`reynolds_ladder_2d_<time>` folder. Its report draws section 12, which sets each member's rank
-correlation, Gaussian-impostor damage and sensitivity level against its rank; raw values are not
-compared across members. Four more members planned at $\mathrm{Re} = 6.25 \times 10^4$ to
-$10^5$ exist on disk but cannot be read ([issue 011](https://github.com/khegazy/pde_metrics/blob/main/issues/011-cross-dataset-comparison.md));
-`judgements/009` records why the ladder runs on these two meanwhile.
-
-At the $128^2$ grid (run `reynolds_ladder_2d_1793783563`) the characteristic scale is 69 and 68
-cells for density, 95 and 92 for velocity, and 18 and 11 for vorticity, at
-$\mathrm{Re} = 5 \times 10^4$ and $10^6$. On vorticity the mildest strength of the box and median
-kernels therefore rounds to no smoothing and is excluded on both members, as are those of the
-disk and Epanechnikov kernels at $\mathrm{Re} = 10^6$, where the box and median kernels' third
-strength also repeats their second. That is a property of a field with an 11-to-18-cell scale on
-a 128-cell grid. It leaves the median blur on vorticity at $\mathrm{Re} = 10^6$ with one usable
-level of three, so no rank correlation there; every other axis keeps at least two on every field
-of both members (issue 011 says what would change it).
+**The ladder has one member today, `kinet_re5e4`, so there is no sweep to run.** `kinet_re1e6`,
+the same flow at $\mathrm{Re} = 10^6$ on $1024^2$ cells, was its second member until 2026-11-28,
+when Kareem withdrew it ("why do you need to get to Re=1e6? That is very high"): that grid does
+not resolve that Reynolds number ([below](#the-grid)). Its file stays on CFS. The sweep's
+option, `configs/dataset_family/reynolds_ladder_2d.yaml`, was removed with it, because a sweep
+needs two members (`tests/test_configs.py`); it and `configs/dataset/kinet_re1e6.yaml` are in
+the git history. Four members planned at $\mathrm{Re} = 6.25 \times 10^4$ to $10^5$ exist on
+disk but cannot be read ([issue 011](https://github.com/khegazy/pde_metrics/blob/main/issues/011-cross-dataset-comparison.md), which also says what a new member needs).
 
 ## What the evaluation sees
 
@@ -146,8 +128,9 @@ scripts are in `docs/datasets/logs/kinet_runs/shear_layer_fine/`).
   frame, mostly by holding too little.
 - **At $\mathrm{Re} = 10^6$** the same comparison of $1024^2$ (the grid of `kinet_re1e6`) with
   $2048^2$ gives a vorticity difference up to 0.16 of its rms on the $128^2$ analysis grid and 0.39
-  on $1024^2$. Bringing `kinet_re1e6` under the same criterion would need about $4096^2$ to
-  $8192^2$; it has not been rebuilt (the log gives the costs).
+  on $1024^2$. Bringing `kinet_re1e6` under the same criterion would have needed about
+  $4096^2$ to $8192^2$ (the log gives the costs); it was withdrawn on 2026-11-28 instead
+  ([above](#the-reynolds-ladder)).
 
 ## The shear layer on three nested grids
 
@@ -326,7 +309,10 @@ No dynamics figure is drawn for this configuration: `python -m fmeval.cards dyna
 grid per figure, and these runs are on three. The $256^2$ targets are frames of the archived
 $256^2$ run; the current `kinet_re5e4`, drawn at the top of this page, is the same flow on a finer
 grid, and the archived run differs from it by up to 6% of the rms velocity and half the rms
-vorticity over frames 2000 to 10000 ([below](#the-grid)).
+vorticity over frames 2000 to 10000 ([below](#the-grid)). A score on this dataset therefore says
+how well a prediction reproduces the archived run, not how close it is to the converged flow.
+Kareem kept the dataset on those terms on 2026-11-28, and its label in `evidence_datasets`,
+which every page citing it quotes, says so.
 
 ### Can the three runs be read as a grid-refinement sequence?
 

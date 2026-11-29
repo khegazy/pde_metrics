@@ -15,7 +15,8 @@ defaults:
   # Before the family, so a family's `analysis_grid` replaces this file's.
   - _self_
   # None by default. `dataset_family=<name>` with `-m` runs every member of a family and
-  # gathers them into one folder (configs/dataset_family/).
+  # gathers them into one folder (configs/dataset_family/, which holds no family today:
+  # issues/011).
   - dataset_family: null
 
 paths:
