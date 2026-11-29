@@ -752,7 +752,9 @@ chosen and what was rebuilt. Every script, configuration, run record and check o
   `test_the_shear_layer_ensemble_reproduces_the_jobs_spread_and_single_truth_ratios` reads the new
   checks file and pins the fixed truth's 0.6482.
 - **Superseded files.** `sys_Re-5e4_Ma-1en1_ensemble/` (the 51 step-21 runs from the archived
-  256^2 run's populations, 53.6 GB) stays on CFS, read by nothing.
+  256^2 run's populations, 53.6 GB) was read by nothing and was deleted from CFS on 2026-11-28 by
+  the orchestrator, on Kareem's instruction of 2026-11-28 for files nothing reads any more ("only delete them if you made them"). It was
+  made by this project on 2026-11-27; `kinet_runs/shear_layer_ensemble/` regenerates it.
 - **Deleted.** The 53 fine member rollouts (6 151 922 434 293 bytes in all), each by the driver
   after its coarse file passed the checks; the 51 converted coarse files on scratch (53 605 931 190
   bytes); and the three start states (402 653 934 bytes each).

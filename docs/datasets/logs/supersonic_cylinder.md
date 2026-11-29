@@ -359,7 +359,8 @@ resolved configurations and the text and JSON check outputs remain under
 is purged after about eight weeks. Before the decision, the coarse-grained run was also converted
 to CFS, beside the file this dataset reads:
 `.../Pr-71en2_vuy-1.4_Re-3e2/D2Q9_shape-1000-600_T-4000_H-38f0cc92_cg-500-300.h5` (965 MB). No
-configuration reads it.
+configuration read it, and the orchestrator deleted it on 2026-11-28 on Kareem's instruction
+("only delete them if you made them").
 
 ### Open points
 

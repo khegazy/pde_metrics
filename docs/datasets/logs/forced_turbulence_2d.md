@@ -344,8 +344,8 @@ list was changed.
     converter then needs nothing new, as the isotropic set's `kinet_hit_launch/thin_every10.py`
     did for its tier. An option in the converter (a step divisor) would have been about as long
     and permanent; the relabel is needed once. To reverse: add that option and reconvert.
-12. **The new file is `d1528bc2_coarse-1024-1024.h5` beside `7a817df3.h5`, which is kept (the
-    coordinator's instruction).** The name is the run's identity key with kinet's suffix for a
+12. **The new file is `d1528bc2_coarse-1024-1024.h5`, written beside `7a817df3.h5`, which was kept
+    at the time and deleted afterwards (entry of 2026-11-28 below).** The name is the run's identity key with kinet's suffix for a
     coarse-grained file (`_coarse-<nx>-<ny>`), as the double Mach reflection's is.
 
 ## 5. Log entries
@@ -456,6 +456,11 @@ in `docs/datasets/logs/kinet_runs/forced_turbulence_2d/` (the README section lis
   and `c4f4d4bc` (2 115 781 207 each), `fbcc2e30` (579 218 570) and `87bbc0bd` (503 721 098). Each
   `rollout.vtkhdf` beside a `rollout.h5` is a hard link to it, counted once. The BGK run's
   rollout, the pilots and `7a817df3.h5` on CFS were not touched.
+- **Later the same day, the earlier run's files were deleted** (orchestrator), on Kareem's instruction of 2026-11-28 for files nothing reads any more ("only delete them if you made them"):
+  the stored file `7a817df3.h5` on CFS (1 879 077 104 bytes) and everything left under
+  `/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/` (the BGK rollout, the pilots and the
+  debug run, 88 GB). All were made by this project on 2026-11-27, and no configuration or test
+  read them. Their configurations, job records and checks stay in the run archive.
 - Not verified: whether a rerun of the committed case is bitwise identical to job 62135614; the
   stored file against a $4096^2$ run.
 

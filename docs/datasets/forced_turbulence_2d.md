@@ -193,7 +193,7 @@ python -m fmeval.data.convert_kinet <on the stored clock.h5> \
 ```
 
 (`onto_coarse_clock.py` is in the run folder above.) The earlier native $1024^2$ BGK run,
-`7a817df3.h5` beside it, stays on CFS and is read by no configuration.
+`7a817df3.h5`, was deleted from CFS on 2026-11-28; its configuration is archived in the run folder.
 
 The reader option `cell: 1` reads it in cells and solver steps, so a frame's time is its solver
 step. Two disjoint periods are on disk: a **base period**, steps 52 000 to 128 000 (frames 13 to

@@ -947,9 +947,9 @@ and compared each byte for byte with its source (88 files, 288 kB).
 
 **Since 2026-11-28 the dataset is the 2048² entropic run `entropic_eq_2048_440000/` (identity
 key `d1528bc2`), block-averaged to 1024²**; its section, "The rerun on 2048² with the entropic
-solver", is at the end of this one. The 1024² BGK run and its pilots below are kept as the record
-of the calibration and of the earlier file, `7a817df3.h5`, which stays on CFS and no configuration
-reads.
+solver", is at the end of this one. The records of the 1024² BGK run and its pilots below are kept as the
+record of the calibration and of the earlier file, `7a817df3.h5`. That file and the raw output
+of those runs were deleted on 2026-11-28 (`docs/datasets/logs/forced_turbulence_2d.md`).
 
 **This run cannot be reproduced on unmodified kinet.** It needs two additions that kinet's
 `perf/cleanup` branch refuses: a negative rate on the `linear` forcing law under
