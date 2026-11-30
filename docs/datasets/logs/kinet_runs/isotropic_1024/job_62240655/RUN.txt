@@ -1,0 +1,59 @@
+# Isotropic candidates job 62240655
+slurm_job_id: 62240655
+sacct: 62240655|iso1024-real-J6|gpu_ss11|gpu_regular|m4790_g|2026-11-29T09:35:06|2026-11-29T21:30:43|2026-11-29T23:59:09|02:28:26|COMPLETED|0:0|nid002548
+sbatch_exact (from /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_1024): sbatch --account=m4790 --constraint=gpu --qos=regular --nodes=1 --ntasks=1 --cpus-per-task=32 --gpus-per-node=1 --time=04:00:00 --job-name=iso1024-real-J6 --export=ALL,P=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024,ENV_SH=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/env.sh,FM_ROOT=/pscratch/sd/k/khegazy/fm_worktrees/isotropic_1024,MAXPOST=4 --output=/pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_1024/slurm_%j.out --wrap="/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/run_realisations_job.sh 50k 1024 /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/E50 /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim1024 /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim1024_step0 f19e41 & /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/run_realisations_job.sh 50k 1024 /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/L50k /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim1024 /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim1024_step0 3cf779 137164 & wait"
+args_file: /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/args_real_J6.txt (copied here)
+kinet: e67a1136e8a0312d21070b6ccd48c2de195afa1c branch ; uncommitted changes: none
+torch: 2.15.0+cu132
+environment: source /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/env.sh   # kinet .venv unchanged, KINET_PROJECT, caches on scratch
+working_directory: /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_1024/job_62240655
+steps (rc and wall time from the Slurm output of run_realisations_job.sh):
+  job 62240655 on nid002548 start 2026-11-29T21:31:43-08:00 Re 50k (50000.0) grid 1024
+  job 62240655 on nid002548 start 2026-11-29T21:31:43-08:00 Re 50k (50000.0) grid 1024
+  name, memory.total [MiB], driver_version
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  name, memory.total [MiB], driver_version
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  kinet e67a1136e8a0312d21070b6ccd48c2de195afa1c dirty=0
+  kinet e67a1136e8a0312d21070b6ccd48c2de195afa1c dirty=0
+  3cf779: complete grid-1024 rollout found (a job that ended before post-processing it), not resimulated
+  137164: complete grid-1024 rollout found (a job that ended before post-processing it), not resimulated
+  f19e41 simulate rc=0 wall_s=1563
+  3cf779 coarse_grain rc=0 wall_s=8284
+  137164 coarse_grain rc=0 wall_s=8289
+  3cf779 thin rc=0 wall_s=81
+  3cf779 step0 rc=0 bytes=25180184
+  137164 thin rc=0 wall_s=80
+  137164 step0 rc=0 bytes=25180184
+  3cf779 convert+check rc=0 wall_s=18 frames 1001 nonfinite [] steps_ok True ok True
+  137164 convert+check rc=0 wall_s=17 frames 1001 nonfinite [] steps_ok True ok True
+  137164 deleted /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/L50k/Re-50k/grid1024/137164/rollout.h5 (and its hard link rollout.vtkhdf) bytes=251715215461; kept /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/L50k/Re-50k/grid1024/137164/tier256/rollout_coarse-256-256.h5
+  3cf779 deleted /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/L50k/Re-50k/grid1024/3cf779/rollout.h5 (and its hard link rollout.vtkhdf) bytes=251715215461; kept /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/L50k/Re-50k/grid1024/3cf779/tier256/rollout_coarse-256-256.h5
+  job end 2026-11-29T23:51:36-08:00
+  f19e41 coarse_grain rc=0 wall_s=7183
+  f19e41 thin rc=0 wall_s=77
+  f19e41 step0 rc=0 bytes=25180184
+  f19e41 convert+check rc=0 wall_s=15 frames 1001 nonfinite [] steps_ok True ok True
+  f19e41 deleted /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/E50/Re-50k/grid1024/f19e41/rollout.h5 (and its hard link rollout.vtkhdf) bytes=251715215461; kept /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/E50/Re-50k/grid1024/f19e41/tier256/rollout_coarse-256-256.h5
+  job end 2026-11-29T23:59:09-08:00
+invocation 1:
+  command: --re 50k --kinds grid1024 --keys f19e41 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/E50
+  kind grid1024: grid 1024^2, Re 50000 (reference 50000 x 1.0), collision entropic, steps 40000, io.save_every_n 4; device NVIDIA A100-SXM4-40GB; kinet commit recorded by the driver e67a1136e8a0312d21070b6ccd48c2de195afa1c; simulator build 14.29 s
+    composed config: job_62240655/Re-50k_grid1024.json; overrides: case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1 ++case.discretization.spatial.grid=[1024,1024] ++case.discretization.temporal.grid=40000 ++case.physics.parameters.reynolds=50000.0 ++case.physics.parameters.initialization_policy=equilibrium ++case.lattice.use_static_weights=true ++io.save_every_n=4 ++io.record_populations=false ++io.record_equilibria=false ++launch.device=cuda ++launch.compile=true task=simulate ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/E50/Re-50k/grid1024/_kinet_data_root
+    runs (reference key | stop_reason | status | last saved step | saved frames | reached | IC max diff rho, u | rollout wall s | bytes | path | error):
+      f19e41 | completed | complete | 40000 | 10001 | True | 5.551115123125783e-16, 1.8041124150158794e-16 | 1462.93 | 251715215461 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/E50/Re-50k/grid1024/f19e41/rollout.h5 | None
+invocation 2:
+  command: --re 50k --kinds grid1024 --keys 3cf779,137164 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/L50k
+  kind grid1024: grid 1024^2, Re 50000 (reference 50000 x 1.0), collision entropic, steps 40000, io.save_every_n 4; device NVIDIA A100-SXM4-40GB; kinet commit recorded by the driver e67a1136e8a0312d21070b6ccd48c2de195afa1c; simulator build 11.47 s
+    composed config: job_62240655/Re-50k_grid1024.json; overrides: case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1 ++case.discretization.spatial.grid=[1024,1024] ++case.discretization.temporal.grid=40000 ++case.physics.parameters.reynolds=50000.0 ++case.physics.parameters.initialization_policy=equilibrium ++case.lattice.use_static_weights=true ++io.save_every_n=4 ++io.record_populations=false ++io.record_equilibria=false ++launch.device=cuda ++launch.compile=true task=simulate ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/L50k/Re-50k/grid1024/_kinet_data_root
+    runs (reference key | stop_reason | status | last saved step | saved frames | reached | IC max diff rho, u | rollout wall s | bytes | path | error):
+      3cf779 | completed | complete | 40000 | 10001 | True | 5.551115123125783e-16, 1.942890293094024e-16 | 1478.84 | 251715215461 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/L50k/Re-50k/grid1024/3cf779/rollout.h5 | None
+      137164 | completed | complete | 40000 | 10001 | True | 5.551115123125783e-16, 1.8127860323957634e-16 | 1775.21 | 251715215461 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/L50k/Re-50k/grid1024/137164/rollout.h5 | None
+every run reached its last step: True
+checkpoints: the driver deletes <run>/sim_checkpoints after each run; remaining: none

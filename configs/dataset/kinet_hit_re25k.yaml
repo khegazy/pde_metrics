@@ -1,6 +1,10 @@
 # Decaying two-dimensional isotropic turbulence at Re = 2.5e4. `trajectory` is the first
-# realisation of the subset drawn for this Reynolds number; choose another converted one with
-# `dataset.trajectory=<key>` (docs/datasets/decaying_isotropic_2d.md lists them).
+# realisation of the subset drawn for this Reynolds number; choose another with
+# `dataset.trajectory=<key>`. The keys that exist on 1024^2, and so can be read here, are c95586,
+# 49a8ad, 2bf18d, 0789a4, e72a16. 264498, eec89d, 6dd7f2, a9446b, d89acb, 004ae2 exist only as the
+# 512^2 files in sys_Re-25k_Ma-1en1_sim512/, which no option reads; Kareem decided on
+# 2026-11-29 not to rerun them on 1024^2 (docs/datasets/decaying_isotropic_2d.md, "The
+# converted subset").
 #
 # The evaluated trajectories are the first five drawn (the fragment says why five):
 #   python evaluate.py -m 'metrics=[...]' dataset=kinet_hit_re25k \
@@ -11,7 +15,7 @@ defaults:
 
 name: kinet_hit_re25k
 trajectory: "c95586"
-path: ${paths.data}/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-25k_Ma-1en1_sim512/${.trajectory}.h5
+path: ${paths.data}/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-25k_Ma-1en1_sim1024/${.trajectory}.h5
 
 complexity:
   rank: 1

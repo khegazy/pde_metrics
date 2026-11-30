@@ -94,9 +94,9 @@
 # - `kinet_hit_re12p5k_candidates`, `kinet_hit_re25k_candidates` and `kinet_hit_re50k_candidates`
 #   score kinet reruns of the isotropic realisations, degraded on purpose (a coarser grid, a wrong
 #   viscosity, plain BGK collision), against the realisation each started from; the kind of rerun
-#   is a reader option, so one configuration holds every kind. The realisations ran on 512^2 cells;
-#   the control, wrong-viscosity and plain-BGK reruns ran on 512^2 too, so each differs from its
-#   realisation in one way, and the grid reruns on 256^2, 128^2 and 64^2.
+#   is a reader option, so one configuration holds every kind. The realisations ran on 1024^2 cells;
+#   the control, wrong-viscosity and plain-BGK reruns ran on 1024^2 too, so each differs from its
+#   realisation in one way, and the grid reruns on 512^2, 256^2, 128^2 and 64^2.
 # - `kinet_isentropic_vortex_mu1em5` and `kinet_isentropic_vortex_mu1em7` are grid sequences of
 #   a finite-volume solver's isentropic vortex against the exact solution, read by
 #   `observed_order` at the one time each sequence's grids share, the end time; at mu = 1e-7 the
@@ -134,13 +134,13 @@ evidence_datasets:
     the developed flow of kinet_re5e4 stored on 512^2 cells: the same 2048^2 simulation,
     block-averaged by four instead of eight, at the same times
   kinet_hit_re12p5k: >-
-    decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and
+    decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and
     stored coarse-grained to 256^2, one realisation per run
   kinet_hit_re25k: >-
-    decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and
+    decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and
     stored coarse-grained to 256^2, one realisation per run
   kinet_hit_re50k: >-
-    decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and
+    decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and
     stored coarse-grained to 256^2, one realisation per run
   burgers: >-
     an analytic check: the exact Cole-Hopf solution of one-dimensional viscous Burgers'
@@ -198,18 +198,18 @@ evidence_datasets:
   kinet_hit_re12p5k_candidates: >-
     decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun
     degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the
-    run's candidate file) scored against the 512^2 realisation it started from, whose undegraded
-    rerun on 512^2 reproduces it to the bit
+    run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded
+    rerun on 1024^2 reproduces it to the bit
   kinet_hit_re25k_candidates: >-
     decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun
     degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the
-    run's candidate file) scored against the 512^2 realisation it started from, whose undegraded
-    rerun on 512^2 reproduces it to the bit
+    run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded
+    rerun on 1024^2 reproduces it to the bit
   kinet_hit_re50k_candidates: >-
     decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun
     degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the
-    run's candidate file) scored against the 512^2 realisation it started from, whose undegraded
-    rerun on 512^2 reproduces it to the bit
+    run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded
+    rerun on 1024^2 reproduces it to the bit
   kinet_isentropic_vortex_mu1em5: >-
     a grid sequence: a finite-volume solver's isentropic vortex (viscosity 1e-5) scored against
     the inviscid exact solution on its own 64^2, 128^2 and 256^2 cells after one period, where the

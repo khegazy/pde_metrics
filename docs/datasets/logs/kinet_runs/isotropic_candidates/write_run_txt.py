@@ -59,6 +59,7 @@ all_ok = True
 for i, raw in enumerate([x for x in args_file.read_text().splitlines() if x.strip() and not x.startswith("#")], 1):
     a = shlex.split(raw)
     re_key, kinds, out = a[a.index("--re") + 1], a[a.index("--kinds") + 1].split(","), Path(a[a.index("--out") + 1])
+    keys = a[a.index("--keys") + 1].split(",") if "--keys" in a else None  # a shared folder holds other jobs' runs too
     command = wd / f"command_{i}.txt"
     lines += [f"invocation {i}:", "  command: " + (command.read_text().strip() if command.exists() else raw)]
     for kind in kinds:
@@ -80,6 +81,8 @@ for i, raw in enumerate([x for x in args_file.read_text().splitlines() if x.stri
                   f"    composed config: {configs.name}/Re-{re_key}_{kind}.json; overrides: {' '.join(s['overrides'])}",
                   "    runs (reference key | stop_reason | status | last saved step | saved frames | reached | IC max diff rho, u | rollout wall s | bytes | path | error):"]
         for key, r in s["runs"].items():
+            if keys is not None and key not in keys:
+                continue
             all_ok &= bool(r["reached_last_step"])
             lines.append(f"      {key} | {r.get('stop_reason')} | {r.get('kinet_rollout_status')} | {r.get('last_saved_step')} | "
                          f"{r.get('saved_frames')} | {r['reached_last_step']} | {r.get('ic_max_abs_density_diff')}, "

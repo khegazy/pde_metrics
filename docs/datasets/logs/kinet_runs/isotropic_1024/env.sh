@@ -1,0 +1,13 @@
+# Environment for the 1024^2 isotropic kinet runs: kinet's own .venv unchanged, the code taken
+# from the detached worktree of kinet origin/main e67a1136e (PYTHONPATH ahead of the .venv's
+# editable finder, which points at the main checkout). Nothing is written to $HOME or a kinet tree.
+source /global/u2/k/khegazy/projects/pde/kinet/.venv/bin/activate
+export KINET_WORKTREE=/pscratch/sd/k/khegazy/kinet_worktrees/hit_fine
+export KINET_PROJECT=$KINET_WORKTREE
+export PYTHONPATH=$KINET_WORKTREE
+export PYTHONDONTWRITEBYTECODE=1
+export W=/pscratch/sd/k/khegazy/kinet_datasets
+export TORCHINDUCTOR_CACHE_DIR=$W/_cache/isotropic_1024/inductor
+export TRITON_CACHE_DIR=$W/_cache/isotropic_1024/triton
+export XDG_CACHE_HOME=$W/_cache/xdg MPLCONFIGDIR=$W/_cache/mpl
+export WANDB_MODE=disabled WANDB_DIR=$W/_cache/wandb MLFLOW_TRACKING_URI=file://$W/_cache/mlruns

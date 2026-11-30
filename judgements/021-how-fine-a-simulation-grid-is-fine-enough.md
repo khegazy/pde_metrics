@@ -25,7 +25,7 @@ comparison:
 | Flow | Test applied | Grid chosen | Where the numbers are |
 |---|---|---|---|
 | Re 5e4 shear layer, a deterministic roll-up | The estimated solver error of every stored field, at every evaluated frame, is below the change the mildest level of each degradation axis makes to that field at that frame. The two noise axes are left out. The error is a Richardson estimate, which assumes the measured factor of about four per halving continues | 2048² (512² and 1024² fail) | `docs/datasets/logs/reynolds_ladder_2d.md`, "The reference rebuilt on a fine grid" |
-| Decaying isotropic turbulence, chaotic, same initial field on both grids | (1) the difference falls about fourfold per halving; (2) energy, enstrophy and vorticity flatness within 1%, skewness within 0.05, every shell band within 5% up to the analysis grid's Nyquist wavenumber and 10% up to the stored grid's; (3) at frame 150 the velocity difference is at most a fifth of the mildest *structural* ladder level and the vorticity difference is below it. Later frames are exempt from (3), since chaotic growth and not the grid sets the difference there | 512² (256² fails) | `docs/datasets/logs/decaying_isotropic_2d.md`, section 8 |
+| Decaying isotropic turbulence, chaotic, same initial field on both grids | The three-point test: (1) the difference falls about fourfold per halving; (2) energy, enstrophy and vorticity flatness within 1%, skewness within 0.05, every shell band within 5% up to the analysis grid's Nyquist wavenumber and 10% up to the stored grid's; (3) at frame 150 the velocity difference is at most a fifth of the mildest *structural* ladder level and the vorticity difference is below it, later frames exempt since chaotic growth and not the grid sets the difference there. 512² passed it; Kareem then chose 1024² on 2026-11-28 ("run at 1024") so that the shear-layer test also holds where the flow allows, and 1024² was checked against 2048²; on 2026-11-29 he made 1024² the finest grid of these sets, the late-frame divergence being that of a chaotic flow | 1024² stored on 256² (256² fails; 512² passes the three-point test but not the shear-layer one) | `docs/datasets/logs/decaying_isotropic_2d.md`, sections 8 and 10 |
 | Forced stationary turbulence, chaotic, a different realisation on each grid | Time-mean statistics and the spectrum shell by shell agree within the spread between two realisations on one grid (about 3% per shell), at every shell up to the analysis grid's Nyquist wavenumber | 2048² stored on 1024² | `docs/datasets/logs/forced_turbulence_2d.md`, section 3 |
 | Double Mach reflection, shocks | No value more than 1% below the unshocked state; the shock within 0.5 stored cells of its exact position and at most 1.5 cells wide; no non-physical feature above 1%; a negligible difference from the next coarser run | none passes; 960 × 240 stored on 480 × 120 is used as the better of two (issue 151) | `docs/datasets/logs/double_mach_reflection.md`, decisions 6 and 7 |
 
@@ -43,21 +43,38 @@ decided stays on 500 × 300 with the `piecewise` stabiliser (`docs/datasets/logs
   grid, never on one run's spectrum.
 - **The solver is second order in practice.** The difference between successive grids fell by 4.0
   to 4.3 per halving on the shear layer at every time, and by 4.0 to 5.7 in velocity on the
-  isotropic sets until chaotic growth takes over.
+  isotropic sets until chaotic growth takes over (4.1 and 4.3 in velocity and vorticity at frame 150
+  from 512²-1024² to 1024²-2048², 3.4 and 3.2 at frame 550).
 - **The mildest ladder levels** were read from recorded runs: on the shear layer, 1.5e-3 to 1e-2
   in velocity and 1e-2 to 3.3e-2 in vorticity; on the isotropic sets, 0.011 in velocity and 0.017
-  to 0.038 in vorticity for the structural axes.
+  to 0.038 in vorticity for the structural axes, 0.01 for bias and gain, and 0.0016 to 0.0031 in
+  density (`coarsen_bandlimited`, `band_attenuate`).
 
 ## What it changes, and what is uneven
 
-- The reference grids are 2048² (shear layer, forced turbulence) and 512² (isotropic sets).
-- **The isotropic test is looser than the shear-layer test.** It compares vorticity with the
-  mildest structural level only, not with the 1% gain and bias levels. Measured between 512² and
-  1024² at frame 150, the isotropic vorticity difference is 0.7%, 1.4% and 1.5% at Re 1.25e4,
-  2.5e4 and 5e4, so by the shear-layer test 512² would fail on vorticity at the two higher
-  Reynolds numbers and 1024² would be needed. The isotropic agent estimated that at about 36
-  GPU-hours, not run. This is the first thing to revisit if a metric's response on the isotropic
-  sets looks like it is reading the solver.
+- The reference grids are 2048² (shear layer, forced turbulence) and 1024² (isotropic sets).
+- **On the isotropic sets the shear-layer test holds early and not late.** Measured between
+  1024² and 2048² for one Re 5e4 realisation on the 128² analysis grid, the Richardson estimate of
+  1024²'s error (four thirds of the difference) is below the mildest non-noise level of every field
+  at frames 150 and 200: at most 0.07, 0.50 and 0.25 of it in velocity, vorticity and density at
+  frame 150 (the 1% bias and gain levels for the first two, `coarsen_bandlimited` for density). From
+  frame 250 on it reaches those levels (vorticity 1.02 of the gain level at 250, density 0.99 at
+  300); at frame 550 it is 3.0, 8.9 and 18 times them. The difference there still falls with the
+  grid, by 3.4 in velocity and 3.2 in vorticity per halving (512²-1024² against 1024²-2048²). What
+  does hold at every evaluated frame, 550 included, is the single-time statistics: between 1024²
+  and 2048², energy, enstrophy and vorticity flatness agree within 0.01%, 0.04% and 0.10%, skewness
+  within 0.001, and the energy of every shell band within 0.6% up to the analysis grid's
+  wavenumber 64 and 2.4% up to the stored grid's 128. The late 1024² fields are therefore a
+  statistically faithful realisation of the flow; the pointwise difference says which trajectory
+  it is, and that trajectory drifts from the finer grid's as the flow amplifies small differences
+  (a 4e-4 change of the initial field alone grows to 2.2e-2 in velocity by frame 550). The
+  three-point test, which exempts the late frames for that reason, passes at 1024² with margins of
+  25 in velocity and 4.5 in vorticity at frame 150. Kareem settled the late frames on 2026-11-29:
+  "Because this is a chaotic system there will be a divergence unless the resolution becomes very
+  fine. Simulating at 1024 is too expensive. Do not simulate above Re=50000, if you want other
+  Reynolds numbers the pick smaller ones". The late-frame point-for-point difference is the
+  expected divergence of a chaotic flow; no finer isotropic grid will be run to chase it, and
+  1024² is the finest grid of these sets.
 - **No reference passes against the noise axes.** Their mildest levels (1e-3 additive, 1e-4
   multiplicative) are below every grid's vorticity error, so a metric's reading at those levels
   is not separated from solver error by this judgement.

@@ -1,0 +1,1 @@
+--re 50k --kinds grid256,grid128,grid64 --refs /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim1024 --record-stability --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/candidates

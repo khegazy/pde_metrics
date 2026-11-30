@@ -87,8 +87,9 @@ KINDS = {
     "bgk": (None, 1.0, "bgk"),
     "grid512": (512, 1.0, "entropic"),
     "grid1024": (1024, 1.0, "entropic"),
+    "grid2048": (2048, 1.0, "entropic"),
 }
-SAVE_EVERY = {256: 10, 128: 5, 64: 5, 512: 20, 1024: 40}
+SAVE_EVERY = {256: 10, 128: 5, 64: 5, 512: 20, 1024: 40, 2048: 80}
 # Macroscopic fields written: what the converter carries, and the clocks (kinet records them in the
 # observables bag, kinet.fields.constants.TIME_KEYS). The gauge pressure, the temperature and the 2D
 # mesoscopic fields are not carried, and at 512^2 and above they would double the transient output.
@@ -183,6 +184,9 @@ def main() -> None:
     p.add_argument("--steps-cap", type=int, default=0, help="test only: cap the steps per run")
     p.add_argument("--grid", type=int, default=REF_GRID, choices=sorted(SAVE_EVERY),
                    help="the reference's simulation grid, on which control, re* and bgk run")
+    p.add_argument("--no-vorticity", action="store_true",
+                   help="leave out kinet's vorticity: a run that kinet's coarse graining reduces, which "
+                        "recomputes vorticity from the coarse velocity, does not need it")
     p.add_argument("--record-stability", action="store_true",
                    help="also write mesoscopic/stability_scale, the entropic relaxation factor alpha")
     p.add_argument("--save-every", type=int, default=0, help="solver steps between saved frames "
@@ -199,6 +203,9 @@ def main() -> None:
     if unknown:
         raise SystemExit(f"unknown kinds {unknown}")
     log = KinetProcessLog("candidates")
+    record = replace(RECORD, observables=tuple(o for o in RECORD.observables
+                                               if not (a.no_vorticity and o == "vorticity")),
+                     mesoscopic=RECORD.mesoscopic + (("stability_scale",) if a.record_stability else ()))
     kinet_commit = subprocess.run(["git", "-C", os.environ["KINET_PROJECT"], "rev-parse", "HEAD"],
                                   capture_output=True, text=True, check=True).stdout.strip()
     device_name = torch.cuda.get_device_name() if a.device == "cuda" else "cpu"
@@ -252,8 +259,7 @@ def main() -> None:
             control = RolloutControl(pred_length=steps, save_results=True, record_forecast=True,
                                      save_dir=str(run_dir), save_config=simulate_save_config(run),
                                      output_path=str(h5), rollout_total_pred_length=steps,
-                                     record_policy=replace(RECORD, mesoscopic=RECORD.mesoscopic + ("stability_scale",))
-                                     if a.record_stability else RECORD)
+                                     record_policy=record)
             error = None
             t0 = time.time()
             try:
@@ -297,6 +303,9 @@ def main() -> None:
                 rec["reached_last_step"] = False
                 rec["error"] = (rec["error"] or "") + " stored initial condition differs from the macros handed in"
             failures += not rec["reached_last_step"]
+            # Another job may run other keys of this kind at the same time: merge its records first.
+            if summary_path.exists():
+                summary["runs"] = {**json.loads(summary_path.read_text())["runs"], **summary["runs"]}
             summary["runs"][key] = rec
             log.info("RUN %s", json.dumps(rec))
             summary_path.write_text(json.dumps(summary, indent=1))

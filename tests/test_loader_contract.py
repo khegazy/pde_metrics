@@ -507,17 +507,17 @@ def test_the_shear_layer_ensemble_reproduces_the_jobs_spread_and_single_truth_ra
 
 
 #: The candidate jobs' distances (``candidates_checks.py``), per realisation, kind and frame.
-CANDIDATES = REPO / "docs/datasets/logs/kinet_runs/isotropic_fine/candidates_checks.json"
+CANDIDATES = REPO / "docs/datasets/logs/kinet_runs/isotropic_1024/candidates_checks.json"
 
 
 @pytest.mark.data
 @pytest.mark.parametrize("reynolds,kind,cells", [
     ("25k", "grid64", 64), ("25k", "grid128", 128), ("25k", "re0.5", 256), ("25k", "bgk", 256),
-    ("50k", "grid256", 256)])
+    ("50k", "grid512", 256), ("50k", "grid256", 256)])
 def test_the_isotropic_candidates_reproduce_the_jobs_distances(reynolds, kind, cells):
     """On the evaluated frames of ``kinet_hit_re<Re>_candidates`` (frames 3 to 11, the
     realisation's frames 150 to 550), the candidate scored through the pipeline on its own grid,
-    or on the realisation's 256 grid for a rerun on the realisation's 512 grid, derived fields
+    or on the realisation's 256 grid for a rerun on a grid finer than it, derived fields
     recomputed as ``evaluate.py`` does, is at the job's relative L2 distances from the realisation
     block-averaged onto that grid: ``nrmse`` on vorticity is d_w, and ``mse`` on
     velocity times the two channels and the cells, over the reference's squared norm, is d_u
@@ -542,9 +542,9 @@ def test_the_isotropic_candidates_reproduce_the_jobs_distances(reynolds, kind, c
         assert np.sqrt(scored["mse", "velocity", t] * 2 * cells**2 / norm) == pytest.approx(
             want["d_u"], rel=1e-4)
         assert scored["nrmse", "vorticity", t] == pytest.approx(want["d_w"], rel=1e-4)
-    # Rows carry the candidate's own resolution: its grid, 512 for a rerun on the realisation's grid.
+    # Rows carry the candidate's own resolution: its grid, 1024 for a rerun on the realisation's grid.
     candidate_cells = reference.predictions().grid.shape[0]
-    assert candidate_cells == (512 if kind in ("re0.5", "bgk") else cells)
+    assert candidate_cells == {"re0.5": 1024, "bgk": 1024, "grid512": 512}.get(kind, cells)
     assert (rows.loc[rows["lead_step"].notna(), "param_resolution"] == candidate_cells).all()
 
 

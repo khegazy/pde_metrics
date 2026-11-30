@@ -1,0 +1,1 @@
+--re 25k --kinds re0.75 --grid 1024 --keys c95586,49a8ad,2bf18d --save-every 400 --record-stability --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/candidates

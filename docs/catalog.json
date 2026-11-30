@@ -1605,7 +1605,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -1614,7 +1614,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -1623,7 +1623,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -1758,7 +1758,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -1767,7 +1767,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -1776,7 +1776,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -2047,7 +2047,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -2056,7 +2056,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -2065,7 +2065,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -2200,7 +2200,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -2209,7 +2209,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -2218,7 +2218,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -3872,7 +3872,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -3881,7 +3881,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -3890,7 +3890,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -4025,7 +4025,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -4034,7 +4034,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -4043,7 +4043,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -4489,7 +4489,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -4498,7 +4498,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -4507,7 +4507,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -4642,7 +4642,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -4651,7 +4651,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -4660,7 +4660,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -4934,7 +4934,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -4943,7 +4943,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -4952,7 +4952,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -5087,7 +5087,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -5096,7 +5096,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -5105,7 +5105,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -5775,7 +5775,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -5784,7 +5784,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -5793,7 +5793,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -5928,7 +5928,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -5937,7 +5937,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -5946,7 +5946,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -7638,7 +7638,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -7647,7 +7647,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -7656,7 +7656,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -7791,7 +7791,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -7800,7 +7800,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -7809,7 +7809,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -9729,7 +9729,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -9738,7 +9738,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -9747,7 +9747,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -9882,7 +9882,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -9891,7 +9891,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -9900,7 +9900,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -11722,7 +11722,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -11731,7 +11731,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -11740,7 +11740,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -11875,7 +11875,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -11884,7 +11884,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -11893,7 +11893,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -13756,7 +13756,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -13765,7 +13765,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -13774,7 +13774,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -13909,7 +13909,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -13918,7 +13918,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -13927,7 +13927,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -15755,7 +15755,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -15764,7 +15764,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -15773,7 +15773,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -15908,7 +15908,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -15917,7 +15917,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -15926,7 +15926,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -17782,7 +17782,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -17791,7 +17791,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -17800,7 +17800,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -17935,7 +17935,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -17944,7 +17944,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -17953,7 +17953,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -18802,7 +18802,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -18811,7 +18811,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -18820,7 +18820,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -18955,7 +18955,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -18964,7 +18964,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -18973,7 +18973,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -21127,7 +21127,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -21136,7 +21136,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -21145,7 +21145,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -21280,7 +21280,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -21289,7 +21289,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -21298,7 +21298,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -24547,7 +24547,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -24556,7 +24556,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -24565,7 +24565,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -24700,7 +24700,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -24709,7 +24709,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -24718,7 +24718,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -27937,7 +27937,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -27946,7 +27946,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -27955,7 +27955,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -28090,7 +28090,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -28099,7 +28099,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -28108,7 +28108,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -29923,7 +29923,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -29932,7 +29932,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -29941,7 +29941,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -30076,7 +30076,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -30085,7 +30085,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -30094,7 +30094,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -33336,7 +33336,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -33345,7 +33345,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -33354,7 +33354,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -33489,7 +33489,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -33498,7 +33498,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -33507,7 +33507,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -35788,7 +35788,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -35797,7 +35797,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -35806,7 +35806,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -35941,7 +35941,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -35950,7 +35950,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -35959,7 +35959,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -37210,7 +37210,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -37219,7 +37219,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -37228,7 +37228,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -37363,7 +37363,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -37372,7 +37372,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -37381,7 +37381,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -37811,7 +37811,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -37820,7 +37820,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -37829,7 +37829,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -37964,7 +37964,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -37973,7 +37973,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -37982,7 +37982,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -38271,7 +38271,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -38280,7 +38280,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -38289,7 +38289,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -38424,7 +38424,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -38433,7 +38433,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -38442,7 +38442,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -38713,7 +38713,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -38722,7 +38722,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -38731,7 +38731,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -38866,7 +38866,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -38875,7 +38875,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -38884,7 +38884,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -40517,7 +40517,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -40526,7 +40526,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -40535,7 +40535,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -40670,7 +40670,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -40679,7 +40679,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -40688,7 +40688,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -43921,7 +43921,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -43930,7 +43930,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -43939,7 +43939,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -44074,7 +44074,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -44083,7 +44083,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -44092,7 +44092,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -44918,7 +44918,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -44927,7 +44927,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -44936,7 +44936,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -45071,7 +45071,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -45080,7 +45080,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -45089,7 +45089,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -45743,7 +45743,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -45752,7 +45752,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -45761,7 +45761,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -45896,7 +45896,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -45905,7 +45905,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -45914,7 +45914,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -46568,7 +46568,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -46577,7 +46577,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -46586,7 +46586,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -46721,7 +46721,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -46730,7 +46730,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -46739,7 +46739,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -47393,7 +47393,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -47402,7 +47402,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -47411,7 +47411,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -47546,7 +47546,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -47555,7 +47555,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -47564,7 +47564,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -48218,7 +48218,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -48227,7 +48227,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -48236,7 +48236,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -48371,7 +48371,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -48380,7 +48380,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -48389,7 +48389,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -49043,7 +49043,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -49052,7 +49052,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -49061,7 +49061,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -49196,7 +49196,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -49205,7 +49205,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -49214,7 +49214,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -49910,7 +49910,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -49919,7 +49919,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -49928,7 +49928,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -50063,7 +50063,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -50072,7 +50072,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -50081,7 +50081,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -51831,7 +51831,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -51840,7 +51840,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -51849,7 +51849,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -51984,7 +51984,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -51993,7 +51993,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -52002,7 +52002,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -52448,7 +52448,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -52457,7 +52457,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -52466,7 +52466,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -52601,7 +52601,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -52610,7 +52610,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -52619,7 +52619,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -54318,7 +54318,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -54327,7 +54327,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -54336,7 +54336,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -54471,7 +54471,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -54480,7 +54480,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -54489,7 +54489,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -56376,7 +56376,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -56385,7 +56385,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -56394,7 +56394,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -56529,7 +56529,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -56538,7 +56538,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -56547,7 +56547,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -57006,7 +57006,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -57015,7 +57015,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -57024,7 +57024,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -57159,7 +57159,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -57168,7 +57168,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -57177,7 +57177,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -58800,7 +58800,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -58809,7 +58809,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -58818,7 +58818,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -58953,7 +58953,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -58962,7 +58962,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -58971,7 +58971,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,
@@ -61258,7 +61258,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re12p5k",
           "note": null,
           "primary": false,
@@ -61267,7 +61267,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re25k",
           "note": null,
           "primary": false,
@@ -61276,7 +61276,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 512^2 cells and stored coarse-grained to 256^2, one realisation per run",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4, simulated on 1024^2 cells and stored coarse-grained to 256^2, one realisation per run",
           "dataset": "kinet_hit_re50k",
           "note": null,
           "primary": false,
@@ -61411,7 +61411,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 1.25e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re12p5k_candidates",
           "note": null,
           "primary": false,
@@ -61420,7 +61420,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -61429,7 +61429,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 512^2 realisation it started from, whose undegraded rerun on 512^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
           "dataset": "kinet_hit_re50k_candidates",
           "note": null,
           "primary": false,

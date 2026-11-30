@@ -12,7 +12,8 @@ at reference frames F (solver step 10 F at 256^2; candidate step 10 F N / 256 on
   of candidate and reference on the candidate's grid;
 * at the evaluated frames 150, 200, ..., 550 (configs/dataset/_decaying_isotropic_2d.yaml), whether
   the candidates order as expected: control below every degradation, 64^2 above 128^2 (and
-  128^2 above 256^2 where the reference ran finer), and Re x 0.5 above Re x 0.75 above Re x 0.9.
+  128^2 above 256^2 above 512^2 where the reference ran finer), and Re x 0.5 above Re x 0.75
+  above Re x 0.9.
 
 Vorticity is recomputed for both fields as the spectral curl of the velocity on the comparison
 grid, in units of 1 / (256^2 solver step) on every grid: the archive stores the D2Q9 stencil curl
@@ -130,6 +131,8 @@ def ordering(result: dict) -> dict:
                         checks["grid64_above_grid128"] = v["grid64"] > v["grid128"]
                     if "grid128" in v and "grid256" in v:
                         checks["grid128_above_grid256"] = v["grid128"] > v["grid256"]
+                    if "grid256" in v and "grid512" in v:
+                        checks["grid256_above_grid512"] = v["grid256"] > v["grid512"]
                     if all(k in v for k in ("re0.5", "re0.75", "re0.9")):
                         checks["viscosity_monotone"] = v["re0.5"] > v["re0.75"] > v["re0.9"]
                     out.setdefault(re_key, {}).setdefault(key, {}).setdefault(q, {})[F] = checks
@@ -171,7 +174,8 @@ def render(result: dict, order: tuple = tuple(KINDS)) -> str:
         lines.append("-- expected ordering at evaluated frames: references where it holds / references checked")
         ordr = result["ordering"].get(re_key, {})
         for q in ("u", "w"):
-            for check in ("control_below_all", "grid64_above_grid128", "grid128_above_grid256", "viscosity_monotone"):
+            for check in ("control_below_all", "grid64_above_grid128", "grid128_above_grid256",
+                          "grid256_above_grid512", "viscosity_monotone"):
                 cells = []
                 for F in EVALUATED:
                     got = [ordr[key][q][F][check] for key in ordr if check in ordr[key][q].get(F, {})]

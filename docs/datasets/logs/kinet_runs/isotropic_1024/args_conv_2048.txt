@@ -1,0 +1,2 @@
+--re 50k --kinds grid1024 --keys cf7333 --save-every 200 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/convergence/cf7333
+--re 50k --kinds grid2048 --keys cf7333 --save-every 400 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/convergence/cf7333

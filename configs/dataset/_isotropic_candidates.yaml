@@ -5,31 +5,35 @@
 # and the rerun is scored as a prediction against that realisation: `predictions()` of the
 # kinet_raw reader, which evaluate.py scores in place of the degradation ladder (the anchor, the
 # realisation's spatial mean, is kept). Solver runs degraded on purpose; no machine-learning model
-# is involved. The realisations are simulated on 512^2 and stored on 256^2 (_decaying_isotropic_2d).
+# is involved. The realisations are simulated on 1024^2 and stored on 256^2 (_decaying_isotropic_2d).
 # The kind of rerun is chosen with dataset.reader.candidate=<kind>.h5:
-#   control.h5                      the realisation's own settings on its own 512^2 grid, from the
+#   control.h5                      the realisation's own settings on its own 1024^2 grid, from the
 #                                   same initial field: it reproduces the realisation
-#   re0.9.h5, re0.75.h5, re0.5.h5   on 512^2, the Reynolds number times 0.9, 0.75 or 0.5 (a wrong
+#   re0.9.h5, re0.75.h5, re0.5.h5   on 1024^2, the Reynolds number times 0.9, 0.75 or 0.5 (a wrong
 #                                   viscosity)
-#   bgk.h5                          on 512^2, plain BGK collision instead of entropic BGK
+#   bgk.h5                          on 1024^2, plain BGK collision instead of entropic BGK
+#   grid512.h5                      512^2 cells, from the realisation's initial field carried to
+#                                   512^2 (the same field as the realisation's run, one grid coarser)
 #   grid256.h5, grid128.h5,         256^2, 128^2 or 64^2 cells, started from the realisation's
 #   grid64.h5                       stored step-0 fields block-averaged; grid64 also needs
 #                                   dataset.analysis_resolution=64
-# The 512^2 kinds are stored on 512^2 and the harness block-averages them to the analysis grid,
-# as kinet's coarse graining reduced the realisation; the grid kinds keep their own grids.
+# The 1024^2 and 512^2 kinds are stored on their own grids and the harness block-averages them to
+# the analysis grid, as kinet's coarse graining reduced the realisation; the coarser grid kinds keep
+# their own grids.
 #
 # Files: ${paths.data}/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/
-# sys_Re-<Re>_Ma-1en1_sim512_candidates/<key>/{reference,<kind>}.h5, written by
+# sys_Re-<Re>_Ma-1en1_sim1024_candidates/<key>/{reference,<kind>}.h5, written by
 # docs/datasets/logs/kinet_runs/isotropic_candidates/convert_candidates.py: each holds frames 0, 50,
 # ..., 1000 of the realisation's clock, 21 frames. reference.h5 is the realisation itself at that
 # stride, bitwise equal to kinet_hit_re<Re>'s file at those frames; it sits beside the candidates so
 # that one candidate file name serves all five realisations and their runs combine with
 # `fmeval.io.combine_runs(..., across="trajectory")`. The runs, their configurations and the jobs'
-# own checks are in docs/datasets/logs/kinet_runs/isotropic_fine/ (the README section "Fine-grid
-# isotropic realisations"); the reasoning in docs/datasets/logs/decaying_isotropic_2d.md, section 8.
+# own checks are in docs/datasets/logs/kinet_runs/isotropic_1024/ (the README section "The 1024^2
+# isotropic realisations"); the reasoning in docs/datasets/logs/decaying_isotropic_2d.md, sections 8
+# and 10.
 #
 # cell: 1 reads every run in cells and solver steps of the 256^2 grid: a candidate's cell is 256/N
-# of them (kinet_raw's `candidate`; 0.5 for a 512^2 rerun), so it spans the same domain, and the
+# of them (kinet_raw's `candidate`; 0.25 for a 1024^2 rerun), so it spans the same domain, and the
 # clock, the solver step of each frame times its cell, is the same on every grid (frame k is step
 # 500 k of the 256^2 grid). The realisations record no lattice scales, which `box` would need.
 #

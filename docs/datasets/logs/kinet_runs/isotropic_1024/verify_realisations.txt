@@ -1,0 +1,19 @@
+# python verify_realisations.py RE:KEY ... (kinet's .venv via env.sh), run on each realisation once its job had converted it and before its 512^2 file was deleted
+12p5k c5ccb2: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 1.44e-03; frame 1000 finite True; ok True
+12p5k 6f3450: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 1.36e-03; frame 1000 finite True; ok True
+12p5k 3c2c65: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 1.53e-03; frame 1000 finite True; ok True
+12p5k 3519ce: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 1.65e-03; frame 1000 finite True; ok True
+12p5k 10383c: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 1.50e-03; frame 1000 finite True; ok True
+12p5k f151b4: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 1.46e-03; frame 1000 finite True; ok True
+12p5k f3e96c: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 1.35e-03; frame 1000 finite True; ok True
+12p5k 8a91f8: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 1.42e-03; frame 1000 finite True; ok True
+25k e72a16: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 2.09e-03; frame 1000 finite True; ok True
+25k c95586: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 2.31e-03; frame 1000 finite True; ok True
+25k 49a8ad: step0 vs interpolated archive 6.7e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 1.50e-03; frame 1000 finite True; ok True
+25k 2bf18d: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 2.16e-03; frame 1000 finite True; ok True
+25k 0789a4: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 1.55e-03; frame 1000 finite True; ok True
+50k cf7333: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 2.36e-03; frame 1000 finite True; ok True
+50k 6729a8: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 2.31e-03; frame 1000 finite True; ok True
+50k 3cf779: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 2.17e-03; frame 1000 finite True; ok True
+50k 137164: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 2.51e-03; frame 1000 finite True; ok True
+50k f19e41: step0 vs interpolated archive 5.6e-16; frame 0 vs 4x4 mean of step0 0.0e+00; d_u(1024, 512) at frame 150 2.37e-03; frame 1000 finite True; ok True

@@ -12,6 +12,7 @@ of that velocity per 256^2 cell (candidates_checks.curl). At reference frames F 
 256^2, 10 F N / 256 on grid N) it writes:
 
 * for each pair of grids, the relative L2 distances d_u = ||u_a - u_b|| / ||u_b|| and d_w (b the finer),
+  and d_rho for the density fluctuation (each density less its own mean, over the norm of b's),
   on the stored grid and, as d_u128 and d_w128, on the 128^2 analysis grid of the datasets (a further
   2 x 2 block mean, as the metrics repository's remap takes it);
 * for each run, energy E = <|u|^2> / 2, enstrophy Z = <w^2> / 2, vorticity skewness <w^3> / <w^2>^1.5
@@ -70,10 +71,11 @@ def statistics(u: np.ndarray) -> dict:
 
 
 def load(out_dir: Path, re_key: str, key: str, kinds: tuple = GRIDS,
-         references: str | None = None) -> tuple[dict, dict]:
-    """Velocity on the stored grid at every saved reference frame, per run (and the archived realisation,
-    or the one in REFERENCES), and each run's spectrum on its own grid, to its corner, at the evaluated frames."""
-    runs, native = {}, {}
+         references: str | None = None) -> tuple[dict, dict, dict]:
+    """Velocity and density on the stored grid at every saved reference frame, per run (and the archived
+    realisation, or the one in REFERENCES), and each run's spectrum on its own grid, to its corner, at the
+    evaluated frames."""
+    runs, native, density = {}, {}, {}
     for kind in kinds:
         found = [sp for sp in (out_dir / key / f"Re-{re_key}" / kind / "summary.json",
                                out_dir / f"Re-{re_key}" / kind / "summary.json") if sp.exists()]
@@ -81,26 +83,31 @@ def load(out_dir: Path, re_key: str, key: str, kinds: tuple = GRIDS,
         if rec is None or not rec["reached_last_step"]:
             continue
         grid = rec["grid"]
-        frames = {}
+        frames, rho = {}, {}
         with h5py.File(rec["path"], "r") as f:
             index = {int(v): i for i, v in enumerate(f["time/time"][:]) if np.isfinite(v)}
             for F in FRAMES:
                 step = 10 * F * grid // REF_GRID
                 if step == 0:
                     u = f["initial_conditions/observables/velocity"][0, :, 0]
+                    r = f["initial_conditions/observables/density"][0, 0, 0]
                 elif step in index:
                     u = f["observables/velocity"][0, :, index[step]]
+                    r = f["observables/density"][0, 0, index[step]]
                 else:
                     continue
                 frames[F] = block_average(u, grid // REF_GRID)
+                rho[F] = block_average(r, grid // REF_GRID)
                 if F in EVALUATED:
                     native.setdefault(kind, {})[F] = spectrum(u, round(grid / np.sqrt(2)) + 1).tolist()
-        runs[kind] = frames
+        runs[kind], density[kind] = frames, rho
     folder = f"{DATA}/sys_Re-{re_key}_Ma-1en1" if references is None else references.format(re=re_key)
+    name = "archived" if references is None else "kinet"
     with h5py.File(f"{folder}/{key}.h5", "r") as f:
-        runs["archived" if references is None else "kinet"] = {
-            F: f["velocity"][0, :, F] for F in FRAMES if F < f["velocity"].shape[2]}
-    return runs, native
+        stored = [F for F in FRAMES if F < f["velocity"].shape[2]]
+        runs[name] = {F: f["velocity"][0, :, F] for F in stored}
+        density[name] = {F: f["density"][0, 0, F] for F in stored}
+    return runs, native, density
 
 
 def main() -> None:
@@ -110,7 +117,7 @@ def main() -> None:
     result = {"frames": FRAMES, "definitions": __doc__.split("\n\n")[1:3], "Re": {}}
     for re_key, (_, keys) in REFERENCES.items():
         for key in keys:
-            runs, native = load(out_dir, re_key, key, kinds, references)
+            runs, native, density = load(out_dir, re_key, key, kinds, references)
             if len([k for k in runs if k in kinds]) < 2:
                 continue
             entry = {"pairs": {}, "stats": {}, "spectra": {}, "spectra_native": native}
@@ -125,6 +132,10 @@ def main() -> None:
                             wa, wb = curl(ua), curl(ub)
                             series[F][f"d_u{suffix}"] = float(np.linalg.norm(ua - ub) / np.linalg.norm(ub))
                             series[F][f"d_w{suffix}"] = float(np.linalg.norm(wa - wb) / np.linalg.norm(wb))
+                            ra = block_average(density[a][F], factor)
+                            rb = block_average(density[b][F], factor)
+                            ra, rb = ra - ra.mean(), rb - rb.mean()
+                            series[F][f"d_rho{suffix}"] = float(np.linalg.norm(ra - rb) / np.linalg.norm(rb))
                 entry["pairs"][f"{a}|{b}"] = series
             for name in names:
                 entry["stats"][name] = {F: statistics(u) for F, u in runs[name].items()}
@@ -144,12 +155,12 @@ def render(result: dict) -> str:
             lines.append(f"== Re {re_key}, realisation {key}")
             pairs = list(e["pairs"])
             for suffix, grid in (("", "the stored grid"), ("128", "the 128^2 analysis grid")):
-                lines.append(f"-- relative L2 distance on {grid}, d_u / d_w (pair a|b, b the finer)")
-                lines.append("frame " + "".join(f"{p:>28s}" for p in pairs))
+                lines.append(f"-- relative L2 distance on {grid}, d_u / d_w / d_rho (pair a|b, b the finer)")
+                lines.append("frame " + "".join(f"{p:>40s}" for p in pairs))
                 for F in REPORT:
-                    cells = [f"{e['pairs'][p][F]['d_u' + suffix]:.3e} / {e['pairs'][p][F]['d_w' + suffix]:.3e}"
+                    cells = [" / ".join(f"{e['pairs'][p][F][q + suffix]:.3e}" for q in ("d_u", "d_w", "d_rho"))
                              if F in e["pairs"][p] else "-" for p in pairs]
-                    lines.append(f"{F:5d} " + "".join(f"{c:>28s}" for c in cells))
+                    lines.append(f"{F:5d} " + "".join(f"{c:>40s}" for c in cells))
             names = list(e["stats"])
             finest = names[-1]
             lines.append(f"-- statistics: value on the finest grid ({finest}) and each run's ratio to it")

@@ -25,7 +25,7 @@ NOT_A_STEP = ["identity", "mean_field", "uncorrelated", "gaussian_impostor"]
 
 for folder in sys.argv[1:]:
     d = pd.read_csv(Path(folder) / "data" / "results.csv")
-    d = d[d["frame_index"].isin(EVALUATED) & d["field"].isin(["velocity", "vorticity"])]
+    d = d[d["frame_index"].isin(EVALUATED) & d["field"].isin(["density", "velocity", "vorticity"])]
     anchor = d[d["degradation"] == "mean_field"].set_index(["frame_index", "field"])["value"]
     d = d[~d["degradation"].isin(NOT_A_STEP) & ~d["severity_degenerate"].astype(bool)]
     d = d.assign(rel=np.sqrt(d["value"].to_numpy()
