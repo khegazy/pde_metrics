@@ -227,6 +227,55 @@ severities each, which would save about 6 s of the 42 s per frame.
   something waited on it rewritten to state the decision. No code, configuration or card number
   changed.
 
+### 2026-11-30: the page brought to the dataset-page standard (agent)
+
+- **Page.** `docs/datasets/synthetic_ensemble.md` reorganised under the five standard headings
+  (recipe step 6), checked by a script that every number, every name in backticks and every link
+  of the old text survives. "The problem" keeps its text and gains a sentence each defining
+  exchangeability and calibration. New: "What it tests" (the eight ensemble metrics and the
+  member-mean metrics, a table of the expected and measured value of each on the clean ensemble,
+  and a table of the known direction of each axis of `ensemble_miscalibration`); "Why this is the
+  right test" with its limits; "How it was generated" (the closed form of `base_field` as Eq. 4, a
+  table of the key variables with where each is set, links on GitHub to the reader, the config and
+  `tests/test_synthetic_ensemble.py`). The old "Variations" section is now a subsection of "How it
+  was generated", unchanged except for a link to the config. "The dynamics" holds the existing
+  still and the reason there is no video. A references section lists only sources opened here.
+- **Correction.** The page said "No ensemble of independent simulations of the same flow exists
+  yet (issue 004)". Since step 21 (2026-11-27) `kinet_shear_layer_ensemble` exists; the page now
+  says the statement held when this dataset was built, links the physical ensemble, and says issue
+  004 (runs from different initial-condition seeds) is still open. No number changed. The same
+  out-of-date statement remains in the comments of `configs/dataset/synthetic_ensemble.yaml`, the
+  reader's docstring and the `synthetic_ensemble` comment in `configs/cards/default.yaml`; they
+  were not edited (outside this page's scope).
+- **No video, by decision (agent; reversible).** The frames are the drifting pattern $b$, whose
+  every component advances its phase by 0.35 rad per frame, plus noise drawn afresh in every frame.
+  Measured on the reader's frames: successive truth frames correlate at 0.85, $b$ alone at 0.90, the
+  noise alone at $-0.016$ to $0.020$. The video command draws the truth only, never the members,
+  so it cannot show what makes this an ensemble, and over 12 frames it would last about one
+  second. The nearest honest alternative, not run: `python -m fmeval.cards dynamics
+  synthetic_ensemble --video density`, or with `--override dataset.reader.n_frames=120` for a
+  ten-second clip of the drift (the evaluated configuration unchanged). The still
+  `_generated/synthetic_ensemble_density.png` was not redrawn.
+- **Gaps filled, with sources opened on 2026-11-30.** The finite-ensemble spread–error relation
+  and the definition of a perfect ensemble: Leutbecher and Palmer, ECMWF Tech. Memo. 514, Sect. 2.2,
+  Eqs. 5 to 7 (ECMWF copy, text extracted with Ghostscript). The expected fair and plug-in ensemble
+  CRPS of exchangeable members: Roberts 2026, arXiv:2602.15830v1, App. A.2.3, Eqs. 31 and 35; the
+  Gaussian values $\sigma/\sqrt\pi$ and $(1 + 1/N)\sigma/\sqrt\pi$ are our derivation from them.
+  The histogram shapes under over- and underdispersion and bias: Gneiting, Balabdaoui and Raftery
+  2007, Sect. 3.1, p. 253 (University of Washington copy). The flat rank histogram is our symmetry
+  argument. Numbers marked "our computation" on the page came from NumPy on the reader's frames
+  (scripts in `/pscratch/sd/k/khegazy/tmp_dataset_pages/synth_ens_scripts/`, not kept): fair and
+  plug-in CRPS 0.0850 and 0.0903; spread-to-skill 0.995 with the root mean variance and 0.978 with
+  the mean standard deviation (0.992 and 0.883 on `sigma=0.05, sigma_ratio=4`); ensemble-mean
+  RMSE 0.1553; reliability index 0.049, range 0.026 to 0.072. No metric was evaluated.
+- **Sources that could not be opened** (HTTP 403 from the publishers, or a robot check):
+  Fortin et al. 2014 (J. Hydrometeorol.), Ferro 2014 (Q. J. R. Meteorol. Soc.), Hamill 2001 (Mon.
+  Wea. Rev.). The page cites none of them directly; it points to `CLAUDE.md` and the cards that
+  do.
+- **Verified:** the default test suite, `python -m fmeval.cards check --all` and a strict mkdocs
+  build (see the commit). **Not verified:** the expected values for `crps_skill_score`,
+  `energy_score` and `rank_histogram_chi2`, which the page quotes from spec 08, Sect. 3.7.
+
 ## Open points
 
 - **The published climatological CRPS.** Gneiting, Balabdaoui and Raftery (2007), Table 5,
