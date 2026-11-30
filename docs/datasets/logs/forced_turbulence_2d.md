@@ -464,6 +464,46 @@ in `docs/datasets/logs/kinet_runs/forced_turbulence_2d/` (the README section lis
 - Not verified: whether a rerun of the committed case is bitwise identical to job 62135614; the
   stored file against a $4096^2$ run.
 
+### 2026-11-30: the page brought to the dataset-page standard, with a video (page agent)
+
+- **The page** (`docs/datasets/forced_turbulence_2d.md`) now opens with the five sections of
+  `docs/recipes/add-a-dataset.md`, step 6, in order. Existing text was moved, not rewritten, and
+  no number changed: the second paragraph of "The problem", "Two additions to kinet", "The
+  settings differ" and the former "Configurations" section went to "How it was generated"; the
+  "What it does not show" bullets of "What this run shows, and what it does not" went to the
+  limits in "Why this is the right test", and that section is now "What this run shows". "What it
+  tests" takes spec 04, Sect. 1 and section 1 of this log. New: a table of the key configuration
+  variables with where each is set (read from `kinet_runs/forced_turbulence_2d/entropic_eq_2048_440000/config.yaml`
+  and `command_62135614.txt`), GitHub links to the configuration and to the solver
+  configuration, and the video.
+- **Gaps filled, each from a source opened on 2026-11-30.** (1) Why a stationary reference is the
+  right test for learned surrogates: Kochkov et al. (2021, *PNAS* 118(21), e2101784118), read via
+  ar5iv (Sect. III: Kolmogorov forcing with a drag $-0.1\,\mathbf u$ "preventing accumulation of
+  energy at large scales"; Sect. III.A.1: loss of correlation "expected due to the chaotic nature
+  of turbulent flows"; Fig. 2c caption: spectra averaged after decorrelation); volume, issue and
+  article number from the DOI's metadata at doi.org. (2) That the friction is what makes the
+  state stationary: Boffetta and Musacchio (2010), arXiv:1006.4110 via ar5iv, the sentence after
+  Eq. 1; Eqs. 4–5, the arrest scale and $\delta$ of Table I were checked against it too. (3) The
+  decaying contrast, the vorticity variance of `kinet_re5e4` falling to 0.70 between steps 5000
+  and 9000, from the docstring of `degradations/random_large_translation/degradation.py`. That
+  a stationary reference makes a time average and a base-period threshold mean the same thing
+  over the window is marked on the page as our reasoning.
+- **Not filled.** Boffetta and Ecke (2012) still could not be opened: the copy found has an
+  expired TLS certificate, as spec 04 recorded, and the repository copy at openaccessrepository.it
+  returned 404; the page keeps its "not opened" note. Boffetta (2007), opened via ar5iv for this
+  entry, was summarised as not stating $\Pi_E = -\epsilon_\alpha$ as an equation; the page's
+  citation of it "as read in spec 04" was left as it was and not re-verified line by line.
+- **The video.** `python -m fmeval.cards dynamics kinet_forced_re40k --video vorticity`
+  wrote `docs/datasets/_generated/kinet_forced_re40k_dynamics.webm` (263 114 bytes) and its
+  JSON: every stored frame of the window (stride 1), frames 35 to 55, 21 frames at 2 frames per
+  second, 10.5 s, VP9, yuv420p, 600 by 500 pixels (`ffprobe`), on the colour range
+  $[-0.0412, 0.0375]$ shared by every frame. The stored frames are 4000 steps apart, about two
+  velocity correlation times (autocorrelation 0.054 at that lag, section 3), so consecutive
+  frames are nearly independent samples; the caption says so. A denser video would need the
+  rollout, which was deleted (section 2).
+- **Verified:** `mkdocs build --strict`, with the video copied into the built site and its tag
+  intact; the default test suite. **Not verified:** playback in a browser.
+
 ## 6. Open points
 
 - The arrest scale exceeds the box; a larger box would give the inverse range room to end on the
