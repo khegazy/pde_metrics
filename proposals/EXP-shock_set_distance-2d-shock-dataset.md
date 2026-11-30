@@ -14,7 +14,8 @@ wave it listed third (`sedov_taylor`, the exact cylindrical solution, with time-
 straight shocks oblique to the grid in a solver run scored against their exact solution
 (`kinet_oblique_riemann_30deg` and `kinet_oblique_riemann_45deg`, Sod's tube rotated in a square
 on 200^2 and 400^2 cells); and several interacting shocks at once, curved and straight, from one
-solver with no exact answer (`kinet_double_mach_reflection`, 480 x 120 cells). What remains is
+solver with no exact answer (`kinet_double_mach_reflection`, a 1920 x 480 run stored on 480 x 120
+cells). What remains is
 below: the four-quadrant configurations of Lax and Liu, with a high-resolution reference run and a
 coarser candidate, and the shocklets of issue 002.
 
@@ -30,8 +31,9 @@ each with a candidate of known or measured displacement. Two candidates, in orde
    contacts and rarefactions form curved fronts. They have no closed form, but are standard
    benchmarks computed by many schemes, so a reference run at high resolution is the
    reference and the same run at lower resolution or with another scheme is the candidate.
-   The double Mach reflection now in the repository has no such candidate: its finer grids,
-   which would take regular-queue jobs, were not run.
+   The double Mach reflection now in the repository has no such candidate: it is read from its
+   finest run, 1920 x 480 cells, and its two coarser runs, 960 x 240 and 480 x 120, are kept
+   beside it but no configuration scores them against it.
 2. **Decaying compressible turbulence with eddy shocklets**, the case of issue 002, at the
    turbulent Mach number of Lee, Lele and Moin (1991, Phys. Fluids A 3(4), 657): many small
    shocks embedded in turbulence, the case the metric is meant for. Skipped for now
