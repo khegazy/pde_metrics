@@ -21,7 +21,233 @@ Taylor and Green (1937) studied the three-dimensional flow that grows from a rel
 condition, and its compressible, low-Mach version is a common benchmark (DeBonis 2013). That
 three-dimensional flow becomes turbulent and has no closed form.
 
-The figures show each field at five times across the evaluated window, on shared colour
+The page holds four configurations of this one flow. Two are computed from closed forms: the
+vortex alone, and the vortex with an exact sound wave added to it ([An acoustic
+part](#an-acoustic-part)). Two are runs of a lattice-Boltzmann solver on four grids each, scored
+against the closed form ([kinet's runs against the exact
+solution](#kinets-runs-against-the-exact-solution)).
+
+## What it tests
+
+Every number a metric returns on these configurations is known in advance, or follows from a
+known law, so they test whether a metric and the harness around it compute what they claim,
+not how a metric behaves on turbulence. Each configuration's label in `evidence_datasets`
+(`configs/cards/default.yaml`) ends "nothing about turbulence".
+
+| Configuration | What metrics are tested on with it |
+|---|---|
+| `taylor_green_2d` | The harness itself, against an answer known in advance; it is a fixture, not evidence (`docs/decisions.md`). Three candidates with an exact error at every step, a wrong viscosity, a phase drift and persistence ([Candidates with a known error](#candidates-with-a-known-error)), give the thirteen metrics whose cards report an error per step an exact error-against-step curve (build-order step 9; the log, section `taylor_green_2d`). A test pins `kinetic_energy`, `enstrophy` and `palinstrophy` to their closed forms and to the decay laws $dE/dt = -2\nu\Omega$ and $d\Omega/dt = -2\nu P$ (build-order step 6). The degradation ladder on a single Fourier mode, whose degenerate cases are listed under [What the evaluation sees](#what-the-evaluation-sees) |
+| `helmholtz_mixture_2d` | The two parts of a velocity's Helmholtz split, its solenoidal part (no divergence) and its dilatational part (no curl), each known in closed form: a curl-based metric such as `enstrophy` or `palinstrophy` must read the vortex alone; the degradation `scale_dilatational`, which multiplies the dilatational part by a known factor, has an exact answer for every metric; and a wrong sound speed is a candidate whose error is purely dilatational ([Known answers](#known-answers); build-order step 14; spec 10). The only stored field with a compressive part, `kinet_re5e4`, holds 1e-6 to 1e-5 of its velocity's fluctuation energy in it, too little for any of these tests (spec 10, Sect. 1) |
+| `kinet_taylor_green_diffusive` | How each metric's value on a solver's error changes when the cell is halved, on four grids, read as an observed order per metric, field, time and pair of grids. The solver's error falls as the square of the cell size here, so Roy's two norms, `max_error` and `rmse`, and their rescalings should read order 2 (spec 02, Sects. 3 and 4.1; build-order step 16) |
+| `kinet_taylor_green_fixed_mach` | The same, on a sequence whose error stops falling at a floor set by the Mach number, so those norms should read an order near 0: whether a metric reads a floor as a floor |
+
+A grid sequence of this kind is how the solver-verification field evaluates an error norm:
+the error against the exact solution on grids refined by a factor of two, and the rate at which
+it falls, the *observed order of accuracy* $p$ of eq. (10) below (Roy 2005, Sect. 2.3.2, Eqs.
+5 to 8). For every other metric run on the two kinet sequences the observed order is recorded
+with no expected value stated.
+
+## Why this is the right test
+
+- **The answer is exact for the full nonlinear equations.** The velocity of eq. (3) "is an
+  exact solution of the two-dimensional incompressible Navier–Stokes equations. The advective
+  term is balanced by the pressure gradient, and the vortex array decays by viscous diffusion
+  without changing shape" (dos Santos and Siebert 2026, Sect. 3.2, citing Taylor 1923). So
+  every field, every energy and every metric's value on the reference and on each candidate is
+  a closed form, and `tests/test_analytic_datasets.py` checks them through the pipeline to
+  round-off ([Known answers](#known-answers)). A disagreement is a bug, not a property of the
+  flow.
+- **The parts of the acoustic mixture do not interact.** The linearised compressible equations
+  split into a vorticity mode and a sound mode (Chu and Kovásznay 1958, abstract: "three modes
+  of fluctuations exist, each one of which is a familiar type of disturbance"; an isothermal gas
+  has no entropy mode), so the vortex and the sound wave of `helmholtz_mixture_2d` add to an
+  exact solution of the linear equations, each part set at any energy fraction.
+- **A grid sequence against an exact answer is the strictest test of a solver's error.** Roy
+  (2005, Sect. 2.3, p. 134) calls the order of accuracy test "the most rigorous code
+  verification test", and with the exact solution known "only two solutions are required to
+  obtain the observed order of accuracy" (Sect. 2.3.2, p. 136). The kinet sequences give three
+  pairs of grids at four times each.
+- **This case at this Reynolds number is the lattice-Boltzmann field's own convergence test.**
+  dos Santos and Siebert (2026, Sects. 3.2 and 4.2) run the same two-dimensional vortex at
+  $\mathrm{Re} = 50$ under diffusive scaling, the Mach number falling in proportion to the inverse
+  of the grid size, and find that the plain BGK collision, among others, converges "at second
+  order: the error decreases by a factor of four at each refinement". So the order a metric
+  should read on `kinet_taylor_green_diffusive` is known from outside this repository, and
+  measured here too ([What the runs show](#what-the-runs-show)).
+- **The fixed-Mach sequence has a known reason to stall.** A lattice-Boltzmann solver has two
+  leading errors, one of order $h^2$ and one of order $\mathrm{Ma}^2$, and only diffusive
+  scaling makes the second shrink with the first
+  (`dataset_specs/02_grid_refinement_known_solution.md`, Sect. 4.0, which cites dos Santos and
+  Siebert 2026 and Yu et al. 2023 for it). So the first sequence should converge at order 2 and
+  the second should stop at a floor. Both do, as measured below.
+- **Each run is compared on its own cells.** The exact solution is evaluated at each run's cell
+  centres and saved times, so no remap onto a common grid adds an error of its own order (spec
+  02, Sect. 3, rule 1), and the two agree at the initial frame to $10^{-14}$ ([How a run is
+  compared](#how-a-run-is-compared)).
+- **Every axis is periodic**, so every metric and degradation runs on these fields without
+  boundary handling.
+
+**Its limits.**
+
+- **`taylor_green_2d` is one sample.** Every frame is a scalar multiple of the first, so the
+  frames add no independent evidence and a statistic computed per frame takes the same value in
+  each. That is why it stays out of `evidence_datasets` (`docs/decisions.md`); a candidate does
+  not change that, because the truth's frames are what a card would cite (the log, decision 7
+  of `taylor_green_2d`). The vorticity of `helmholtz_mixture_2d`, the vortex's alone, has the
+  same property.
+- **One Fourier mode.** All the energy of velocity and vorticity sits at one wavenumber, so the
+  sharp spectral degradations are degenerate on it and the Gaussian impostor is a translation
+  ([What the evaluation sees](#what-the-evaluation-sees)). The single mode is also why the
+  solution exists: Roy (2005, Sect. 2.4, p. 136) notes that exact solutions of complex equations
+  "often involve significant simplifications". Here the advective term is balanced entirely by
+  the pressure, so no energy moves between scales, and nothing in these fields is turbulent,
+  sharp or shocked (our reading).
+- **The acoustic mixture is exact only for the linear equations.** The sum of the vortex and the
+  sound wave is not a solution of the nonlinear compressible equations, in which the two modes
+  interact (Chu and Kovásznay 1958, abstract); the dataset is a field with known parts, not a
+  flow a solver would produce (our reading).
+- **The solver is weakly compressible; the exact solution is not.** A lattice-Boltzmann solver
+  "actually simulate[s] a compressible but usually isothermal fluid at some small but finite
+  Mach number", whose density fluctuations are of order $\mathrm{Ma}^2$ (Dellar 2001, abstract
+  and Sect. I). The run's density deviation is part of its error that these datasets do not
+  score ([What the evaluation sees on these
+  runs](#what-the-evaluation-sees-on-these-runs)), and part of its velocity error is
+  dilatational, oscillating with a phase that differs between grids, which scatters velocity's
+  per-time order ([What the runs show](#what-the-runs-show)). Its cause was not measured.
+- **The solver's initial state was not checked.** Started from equilibrium populations, without
+  the non-equilibrium part that carries the initial stress, a lattice-Boltzmann run of this
+  vortex has errors "two to about four and a half times larger" (dos Santos and Siebert 2026,
+  Sect. 3.2). Whether kinet's `initialization_policy: analytic` seeds that part was not checked;
+  the measured order 2 is consistent with either (the log, 2026-11-27 entry of the kinet
+  sequences).
+- **No degradation ladder on the kinet sequences.** Each run is a candidate, so the trend in
+  degradation and the impostor check of the other datasets do not apply to them.
+
+## How it was generated
+
+**The computed configurations.** `taylor_green_2d` and `helmholtz_mixture_2d` are computed on
+the fly by the reader `TaylorGreen2D` (format `taylor_green_2d`, `fmeval/data/analytic.py`) from
+the closed forms of eqs. (3), (5) and (6), and, for the acoustic part, eq. (8), at the cell
+centres of the periodic box $[0, 2\pi)^2$ ([Taylor's solution](#taylors-solution) and the
+sections after it; [How it is sampled](#how-it-is-sampled)). Nothing is stored. The viscosity, grid and window are reader
+options, for example `+dataset.reader.nu=0.05`.
+
+**The kinet runs.** The standard test of a numerical solver is its error against an exact solution on a sequence
+of refined grids, whose rate of fall is the solver's observed order of accuracy. kinet's
+lattice-Boltzmann solver (D2Q9, entropic BGK, weakly compressible and isothermal) ran the vortex
+of eq. (3) at $\mathrm{Re} = 50$ on $64^2$, $128^2$, $256^2$ and $512^2$ cells, each run to the
+same time $1.0029\,t_d$, where $t_d = 1/(2\nu)$ is the time in which the velocity falls by $1/e$.
+There are two sequences:
+
+- **Diffusive scaling** (`kinet_taylor_green_diffusive`): the Mach number falls with the cell
+  size, $\mathrm{Ma} = 0.08 \cdot 64/N$, so the solver step shrinks as $h^2$. Saved at 40 times.
+- **Fixed Mach number** (`kinet_taylor_green_fixed_mach`): $\mathrm{Ma} = 0.1$ on every grid, the
+  solver step shrinking as $h$. Saved at 32 times.
+
+A lattice-Boltzmann solver evolves the distribution of particles over a few discrete
+velocities, nine in two dimensions for D2Q9, whose moments are the density and the momentum;
+the BGK collision relaxes that distribution toward a local equilibrium, and kinet's entropic
+stabiliser adjusts the relaxation cell by cell. Each run was converted from kinet's file by
+`python -m fmeval.data.convert_kinet`, which keeps the initial condition as frame 0 and drops
+the gauge pressure, so a diffusive run holds 41 frames and a fixed-Mach run 33. The reader
+`taylor_green_kinet` maps the run's lattice units to those of eq. (3) by eq. (9)
+([How a run is compared](#how-a-run-is-compared)).
+
+The key variables, where each is set. The eight runs are case `taylor_green_vortex/Re-50k_Ma-1en1`
+of kinet with the Reynolds number lowered to 50 and the grid, steps, Mach number and save cadence
+set on each command. Each run's saved configuration differs from the $64^2$ diffusive run's,
+[`tg_re50_diffusive_N64/config.yaml`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N64/config.yaml),
+only in the grid, the steps, the Mach number and the output folder named by the run's identity
+key (the save cadence is on the command), and each run's command and job are in the
+`RUN.txt` beside its configuration (for example
+[`tg_re50_diffusive_N64/RUN.txt`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N64/RUN.txt)).
+
+| Variable | Value | Where it is set |
+|---|---|---|
+| Solution | Eq. (3) with the pressure of eq. (5) and the vorticity of eq. (6); in `helmholtz_mixture_2d` plus the acoustic part of eq. (8) | `TaylorGreen2D` in `fmeval/data/analytic.py` |
+| Domain and boundaries | $[0, 2\pi)^2$, periodic in x and y; a kinet run's box of $N$ lattice units, also periodic, is mapped onto it by eq. (9) | `TaylorGreen2D.BOX`; `case.boundary_conditions.Periodic` of the case and `KinetRawTrajectory(box=2 pi)` for a run |
+| Viscosity | $\nu = 0.01$ (`taylor_green_2d`, `helmholtz_mixture_2d`); $\nu = 2\pi/\mathrm{Re}$ in the units of eq. (3) for the runs | reader option `nu` (default); for the runs, `case.physics.parameters.reynolds=50` on the command, with $\mathrm{Re} = u_l N/\nu_l$ on the box side |
+| Grid | $256^2$ (`taylor_green_2d`); $64^2$ (`helmholtz_mixture_2d`); $64^2$, $128^2$, $256^2$, $512^2$ for each kinet sequence, one per `dataset.trajectory` (`N64` to `N512`) | reader option `grid` (default) and `reader.grid` in `configs/dataset/helmholtz_mixture_2d.yaml`; `case.discretization.spatial.grid` on each run's command |
+| Window | 10 frames, $t = 0$ to 50, one $t_d$ (`taylor_green_2d`); 9 frames, $t = 0$ to 1.1, half an acoustic period (`helmholtz_mixture_2d`); each run to $1.0029\,t_d$ | reader options `n_frames`, `t_start`, `t_end` (defaults) and `reader.n_frames`, `reader.t_end`; `case.discretization.temporal.grid` on each run's command (880 to 56320 steps diffusive, 704 to 5632 fixed-Mach) |
+| Acoustic part | sound speed $c = 2$, the mirror image of the vortex at amplitude 1 (`{kind: potential, mode: [1, 1], amplitude: 1.0}`), longitudinal viscosity $\nu_L = 2\nu$ | `reader.sound_speed` and `reader.acoustic` in `configs/dataset/helmholtz_mixture_2d.yaml`; `longitudinal_viscosity` left at its default |
+| Mach number | $0.08 \cdot 64/N$ (0.08, 0.04, 0.02, 0.01) diffusive; 0.1 fixed | `case.physics.parameters.mach` on the command |
+| Lattice and collision | D2Q9 (`use_static_weights: true`), `entropic_BGK` with the `entropic` stabiliser (`max_iterations: 50`), entropic equilibrium | `case.lattice`, `case.collision` and `case.simulate_equilibrium_closure` of the case |
+| Initial condition | the vortex of eq. (3) with wavenumber `k: 1`, `initialization_policy: analytic`, density 1 | `case.initial_conditions` and `case.physics.parameters` of the case |
+| Saved frames of a run | every 22 to 1408 steps diffusive (40 times), every 22 to 176 steps fixed-Mach (32 times), plus the initial condition | `io.save_every_n` on the command |
+| Precision | float64 | `precision.dtype` |
+| Evaluated frames | all 10 of `taylor_green_2d` (the ladder is run on 3, `dataset.time.reduction=4`); all 9 of `helmholtz_mixture_2d`; four per run, $t = 0.25$, $0.5$, $0.75$ and $1.0\,t_d$: frames 10, 20, 30, 40 diffusive and 8, 16, 24, 32 fixed-Mach | `time` in `configs/dataset/kinet_taylor_green_diffusive.yaml` and `configs/dataset/kinet_taylor_green_fixed_mach.yaml`; the ladder's override in the comment block of `configs/dataset/taylor_green_2d.yaml` |
+| Fields | velocity, pressure, vorticity (computed); velocity and vorticity (runs) | `fields` in each configuration and in the fragment `configs/dataset/_kinet_taylor_green.yaml` |
+| Software and jobs | kinet `perf/cleanup` at `d1cd353b8`, one A100 per job; jobs 62100815, 62101127, 62101400, 62101401 and 62101725, 133 to 552 s wall per run | each `RUN.txt` |
+
+The runs, their identity keys and save cadences, and the conversion are listed in the log,
+`docs/datasets/logs/taylor_green_vortex.md`, section `kinet_taylor_green_diffusive` and
+`kinet_taylor_green_fixed_mach`; the job's own comparison with the exact solution is in
+`docs/datasets/logs/kinet_runs/taylor_green_re50/_results/`
+([on GitHub](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/taylor_green_re50)).
+
+### Variations of this problem in the repository
+
+| Configuration | What it is | Readable here |
+|---|---|---|
+| `taylor_green_2d` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/taylor_green_2d.yaml)) | The exact solution below, viscosity $\nu = 0.01$, on $256^2$ cells, 10 frames from $t = 0$ to $t = 50$, when the velocity has fallen to $1/e$ of its initial size | Yes, computed |
+| `helmholtz_mixture_2d` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/helmholtz_mixture_2d.yaml)) | The same vortex plus its curl-free mirror image, an exact acoustic mode at sound speed 2 (section "An acoustic part"), on $64^2$ cells, 9 frames over half an acoustic period, $t = 0$ to $1.1$ | Yes, computed |
+| `kinet_taylor_green_diffusive` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_taylor_green_diffusive.yaml), with the shared [fragment](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/_kinet_taylor_green.yaml); solver configurations of [$64^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N64/config.yaml), [$128^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N128/config.yaml), [$256^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N256/config.yaml), [$512^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N512/config.yaml)) | kinet's run of the vortex at $\mathrm{Re} = 50$ on $64^2$, $128^2$, $256^2$ and $512^2$ cells under diffusive scaling ($\mathrm{Ma} = 0.08 \cdot 64/N$), each scored against the exact solution on its own cells; chosen with `dataset.trajectory=N64` to `N512` | Yes, converted (436 MB) |
+| `kinet_taylor_green_fixed_mach` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_taylor_green_fixed_mach.yaml), with the same fragment; solver configurations of [$64^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_fixedMa0p1_N64/config.yaml), [$128^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_fixedMa0p1_N128/config.yaml), [$256^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_fixedMa0p1_N256/config.yaml), [$512^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_fixedMa0p1_N512/config.yaml)) | The same four grids at a fixed $\mathrm{Ma} = 0.1$, where the error stops falling | Yes, converted (351 MB) |
+
+## The dynamics
+
+<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/taylor_green_2d_dynamics.webm"></video>
+
+*The vorticity of `taylor_green_2d`, the exact solution its reader computes: 101 frames from
+$t = 0$ to 50, 0.5 apart, every one drawn (a stride of 1), shown at 10 per second on one colour
+range shared by every frame, $[-1.9997, 1.9997]$ (the extremes of $2\sin x\sin y$ at the cell
+centres), on the $256^2$ grid. The configuration evaluates 10 of these times; the video samples
+the same closed form at 101 under the override `+dataset.reader.n_frames=101`, by
+`python -m fmeval.cards dynamics taylor_green_2d --video vorticity --override +dataset.reader.n_frames=101`,
+with the frames, the override and the colour range in
+`docs/datasets/_generated/taylor_green_2d_dynamics.json`.* If the video does not play (Safari
+before version 16, or Safari on iOS before 17.4),
+[download it](_generated/taylor_green_2d_dynamics.webm).
+
+On one shared colour range the four vortex cells only fade, to $1/e$ of their strength at
+$t = 50$, and never move or change shape: that is the whole of the flow's dynamics, and the
+reason every frame is a scalar multiple of the first.
+
+<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/helmholtz_mixture_2d_dynamics.webm"></video>
+
+*The pressure of `helmholtz_mixture_2d`, computed by its reader: 89 frames from $t = 0$ to
+1.1, 0.0125 apart, every one drawn (a stride of 1), shown at 9 per second on one colour range
+shared by every frame, $[-2.304, 3.277]$, on the $64^2$ grid. The configuration evaluates 9 of
+these times; the video samples the same closed form at 89 under the override
+`dataset.reader.n_frames=89`, by
+`python -m fmeval.cards dynamics helmholtz_mixture_2d --video pressure --override dataset.reader.n_frames=89`,
+with the frames, the override and the colour range in
+`docs/datasets/_generated/helmholtz_mixture_2d_dynamics.json`.* If the video does not play,
+[download it](_generated/helmholtz_mixture_2d_dynamics.webm).
+
+The pressure is the field in which the acoustic part shows as a pattern of its own. It is the
+vortex's pressure of eq. (5), $(\cos 2x + \cos 2y)/4$ fading slowly, plus the acoustic
+$c^2\rho'$, whose pattern is $\cos x\cos y$. At $t = 0$ the mirror image starts at rest density,
+so the first frame is the vortex's pressure alone, faint on the shared range. The acoustic
+density then grows in place, peaks near $t = 0.55$, a quarter of an acoustic period, with
+maxima at the corners and the centre of the box, and falls back to nearly zero at $t = 1.1$: one
+half-cycle of a standing wave, which oscillates where it is rather than travelling. Pressure was
+chosen because each velocity component is one fixed pattern times a changing factor,
+$(D - f)\sin x\cos y$ and $-(D + f)\cos x\sin y$ with $D$ and $f$ as in "Known answers" (our
+derivation from eqs. (3) and (8), matched by the reader's frames: the $x$-velocity is zero at
+$t = 0$ and the $y$-velocity at $t = 1.1$), so its video would only brighten or fade, and the
+vorticity is the vortex's alone, which the first video shows.
+
+There is no third video. The two kinet sequences evaluate their runs against the exact
+solution, and their reader, `taylor_green_kinet`, returns that solution, not the run; a video
+drawn from a run itself (with `dataset.format=kinet_raw`) would show the same four cells fading
+over the same span, $1.0029\,t_d$ against the first video's exactly one $t_d$, because the run
+differs from the exact solution by about $10^{-4}$ of the amplitude, far below what a colour
+range can show. No dynamics figure is drawn for these datasets: their frames are the exact solution, which the
+figures of `taylor_green_2d` below already show, and the runs differ from it by less than a
+figure can show.
+
+The figures show each field of `taylor_green_2d` at five times across the evaluated window, on shared colour
 limits, so the decay is visible as fading. They were drawn by
 `python -m fmeval.cards dynamics taylor_green_2d`, and the numbers behind each are in the JSON
 beside it under `docs/datasets/_generated/`.
@@ -34,18 +260,7 @@ beside it under `docs/datasets/_generated/`.
 
 ![Vorticity at five times](_generated/taylor_green_2d_vorticity.png)
 
-## Variations of this problem in the repository
-
-| Configuration | What it is | Readable here |
-|---|---|---|
-| `taylor_green_2d` | The exact solution below, viscosity $\nu = 0.01$, on $256^2$ cells, 10 frames from $t = 0$ to $t = 50$, when the velocity has fallen to $1/e$ of its initial size | Yes, computed |
-| `helmholtz_mixture_2d` | The same vortex plus its curl-free mirror image, an exact acoustic mode at sound speed 2 (section "An acoustic part"), on $64^2$ cells, 9 frames over half an acoustic period, $t = 0$ to $1.1$ | Yes, computed |
-| `kinet_taylor_green_diffusive` | kinet's run of the vortex at $\mathrm{Re} = 50$ on $64^2$, $128^2$, $256^2$ and $512^2$ cells under diffusive scaling ($\mathrm{Ma} = 0.08 \cdot 64/N$), each scored against the exact solution on its own cells; chosen with `dataset.trajectory=N64` to `N512` | Yes, converted (436 MB) |
-| `kinet_taylor_green_fixed_mach` | The same four grids at a fixed $\mathrm{Ma} = 0.1$, where the error stops falling | Yes, converted (351 MB) |
-
-The viscosity, grid and window are reader options, for example `+dataset.reader.nu=0.05`.
-
-### Candidates with a known error
+## Candidates with a known error
 
 The reader option `candidate` names parameters of the solution to change. The reader then
 supplies, beside its own frames, the same solution with those parameters, and `evaluate.py`
@@ -69,23 +284,9 @@ so `drift` is meant for the candidate and the reader's own frames keep its defau
 
 ## kinet's runs against the exact solution
 
-The standard test of a numerical solver is its error against an exact solution on a sequence
-of refined grids, whose rate of fall is the solver's observed order of accuracy. kinet's
-lattice-Boltzmann solver (D2Q9, entropic BGK, weakly compressible and isothermal) ran the vortex
-of eq. (3) at $\mathrm{Re} = 50$ on $64^2$, $128^2$, $256^2$ and $512^2$ cells, each run to the
-same time $1.0029\,t_d$, where $t_d = 1/(2\nu)$ is the time in which the velocity falls by $1/e$.
-There are two sequences:
-
-- **Diffusive scaling** (`kinet_taylor_green_diffusive`): the Mach number falls with the cell
-  size, $\mathrm{Ma} = 0.08 \cdot 64/N$, so the solver step shrinks as $h^2$. Saved at 40 times.
-- **Fixed Mach number** (`kinet_taylor_green_fixed_mach`): $\mathrm{Ma} = 0.1$ on every grid, the
-  solver step shrinking as $h$. Saved at 32 times.
-
-A lattice-Boltzmann solver has two leading errors, one of order $h^2$ and one of order
-$\mathrm{Ma}^2$, and only diffusive scaling makes the second shrink with the first
-(`dataset_specs/02_grid_refinement_known_solution.md`, Sect. 4.0, which cites dos Santos and
-Siebert 2026 and Yu et al. 2023 for it). So the first sequence should converge at order 2 and
-the second should stop at a floor. Both do, as measured below.
+The runs and their two sequences are described under [How it was
+generated](#how-it-was-generated), and why the two sequences should differ under [Why this is
+the right test](#why-this-is-the-right-test).
 
 ### How a run is compared
 
@@ -169,10 +370,6 @@ $1.0\,t_d$), with `rmse` and `max_error`:
   which the conversion does not keep.
 - **Every metric runs on each run's own grid.** No analysis grid is set, because a remap would
   add an error of its own order to the measured one (spec 02, Sect. 3).
-
-No dynamics figure is drawn for these datasets: their frames are the exact solution, which the
-figures of `taylor_green_2d` above already show, and the runs differ from it by less than a
-figure can show.
 
 ## An acoustic part
 
@@ -291,7 +488,8 @@ u = \sin x\,\cos y\;e^{-2\nu t}, \qquad v = -\cos x\,\sin y\;e^{-2\nu t}. \tag{3
 $$
 
 The translation is our derivation, checked numerically: Taylor's $u(x - \pi/2,\ y + \pi/2)$
-equals eq. (3) to round-off.
+equals eq. (3) to round-off. The same velocity, with a wavenumber $k$ and amplitude $U_0$, is
+dos Santos and Siebert's (2026) Eq. (21).
 
 ### Pressure (derived)
 
@@ -318,7 +516,8 @@ The sign is positive for the velocity of eq. (3). A negative sign belongs to the
 convention, $u = \cos x\sin y$, $v = -\sin x\cos y$. The tests check eq. (5) directly: the
 full residual of eq. (1), with $\partial_t\mathbf{u}$ taken by a finite difference in time,
 is below $10^{-10}$, while the opposite sign leaves a residual of 0.88. The dataset uses
-$p_0 = 0$.
+$p_0 = 0$. dos Santos and Siebert (2026, Sect. 3.2) give the same pressure, with the same
+positive sign, for the same velocity.
 
 ### Vorticity and energy
 
@@ -333,8 +532,9 @@ operator, as it does for every dataset, and a test checks that the two agree to 
 
 ## How it is sampled
 
-- **Grid and boundaries.** Values are taken at cell centres of a $256^2$ grid, periodic on
-  both axes, so every metric and degradation runs on it.
+- **Grid and boundaries.** Values are taken at cell centres of a $256^2$ grid
+  (`taylor_green_2d`; `helmholtz_mixture_2d` uses $64^2$), periodic on both axes, so every
+  metric and degradation runs on it.
 - **Cost.** Eq. (3) and eq. (5) are a fixed spatial pattern times a decay factor. The reader
   therefore computes the pattern once and only rescales it per frame.
 
@@ -368,16 +568,38 @@ and the default ladder on 2026-10-20.
 ## References
 
 - Taylor, G. I. (1923). On the decay of vortices in a viscous fluid. *Philosophical Magazine*
-  (6) 46(274), 671–674. <https://doi.org/10.1080/14786442308634295>
+  (6) 46(274), 671–674. <https://doi.org/10.1080/14786442308634295>. Not opened for this page
+  (the publisher's page refused an automated reader on 2026-11-30); the page numbers of eq. (2)
+  are as an earlier author of this page recorded them. dos Santos and Siebert (2026, their
+  reference 28) cite it for the same solution.
 - Chu, B.-T. and Kovásznay, L. S. G. (1958). Non-linear interactions in a viscous
   heat-conducting compressible gas. *Journal of Fluid Mechanics* 3(5), 494–514.
-  <https://doi.org/10.1017/S0022112058000148> (abstract read)
+  <https://doi.org/10.1017/S0022112058000148> (abstract read; read again on 2026-11-30 on the
+  Cambridge Core page)
 - Roy, C. J. (2005). Review of code and solution verification procedures for computational
   simulation. *Journal of Computational Physics* 205(1), 131–156, Eq. 8 for the observed order.
-  <https://doi.org/10.1016/j.jcp.2004.10.036>
+  <https://doi.org/10.1016/j.jcp.2004.10.036>. Read on 2026-11-30 from a copy of the journal
+  version: Sect. 2.3 (p. 134), Sect. 2.3.2 (pp. 135–136, Eqs. 5 and 6), Sect. 2.4 (p. 136) and
+  Eq. 8.
 - Taylor, G. I. and Green, A. E. (1937). Mechanism of the production of small eddies from
   large ones. *Proceedings of the Royal Society A* 158, 499–521.
-  <https://doi.org/10.1098/rspa.1937.0036>
+  <https://doi.org/10.1098/rspa.1937.0036>. Not opened for this page (the publisher's page
+  refused an automated reader on 2026-11-30).
 - DeBonis, J. R. (2013). Solutions of the Taylor–Green vortex problem using high-resolution
   explicit finite difference methods. NASA/TM-2013-217850, eqs. (7)–(10) for the
-  three-dimensional initial condition. <https://ntrs.nasa.gov/citations/20130011044>
+  three-dimensional initial condition. <https://ntrs.nasa.gov/citations/20130011044>. Read on
+  2026-11-30 from the NTRS PDF: Sect. I (a canonical problem whose vortices "eventually [break]
+  down into turbulence", a case of the First International Workshop on High-Order Methods in
+  CFD) and Sect. III.A (eqs. 7 to 10; Table 1, Mach number 0.1, Reynolds number 1600).
+- dos Santos, L. O. E. and Siebert, D. N. (2026). Extended-regularized lattice Boltzmann
+  method. arXiv:2610.31072, <https://arxiv.org/abs/2610.31072>, a preprint. Read on 2026-11-30
+  in the arXiv HTML version: Sect. 3.2 (Eq. 21, the pressure, Re = 50 under diffusive scaling,
+  the consistent initialisation and the effect of an equilibrium one) and Sect. 4.2 (second-order
+  convergence of BGK and two regularised collisions).
+- Dellar, P. J. (2001). Bulk and shear viscosities in lattice Boltzmann equations. *Phys. Rev. E*
+  64, 031203. <https://doi.org/10.1103/PhysRevE.64.031203>. Read on 2026-11-30 in the author's
+  copy ([people.maths.ox.ac.uk/dellar/bulk.html](https://people.maths.ox.ac.uk/dellar/bulk.html)),
+  as saved on scratch earlier that day: abstract and Sect. I.
+- Yu, Y., Qin, Z., Chen, S., Shu, S. and Yuan, H. (2023). Two-relaxation-time regularized
+  lattice Boltzmann model for Navier–Stokes equations. arXiv:2312.10318. Cited as spec 02 read
+  it; not opened for this page.

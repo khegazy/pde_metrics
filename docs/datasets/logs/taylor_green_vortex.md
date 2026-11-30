@@ -621,3 +621,94 @@ norm (Roy 2005, Eqs. 7 and 8).
 - The density deviation (order Ma²) is not scored; a reader field of $\rho = 1 + p/c_s^2$ would
   be an equation of state in a reader, which the repository does not do.
 - The full panel was timed on 64^2 and 512^2 only.
+
+## 2026-11-30: the page brought to the dataset-page standard, with two videos (page agent)
+
+- **The page** (`docs/datasets/taylor_green_vortex.md`) now opens with the five sections of
+  `docs/recipes/add-a-dataset.md`, step 6, in order. Existing text was moved, not rewritten, and
+  no number, backticked name or link of the previous version was lost (checked by
+  `/pscratch/sd/k/khegazy/tmp_dataset_pages/vortex_work/compare.py` against the previous text,
+  saved at `/pscratch/sd/k/khegazy/tmp_dataset_pages/tg_work/old_page.md`). Moved: the opening
+  of "kinet's runs against the exact solution" (the solver, the two sequences) to "How it was
+  generated", and its paragraph on the two leading errors of a lattice-Boltzmann solver to "Why
+  this is the right test"; the table "Variations of this problem in the repository" to a
+  subsection of "How it was generated", each configuration gaining GitHub links to its
+  configuration, the shared fragment and the solver configuration of each of the eight runs; the
+  sentence on the reader options to "How it was generated"; the still figures, their paragraph
+  and the paragraph "No dynamics figure is drawn for these datasets" to "The dynamics" ("above"
+  became "below" there); "Candidates with a known error" from a subsection to a section after the
+  five. "kinet's runs against the exact solution" (now opening with a pointer to the moved text,
+  then "How a run is compared", "What the runs show", "What the evaluation sees on these runs"),
+  "An acoustic part", "Equations", "How it is sampled", "What the evaluation sees" and
+  "References" keep their headings, which configs, the log and code comments quote. Equation
+  numbers are unchanged.
+- **New:** a paragraph naming the four configurations under "The problem"; "What it tests" with
+  a per-configuration table, taken from the sections "What it is for" of this log, the labels and
+  comments in `configs/cards/default.yaml`, `docs/decisions.md`, build-order steps 6, 9, 14 and
+  16, and specs 02 (Sects. 3, 4.1) and 10 (Sect. 1); "Why this is the right test" with its limits;
+  the table of key variables with where each is set, read from the four configurations, the
+  fragment, `TaylorGreen2D`'s defaults in `fmeval/data/analytic.py`, every run's `config.yaml`
+  (all eight differ from `tg_re50_diffusive_N64/config.yaml` only in the grid and its length, the
+  steps, `mach` and `simulation_subdir`, checked by `diff`) and `RUN.txt` (jobs and wall times);
+  two videos with captions; three references.
+- **Gaps filled, each from a source opened on 2026-11-30** (copies under
+  `/pscratch/sd/k/khegazy/tmp_dataset_pages/tg_work/src/` unless stated):
+  - That eq. (3) solves the full nonlinear equations, decaying without changing shape, and is
+    the lattice-Boltzmann field's own convergence case at Re = 50 under diffusive scaling, where
+    BGK converges at second order; that equilibrium initialisation makes the errors two to four
+    and a half times larger; the same pressure and sign as eq. (5): dos Santos and Siebert 2026,
+    arXiv:2610.31072, the arXiv HTML version (Sect. 3.2 with Eq. 21 and their reference 28,
+    Taylor 1923; Sect. 4.2). Their Re = U0 L/nu on the box side (U0 = 1/16, L = 32, nu = 0.04)
+    is kinet's definition.
+  - The order-of-accuracy test as the most rigorous verification test, two grids sufficing
+    with an exact solution, and exact solutions as simplifications: Roy 2005, the journal copy
+    the isentropic-vortex page agent saved at `.../src_vortex/roy2005.txt` (Sect. 2.3, p. 134;
+    Sect. 2.3.2, pp. 135–136; Sect. 2.4, p. 136; Eq. 8).
+  - That a lattice-Boltzmann solver simulates a weakly compressible isothermal fluid with
+    density fluctuations of order Ma²: Dellar 2001, the author's copy the shear-layer page agent
+    saved at `.../src_dellar/paper.txt` (abstract, Sect. I).
+  - Chu and Kovásznay 1958: the abstract, on the Cambridge Core page (the quotation now on the
+    page).
+  - Marked on the page as our reading: that no energy moves between scales in a single mode and
+    nothing in these fields is turbulent, sharp or shocked; that the acoustic mixture is not a
+    solution of the nonlinear equations; the velocity components of `helmholtz_mixture_2d` as
+    $(D - f)\sin x\cos y$ and $-(D + f)\cos x\sin y$ (derived from eqs. (3) and (8), and matched
+    by the reader's frames, `tg_work/probe.py`: $u_x = 0$ at $t = 0$, $u_y = 0$ at $t = 1.1$).
+- **Existing citations.** Verified this session: DeBonis 2013 (NTRS PDF: Sect. I, Sect. III.A,
+  eqs. 7 to 10, Table 1, Ma 0.1, Re 1600), Roy 2005 (Eq. 8 and the volume and pages), Chu and
+  Kovásznay 1958 (abstract). Not verified: Taylor 1923 and Taylor and Green 1937, whose publisher
+  pages answered an automated reader with a JavaScript challenge and for which no free copy was
+  found; the page numbers 672 and 674 of eq. (2) rest on the earlier author's reading, and the
+  References say so. dos Santos and Siebert cite Taylor 1923 for the same solution. Yu et al.
+  2023 is cited only through spec 02, as before; the References now say it was not opened.
+- **Wording corrected, no number changed.** "How it is sampled" said values are taken on a
+  $256^2$ grid; that is `taylor_green_2d`'s, and `helmholtz_mixture_2d` uses $64^2$
+  (`configs/dataset/helmholtz_mixture_2d.yaml`), so the bullet now says both. The figure
+  paragraph now says the figures are of `taylor_green_2d`.
+- **The videos**, both of computed configurations, so both show the exact solution:
+  - `python -m fmeval.cards dynamics taylor_green_2d --video vorticity --override +dataset.reader.n_frames=101`
+    wrote `docs/datasets/_generated/taylor_green_2d_dynamics.webm` (32 543 bytes) and its JSON:
+    101 frames, $t = 0$ to 50, 0.5 apart, a stride of 1, 10 per second, 10.1 s, colour range
+    $\pm 1.9997$. The override samples the same closed form more densely than the 10 evaluated
+    frames, so the fading reads as continuous; nothing evaluated changed.
+  - `python -m fmeval.cards dynamics helmholtz_mixture_2d --video pressure --override dataset.reader.n_frames=89`
+    wrote `docs/datasets/_generated/helmholtz_mixture_2d_dynamics.webm` (59 889 bytes) and its
+    JSON: 89 frames, $t = 0$ to 1.1, 0.0125 apart, a stride of 1, 9 per second, 9.9 s, colour
+    range $-2.304$ to $3.277$. Pressure was chosen over the velocity components, each one
+    pattern scaled in time, and vorticity, the vortex's alone (the page gives the reason).
+  - ffprobe: VP9, yuv420p, 600 by 500, 101 and 89 frames. Frames 0 and 100 of the first and 0,
+    44 and 88 of the second were extracted and looked at: the four vortex cells at full strength
+    and faded; the vortex's faint pressure, the acoustic compression dominating at $t = 0.55$
+    with maxima at the corners and centre, and the faint pattern again at $t = 1.1$.
+  - Both are drawn from the reader's closed form, so both can be redrawn at any time; nothing on
+    scratch is needed.
+  - **No third video**, decided by the agent: a video of a kinet run (read as `kinet_raw`) would
+    show the same four cells fading over $1.0029\,t_d$, the first video's span to within 0.3%,
+    and the run differs from the exact solution by about $10^{-4}$ of the amplitude, invisible
+    on a colour range. Decision 6 of the kinet sequences (no dynamics figure) stands.
+- **Found out of date, not changed** (an old entry is never rewritten): the opening of this log
+  says there are two configurations "since 2026-11-27", `taylor_green_2d` and
+  `helmholtz_mixture_2d`; there are four since the kinet sequences were added that day.
+- **Verified:** the default test suite, `python -m fmeval.cards check --all`, and
+  `mkdocs build --strict`, with both videos' `src` resolving in the built page and the generated
+  "Metrics tested on it" section present. **Not verified:** playback in a browser.
