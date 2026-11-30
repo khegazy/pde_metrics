@@ -816,3 +816,69 @@ forecast dataset with a label". Earlier the same day, on the cost of a compliant
   reader option or recorded number changed; the label appears in every card's
   "Across the experiments" table through `python -m fmeval.cards catalog`. The alternatives
   not taken were withdrawing it and replacing its predictions, which needs whoever made them.
+
+## 2026-11-30: the page brought to the dataset-page standard, with a video (page agent)
+
+- **The page** (`docs/datasets/reynolds_ladder_2d.md`) now opens with the five sections of
+  `docs/recipes/add-a-dataset.md`, step 6, in order. Existing text was moved, not rewritten, and
+  no measured number, configuration name or link was removed (checked by script against the
+  previous version): the solver sentence of "The problem" went to "How it was generated"; the
+  table "Variations of this problem in the repository" became a subsection of "How it was
+  generated", each configuration's first cell gaining a GitHub link to its configuration and to
+  its solver configuration (for `forecast_re5e4`, to the README section that says none is
+  recorded and to the targets' archived `dc804f.yaml`; for the ensemble, to its driver and its
+  arguments); the five still figures and the development dataset's caption went to "The
+  dynamics". "The Reynolds ladder", "What the evaluation sees", "The grid", "The shear layer on
+  three nested grids", "A physical ensemble from three start states" and "Forecast pairs" follow
+  unchanged, so every anchor still resolves. The Roy (2005) equation of "Forecast pairs" is now
+  Eq. (2), and the two sentences citing it say "Equation (2)", because the new initial-condition
+  equation comes first as Eq. (1).
+- **New:** the initial condition as Eq. (1); a per-configuration "What it tests" table, taken
+  from section 1 of each configuration in this log, from the labels and comments in
+  `configs/cards/default.yaml`, from `CLAUDE.md` ("Evaluation protocol") and from build-order
+  steps 3, 19 and 21; "Why this is the right test" with its limits; a table of the key
+  variables of the $2048^2$ run with where each is set, read from
+  `kinet_runs/shear_layer_fine/runs/ref_N2048/config.yaml`, its `RUN.txt` and `runs_ref.txt`, the
+  time unit from spec 02, Sect. 5.1; a References section; and the video.
+- **Gaps filled, each from a source opened on 2026-11-30.** (1) Where the initial condition comes
+  from and that it is a standard hard case for under-resolved solvers: Dellar (2001, *Phys. Rev.
+  E* 64, 031203), the author's copy at people.maths.ox.ac.uk/dellar, decoded by a small stream
+  decoder because no PDF tool is installed (Sect. VII.B, Eq. 49, the same profile with $k = 80$,
+  $\delta = 0.05$; Fig. 2, two spurious vortices from the D2Q9 lattice-Boltzmann equation on
+  $128^2$ at Re $10^4$; the sentence on the well-resolved $256^2$ runs); Asinari et al. (2012,
+  *J. Comput. Phys.* 231(15), 5109–5143, volume and pages from Crossref), read via ar5iv
+  (Sect. 2.5.3, Eqs. 12–13, the same profile and parameters); the abstracts of Brown and Minion
+  (1995, *J. Comput. Phys.* 122(1), 165–183) and Minion and Brown (1997, 138(2), 734–765) through
+  their OSTI records, pages from Crossref. kinet's `kinet/initialization/shear_layer.py`
+  (worktree `shear_fine`, at the reference's commit) gives Eq. (1) and attributes it to Brown and
+  Minion 1995. (2) What "weakly compressible" means for a lattice-Boltzmann solver: Dellar
+  (2001), abstract. (3) What the Well format is: Ohana et al. (2024, arXiv:2412.00568), abstract
+  only. That the filaments make the flow a test of the double penalty, and that a known
+  under-resolution failure makes it a sound test of solver-quality metrics, are marked on the
+  page as our reasoning.
+- **Not filled.** The full texts of Brown and Minion (1995) and Minion and Brown (1997) are behind
+  the publisher and were not opened: the page cites their abstracts only, and the claim that
+  kinet's profile is Brown and Minion's rests on kinet's docstring and on Dellar's and Asinari's
+  statements that it is Minion and Brown's. The definition of the Reynolds number in kinet (which
+  length and speed) was not checked, so the page gives no viscosity. Crossref lists only Brown as
+  author of the 1995 paper, OSTI lists Brown and Minion; the page follows OSTI.
+- **The video.** `python -m fmeval.cards dynamics kinet_re5e4 --video vorticity` wrote
+  `docs/datasets/_generated/kinet_re5e4_dynamics.webm` (115 075 bytes) and its JSON: every 83rd
+  stored frame from frame 1 to frame 9878 of the default time selection, 120 frames at 12 frames
+  per second, 10.0 s, VP9, yuv420p, 600 by 500 pixels (`ffprobe`), on the colour range
+  $[-0.0177, 0.0177]$. Two frames were extracted and looked at: the layers rolling up at
+  $t = 0.56$ and the vortex pair with its filaments at $t = 1.87$. **No second or third video:**
+  the command draws a configuration's own fields only, so a video of the ensemble would show its
+  truth without the members, of `forecast_re5e4` its targets without the predictions, and of the
+  refinement its $512^2$ reference without the candidate; each would look like the
+  `kinet_re5e4` video. Showing members diverging or a prediction beside its target would need a
+  change to `fmeval/cards/dataset_figures.py`, which was not made.
+- **Found out of date and corrected in the same change.** "The shear layer on three nested
+  grids" said the $256^2$ run's departure from the $512^2$ run is "the discretisation error of
+  the grid `kinet_re5e4` itself runs on". Since 2026-11-28 `kinet_re5e4` is simulated on
+  $2048^2$ and only stored on $256^2$, so the sentence now says the departure is the error of
+  a run on the grid `kinet_re5e4` is stored on. No number changed; section 6 of the previous
+  entry already records that the refinement itself was left as it is.
+- **Verified:** the default test suite, `python -m fmeval.cards check --all`, and
+  `mkdocs build --strict`, with the video's `src` resolving in the built page and the generated
+  "Metrics tested on it" section present. **Not verified:** playback in a browser.

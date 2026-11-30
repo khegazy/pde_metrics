@@ -9,17 +9,178 @@
 
 ## The problem
 
-A two-dimensional, weakly compressible, isothermal flow on a doubly periodic square. It was
-simulated with the kinet lattice-Boltzmann solver: D2Q9 lattice, entropic BGK collision with
-kinet's entropic stabiliser and entropic equilibrium, on $2048^2$ cells, and stored as the mean
-over blocks of $8 \times 8$ cells, on $256^2$ cells, in dimensionless units. The Reynolds number
-is $5 \times 10^4$ and the Mach number 0.1.
+A two-dimensional, weakly compressible, isothermal flow on a doubly periodic square. *Weakly
+compressible* means that the solver does not impose incompressibility: a lattice-Boltzmann
+solver "actually simulate[s] a compressible but usually isothermal fluid at some small but finite
+Mach number" (Dellar 2001, abstract), and at Mach number 0.1 the density departs from its mean
+by only a few percent. The Reynolds number is $5 \times 10^4$ and the Mach number 0.1.
 
 The flow starts as two thin, opposite shear layers, visible as the two lines of vorticity in
 the first frame. They roll up into a pair of counter-rotating vortices, wrapped in thin
 filaments of vorticity that keep winding around them. The density varies by a few percent
 and is lowest in the vortex cores. The pressure is not used, because for this isothermal
 solver it is exactly the density divided by 3 and so carries no further information.
+
+On the unit square $0 \le x, y < 1$, with $U$ the speed of each stream, the initial velocity is
+(kinet's `kinet/initialization/shear_layer.py`, which takes the profile from Brown and Minion
+1995; the same equations are Eq. 49 of Dellar 2001 and Eqs. 12–13 of Asinari et al. 2012)
+
+$$u_x = \begin{cases} U \tanh\!\big(\lambda (y - \tfrac14)\big), & y \le \tfrac12, \\ U \tanh\!\big(\lambda (\tfrac34 - y)\big), & y > \tfrac12, \end{cases} \qquad u_y = \epsilon\, U \sin\!\big(2\pi (x + \tfrac14)\big), \tag{1}$$
+
+with the density uniform and equal to 1. The steepness $\lambda = 80$ sets the thickness of each
+layer, about $1/80$ of the box, and $\epsilon = 0.05$ the size of the small vertical
+perturbation that starts the Kelvin–Helmholtz instability, the instability by which a shear
+layer rolls up into vortices. Dellar (2001, Sect. VII.B) describes the roll-up the same way: "The
+shear layer is expected to roll up due to a Kelvin–Helmholtz instability excited by the
+$O(\delta)$ perturbation in $u_y$", his $\delta$ being $\epsilon$ here.
+
+## What it tests
+
+Each metric in this repository is tested by damaging a trusted field in controlled steps, the
+*degradation ladder*, and asking whether its score grows with the damage, measured by a
+per-frame rank correlation, and whether it is fooled by a *Gaussian impostor*, a random field
+with the reference's energy spectrum but none of its structure (`CLAUDE.md`, "Evaluation
+protocol"). `kinet_re5e4` is that trusted field: the main evidence on every metric page. What
+the flow puts in front of a metric is the roll-up of two shear layers into a vortex pair and the
+thin, moving filaments of vorticity around it, in a flow that decays.
+
+The configurations serve different purposes:
+
+| Configuration | What metrics are tested on with it |
+|---|---|
+| `kinet_re5e4` | The degradation ladder's reference. Every metric and degradation runs on its developed flow, frames 2000 to 10000 every 50th (`evidence_window` in `configs/cards/default.yaml`), where the vortex pair and its filaments are formed: whether each metric's score rises with the strength of each damage, where it first departs from the clean field, and how it scores the Gaussian impostor |
+| `kinet_re5e4_dev` | Nothing physical. It checks that code runs, in seconds, on the first 101 frames, before the layers roll up |
+| `well_re5e4` | The data abstraction rather than a metric: the same flow read through a second reader and a second file format, that of The Well, a published collection of physics simulations (Ohana et al. 2024), must give the same values (a data-marked test) |
+| `kinet_re5e4_512` | The same developed flow stored on a grid twice as fine, at the same times, so that a metric can be read against the resolution of the stored data (its log, section 1; `dataset_specs/BUILD_ORDER.md`, step 3) |
+| `forecast_re5e4` | Real prediction errors rather than damaged copies: how a metric reads the error of a prediction along the prediction step, which is how machine-learning benchmarks report a metric (the comment beside its label in `configs/cards/default.yaml`). Its targets are frames of the archived $256^2$ run, and who produced the predictions is not recorded ([Forecast pairs](#forecast-pairs)) |
+| `kinet_shear_layer_refinement` | A solver's own discretisation error as a candidate: a $128^2$ or $256^2$ run of the same shear layer scored against a $512^2$ run of itself, a solver-made degradation beside the ladder's operators (`dataset_specs/02_grid_refinement_known_solution.md`, Sect. 5.1; build-order step 19) |
+| `kinet_shear_layer_ensemble` | The ensemble metrics on physical members: 16 perturbed runs scored against a 17th, along lead time, the axis the ensemble-forecasting field reports along; the ensemble ladder (too wide, too narrow, biased) applied to physical members; and the deterministic metrics on the member mean (`dataset_specs/01_physical_ensemble.md`, Option B; build-order step 21) |
+
+The family `reynolds_ladder_2d` was also meant to test whether a metric's behaviour holds as the
+Reynolds number rises ([issue 011](https://github.com/khegazy/pde_metrics/blob/main/issues/011-cross-dataset-comparison.md)).
+It has one member today, so it tests nothing of that kind yet ([The Reynolds ladder](#the-reynolds-ladder)).
+
+## Why this is the right test
+
+- **Its sharp features are the ones pointwise norms penalise twice.** The repository's central
+  problem is the *double penalty*: a norm such as $L^2$ charges a sharp feature that is correct in
+  shape but slightly displaced once where it should be and once where it is (`CLAUDE.md`, "Core
+  problem framing"). The filaments of this flow are thin and keep moving, so a small error of
+  position in them is exactly that case. That they make the flow a good test of the double
+  penalty is our reasoning, not a cited result.
+- **The same shear layer is a standard test of under-resolved solvers.** With $\lambda = 80$ and
+  $\epsilon = 0.05$ it is the doubly periodic shear layer on which Minion and Brown (1997)
+  compared several schemes; their abstract reports that every one of them produces spurious,
+  non-physical vortices once the flow is sufficiently under-resolved, and their earlier paper
+  (Brown and Minion 1995, abstract) reports the same for a Godunov-projection method. In Dellar's
+  account (2001, Sect. VII.B), at Reynolds number $10^4$ "the thinning shear layer between the
+  two rolling up vortices becomes under-resolved on a $128 \times 128$ grid", and schemes that
+  suppress grid-scale oscillations "all produced two spurious secondary vortices at the thinnest
+  points of the two shear layers"; his Fig. 2 shows the same two vortices from the nine-velocity
+  lattice-Boltzmann equation on that grid, whereas on a $256^2$ grid, which he calls well
+  resolved, the vorticity did not depend on the bulk viscosity he varied. So the flow has a
+  known, visible way of failing when a solver lacks resolution, which is the kind of failure a
+  metric of simulation quality should catch (our reasoning). Only the abstracts of the two papers
+  by Brown and Minion were opened for this page.
+- **Its solver error is below what the ladder asks a metric to see.** It was simulated on $2048^2$
+  cells so that the estimated solver error of every stored field, at every evaluated frame, lies
+  below the change made by the mildest level of each degradation axis except the two noise axes
+  ([The grid](#the-grid); `judgements/021`). A metric therefore responds to the damage, not to the
+  solver.
+- **Every axis is periodic**, so every metric and degradation runs on it without boundary
+  handling.
+- **It is one deterministic flow, stored densely.** Every step of the $256^2$ clock is stored,
+  10001 frames, so any window and any stride can be evaluated. The ensemble continues this run
+  from its own states (each start state equal to the stored frame to round-off), and the
+  refinement runs repeat its case from the same initial condition.
+
+**Its limits.**
+
+- It is not the reference the evaluation protocol asks for, direct numerical simulation at
+  $\mathrm{Re} \approx 500$, isotropic and doubly periodic (`CLAUDE.md`, "Evaluation protocol";
+  `issues/001`): it is two-dimensional, not isotropic, and weakly compressible, with no shocks.
+- The flow decays, density keeps most of its energy in four modes, and the high-pass axis is
+  squeezed ([What the evaluation sees](#what-the-evaluation-sees)).
+- Its frames are strongly correlated: the 161 frames of the developed-flow window hold 7 to 12
+  independent samples, at an integrated autocorrelation time of 13 to 23 frames
+  (`docs/recipes/add-a-dataset.md`, step 3, citing `METRIC_EVALUATION_CRITIQUE.md`, finding 2).
+- The Reynolds ladder has one member ([The Reynolds ladder](#the-reynolds-ladder)).
+- At its mildest levels the two noise axes are below the solver error on vorticity, so a
+  metric's reading there is not separated from solver error ([The grid](#the-grid)).
+
+## How it was generated
+
+It was simulated with the kinet lattice-Boltzmann solver: D2Q9 lattice, entropic BGK collision
+with kinet's entropic stabiliser and entropic equilibrium, on $2048^2$ cells, and stored as the
+mean over blocks of $8 \times 8$ cells, on $256^2$ cells, in dimensionless units. A
+lattice-Boltzmann solver evolves the distribution of particles over a few discrete velocities,
+nine in two dimensions for D2Q9, whose moments are the density and the momentum; the BGK
+collision relaxes that distribution toward a local equilibrium, and the stabiliser adjusts the
+relaxation cell by cell. Its relaxation factor, 2 for plain BGK, stayed in $[1.999991, 2.000011]$
+over this run (the log, "The reference rebuilt on a fine grid", section 4).
+
+The key variables of the run that `kinet_re5e4`, `well_re5e4` and `kinet_re5e4_512` read
+(`kinet_re5e4_dev` reads its own 800-step run of the same configuration, whose 101 frames equal
+the first 101 of this one), identity key `3534c871`, kinet `origin/main` at commit
+`e67a1136e`, job 62138338 on one A100 (its configuration,
+[`config.yaml`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/runs/ref_N2048/config.yaml),
+and its command and provenance,
+[`RUN.txt`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/runs/ref_N2048/RUN.txt)):
+
+| Variable | Value | Where it is set |
+|---|---|---|
+| Simulated grid | $2048^2$, doubly periodic | `case.discretization.spatial.grid` on the command; `boundary_conditions.Periodic` of the case |
+| Stored grids | $256^2$ (`kinet_re5e4`, `kinet_re5e4_dev`, `well_re5e4`) and $512^2$ (`kinet_re5e4_512`), each the block mean of the run | kinet's `coarse_grain`, `task.targets_spatial` (`docs/datasets/logs/kinet_runs/shear_layer_fine/runs_ref.txt`) |
+| Lattice and collision | D2Q9, `entropic_BGK`, `entropic` stabiliser (`max_iterations: 50`), entropic equilibrium | `collision` and `simulate_equilibrium_closure` of the case |
+| Mach and Reynolds numbers | 0.1 and $5 \times 10^4$ | `physics.parameters` of the case; `reynolds` on the command |
+| Initial condition | Eq. (1), $\lambda = 80$, $\epsilon = 0.05$, density 1 | `initial_conditions` and `physics.parameters.reference.density` of the case |
+| Lattice weights | `use_static_weights: false`, as the archived run had | the command |
+| Precision | float64 | `precision.dtype` |
+| Record | 80000 steps of $2048^2$, which are 10000 steps of the $256^2$ clock, to $t = 2.2553$ | `case.discretization.temporal.grid` on the command |
+| Time unit | $L/(\mathrm{Ma}\, c_s)$, 4434 steps of the $256^2$ clock ($256\sqrt3/0.1$; `dataset_specs/02_grid_refinement_known_solution.md`, Sect. 5.1) | follows from the Mach number and the box |
+| Stored frames | every 8th step, which is every step of the $256^2$ clock: 10001 frames | `io.save_every_n=8` on the command; `task.temporal_factor=8` of the coarse graining |
+| Evaluated by default | frames 1, 51, 101, ... (every 50th) | `time` in `configs/dataset/_reynolds_ladder_2d.yaml` |
+| Developed-flow window | frames 2000 to 10000, every 50th, 161 frames | `evidence_window` in `configs/cards/default.yaml` |
+| Fields | density, velocity, vorticity; pressure and temperature are not carried | `fields` in `configs/dataset/_reynolds_ladder_2d.yaml` |
+
+Every command, check and conversion of the run is in `docs/datasets/logs/kinet_runs/shear_layer_fine/`
+([on GitHub](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/shear_layer_fine)),
+and the log, `docs/datasets/logs/reynolds_ladder_2d.md`, "The reference rebuilt on a fine grid",
+records how the grid was chosen and what each old file now is. As that log recorded on
+2026-11-28, the new files were not yet copied to the published data folder, so a machine
+without the project's file system could not read `kinet_re5e4` or `kinet_re5e4_dev`.
+
+### Variations of this problem in the repository
+
+| Configuration | What it is |
+|---|---|
+| `kinet_re5e4` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_re5e4.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/runs/ref_N2048/config.yaml)) | The production trajectory: a $2048^2$ simulation stored on $256^2$ cells, every step of the $256^2$ clock, 10001 frames, 21 GB. Evaluated by default on every 50th frame. A run that a metric's page cites starts at frame 2000, where the flow is developed |
+| `kinet_re5e4_dev` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_re5e4_dev.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/runs/dev_N2048/config.yaml)) | The first 101 frames of the same run, 0.2 GB, for checking that code runs. **Not physically representative**: the shear layers have not yet rolled up (figure below) |
+| `well_re5e4` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/well_re5e4.yaml); [writer](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/write_well_copy.py)) | The same simulation in the PolymathicAI Well format, in float32, density, velocity and vorticity only. A data-marked test reads it beside `kinet_re5e4` and requires identical values, so it is not drawn separately |
+| `forecast_re5e4` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/forecast_re5e4.yaml); no solver configuration is recorded, [README](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/README.md), "`forecast_re5e4`: predictions with no solver configuration"; the targets' archived run, [`dc804f.yaml`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/kinet_re5e4/dc804f/dc804f.yaml)) | Real predictions of this flow paired with their targets, at ten prediction steps from two starting times, in three runs at $256^2$, $128^2$ and $64^2$. The targets are frames of the archived $256^2$ run, not of the current `kinet_re5e4`, so a score says how well a prediction reproduces that run. Who produced the predictions is not recorded. Described under [Forecast pairs](#forecast-pairs) below |
+| `kinet_re5e4_512` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_re5e4_512.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/runs/ref_N2048/config.yaml)) | The same $2048^2$ simulation as `kinet_re5e4`, stored on $512^2$ cells: 10001 frames on the same clock, 84 GB, so `kinet_re5e4` is exactly its block mean by two. Evaluated on 21 frames, every 400th of frames 2000 to 10000, on the $256^2$ analysis grid its configuration states (`docs/datasets/logs/reynolds_ladder_2d.md`) |
+| `kinet_shear_layer_refinement` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_shear_layer_refinement.yaml); [solver configurations](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/shear_layer_refinement)) | The same shear layer rerun on $128^2$, $256^2$ and $512^2$ cells to $t = 0.451$ with nested cells; the $128^2$ or $256^2$ run (`dataset.trajectory=128` or `256`) scored against the $512^2$ run block-averaged onto its cells, on 10 frames. Described [below](#the-shear-layer-on-three-nested-grids) |
+| `kinet_shear_layer_ensemble` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_shear_layer_ensemble.yaml); [driver](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/ensemble_driver.py) and its [arguments for start 2000](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/args_start02000.txt)) | A physical ensemble: from each of three start states of `kinet_re5e4` (solver steps 2000, 5000, 8000, by `dataset.trajectory`), 17 runs of 5000 steps from independent small velocity perturbations, one fixed as the truth and 16 as the members, evaluated at 10 lead times per start. Described [below](#a-physical-ensemble-from-three-start-states) |
+
+## The dynamics
+
+<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/kinet_re5e4_dynamics.webm"></video>
+
+*The vorticity of `kinet_re5e4` over its default time selection: every 83rd stored frame (a
+stride of 83) from frame 1 to frame 9878, $t = 0.0002$ to $2.228$, 120 frames shown at 12 per
+second, on one colour range, $[-0.0177, 0.0177]$, shared by every frame, on the stored $256^2$
+grid; made by `python -m fmeval.cards dynamics kinet_re5e4 --video vorticity`, with the frames and
+the colour range in `docs/datasets/_generated/kinet_re5e4_dynamics.json`. Consecutive frames are
+83 steps of the $256^2$ clock, 0.019 time units, apart, so the motion is continuous; the
+developed-flow window the metric pages cite, frames 2000 to 10000, is its last four fifths, from
+$t = 0.451$.* If the video does not play (Safari before version 16, or Safari on iOS before
+17.4), [download it](_generated/kinet_re5e4_dynamics.webm).
+
+There is one video. The other configurations are the same flow, and the video command draws
+only a configuration's own fields: the truth of `kinet_shear_layer_ensemble` without its members,
+the targets of `forecast_re5e4` without their predictions, and the $512^2$ reference of
+`kinet_shear_layer_refinement` without its candidate. Each such video would look like this one and
+would not show what makes the configuration different.
 
 The figures show each field at five times spread over the whole trajectory, on colour limits
 shared across the row. They were drawn by `python -m fmeval.cards dynamics kinet_re5e4`, and
@@ -32,18 +193,6 @@ the numbers behind each are in the JSON beside it under `docs/datasets/_generate
 ![y-velocity at five times](_generated/kinet_re5e4_velocity_y.png)
 
 ![Vorticity at five times](_generated/kinet_re5e4_vorticity.png)
-
-## Variations of this problem in the repository
-
-| Configuration | What it is |
-|---|---|
-| `kinet_re5e4` | The production trajectory: a $2048^2$ simulation stored on $256^2$ cells, every step of the $256^2$ clock, 10001 frames, 21 GB. Evaluated by default on every 50th frame. A run that a metric's page cites starts at frame 2000, where the flow is developed |
-| `kinet_re5e4_dev` | The first 101 frames of the same run, 0.2 GB, for checking that code runs. **Not physically representative**: the shear layers have not yet rolled up (figure below) |
-| `well_re5e4` | The same simulation in the PolymathicAI Well format, in float32, density, velocity and vorticity only. A data-marked test reads it beside `kinet_re5e4` and requires identical values, so it is not drawn separately |
-| `forecast_re5e4` | Real predictions of this flow paired with their targets, at ten prediction steps from two starting times, in three runs at $256^2$, $128^2$ and $64^2$. The targets are frames of the archived $256^2$ run, not of the current `kinet_re5e4`, so a score says how well a prediction reproduces that run. Who produced the predictions is not recorded. Described under [Forecast pairs](#forecast-pairs) below |
-| `kinet_re5e4_512` | The same $2048^2$ simulation as `kinet_re5e4`, stored on $512^2$ cells: 10001 frames on the same clock, 84 GB, so `kinet_re5e4` is exactly its block mean by two. Evaluated on 21 frames, every 400th of frames 2000 to 10000, on the $256^2$ analysis grid its configuration states (`docs/datasets/logs/reynolds_ladder_2d.md`) |
-| `kinet_shear_layer_refinement` | The same shear layer rerun on $128^2$, $256^2$ and $512^2$ cells to $t = 0.451$ with nested cells; the $128^2$ or $256^2$ run (`dataset.trajectory=128` or `256`) scored against the $512^2$ run block-averaged onto its cells, on 10 frames. Described [below](#the-shear-layer-on-three-nested-grids) |
-| `kinet_shear_layer_ensemble` | A physical ensemble: from each of three start states of `kinet_re5e4` (solver steps 2000, 5000, 8000, by `dataset.trajectory`), 17 runs of 5000 steps from independent small velocity perturbations, one fixed as the truth and 16 as the members, evaluated at 10 lead times per start. Described [below](#a-physical-ensemble-from-three-start-states) |
 
 ![Vorticity of the development dataset at five times](_generated/kinet_re5e4_dev_vorticity.png)
 
@@ -157,7 +306,8 @@ python evaluate.py -m dataset=kinet_shear_layer_refinement dataset.trajectory=25
 ```
 
 **What it measures, and what it does not.** At $256^2$ the departure from the $512^2$ run is the
-discretisation error of the grid `kinet_re5e4` itself runs on: $5 \times 10^{-4}$ to
+discretisation error of a run on the grid `kinet_re5e4` is stored on (`kinet_re5e4` itself is
+simulated on $2048^2$): $5 \times 10^{-4}$ to
 $2 \times 10^{-3}$ of the rms velocity over the run. At $128^2$ it is a coarse solver's error,
 six to thirteen times larger over the evaluated times. It is **not** an observed order of accuracy. The three-grid
 order of successive differences, $\log_2 \lVert u_{128} - B u_{256} \rVert / \lVert u_{256} - B
@@ -325,7 +475,7 @@ The standard procedure takes the discretisation error $E_h$ of one quantity on g
 spacing $h$ and $rh$ and reads the observed order of accuracy from their ratio,
 
 $$
-\hat{p} = \frac{\ln \left( \lVert E_{rh} \rVert / \lVert E_{h} \rVert \right)}{\ln r}, \tag{1}
+\hat{p} = \frac{\ln \left( \lVert E_{rh} \rVert / \lVert E_{h} \rVert \right)}{\ln r}, \tag{2}
 $$
 
 where the error is measured against the exact solution (Roy 2005, *Journal of Computational
@@ -335,9 +485,9 @@ a refinement ratio $r = 2$, and a common $64^2$ grid on which to compare them.
 
 1. **The finest run is not a third grid.** Its target is the $256^2$ reference itself, and its
    prediction matches it to $4 \times 10^{-8}$ rms in density at the first step, so its error is
-   not a discretisation error. Equation (1) on the $128^2$ and $256^2$ runs gives
+   not a discretisation error. Equation (2) on the $128^2$ and $256^2$ runs gives
    $\hat{p} = 7$ to $8$ at the first step on every field, which is not an order of accuracy.
-2. **Only a discretisation has an order.** Equation (1) assumes the predictions come from a
+2. **Only a discretisation has an order.** Equation (2) assumes the predictions come from a
    numerical method converging with $h$. That is unknown here, and a trained model evaluated at
    three resolutions is not refining anything (`docs/ideas/infrastructure/grid_convergence.md`,
    Pitfalls).
@@ -351,3 +501,32 @@ a refinement ratio $r = 2$, and a common $64^2$ grid on which to compare them.
 What remains legitimate is the pair of coarse runs scored against the $256^2$ reference at short
 lead, if their predictions are found to come from a solver. [Issue 126](https://github.com/khegazy/pde_metrics/blob/main/issues/126-forecast-runs-as-a-refinement-sequence.md)
 records the numbers and what would settle it; the order is not computed here.
+
+## References
+
+- Asinari, P., Ohwada, T., Chiavazzo, E. and Di Rienzo, A. F. (2012). Link-wise artificial
+  compressibility method. *J. Comput. Phys.* 231(15), 5109–5143. doi:10.1016/j.jcp.2012.04.027;
+  [arXiv:1111.2142](https://arxiv.org/abs/1111.2142). Read via ar5iv on 2026-11-30
+  (Sect. 2.5.3, "Minion & Brown flow", Eqs. 12–13).
+- Brown, D. L. and Minion, M. L. (1995). Performance of under-resolved two-dimensional
+  incompressible flow simulations. *J. Comput. Phys.* 122(1), 165–183.
+  doi:10.1006/jcph.1995.1205. Only the abstract was opened, through the OSTI record
+  ([osti.gov/biblio/377011](https://www.osti.gov/biblio/377011)), on 2026-11-30; the profile of
+  Eq. (1) is attributed to it by kinet's initialiser, not checked against its text.
+- Dellar, P. J. (2001). Bulk and shear viscosities in lattice Boltzmann equations. *Phys. Rev. E*
+  64, 031203. doi:10.1103/PhysRevE.64.031203. Read in the author's copy
+  ([people.maths.ox.ac.uk/dellar/bulk.html](https://people.maths.ox.ac.uk/dellar/bulk.html)) on
+  2026-11-30 (abstract; Sect. VII.B, "Doubly periodic shear layers", Eq. 49 and Fig. 2).
+- Minion, M. L. and Brown, D. L. (1997). Performance of under-resolved two-dimensional
+  incompressible flow simulations, II. *J. Comput. Phys.* 138(2), 734–765.
+  doi:10.1006/jcph.1997.5843. Only the abstract was opened, through the OSTI record
+  ([osti.gov/biblio/613746](https://www.osti.gov/biblio/613746)), on 2026-11-30.
+- Ohana, R., McCabe, M., Meyer, L., Morel, R., Agocs, F. J. et al. (2024). The Well: a
+  large-scale collection of diverse physics simulations for machine learning. *NeurIPS 2024,
+  Datasets and Benchmarks Track*. [arXiv:2412.00568](https://arxiv.org/abs/2412.00568). Only the
+  abstract was opened, on 2026-11-30.
+- Roy (2005). *J. Comput. Phys.* 205(1), 131–156. doi:10.1016/j.jcp.2004.10.036. Cited as read
+  in `metrics/max_error/research_notes.md`; not opened for this page.
+- Takamoto et al. (2022), PDEBench. *Advances in Neural Information Processing Systems* 35,
+  Datasets and Benchmarks Track, 1596–1611. doi:10.52202/068431-0117. Cited as read in
+  `metrics/max_error/research_notes.md`; not opened for this page.
