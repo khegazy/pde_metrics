@@ -1,0 +1,11 @@
+# Run dmr_N480_debug_b (debug test of the 1920 x 480 configuration; a walltime stop and a resume)
+slurm_job_id: 62189927
+sacct: 62189927|kinet-dmr480-dbgb|gpu_ss11|gpu_debug|m4790_g|2026-11-28T17:11:49|2026-11-28T17:43:50|2026-11-28T18:10:12|00:26:22|COMPLETED|0:0|nid001540
+run_in_job: dmr_N480_debug_b rc=0 wall_s=1572.79 start=1795916638.105686878 end=1795918210.898524461
+kinet: e67a1136e8a0312d21070b6ccd48c2de195afa1c worktree /pscratch/sd/k/khegazy/kinet_worktrees/dmr_fine (detached at origin/main), uncommitted paths: 0
+gpu: NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+rollout: /pscratch/sd/k/khegazy/kinet_datasets/shocks_2d/_debug_dmr_N480/double_mach_reflection/default/3de3ca96/tiers/full/rollout.h5 (deleted after this record; see the dataset log)
+log_stop: [data-gen] Resuming from simulation checkpoint /pscratch/sd/k/khegazy/kinet_datasets/shocks_2d/_debug_dmr_N480/double_mach_reflection/default/3de3ca96/sim_checkpoints/simulation_checkpoint_step-245.pt [rollout] Graceful stop at accepted step=288 while waiting on HDF5 async queue. Rollout finished in 1523.5 s (stop_reason=shutdown, accepted=288, rejects=0) 
+command (run inside /pscratch/sd/k/khegazy/kinet_datasets/_work/shocks_2d/dmr_fine/dmr_N480_debug_b by run_kinet_job.sh):
+  python -m kinet.apps.simulate task=simulate case=double_mach_reflection/default case.discretization.spatial.grid=\[1920\,480\] io.save_every_n=4 io.record_populations=false io.record_equilibria=false io.compression=null runtime_logging.every_n=100 paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/shocks_2d/_debug_dmr_N480 distributed.is_distributed=false distributed.is_slurm=true 
+sbatch: sbatch --account=m4790 --constraint=gpu --qos=debug --nodes=1 --ntasks=1 --cpus-per-task=32 --gpus-per-node=1 --time=00:30:00 --dependency=afterany:62189485 --job-name=kinet-dmr480-dbgb --output=/pscratch/sd/k/khegazy/kinet_datasets/_work/shocks_2d/dmr_fine/slurm_%j.out /pscratch/sd/k/khegazy/kinet_datasets/_work/shocks_2d/dmr_fine/run_kinet_job.sh /pscratch/sd/k/khegazy/kinet_datasets/_work/shocks_2d/dmr_fine/runs_dmr480_debug_b.txt

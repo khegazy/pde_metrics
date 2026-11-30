@@ -1,6 +1,8 @@
 """Compare two double-Mach-reflection rollouts on one grid, and measure what
 check_dmr.py does not: single-cell dips and the disturbance above the reflected shock.
 
+Either file may be a kinet rollout or a converted file (flat layout, initial condition first).
+
 Usage (kinet's .venv, env.sh sourced):
     python -B compare_dmr.py REFERENCE.h5 [OTHER.h5]
 
@@ -47,17 +49,18 @@ ROW = 0.6     # the row on which the bands of excess density above the reflected
 
 
 def frames(f: h5py.File) -> tuple[np.ndarray, np.ndarray]:
-    """The saved slots and their times."""
-    t = f["time/time"][:]
+    """The saved slots and their times, of a kinet rollout or of a file `convert_kinet` wrote."""
+    t = f["time/time"][:] if "time/time" in f else f["time"][:]
     slots = np.flatnonzero(np.isfinite(t))
     return slots, t[slots]
 
 
 def fields(f: h5py.File, slot: int) -> dict[str, np.ndarray]:
     """Density, pressure and velocity of one slot, shapes (nx, ny) and (2, nx, ny)."""
-    return {"density": f["observables/density"][0, 0, slot],
-            "pressure": f["observables/pressure"][0, 0, slot],
-            "velocity": f["observables/velocity"][0, :, slot]}
+    group = f["observables"] if "observables" in f else f
+    return {"density": group["density"][0, 0, slot],
+            "pressure": group["pressure"][0, 0, slot],
+            "velocity": group["velocity"][0, :, slot]}
 
 
 def diagnostics(q: dict[str, np.ndarray], t: float) -> str:

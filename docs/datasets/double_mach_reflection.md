@@ -44,35 +44,38 @@ zero gradient on the right, on the bottom the fixed state for $x \le 1/6$ and a 
 beyond, and on the top the moving shock blended over two cells. The case's viscosity is
 $\mu = 0.01$ (Prandtl number 0.71); the inviscid benchmark has none.
 
-**The stored field is a $960 \times 240$ run reduced to $480 \times 120$** (since 2026-11-28). The
-run took 5992 steps on cells of $1/240$; kinet's coarse graining reduced it to cells of $1/120$ by a
-mean over each block of $2 \times 2$ cells, with no averaging in time, and the frames saved nearest
-the three evaluated times were kept ($t = 0.0708$, 0.1367 and 0.2). The block mean is part of the
-dataset's definition. An earlier run on $480 \times 120$ cells, the coarser run of the same problem,
-is kept beside it. The runs, their commands and checks are archived under
+**The stored field is a $1920 \times 480$ run reduced to $480 \times 120$** (since 2026-11-30, at
+Kareem's request). The run took 12 043 steps on cells of $1/480$; kinet's coarse graining reduced it
+to cells of $1/120$ by a mean over each block of $4 \times 4$ cells, with no averaging in time, and
+the frames saved nearest the three evaluated times were kept ($t = 0.0708$, 0.1367 and 0.2). The
+block mean is part of the dataset's definition. Two coarser runs of the same problem are kept
+beside it, the native $480 \times 120$ run and a $960 \times 240$ run reduced the same way, so the
+field has a three-grid sequence. The runs, their commands and checks are archived under
 `docs/datasets/logs/kinet_runs/shocks_2d/`.
 
-**What it is, and is not.** At $\mu = 0.01$ this is a viscous flow, and the stored field is an
-improvement on the coarser run, not a clean one. At the stored resolution, at the three evaluated
-times (the dataset's log, decisions 6 and 7):
+**What it is, and is not.** At $\mu = 0.01$ this is a viscous flow, and the stored field is the
+finest of three runs, not a clean one. At the stored resolution, at the three evaluated times,
+with the $960 \times 240$ and the native run in brackets (the dataset's log, decision 8):
 
-- the incident shock trails the exact straight shock of Eq. (1) by 0.75 to 1.16 cells on the rows
-  $y = 0.6$ to $0.9$ (1.4 to 2.2 on the coarser run), and its density rises from 10 % to 90 % over
-  1.4 to 1.8 cells (1.7 to 2.8);
+- the field stays above the unshocked state (density 1.4, pressure 1) at every one of the run's
+  3022 saved frames (12 of 2997 frames dipped below it on $960 \times 240$, to 1.23);
+- the incident shock trails the exact straight shock of Eq. (1) by 0.28 to 0.65 cells on the rows
+  $y = 0.6$ to $0.9$ (0.75 to 1.16; 1.4 to 2.2), about half as far with each halving of the cell, and
+  its density rises from 10 % to 90 % over 1.4 to 1.6 cells (1.4 to 1.8; 1.7 to 2.8), which an
+  exact shock averaged onto these cells also reads (0.9 to 1.6 cells);
 - two bands of excess density lie in gas the exact solution holds uniform at the post-shock
   state: one left where the initial shock stood, whose top end is the thin feature above the
-  reflected shock near $x = 1.3$, $y = 0.5$ to $0.7$ at $t = 0.2$ (3.3 % above the post-shock density
-  8, against 5.6 % on the coarser run), and one trailing the incident shock (4.8 %, against 8.5 %);
-- the stored field differs from the coarser run by 2.5 to 4.8 % (relative L2 in the window, over
-  density, pressure and velocity), so its own error is probably of that size;
-- the stored frames stay above the unshocked state (density 1.4, pressure 1); 12 of the run's 2997
-  saved frames do not (density down to 1.23), from undershoots at the foot of the incident shock.
+  reflected shock near $x = 1.3$, $y = 0.5$ to $0.7$ at $t = 0.2$ (1.8 % above the post-shock density
+  8; 3.3 %; 5.6 %), and one trailing the incident shock (2.3 %; 4.8 %; 8.5 %);
+- the stored field differs from the $960 \times 240$ run by 1.5 to 2.6 % (relative L2 in the
+  window, over density, pressure and velocity; 2.5 to 4.8 % between the two coarser runs), so its
+  own error is probably of that size.
 
-So a metric that locates shocks against the exact front reads about one cell of solver error, and
-a detector of features or a comparison of the uniform regions may respond to the two bands, which
-are the solver's and not the flow's. The foot of the Mach stem moves along the wall at a steady
-rate, from $x = 0.169$ at $t = 0$ to 1.079 at $t = 0.071$ and 2.761 at $t = 0.2$, so the pattern grows
-about linearly in time.
+So a metric that locates shocks against the exact front reads up to two thirds of a cell of
+solver error, and a detector of features or a comparison of the uniform regions may respond to
+the two bands, which are the solver's and not the flow's. The foot of the Mach stem moves along
+the wall at a steady rate, from $x = 0.169$ at $t = 0$ to 1.083 at $t = 0.071$ and 2.766 at $t = 0.2$, so
+the pattern grows about linearly in time.
 
 ![Density at three times](_generated/kinet_double_mach_reflection_density.png)
 
@@ -90,10 +93,11 @@ the top, the Mach stem at the right end of the pattern and the jet along the wal
 |---|---|---|
 | `kinet_double_mach_reflection` | The run above, read in the window $x < 3.2$, at $t = 0.071$, 0.137 and 0.2 | Yes, converted (7.4 MB) |
 
-The file is `/global/cfs/cdirs/m4790/Data/kinet/double_mach_reflection/compressible_fluids/Pr-71en2_vuy-1.4_visc-1en2/N240_coarse-480-120.h5`:
-the initial condition and steps 2050, 4054 and 5992, density, velocity and the absolute pressure
-the solver writes. Beside it, `N120.h5` holds the coarser run at steps 1000, 2000 and 2967
-($t = 0.0708$, 0.1368, 0.2); no configuration reads it.
+The file is `/global/cfs/cdirs/m4790/Data/kinet/double_mach_reflection/compressible_fluids/Pr-71en2_vuy-1.4_visc-1en2/N480_coarse-480-120.h5`:
+the initial condition and steps 4150, 8165 and 12043, density, velocity and the absolute pressure
+the solver writes. Beside it, `N240_coarse-480-120.h5` holds the $960 \times 240$ run reduced the
+same way (steps 2050, 4054, 5992) and `N120.h5` the native run (steps 1000, 2000, 2967), at the
+same three times to within $3.2 \times 10^{-5}$; no configuration reads them.
 
 ## The window, and what the faces are
 
@@ -107,14 +111,14 @@ No face of the run is a zero-gradient face everywhere, but `neumann`, the mirror
 declaration that adds the least that is false, face by face:
 
 - *Left*, the fixed post-shock inflow: the first three columns hold that state to
-  $3 \times 10^{-14}$ in density and velocity and $4 \times 10^{-13}$ in pressure at every kept
+  $3 \times 10^{-14}$ in density and velocity and $6 \times 10^{-13}$ in pressure at every kept
   frame, so the mirror is the flow itself.
 - *Right*, the cut at $x = 3.2$: inside the still pre-shock gas, so the mirror is exact.
 - *Bottom*: for $x > 1/6$ a reflecting wall, where the mirror is exact for density, pressure and
   the tangential velocity, and extends the normal velocity with the wrong sign (a reflecting
   wall makes it odd). A degradation reads that only within its kernel width of the wall; in the
-  row of cells next to the wall the normal velocity is at most 0.64, about a seventh of its largest
-  value in the window (4.7). For $x < 1/6$, kinet holds the post-shock state there; the reflected shock meets the
+  row of cells next to the wall the normal velocity is at most 0.73, about a sixth of its largest
+  value in the window (4.5). For $x < 1/6$, kinet holds the post-shock state there; the reflected shock meets the
   bottom near $x = 0.15$, so a few cells near that corner are not the uniform state the mirror
   copies.
 - *Top*, the imposed moving incident shock: the mirror reflects the straight shock about $y = 1$,
@@ -128,8 +132,8 @@ normal velocity is the open question 1 of `dataset_specs/BUILD_ORDER.md`, whose 
 
 ## What the evaluation sees
 
-Measured on the coarser run, the stored field until 2026-11-28, and not yet remeasured on the
-present one: the shock detector of `shock_set_distance` flags 644, 785 and 941 cells of the
+Measured on the native $480 \times 120$ run, the stored field until 2026-11-28, and not yet
+remeasured on the present one: the shock detector of `shock_set_distance` flags 644, 785 and 941 cells of the
 reference at the three times, the incident, reflected and stem shocks together, growing with the
 pattern; the default ladder resolves its smoothing widths on characteristic scales of 210 to 240
 cells (density 240, velocity 210, pressure 214; `data/calibration.csv` of the run below), and the

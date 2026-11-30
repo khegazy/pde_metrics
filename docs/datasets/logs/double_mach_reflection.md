@@ -15,12 +15,14 @@ has no exact solution, so it is a reference for the degradation ladder, like
 
 ### How it is treated
 
-- **Source since 2026-11-28 (decision 7).** `N240_coarse-480-120.h5`: the $960 \times 240$ run
-  (job 62134603, kinet `main` at `e67a1136e`) reduced to $480 \times 120$ by kinet's coarse graining,
-  a mean over each $2 \times 2$ block with no time reduction, then converted at the saved frames
-  nearest the three evaluated times (steps 2050, 4054, 5992; $t = 0.070835$, 0.136744, 0.2). The
-  commands are in the entry of 2026-11-28. The bullets below describe the native run, which is now
-  the coarser run of the same problem and stays on CFS as `N120.h5`; the reader, window and
+- **Source since 2026-11-30 (decision 8).** `N480_coarse-480-120.h5`: the $1920 \times 480$ run
+  (jobs 62203506 to 62295425, kinet `main` at `e67a1136e`) reduced to $480 \times 120$ by kinet's
+  coarse graining, a mean over each $4 \times 4$ block with no time reduction, then converted at the
+  saved frames nearest the three evaluated times (steps 4150, 8165, 12043; $t = 0.070828$,
+  0.136748, 0.2). The commands are in the entry of 2026-11-30. The coarser runs of the same problem
+  stay on CFS beside it: `N240_coarse-480-120.h5`, the $960 \times 240$ run reduced by $2 \times 2$
+  blocks (the stored field from 2026-11-28 to 2026-11-30, decision 7), and `N120.h5`, the native
+  run the bullets below describe (the stored field until 2026-11-28). The reader, window and
   boundaries apply unchanged.
 - **Source.** kinet's case `double_mach_reflection/default`, run on 2026-11-27 by the job agent
   (kinet `perf/cleanup` at `d1cd353b83e9`, one A100, job 62114362): PonD solver, $480 \times 120$
@@ -97,7 +99,8 @@ has no exact solution, so it is a reference for the degradation ladder, like
    density width is at most 1.5 stored cells, since a shock this viscosity resolves (thickness of
    order $\mu / (\rho_1 u_1) \approx 0.01 / (1.4 \times 11.5)$, a tenth of a cell; an
    order-of-magnitude estimate, not a computed profile) gives at most one stored cell once block
-   averaged; (d) no feature absent from the exact solution, such as the bands below, exceeds
+   averaged (corrected in decision 8: an exact shock read by the same estimator gives 0.93 to 1.60
+   cells); (d) no feature absent from the exact solution, such as the bands below, exceeds
    1 % of the local state; (e) the relative L2 difference from the next coarser run, block
    averaged to the same grid, is small enough that the finer run's own error, of about that size
    for a first-order method, is negligible. The coarse-grained $960 \times 240$ run passes (a) at
@@ -125,6 +128,31 @@ has no exact solution, so it is a reference for the degradation ladder, like
    the frames are those nearest the old times (3.2e-5 and 2.3e-5 later and earlier, one fine step).
    To reverse: set `trajectory: N120` and restore the test's foot positions and times from
    `checks/check_dmr_N120.txt`.
+8. **The stored field is the $1920 \times 480$ run block-averaged to $480 \times 120$** (Kareem,
+   2026-11-29, choosing among the options of issue 151: "run at 1920x480"; the bar he set for
+   switching is "better", with the remaining artifacts stated). It is better than both coarser runs
+   on every check, and judged by the criterion of decision 6, unchanged, it is still not free of
+   numerical artifacts at the stored resolution:
+   - (a) passes: no value below the unshocked state at any of the 3022 saved frames;
+   - (b) fails narrowly: the shock's foot is 0.28 to 0.65 cells behind Eq. (1), above 0.5 on 6 of
+     the 12 row-times;
+   - (c) fails as written, but the threshold was wrong: widths of 1.40 to 1.63 cells, while an
+     exact sharp shock, averaged over the same cells and read by `check_dmr.py`'s estimator, gives
+     0.93 to 1.60 (computed for this shock's angle over 1000 offsets of the shock within a cell).
+     The field's shock is as thin as this measure can show; decision 6 said one cell;
+   - (d) fails: the two bands peak 1.8 % and 2.3 % above the post-shock density at $t = 0.2$;
+   - (e) fails: the field differs from the $960 \times 240$ run by 1.5 to 2.6 %.
+   How each quantity scaled over the three grids, each halving of the cell: the shock's lag fell by
+   0.4 to 0.6, a fixed 1.3 to 2.4 cells of each native grid, so a first-order error; the
+   two bands fell by 0.47 to 0.59 in peak and by 0.63 to 0.75 in physical width; the difference
+   between successive runs fell by 0.52 to 0.61 (an order of about 0.7 to 0.9); the measured
+   width reached the floor of its estimator. So a further halving would buy a lag of about a third
+   of a cell and bands near 1 %, and nothing in width; Kareem has said he does not want finer
+   reruns, and these limits are stated on the page instead. What they affect: a metric that places
+   shocks against the exact front reads up to two thirds of a cell of solver error, and a detector
+   of features or a statistic of the regions the exact solution holds uniform may respond to the
+   bands. To reverse: set `trajectory` to `N240_coarse-480-120` or `N120` and restore the test's
+   foot positions and times from `checks/check_dmr_N240.txt` or `check_dmr_N120.txt`.
 
 ### Log entries
 
@@ -267,14 +295,84 @@ has no exact solution, so it is a reference for the degradation ladder, like
   `_work/shocks_2d/dmr_fine/old_to_240x60/` (1 368 640 616 bytes). The archived commands regenerate
   them.
 
+**2026-11-30, dataset agent (decision 8: the $1920 \times 480$ run becomes the stored field).**
+
+- **What was run.** The same case and overrides on $1920 \times 480$ cells, kinet `main` at
+  `e67a1136e`, as one run of 12 043 steps to $t = 0.2$ in eight resumed segments on the regular
+  queue (jobs 62203506, 62203522, 62213472, 62227075, 62239831, 62253211, 62267857, 62295425), after a
+  debug test of a walltime stop and a resume (jobs 62189485, 62189927). 4.6 s per step, saved every
+  fourth step (3022 frames), so a frame lies within two steps ($3.3 \times 10^{-5}$) of every time
+  compared. Cost: 20.1 node-hours, of which 2.7 were lost to segment 62239831, killed by its time
+  limit while finalising and before writing its checkpoint; later segments ran with
+  `io.async_drain.margin_s=1500 io.compact_after_trim=false`, the settings to run it with
+  (`docs/datasets/logs/kinet_runs/README.md`, the $1920 \times 480$ section).
+- **Reduction and conversion.** kinet's coarse graining in the last job, a $4 \times 4$ block mean
+  with no time reduction (1876 s), then `convert_kinet --times 0.07080358 0.13676752 0.2` to
+  `/global/cfs/cdirs/m4790/Data/kinet/double_mach_reflection/compressible_fluids/Pr-71en2_vuy-1.4_visc-1en2/N480_coarse-480-120.h5`
+  (7 402 264 bytes; steps 4150, 8165, 12043 at $t = 0.070828$, 0.136748, 0.2), checked equal to its
+  source in every kept frame, field and clock, all finite.
+- **The three grids at the stored resolution**, at the three stored times (`checks/check_dmr_N480.txt`,
+  `compare_N240cg_vs_N480cg_480x120.txt`, `compare_N120_vs_N480cg_480x120.txt` and the files of
+  2026-11-28 under the archive's `shocks_2d/`):
+
+  | Quantity | native $480 \times 120$ | $960 \times 240$ by 2 | $1920 \times 480$ by 4 |
+  |---|---|---|---|
+  | Smallest density, pressure at the stored frames | 0.837, 0.996 | 1.400, 1.000 | 1.400, 1.000 |
+  | The same over every saved frame | 0.455, 0.535 (5 of 31 frames below 99 % of ambient) | 1.226, 1.000 (12 of 2997) | 1.400, 1.000 (none of 3022) |
+  | Incident shock behind Eq. (1), rows 0.6 to 0.9, stored cells | 1.39 to 2.21 | 0.75 to 1.16 | 0.28 to 0.65 |
+  | Its 10 %-to-90 % width, stored cells (an exact shock reads 0.93 to 1.60) | 1.66 to 2.83 | 1.40 to 1.78 | 1.40 to 1.63 |
+  | Thin-feature band, row $y = 0.6$, $t = 0.2$: peak above 8, physical width | 5.6 %, 0.133 | 3.3 %, 0.092 | 1.8 %, 0.058 |
+  | Band trailing the incident shock, same row and time | 8.5 %, 0.133 | 4.8 %, 0.100 | 2.3 %, 0.075 |
+  | RMS of $\lvert\rho - 8\rvert / 8$ between the reflected and the incident shock, $t = 0.2$ | 1.42 % | 0.77 % | 0.39 % |
+
+  Relative L2 differences between successive grids in the window, at the three stored times:
+  native against $960 \times 240$, density 3.7, 2.8, 2.5 %, pressure 4.8, 3.6, 3.3 %, velocity 4.1,
+  3.5, 3.5 %; $960 \times 240$ against $1920 \times 480$, density 2.0, 1.7, 1.5 %, pressure 2.6, 2.2,
+  1.9 %, velocity 2.2, 2.1, 2.1 %. On its own grid the $1920 \times 480$ shock trails by 1.3 to 2.4
+  of its cells and is 2.6 to 3.9 of them wide; 2350 of its 3022 saved frames dip more than 1 %
+  below ambient in a cell or a few (to a density of 0.49), 287 of a sample of 292 at the foot of
+  the incident shock, and the $4 \times 4$ block mean removes every one. Its bands on its own grid
+  have the stored peaks (1.8 %, 2.3 %) and physical widths 0.060 and 0.073.
+- **The estimator's floor** (`checks/exact_shock_width.txt`, `_scripts/exact_shock_width.py`): an
+  exact, infinitely thin incident shock averaged over the cells and read by `check_dmr.py` gives a
+  10 %-to-90 % width of 0.93 to 1.60 cells (mean 1.38) and a foot within 0.09 cells, over 1000
+  offsets of the shock within a cell. Decision 6 assumed one cell.
+- **Verdict** (decision 8): better than both coarser runs on every check; passes (a), fails (b)
+  narrowly, fails (c) as written while within an exact shock's reading, fails (d) and (e). Made the
+  dataset at Kareem's request, the remaining artifacts stated on the page and in issue 151.
+- **Files.** Config (`trajectory: N480_coarse-480-120`, its comments and label), the test's foot
+  positions and times (`tests/test_loader_contract.py`), the page, this log, issue 151 and its
+  index row, judgement 021's row, the comment in `configs/cards/default.yaml`,
+  `dataset_specs/BUILD_ORDER.md`, the run archive, the dynamics figures; the catalog regenerated.
+  Remeasured on the new file: beyond $x = 3.2$ the pre-shock state to $2.3 \times 10^{-16}$; the
+  inflow columns to $2.7 \times 10^{-14}$ (density, velocity) and $5.3 \times 10^{-13}$ (pressure); the
+  wall-normal velocity next to the wall at most 0.73 against 4.5 in the window; the Mach stem's foot
+  at 0.169, 1.083, 2.766. Not remeasured: the calibration scales, the detector's cell counts, the
+  costs and the cards' runs, all from the native file until the owner's evidence step.
+- **What each file on CFS now is**, in
+  `/global/cfs/cdirs/m4790/Data/kinet/double_mach_reflection/compressible_fluids/Pr-71en2_vuy-1.4_visc-1en2/`:
+  `N480_coarse-480-120.h5`, the stored field; `N240_coarse-480-120.h5`, the $960 \times 240$ run
+  reduced by $2 \times 2$ blocks (the stored field from 2026-11-28 to 30); `N120.h5`, the native run
+  (until 2026-11-28). The two coarser ones are the comparison's coarser members.
+- **Deleted on Kareem's instruction of 2026-11-27**, once the checks above were saved as text: the
+  rollout `.../double_mach_reflection/default/3de3ca96/tiers/full/rollout.h5` (200 568 030 275 bytes,
+  with its hard link `rollout.vtkhdf`) and the tier `tiers/480-120/rollout.h5` (22 203 411 536 bytes);
+  kinet removed the run's six checkpoints (552 967 325 to 552 967 411 bytes each) itself when the run
+  completed. Earlier: the debug rollout (8 995 073 602 bytes, with its hard link) and its two
+  checkpoints (552 967 303 and 552 967 367 bytes) on 2026-11-28, and a 143 948 761 623-byte partial
+  compaction file left by the killed segment on 2026-11-29. The archived configuration regenerates
+  every one.
+- Not verified: the bands' cause; whether a solver with less start-up error would remove them.
+
 ### Open points
 
-- The stored field carries numerical artifacts the finer run halved but did not remove (decisions
-  6 and 7; issue 151).
+- The stored field, the finest of three grids, still carries numerical artifacts: a shock lag under
+  two thirds of a cell and bands of about 2 % (decisions 6 to 8; issue 151). Kareem does not want
+  finer reruns.
 - The calibration scales, the detector's cell counts and the costs above, and every metric card's
   run on this dataset, were measured on the native file; they describe it until the evaluation is
   rerun on the present one (the owner's evidence step).
-- Every frame of either run is reproducible from the archived configurations and commands; the
+- Every frame of every run is reproducible from the archived configurations and commands; the
   native raw run is on scratch until about eight weeks after 2026-11-27.
 - `persistence_wasserstein` does not finish a frame (issue 144).
 - The non-square window makes the spectral degradations' cutoffs anisotropic (issue 046).

@@ -10,6 +10,9 @@
 #
 # Usage: sbatch <flags> run_kinet_job.sh RUNS_FILE [POST_FILE]
 #   RUNS_FILE: one run per line, "<run name> <data root> <hydra overrides...>".
+#   SKIP_IF_COMPLETE (environment, optional): a rollout path; when that rollout is complete, the
+#     runs are skipped, so that a chain of resumable jobs never relaunches, and so overwrites,
+#     a finished run.
 #   POST_FILE: optional; shell commands run one per line after every run has finished (the
 #     coarse graining of the runs, CPU work kept in the GPU job), each logged with its exit code
 #     and wall time to post_<job>.txt.
@@ -35,6 +38,10 @@ status=0
 while read -r name data_root overrides; do
     [ -z "${name}" ] && continue
     [[ "${name}" == \#* ]] && continue
+    if [ -n "${SKIP_IF_COMPLETE:-}" ] && python -c "import sys, h5py; sys.exit(0 if h5py.File(sys.argv[1], 'r').attrs['kinet_rollout_status'] == 'complete' else 1)" "${SKIP_IF_COMPLETE}" 2>/dev/null; then
+        echo "${name} skipped: ${SKIP_IF_COMPLETE} is complete" | tee -a "${WS}/job_${SLURM_JOB_ID}_runs.txt"
+        continue
+    fi
     rundir="${WS}/${name}"
     mkdir -p "${rundir}"
     cd "${rundir}" || exit 1

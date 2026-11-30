@@ -616,16 +616,16 @@ def test_the_cylinder_window_holds_the_bow_shock_and_none_of_the_body():
             assert outline.min() >= 30
 
 
-#: The incident shock's foot measured by ``check_dmr.py`` on the coarse-grained 960 x 240 run
-#: (``check_dmr_N240.txt`` under docs/datasets/logs/kinet_runs/shocks_2d/checks/), by frame of the
+#: The incident shock's foot measured by ``check_dmr.py`` on the coarse-grained 1920 x 480 run
+#: (``check_dmr_N480.txt`` under docs/datasets/logs/kinet_runs/shocks_2d/checks/), by frame of the
 #: converted file and row index (rows 72, 84, 96, 108 are y = 0.6042, 0.7042, 0.8042, 0.9042).
-DMR_FRONT = {2: {72: 2.0876, 84: 2.1441, 96: 2.2003, 108: 2.2582},
-             3: {72: 2.8169, 84: 2.8737, 96: 2.9314, 108: 2.9884}}
+DMR_FRONT = {2: {72: 2.0914, 84: 2.1490, 96: 2.2056, 108: 2.2633},
+             3: {72: 2.8212, 84: 2.8773, 96: 2.9349, 108: 2.9928}}
 
 
 @pytest.mark.data
 def test_the_double_mach_window_reproduces_the_incident_shock_and_leaves_out_still_gas():
-    """``kinet_double_mach_reflection`` reads the window x < 3.2 of the 960 x 240 run block-averaged
+    """``kinet_double_mach_reflection`` reads the window x < 3.2 of the 1920 x 480 run block-averaged
     to 480 x 120, in the case's units (cells 1/120, the clock the physical time), at the saved
     frames nearest 0.0708 and 0.1368. On each checked row the right-most crossing of the density
     level 4.7, between the pre-shock 1.4 and the post-shock 8, interpolated between cell centres as
@@ -637,7 +637,7 @@ def test_the_double_mach_window_reproduces_the_incident_shock_and_leaves_out_sti
             KinetRawTrajectory(job.dataset.path, include_redundant=True) as whole:
         assert run.grid.shape == (384, 120) and run.grid.spacing == pytest.approx((1 / 120,) * 2)
         assert run.grid.boundary == ("neumann", "neumann")
-        assert run.times[1:] == pytest.approx([0.070835, 0.136744, 0.2], abs=5e-7)
+        assert run.times[1:] == pytest.approx([0.070828, 0.136748, 0.2], abs=5e-7)
         x = (np.arange(384) + 0.5) / 120
         for t, rows in DMR_FRONT.items():
             density = run.frame(t, ["density"])["density"][0]

@@ -993,10 +993,10 @@ The dataset agent reran the double Mach reflection on a grid twice as fine, unde
   case.discretization.spatial.grid=[960,240] io.save_every_n=2 io.record_populations=false
   io.record_equilibria=false io.compression=null runtime_logging.every_n=100 paths.data_root=<data root>
   '++task.targets_spatial=[480,120]' task.temporal_factor=1 task.vorticity=none
-  'task.ignore_datasets=[...]'` (the full list in `job_records/post_dmr240.txt`). Since 2026-11-28
-  this file is the one `kinet_double_mach_reflection` reads, and `N120.h5` of `dmr_N120_t0p2` is the
-  coarser run of the same problem beside it (`docs/datasets/logs/double_mach_reflection.md`,
-  decision 7).
+  'task.ignore_datasets=[...]'` (the full list in `job_records/post_dmr240.txt`). From 2026-11-28
+  to 2026-11-30 this file was the one `kinet_double_mach_reflection` read; it is now the middle run
+  of a three-grid sequence, beside `N120.h5` and the $1920 \times 480$ run below
+  (`docs/datasets/logs/double_mach_reflection.md`, decisions 7 and 8).
   The native run was block-averaged to $240 \times 60$ for the comparison by the command in
   `_scripts/coarse_grain_N120_to_240x60.txt`, into the work folder.
 - **Checks** (text, under `checks/`): `check_dmr_N240.txt` (`check_dmr.py` on the native
@@ -1019,6 +1019,65 @@ The dataset agent reran the double Mach reflection on a grid twice as fine, unde
   coarse-grained tiers; and, once the dataset read its file from CFS, the coarse-grained tiers of
   `2d3f49f5` (11.0 GB and 2.8 GB) and the native run block-averaged to $240 \times 60$ (1.4 GB). The
   commands above regenerate everything.
+
+### The double Mach reflection on $1920 \times 480$: `dmr_N480_debug_a/`, `dmr_N480_debug_b/`, `dmr_N480_t0p2/` (2026-11-28 to 30)
+
+The stored field of `kinet_double_mach_reflection` since 2026-11-30, run at Kareem's request
+(`docs/datasets/logs/double_mach_reflection.md`, decision 8). Code, environment and job script are
+those of the $960 \times 240$ run above (kinet `origin/main` at `e67a1136e8a0`, the same detached
+worktree with no uncommitted changes, `_scripts/env_dmr_fine.sh`, one A100-SXM4-40GB, torch
+`2.15.0+cu132`); the job script now also skips its run when the rollout named by the environment
+variable `SKIP_IF_COMPLETE` is complete, so that a queued segment never relaunches a finished run.
+
+- **The run is one run in eight resumed segments**, each the same command, which resumes from the
+  last checkpoint (`job_records/runs_dmr480_<a..h>.txt`):
+
+  ```bash
+  python -m kinet.apps.simulate task=simulate case=double_mach_reflection/default \
+      case.discretization.spatial.grid=[1920,480] io.save_every_n=4 io.record_populations=false \
+      io.record_equilibria=false io.compression=null runtime_logging.every_n=100 \
+      io.compact_after_trim=false io.async_drain.margin_s=1500 \
+      paths.data_root=<data root> distributed.is_distributed=false distributed.is_slurm=true
+  # each segment: sbatch --account=m4790 --constraint=gpu --qos=regular --nodes=1 --ntasks=1 \
+  #   --cpus-per-task=32 --gpus-per-node=1 --time=02:40:00 --dependency=singleton \
+  #   --job-name=kinet-dmr480 --export=ALL,SKIP_IF_COMPLETE=<rollout> \
+  #   run_kinet_job_dmr_fine.sh runs_dmr480_<s>.txt post_dmr480.txt
+  ```
+
+  Identity key `3de3ca96`; 12 043 steps to $t = 0.2$ at 4.6 s per step, saved every fourth step
+  (3022 frames, 200.6 GB), which puts a saved frame within two steps ($3.3 \times 10^{-5}$) of every
+  time compared with the coarser runs. The last two settings are how to run it: kinet's walltime
+  guard stops the stepping when the time left falls below its drain estimate, one step and
+  `io.async_drain.margin_s` (240 s by default), and finalising a stopped segment of a 160 to 200 GB
+  rollout takes over five minutes, more with compaction, so with the defaults a segment can be
+  killed before it writes its checkpoint. Segments a to f ran without the two settings (segment
+  e was killed that way and segment f redid its steps; segment f was then stopped with SIGUSR1
+  through `srun --jobid=<job> --overlap`), g and h with them. `dmr_N480_t0p2/RUN.txt` gives every
+  segment's job, `sacct` line, starting step and end; `segment_<s>/` holds each one's
+  `resolved_config.yaml` and `run_provenance.yaml`. Segments of 2 h 40 min (the last 1 h 50 min)
+  were used because 20-hour and 4-hour jobs did not start. Cost: 20.1 node-hours over ten jobs,
+  2.7 of them lost to segment e.
+- **The debug test** (`dmr_N480_debug_a/`, `_b/`; jobs 62189485 and 62189927): the same command with
+  the default guard, on the debug queue, stopped by the walltime guard after 245 steps and resumed
+  for 288 more; it measured 4.6 s per step and proved the stop and the resume.
+- **After the simulation.** The coarse graining ran in job 62295425 after the last segment
+  (`job_records/post_dmr480.txt`: the command of the $960 \times 240$ run with
+  `'++task.targets_spatial=[480,120]'`, a $4 \times 4$ block mean, 1876 s, 22.2 GB with every saved
+  frame), and `python -m fmeval.data.convert_kinet <tier> <CFS folder>/N480_coarse-480-120.h5
+  --times 0.07080358 0.13676752 0.2` wrote the dataset's file (7.4 MB; steps 4150, 8165, 12043),
+  checked equal to its source.
+- **Checks** (text, under `checks/`): `check_dmr_N480.txt` (`check_dmr.py` on the native field and
+  on the tier, thinned by `_scripts/thin_checks.py`, with the bounds over all 3022 frames), the
+  comparisons `compare_N120_vs_N480cg_480x120.txt` and `compare_N240cg_vs_N480cg_480x120.txt`
+  (`_scripts/compare_dmr.py`, which reads a converted file as well as a rollout),
+  `diagnostics_N480_full1920x480_at_N120_times.txt`, `dip_locations_N480_full1920x480.txt`, and
+  `exact_shock_width.txt` (`_scripts/exact_shock_width.py`: what the width and foot estimators read
+  on an exact shock averaged onto the cells). `_scripts/analyse_N480.sh` runs them.
+- **Raw output deleted** on Kareem's instruction of 2026-11-27 once these checks were saved
+  (2026-11-30): the rollout (200.6 GB, with its hard link `rollout.vtkhdf`) and the 480-120 tier
+  (22.2 GB); kinet removed the run's six checkpoints (0.55 GB each) itself when the run completed.
+  The debug run's rollout (9.0 GB) and two checkpoints (1.1 GB) were deleted on 2026-11-28.
+  The commands above regenerate everything.
 
 ## Forced stationary two-dimensional turbulence: `forced_turbulence_2d/` (2026-11-27)
 
