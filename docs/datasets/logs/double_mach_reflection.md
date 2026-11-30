@@ -153,6 +153,83 @@ has no exact solution, so it is a reference for the degradation ladder, like
    of features or a statistic of the regions the exact solution holds uniform may respond to the
    bands. To reverse: set `trajectory` to `N240_coarse-480-120` or `N120` and restore the test's
    foot positions and times from `checks/check_dmr_N240.txt` or `check_dmr_N120.txt`.
+9. **Each of decision 6's tests is read against what the exact solution reads on the same cells**
+   (agent, 2026-11-30, on Kareem's question of that day: "Where did the 1.5 in test c come from?
+   Is this an important number or a heuristic number that may be system and grid specific. If a
+   perfect shock can fail this test then this test does not seem reliable."). It supersedes
+   decision 6's test (c) and the thresholds of its tests (a), (b), (d) and (e); the quantities,
+   rows, times and window stay, and which file is stored (decisions 7 and 8) does not change.
+   Where the 1.5 came from: decision 6 estimated the viscous shock's thickness as
+   $\mu / (\rho_1 u_1)$ with the shock's speed along $x$, 11.5, "a tenth of a cell", assumed that
+   block averaging then reads at most one cell, and allowed half a cell more without saying why.
+   It was a heuristic for this estimator, this angle and this grid. Computed here, the steady
+   Navier–Stokes shock of the incident shock's two states with the run's constant viscosity 0.01
+   and Prandtl number 0.71 (NeurDE's relaxation time is $1/2 + \mu/p$ with $\mu$ constant,
+   `kinet/physics/compressible_fluids/parameters.py`) is 0.29 stored cells wide from 10 % to 90 %
+   along a row, three times the estimate. That profile, its mass centre on Eq. (1) of the page, is
+   the exact incident shock below. Each revised test subtracts what the exact solution reads, so a
+   perfect field reads zero, and takes its tolerance from the estimator's own scatter or from a
+   quantity measured elsewhere in the repository, never from a chosen number. Pooled tests use
+   all 37 stored rows from $y = 0.6$ to 0.9, whose offsets within a cell cover the whole cell
+   (the front moves $1/\sqrt3$ of a cell per row), and two standard errors of their mean as the
+   tolerance. Measured by `_scripts/grid_tests_dmr.py` (`checks/grid_tests_dmr.txt`) on the three
+   stored files at the three stored times; the stored field first, then the $960 \times 240$ and
+   the native run:
+   - (a) A perfect field's smallest value is the unshocked state itself. Positivity is a sign
+     test, so its only tolerance is round-off; the 1 % had no basis. Revised: nothing below the
+     unshocked state by more than round-off. Passes: $-3.3 \times 10^{-16}$ relative, beside
+     $2.2 \times 10^{-16}$ in the still gas ($-2.5 \times 10^{-5}$, fails; $-0.40$, fails).
+   - (b) A perfect field's foot reads up to 0.09 cells from Eq. (1), depending on its offset
+     within the cell (decision 8), so it passed the old test; the 0.5 cell had no basis. Revised:
+     the lag less what the exact shock reads at each row's offset (the net lag), its mean over the
+     rows within two standard errors of zero. Fails: $-0.40$, $-0.50$, $-0.56$ cells
+     ($\pm 0.02$), every row between $-0.23$ and $-0.72$ ($-0.83$ to $-1.12$; $-1.65$ to $-2.17$).
+   - (c) A perfect field failed the old test: the exact viscous shock reads 0.97 to 1.61 cells, above
+     1.5 on 54 of the 111 row-times, and a sharp one 0.93 to 1.60. The estimator is continuous in
+     the offset but steep in it (up to 5.4 cells of width per cell of offset), and a spread shock
+     does not follow a sharp shock's dependence on the offset, so one row's excess over the exact
+     reading scatters as much as the signal: a tanh shock 0.5 cells wide reads 0.01 to 0.27 above a
+     sharp one. Averaged over offsets, the excess rises steadily with thickness (0.02, 0.08, 0.30
+     for 0.25, 0.5 and 1.0 cells). Revised, keeping `check_dmr.py`'s estimator: on each row, the
+     width less that of the exact viscous shock placed so that its foot reads the measured foot
+     (so a lag is not counted as width), the width excess, its mean over the rows within two
+     standard errors of zero (0.03 to 0.04 here). The exact viscous shock reads only 0.035 above
+     a sharp one, so the test cannot resolve a shock thinner than about a third of a cell. Fails:
+     0.097, 0.095, 0.091 cells ($\pm 0.02$) (0.17 to 0.21; 0.45 to 0.48), about halving with each
+     halving of the cell; read through the tanh model, a shock about 0.63 cells wide against
+     0.29 for the exact one (0.80 to 0.89; 1.29 to 1.34).
+   - (d) A perfect field holds the gas between the reflected and incident shocks at exactly 8; the
+     1 % had no basis. A threshold needs the smallest feature each kind of metric responds to, and
+     only one is fixed in the repository: the detector of the six shock-set metrics flags a cell
+     whose neighbours' pressures differ by a ratio of 1.805 (Mach 1.3). Revised: per kind of
+     metric. In that gas the density departs from 8 by up to 3.6 to 4.9 % and the pressure from
+     116.5 by up to 3.0 to 7.0 %, but the largest pressure ratio across a cell is 1.013 to 1.048
+     (up to 1.090; 1.131) and the detector flags no cell there on any run: negligible for the
+     shock-set metrics. Pointwise metrics read the bands as part of the error in (e). For other
+     feature detectors, such as `persistence_distance`, no threshold is measured: open.
+   - (e) "Negligible" had no measured referent. Revised: the stored field's own error, estimated
+     from the three grids by Richardson extrapolation, is below the change the mildest usable
+     level of each degradation axis makes, both as RMS over the window: judgement 021's test for
+     the shear layer, the noise axes left out as there. The observed order is 0.71 to 0.93 (Roy
+     2005, J. Comput. Phys. 205, 131–156, Eq. 18) and the estimated error 2.1 to 3.4 % of each
+     field's RMS (Eq. 22; applying both to whole-field RMS norms is our adaptation). Fails: the
+     error exceeds the mildest level of 7 of the 18 other axes on at least one field and time:
+     `bias`, `gain`, `translate_subpixel`, `band_attenuate`, `coarsen_bandlimited`,
+     `median_blur` (pressure and velocity from $t = 0.137$, density at 0.2) and `coarsen`
+     (velocity from 0.137). The mildest levels were read from the `rmse` run on the native file
+     (`shocks2d_dmr_rmse`), not remeasured. Roy (2005, Sects. 3.3 and 3.3.6) states that the
+     extrapolation assumes smooth solutions in the asymptotic range, which a field with shocks and
+     an order below the scheme's formal one is not, so the estimate is rough; with his factor of
+     safety of 3 (Eq. 25) the band is 6 to 10 %.
+
+   Verdict: passes (a); passes (d) for the shock-set metrics and leaves it open for the rest;
+   fails (b), (c) and (e), each by a measured margin. What it affects: a metric that places shocks
+   against the exact front reads about half a cell of solver error (up to 0.72 on a row); a metric
+   that compares a shock's profile with the exact one reads a shock about twice as thick as the
+   exact viscous one; a feature detector other than the shock detector may respond to the bands;
+   and at the mildest level of the seven axes in (e), a metric responds to a change smaller than
+   the stored field's own error. To reverse: restore decision 6's thresholds; the quantities and
+   `check_dmr.py` are unchanged.
 
 ### Log entries
 
@@ -498,3 +575,33 @@ has no exact solution, so it is a reference for the degradation ladder, like
 - **Why.** Kareem, 2026-11-30: "When displaying results, you should show them at the spatial resolution that the metrics are being tested on, unless the video becomes way too large." `python -m fmeval.cards dynamics` now draws every frame through `fmeval.remap.onto_analysis_grid`, the function the evaluation calls, with the configuration's `analysis_grid.resolution`, after recomputing derived fields as `evaluate.py` does (`RecomputingTrajectory` when `recompute_derived` is set); each JSON records `stored_grid`, `analysis_resolution`, `coarsening_factor`, `remap` and `drawn_grid`, and each frame title names the grid drawn.
 - **What changed.** The owner's decision of 2026-11-30, "yes, use the three stills for double Mach reflection": the video of the native $480 \times 120$ run is removed from the page and its files (`kinet_double_mach_reflection_dynamics.webm` and `.json`) deleted from `docs/datasets/_generated/`. The metrics score each of the three stored frames on its own and no test uses the motion between them, so the page shows those three frames. The four stills were redrawn on the $384 \times 120$ cells of the window read, which is the tested grid (no analysis grid is set), so their numbers are unchanged; the caption now says they are exactly the three scored frames. The subsection "Why there is no video of the stored field" is replaced by one sentence; the deleted dense output of the $1920 \times 480$ and $960 \times 240$ runs and the cost of a rerun stay recorded in the entries above. The scratch file the video was drawn from, `/pscratch/sd/k/khegazy/tmp_dataset_pages/dmr_work/native/N120_every1.h5`, is no longer needed by the page; it was not deleted.
 - **Verified.** Every new frame title, still and an extracted pair of frames of every video looked at; the default test suite, `python -m fmeval.cards check --all` and `mkdocs build --strict` pass (details in the commit messages).
+
+### 2026-11-30, grid-test agent (decision 9: the five tests read against the exact solution)
+
+- **Why.** Kareem's question about test (c), quoted in decision 9: a perfect shock could fail it.
+  No simulation was run; every input is a file already on CFS.
+- **What was done.** `_scripts/grid_tests_dmr.py` (new, prototype quality) reads the three stored
+  files and writes `checks/grid_tests_dmr.txt`. It imports `front` and `width` from
+  `check_dmr.py`, `uniform_region` (the gas the exact solution holds at the post-shock state, now
+  a function of `compare_dmr.py` that its own diagnostics call) and the repository's `shock_mask`
+  and `rmse`, and computes the exact viscous incident shock from the one-dimensional
+  Navier–Stokes equations. `check_dmr.py` and `compare_dmr.py` now import `hdf5plugin` only if
+  it is installed, since a converted file needs no blosc2 filter; `compare_dmr.py` on the stored
+  $960 \times 240$ and $1920 \times 480$ files reproduces `checks/compare_N240cg_vs_N480cg_480x120.txt`
+  line for line at the three evaluated times. Run with the `rmse` results of
+  `/pscratch/sd/k/khegazy/fluid_metrics_results/build_datasets/shocks2d_dmr_rmse/rmse_1795825604`:
+  `PYTHONPATH=. python -B docs/datasets/logs/kinet_runs/shocks_2d/_scripts/grid_tests_dmr.py <that run>/data/results.csv`.
+- **Found** (decision 9 has the numbers): the 1.5 was a heuristic; a perfect field failed the old
+  test (c) on about half the row-times and passed the other four; the old tests' 0.5 cell, 1 %
+  and "negligible" had no measured basis. Revised, the stored field passes (a), passes (d) for the
+  shock-set metrics, and fails (b), (c) and (e) by measured margins.
+- **Files.** This log (decision 9 and this entry), the page's limits and references, issue 151,
+  judgement 021's row, `kinet_runs/README.md`, the scripts and the check above. The page's
+  section "The dynamics" was not touched.
+- Not verified: that NeurDE's 16-velocity kinetic model has the Navier–Stokes shock structure at
+  Mach 10 (a kinetic shock may be thicker; a grid-independent part of the width excess would show
+  it, and the excess's halving with each halving of the cell, 0.47, 0.19, 0.09, leaves little
+  room for one, by our reading); that the stored rows sample offsets evenly enough for the pooled
+  mean to equal the mean over offsets (37 rows at steps of $1/\sqrt3$ of a cell); the mildest
+  ladder levels on the stored file rather than the native one; that the shock detector flags the
+  same cells for a shock 0.6 cells wide as for the exact one.

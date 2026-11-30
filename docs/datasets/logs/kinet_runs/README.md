@@ -1072,7 +1072,10 @@ variable `SKIP_IF_COMPLETE` is complete, so that a queued segment never relaunch
   (`_scripts/compare_dmr.py`, which reads a converted file as well as a rollout),
   `diagnostics_N480_full1920x480_at_N120_times.txt`, `dip_locations_N480_full1920x480.txt`, and
   `exact_shock_width.txt` (`_scripts/exact_shock_width.py`: what the width and foot estimators read
-  on an exact shock averaged onto the cells). `_scripts/analyse_N480.sh` runs them.
+  on an exact shock averaged onto the cells). `_scripts/analyse_N480.sh` runs them. Added on
+  2026-11-30 for decision 9 of the dataset's log: `grid_tests_dmr.txt` (`_scripts/grid_tests_dmr.py`:
+  decision 6's five tests on the three stored files, each read against what the exact solution
+  reads on the same cells; it reads only the files on CFS).
 - **Raw output deleted** on Kareem's instruction of 2026-11-27 once these checks were saved
   (2026-11-30): the rollout (200.6 GB, with its hard link `rollout.vtkhdf`) and the 480-120 tier
   (22.2 GB); kinet removed the run's six checkpoints (0.55 GB each) itself when the run completed.

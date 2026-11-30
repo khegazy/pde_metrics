@@ -108,35 +108,50 @@ finest of three runs, not a clean one. The grid of the run, $1920 \times 480$, i
 choice, and he has decided that no finer run of this problem will be made (issue 151; the log,
 decision 8); his rule of 2026-11-29 is also that nothing in this repository is simulated above
 Reynolds number 5e4 (judgement 021, where he gave it for the turbulence runs). The repository's
-test of whether a simulated reference is fine enough (the log, decision 6; judgement 021) has five
-parts, and this field passes one of them. At the
-stored resolution, at the three evaluated times, with the $960 \times 240$ and the native run in
-brackets (the dataset's log, decision 8):
+test of whether a simulated reference is fine enough (judgement 021) has five parts, each read
+against what the exact solution reads on the same cells, so that a perfect field reads zero (the
+log, decision 9, which revised the thresholds of decision 6). This field passes one of them, and
+a second for the shock-set metrics. At the stored resolution, at the three evaluated times, with
+the $960 \times 240$ and the native run in brackets (the dataset's log, decisions 8 and 9):
 
-- **No value below the unshocked state: passes.** The field stays above the unshocked state
-  (density 1.4, pressure 1) at every one of the run's 3022 saved frames (12 of 2997 frames
-  dipped below it on $960 \times 240$, to 1.23).
-- **The incident shock within half a stored cell of Eq. (1): fails narrowly.** The incident shock
-  trails the exact straight shock of Eq. (1) by 0.28 to 0.65 cells on the rows $y = 0.6$ to $0.9$
-  (0.75 to 1.16; 1.4 to 2.2), about half as far with each halving of the cell. A metric that
-  locates shocks against the exact front therefore reads up to two thirds of a cell of solver
-  error.
-- **The incident shock at most 1.5 cells wide: fails, against a threshold set too low.** Its
-  density rises from 10 % to 90 % over 1.4 to 1.6 cells (1.4 to 1.8; 1.7 to 2.8), against 0.9 to
-  1.6 cells for an exact shock averaged onto these cells: the estimator cannot show a thinner
-  shock, so the threshold of 1.5 cells was set below what it can measure (decision 8). The
-  field's widest reading, 1.63 cells, is 0.03 cells above the widest an exact shock reads, 1.60,
-  so its width is close to, but not within, what an exact shock on this grid would give (our
-  reading).
-- **No feature absent from the exact solution above 1 %: fails.** Two bands of excess density lie
+- **No value below the unshocked state: passes.** At the three evaluated times the smallest value
+  lies $3 \times 10^{-16}$ of itself below the unshocked state (density 1.4, pressure 1), which is
+  round-off ($2.5 \times 10^{-5}$; 0.40), and none of the run's 3022 saved frames falls below it
+  by 1 % (12 of 2997 frames dipped below it on $960 \times 240$, to 1.23).
+- **The incident shock at Eq. (1): fails.** The incident shock trails the exact straight shock of
+  Eq. (1) by 0.28 to 0.65 cells on the rows $y = 0.6$, 0.7, 0.8 and 0.9 (0.75 to 1.16; 1.4 to
+  2.2), about half as far with each halving of the cell. Less what the same reading gives on the
+  exact shock at each row's position within a cell (at most 0.09 cells), the lag averages 0.40 to
+  0.56 cells over every row from 0.6 to 0.9, with a scatter of 0.02 (0.83 to 1.12; 1.65 to 2.17).
+  A metric that locates shocks against the exact front therefore reads about half a cell of solver
+  error, up to 0.72 on a single row.
+- **The incident shock no wider than the exact one: fails.** Its density rises from 10 % to 90 %
+  over 1.4 to 1.6 cells (1.4 to 1.8; 1.7 to 2.8), which says little by itself: the same reading of
+  the exact viscous shock averaged onto these cells gives 0.97 to 1.61 cells, depending on where
+  the shock falls within a cell, so decision 6's limit of 1.5 cells failed the exact shock on half
+  the rows. Read instead against the exact viscous shock placed where the field's shock is on each
+  row, the field's shock is wider by 0.09 to 0.10 cells on average over the rows, with a scatter of
+  0.02 (0.17 to 0.21; 0.45 to 0.48), about half as much with each halving of the cell: in a model
+  of a smooth shock, about 0.63 cells wide against 0.29 for the exact viscous shock (our reading).
+  A metric that compares a shock's profile with the exact one reads that numerical smearing.
+- **No feature absent from the exact solution that a metric responds to: passes for the shock-set
+  metrics, open for the rest.** Two bands of excess density lie
   in gas the exact solution holds uniform at the post-shock state: one left where the initial
   shock stood, whose top end is the thin feature above the reflected shock near $x = 1.3$,
   $y = 0.5$ to $0.7$ at $t = 0.2$ (1.8 % above the post-shock density 8; 3.3 %; 5.6 %), and one
-  trailing the incident shock (2.3 %; 4.8 %; 8.5 %). A detector of features, or a comparison of
+  trailing the incident shock (2.3 %; 4.8 %; 8.5 %). Across them the pressure changes from one cell
+  to the next by a ratio of at most 1.05, against the 1.8 the shock-set metrics' detector needs,
+  and it flags no cell there. A detector of other features, or a comparison of
   the uniform regions, may respond to the two bands, which are the solver's and not the flow's.
-- **A negligible difference from the next coarser run: fails.** The stored field differs from the
-  $960 \times 240$ run by 1.5 to 2.6 % (relative L2 in the window, over density, pressure and
-  velocity; 2.5 to 4.8 % between the two coarser runs), so its own error is probably of that size.
+- **An error smaller than the mildest degradation: fails on seven axes.** The stored field differs
+  from the $960 \times 240$ run by 1.5 to 2.6 % (relative L2 in the window, over density, pressure
+  and velocity; 2.5 to 4.8 % between the two coarser runs). With the order of 0.71 to 0.93 observed
+  over the three grids, Richardson extrapolation puts its own error at 2.1 to 3.4 % of each field's
+  RMS (Roy 2005, Eqs. 18 and 22; a rough estimate where there are shocks, Sect. 3.3.6). That is
+  more than the mildest level of 7 of the 18 degradation axes other than noise changes the field
+  (`bias`, `gain`, `translate_subpixel`, `band_attenuate`, `coarsen_bandlimited`, `median_blur`,
+  `coarsen`, on at least one field and time; read from a run on the native file), so at those
+  levels a metric responds to a change smaller than the field's own error.
 
 Bands like these are a known effect of the set-up. Kemm (2014, Sects. 2, 4 and 5) shows that the
 standard set-up leaves two numerical artifacts in the shocked gas, one from the shock imposed on
@@ -304,6 +319,10 @@ The costs measured on a login node, and what part is evaluated and why, are in t
   resolution of gas dynamics codes. arXiv:1404.6510 (read for `dataset_specs/03`, Sect. 4.2).
   [arXiv:1404.6510](https://arxiv.org/abs/1404.6510), version 2; read in full again on 2026-11-30
   (Sects. 1 to 6, Figs. 1 to 5).
+- Roy, C. J. (2005). Review of code and solution verification procedures for computational
+  simulation. *Journal of Computational Physics* 205, 131–156.
+  <https://doi.org/10.1016/j.jcp.2004.10.036>. Read in the journal's copy (Sects. 3.3 and 3.4:
+  Eqs. 18, 22 and 25, the assumptions of Richardson extrapolation and the factor of safety).
 - Vedral, J., Rupp, A. & Kuzmin, D. (2024). Strongly consistent low-dissipation WENO schemes for
   finite elements. arXiv preprint, [arXiv:2407.04646](https://arxiv.org/abs/2407.04646), version 1.
   Read on 2026-11-30 (Sect. 7.3.3, the double Mach reflection's initial and boundary data).

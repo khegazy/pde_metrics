@@ -40,7 +40,10 @@ Prototype quality: a measurement for one comparison.
 import math
 import sys
 
-import hdf5plugin  # noqa: F401  (registers blosc2 before h5py opens a PonD rollout)
+try:
+    import hdf5plugin  # noqa: F401  (registers blosc2 before h5py opens a PonD rollout)
+except ImportError:  # a converted file (flat layout, no blosc2 filter) opens without it
+    hdf5plugin = None
 import h5py
 import numpy as np
 
@@ -63,9 +66,9 @@ def fields(f: h5py.File, slot: int) -> dict[str, np.ndarray]:
             "velocity": group["velocity"][0, :, slot]}
 
 
-def diagnostics(q: dict[str, np.ndarray], t: float) -> str:
-    """Dips and the disturbance above the reflected shock, as one line."""
-    rho, p = q["density"], q["pressure"]
+def uniform_region(rho: np.ndarray, t: float) -> np.ndarray:
+    """The cells between the reflected and the incident shock, which the exact solution holds at
+    the uniform post-shock state (the module docstring says how they are chosen)."""
     nx, ny = rho.shape
     dx = 4.0 / nx
     x = (np.arange(nx) + 0.5) * dx
@@ -78,6 +81,17 @@ def diagnostics(q: dict[str, np.ndarray], t: float) -> str:
         start = jumps[-1] + 5 if jumps.size else ny
         rows[:start] = False
         region[i] = rows & left
+    return region
+
+
+def diagnostics(q: dict[str, np.ndarray], t: float) -> str:
+    """Dips and the disturbance above the reflected shock, as one line."""
+    rho, p = q["density"], q["pressure"]
+    nx, ny = rho.shape
+    dx = 4.0 / nx
+    x = (np.arange(nx) + 0.5) * dx
+    y = (np.arange(ny) + 0.5) * dx
+    region = uniform_region(rho, t)
     dev_rho = np.abs(rho - 8.0) / 8.0
     dev_p = np.abs(p - 116.5) / 116.5
     if region.any():

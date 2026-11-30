@@ -20,7 +20,10 @@ import math
 import os
 import sys
 
-import hdf5plugin  # noqa: F401  (registers blosc2 before h5py opens a PonD rollout)
+try:
+    import hdf5plugin  # noqa: F401  (registers blosc2 before h5py opens a PonD rollout)
+except ImportError:  # a converted file (flat layout, no blosc2 filter) opens without it
+    hdf5plugin = None
 import h5py
 import numpy as np
 import yaml
