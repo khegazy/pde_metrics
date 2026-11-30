@@ -119,3 +119,74 @@ override it. The frames are deterministic, so each is one known answer, not a sa
 
 - Schaal and Springel's check of the flagged cell count against $2\pi r_2/\Delta x$ (spec 03,
   Sect. 3.1) is not pinned.
+
+### 2026-11-30: the page brought to the dataset-page standard, with a video (page agent)
+
+- **Reorganised** `docs/datasets/sedov_taylor.md` into the five standard sections of step 6 of
+  `docs/recipes/add-a-dataset.md`, followed by the existing "Equations", "How it is sampled",
+  "Boundaries", "What the evaluation sees" and "References". "Variations of this problem in the
+  repository" and the candidate overrides moved under "How it was generated", the configuration
+  linked on GitHub; the pressure figure moved under "The dynamics". A script compared the old and
+  new text: no number, backticked name or link was lost, and every old line survives verbatim
+  except where text was appended to it or the heading demoted.
+- **Written new:** "What it tests" (from this log's "What the dataset is for" and "What part is
+  evaluated", spec 03, Sects. 1, 2, 3.1 and 3.8, and build-order step 7); "Why this is the right
+  test" with its limits (the same, `CLAUDE.md` "Core problem framing", and the sources below); the
+  key-variables table of "How it was generated", each row checked against `SedovTaylor` in
+  `fmeval/data/analytic.py` and `configs/dataset/sedov_taylor.yaml`; a paragraph under "The
+  problem" on the profile's shape; the video and its description.
+- **Gaps filled, with sources opened this session:**
+  - Kamm and Timmes (2007), LA-UR-07-2849, downloaded from cococubed.com to scratch and its text
+    extracted with Ghostscript (`gs -sDEVICE=txtwrite`), which the first entry's agent lacked.
+    Read: Sect. 1 (the constant-density Sedov blast is a "stalwart test case", hard mainly "using
+    Cartesian meshes"), Eqs. 1–3, 5, 12–16, 19–38, 54–57 and 61, Sect. 4.1 (the standard
+    energies; solutions computed at zone centres; the pressure finite and the density zero on the
+    axis; the comparison with Sedov's tables), Table 2 ($h = 0.3729$ near the axis, matching the
+    page's axis pressure), Table 4 (cylindrical $\alpha = 0.984041$, spherical 0.851060) and
+    Table 5 (cylindrical $r_2 = 0.750000$, $u_2 = 0.3125$, $p_2 = 0.117188$ at $t = 1$, which
+    Equations (2) and (3) reproduce).
+  - Schaal and Springel (2015), MNRAS 446(4), 3992–4007, arXiv:1407.4117, read in the arXiv PDF
+    (Ghostscript text): Sect. 2.3.2 (neighbours "along the shock direction"), Sect. 2.3.3 (the
+    shock zone's "typical thickness of 3–4 cells") and Sect. 3.1 with Fig. 1 (their finder's
+    surface validated on three-dimensional Sedov blasts). Journal, volume, issue, pages and DOI
+    from the Crossref record.
+  - Our arithmetic, marked on the page: the front's radius and speed at the video's first and
+    last times (0.095 and 0.949; 2.96 and 0.30) and the time it would reach the edge, 1.778,
+    from `SedovTaylor.front`.
+- **The energy constant, checked a second way.** The report's equation numbers differ from the
+  code's that the page and the reader's docstring use (report: $V_2$ Eq. 5, $V_0$ Eq. 61,
+  exponents and combinations Eqs. 19–29, $x_1$ to $x_4$ Eqs. 30–33, $\lambda, f, g, h$ Eqs. 34
+  and 36–38, $\alpha$ Eq. 54; Eq. 57 agrees). The page keeps the code's numbers, as it labels
+  them, and adds the report's. The report's Eq. 54 at $j = 2$, $C_0 = 2\pi$ is the page's
+  Equation (6). A scratch script
+  (`/pscratch/sd/k/khegazy/tmp_dataset_pages/sedov_work/scripts/alpha_check.py`, not committed)
+  integrated Eq. 54 from the report's general Eqs. 19–38 over $\log(cV - 1)$ with SciPy's
+  adaptive `quad`: 0.9840740168800456 at $j = 2$ (the reader's 0.9840740168800594) and
+  0.8510718547582286 at $j = 3$. So the repository's integral matches the report's spherical
+  energy 0.851072 but lies above both of the report's tabulated $\alpha$ (by $3.3 \times 10^{-5}$
+  cylindrical and $1.2 \times 10^{-5}$ spherical). The cylindrical energy 0.311357 is
+  consistent with their tabulated 0.984041, which is decision 3's finding from the other side.
+  The page's sentence that the integral at $j = 3$ "reproduces Kamm and Timmes's spherical value
+  0.851072" is kept: that value is their spherical energy, not their tabulated $\alpha$, and the
+  page now says so in an added paragraph and a row of "Values". Why their table is low was not
+  found.
+- **Existing citations.** Verified this session against the report: Eqs. 1–3, 12–13, 14–16 and
+  57 as the page cites them, the standard energies and radii of Sect. 4.1, and that the report
+  reproduces Sedov's (1959) tables. Not verified: Taylor (1950), whose publisher refused an
+  automated reader (HTTP 403 and a challenge page); only its volume, issue and pages were checked
+  against Crossref, and the page's statements from it (self-similarity, the use for the first
+  atomic explosion) stay on the spec author's reading, as the References say. Sedov (1959) not
+  opened. The code's equation numbers (Eqs. 29–47) were not re-read in `sedov_library_qp.f90`.
+- **The video.**
+  `python -m fmeval.cards dynamics sedov_taylor --video density --override +dataset.reader.t_start=0.016 --override +dataset.reader.t_end=1.6 --override +dataset.reader.n_frames=100`
+  wrote `docs/datasets/_generated/sedov_taylor_dynamics.webm` (115 088 bytes) and its JSON: the
+  exact solution (a computed configuration), density, 100 frames from $t = 0.016$ to 1.6, 0.016
+  apart, a stride of 1, 10 per second, 10.0 s, VP9, yuv420p, 600 by 500, colour range
+  $[4.2 \times 10^{-10}, 5.9991]$. The reader accepts any positive `t_start` and any window whose
+  front stays inside the domain (to $t = 1.778$), so the window was widened from a front of 6
+  cells to one of 61, stopping short of the edge. Density was chosen over pressure and the
+  velocity components because its jump at the front is the same at every time, so one shared
+  colour range shows the front in every frame; the pressure behind the front falls as $1/t$, by
+  100 across the window, and a velocity component changes sign across the centre and vanishes along one axis.
+  Nothing evaluated changed, nothing was written to scratch or CFS, and it can be redrawn at any
+  time. The first and last frames were extracted and looked at.
