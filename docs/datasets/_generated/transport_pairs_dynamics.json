@@ -1,10 +1,16 @@
 {
+  "analysis_resolution": null,
   "channels": [
     "density"
   ],
+  "coarsening_factor": 1,
   "codec": "libvpx-vp9",
   "crf": 34,
   "dataset": "transport_pairs",
+  "drawn_grid": [
+    64,
+    64
+  ],
   "first_frame": 0,
   "fps": 10,
   "frame_index": [
@@ -126,6 +132,11 @@
   "pixels": [
     600,
     500
+  ],
+  "remap": "block_mean",
+  "stored_grid": [
+    64,
+    64
   ],
   "stride": 1,
   "time": [

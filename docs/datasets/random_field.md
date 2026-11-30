@@ -229,7 +229,7 @@ be a sequence of unrelated samples, which five of them side by side show as well
 
 *The density of `random_field`, the reader's computed frames 0, 2, 5, 8 and 11: five
 independent draws of the same Gaussian field, on one colour range shared by all five,
-$[0.79, 1.19]$, on the native $256^2$ grid. The figure's title says "times" and its panels say
+$[0.79, 1.19]$, on the stored $256^2$ grid the metrics are tested on; all 12 frames are tested. The figure's title says "times" and its panels say
 "t = ...", because the drawing tool labels every dataset that way; here the label is the frame
 index, and no frame follows from another. Drawn by
 `python -m fmeval.cards dynamics random_field`, which draws the two velocity components and the

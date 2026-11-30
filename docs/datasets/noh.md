@@ -166,7 +166,7 @@ states nothing beyond the reader's defaults. The key variables, where each is se
 
 *The density of `noh`, the exact solution its reader computes: 100 frames from $t = 0$ to 2.97,
 0.03 apart, every one drawn (a stride of 1), shown at 10 per second on one colour range shared by
-every frame, $[1, 16]$, on the $128^2$ cells. The configuration evaluates 4 times between
+every frame, $[1, 16]$, on the $128^2$ cells the metrics are tested on. The configuration evaluates 4 times between
 $t = 0.5$ and 2; the video samples the same exact solution from the start, before the shock has
 formed, to a front 63 cells in radius, just short of the edge of the domain, which it would
 reach at $t = 3$, under the overrides `+dataset.reader.t_start=0`, `+dataset.reader.t_end=2.97`
@@ -189,7 +189,7 @@ alone, and each velocity component changes sign across the centre and vanishes a
 
 ![Pressure at four times](_generated/noh_pressure.png)
 
-*The pressure at the four evaluated times: the shock moves out at constant speed and the post-shock pressure is the same at every time. Drawn by
+*The pressure at the four evaluated times, the frames testing uses, on the $128^2$ cells the metrics are tested on: the shock moves out at constant speed and the post-shock pressure is the same at every time. Drawn by
 `python -m fmeval.cards dynamics noh`, which also draws density and both velocity
 components; the numbers behind each are in `docs/datasets/_generated/noh_*.json`.*
 

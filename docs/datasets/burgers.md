@@ -152,7 +152,7 @@ python evaluate.py -m dataset=burgers metrics=[rmse,max_error] \
 
 *The velocity of `burgers`, the exact solution its reader computes (not the candidate scheme):
 101 frames from $t = 0$ to 5, 0.05 apart, every one drawn (a stride of 1), shown at 10 per
-second on one pair of axis limits, on the 256 cells. The configuration evaluates 4 times between
+second (10 seconds) on one pair of axis limits, on the 256 cells the metrics are tested on. The configuration evaluates 4 times between
 $t = 0.5$ and 2; the video samples the same exact solution from the initial sine to $t = 5$ under
 the overrides `+dataset.reader.t_start=0`, `+dataset.reader.t_end=5` and
 `+dataset.reader.n_frames=101`, by
@@ -170,7 +170,7 @@ problem](#the-problem); at $t = 5$, our computation on 4096 cells).
 
 ![Velocity at four times](_generated/burgers.png)
 
-*The velocity at the four evaluated times: the front at $x = 0$ (the same point as $x = 2\pi$)
+*The velocity at the four evaluated times, the frames testing uses, on the 256 cells the metrics are tested on: the front at $x = 0$ (the same point as $x = 2\pi$)
 steepens and the wave decays. Drawn by `python -m fmeval.cards dynamics burgers`; the numbers are
 in `docs/datasets/_generated/burgers.json`.*
 

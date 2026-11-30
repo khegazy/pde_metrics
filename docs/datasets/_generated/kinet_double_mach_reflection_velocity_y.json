@@ -1,5 +1,11 @@
 {
+  "analysis_resolution": null,
+  "coarsening_factor": 1,
   "dataset": "kinet_double_mach_reflection",
+  "drawn_grid": [
+    384,
+    120
+  ],
   "field": "velocity_y",
   "frame_index": [
     1,
@@ -28,6 +34,11 @@
       }
     }
   },
+  "remap": "block_mean",
+  "stored_grid": [
+    384,
+    120
+  ],
   "time": [
     0.07082761324803334,
     0.13674820397201196,

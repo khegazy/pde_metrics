@@ -372,3 +372,9 @@ session on 2026-11-26. The tests are in `tests/test_loader_contract.py`.
 - **Verified:** a script compared the page before and after: every number, link and backticked
   token survives; the default test suite, `python -m fmeval.cards check --all` and
   `mkdocs build --strict` pass. No number changed.
+
+### 2026-11-30: the pictures drawn on the tested grid (pictures agent)
+
+- **Why.** Kareem, 2026-11-30: "When displaying results, you should show them at the spatial resolution that the metrics are being tested on, unless the video becomes way too large." `python -m fmeval.cards dynamics` now draws every frame through `fmeval.remap.onto_analysis_grid`, the function the evaluation calls, with the configuration's `analysis_grid.resolution`, after recomputing derived fields as `evaluate.py` does (`RecomputingTrajectory` when `recompute_derived` is set); each JSON records `stored_grid`, `analysis_resolution`, `coarsening_factor`, `remap` and `drawn_grid`, and each frame title names the grid drawn.
+- **What changed.** The four stills and the video redrawn with the page's commands, on the stored $128 \times 384$ cells (no analysis grid is set). The stills' frames are now 50, 60, 75, 85 and 100, five of the eleven the configuration's current selection evaluates (every fifth frame from 50); the previous files showed 50, 62, 75, 87 and 100, drawn under an earlier selection of every frame. Captions now name the grid and the frames.
+- **Verified.** Every new frame title, still and an extracted pair of frames of every video looked at; the default test suite, `python -m fmeval.cards check --all` and `mkdocs build --strict` pass (details in the commit messages).

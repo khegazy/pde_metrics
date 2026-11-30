@@ -797,3 +797,9 @@ step 18). Two grids give an observed order.
 - **Verified:** a script compared the page before and after: every number, link and backticked
   token survives, apart from that anchor; the default test suite, `python -m fmeval.cards check --all` and
   `mkdocs build --strict` pass. No number changed.
+
+## 2026-11-30: the pictures drawn on the tested grid (pictures agent)
+
+- **Why.** Kareem, 2026-11-30: "When displaying results, you should show them at the spatial resolution that the metrics are being tested on, unless the video becomes way too large." `python -m fmeval.cards dynamics` now draws every frame through `fmeval.remap.onto_analysis_grid`, the function the evaluation calls, with the configuration's `analysis_grid.resolution`, after recomputing derived fields as `evaluate.py` does (`RecomputingTrajectory` when `recompute_derived` is set); each JSON records `stored_grid`, `analysis_resolution`, `coarsening_factor`, `remap` and `drawn_grid`, and each frame title names the grid drawn.
+- **What changed.** The still and the two videos (`sod_shock_tube`, `kinet_oblique_riemann_30deg` from `/pscratch/sd/k/khegazy/tmp_dataset_pages/sod_work/obl30_N400_every1.h5`, still present) redrawn with the page's commands and overrides. No configuration here sets an analysis grid, so the numbers are unchanged. Captions now name the tested grid and, for the still, its five tested frames (0, 2, 4, 6, 9 of 10).
+- **Verified.** Every new frame title, still and an extracted pair of frames of every video looked at; the default test suite, `python -m fmeval.cards check --all` and `mkdocs build --strict` pass (details in the commit messages).

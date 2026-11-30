@@ -1,5 +1,11 @@
 {
+  "analysis_resolution": null,
+  "coarsening_factor": 1,
   "dataset": "noh",
+  "drawn_grid": [
+    128,
+    128
+  ],
   "field": "velocity_y",
   "frame_index": [
     0,
@@ -35,6 +41,11 @@
       }
     }
   },
+  "remap": "block_mean",
+  "stored_grid": [
+    128,
+    128
+  ],
   "time": [
     0.5,
     1.0,

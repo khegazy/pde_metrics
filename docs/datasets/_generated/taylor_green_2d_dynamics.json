@@ -1,10 +1,16 @@
 {
+  "analysis_resolution": null,
   "channels": [
     "vorticity"
   ],
+  "coarsening_factor": 1,
   "codec": "libvpx-vp9",
   "crf": 34,
   "dataset": "taylor_green_2d",
+  "drawn_grid": [
+    256,
+    256
+  ],
   "first_frame": 0,
   "fps": 10,
   "frame_index": [
@@ -113,8 +119,8 @@
   "last_frame": 100,
   "limits": {
     "vorticity": [
-      -1.9996988186962041,
-      1.9996988186962041
+      -1.9996988186962381,
+      1.9996988186962605
     ]
   },
   "n_frames": 101,
@@ -124,6 +130,11 @@
   "pixels": [
     600,
     500
+  ],
+  "remap": "block_mean",
+  "stored_grid": [
+    256,
+    256
   ],
   "stride": 1,
   "time": [

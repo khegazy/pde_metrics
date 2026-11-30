@@ -285,21 +285,24 @@ The reasoning and costs are in its log, `docs/datasets/logs/decaying_isotropic_2
 
 *A realisation at the lowest Reynolds number: the vorticity of `kinet_hit_re12p5k`'s default
 realisation, `c5ccb2`, over its evaluated window, every 4th stored frame (a stride of 4) from frame
-150 to frame 550, $t = 0.338$ to $1.240$, 101 frames shown at 10 per second, on one colour range,
-$[-0.0202, 0.0164]$, shared by every frame, on the stored $256^2$ grid; made by
-`python -m fmeval.cards dynamics kinet_hit_re12p5k --video vorticity`, with the frames and the
-colour range in `docs/datasets/_generated/kinet_hit_re12p5k_dynamics.json`.* Consecutive frames
-are 40 steps of the $256^2$ clock, 0.009 time units, apart, against a turnover time of 170 to 300
-frames, so the motion is continuous. If the video does not play (Safari before version 16, or
+150 to frame 550, $t = 0.338$ to $1.240$, 101 frames shown at 10 per second (10 seconds), on one
+colour range, $[-0.0200, 0.0164]$, shared by every frame, on the $128^2$ analysis grid the metrics
+are tested on, the stored $256^2$ grid block-averaged by 2 with the vorticity recomputed from the
+coarse velocity; made by `python -m fmeval.cards dynamics kinet_hit_re12p5k --video vorticity`,
+with the frames, the grids and the colour range in
+`docs/datasets/_generated/kinet_hit_re12p5k_dynamics.json`.* Testing uses every 50th of these
+frames, 150, 200, ..., 550, nine per realisation; the video shows the motion between them.
+Consecutive frames of the video are 40 steps of the $256^2$ clock, 0.009 time units, apart,
+against a turnover time of 170 to 300 frames, so the motion is continuous. If the video does not play (Safari before version 16, or
 Safari on iOS before 17.4), [download it](_generated/kinet_hit_re12p5k_dynamics.webm).
 
 <video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/kinet_hit_re50k_dynamics.webm"></video>
 
 *A realisation at the highest Reynolds number: the vorticity of `kinet_hit_re50k`'s default
 realisation, `cf7333`, over the same frames, every 4th stored frame from frame 150 to frame 550,
-$t = 0.338$ to $1.240$, 101 frames at 10 per second, on one colour range, $[-0.0175, 0.0239]$, on
-the stored $256^2$ grid; made by `python -m fmeval.cards dynamics kinet_hit_re50k --video
-vorticity`, with its JSON beside it.* Against the video above, the filaments are thinner and more
+$t = 0.338$ to $1.240$, 101 frames at 10 per second, on one colour range, $[-0.0176, 0.0239]$, on
+the same $128^2$ analysis grid, of which testing uses the same nine frames; made by
+`python -m fmeval.cards dynamics kinet_hit_re50k --video vorticity`, with its JSON beside it.* Against the video above, the filaments are thinner and more
 numerous: the effect of a four times higher Reynolds number (what the two videos show, not a
 measurement). The two realisations start from
 unrelated fields, so their vortices are not the same vortices.
@@ -311,12 +314,14 @@ unrelated fields, so their vortices are not the same vortices.
 of the first video, run on $64^2$ cells from that realisation's initial field; all 9 evaluated
 frames of the candidate file, frames 3 to 11 (a stride of 1; the realisation's frames 150 to 550,
 every 50th), solver steps 1500 to 5500 of the $256^2$ grid (the same times as the first video),
-shown at one frame per second, on one colour range, $[-0.0184, 0.0167]$, on the rerun's own
-$64^2$ grid; made by `python -m fmeval.cards dynamics kinet_hit_re12p5k_candidates --video
+shown at one frame per second (9 seconds), on one colour range, $[-0.0220, 0.0188]$, on the
+rerun's own $64^2$ grid, which is the analysis grid this candidate is tested on, with the
+vorticity recomputed from its velocity as the evaluation does; made by
+`python -m fmeval.cards dynamics kinet_hit_re12p5k_candidates --video
 vorticity --override 'dataset.path=<data>/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-12p5k_Ma-1en1_sim1024_candidates/c5ccb2/grid64.h5'
---override dataset.reader.cell=4.0`, with `<data>` the configuration's data folder, `paths.data`, which reads the rerun's file in place of the configuration's
-`reference.h5` and puts it in the units and on the clock of the $256^2$ grid, with the overrides
-recorded in its JSON.* The candidate files hold every 50th frame of the realisation, about a
+--override dataset.reader.cell=4.0 --override dataset.analysis_resolution=64`, with `<data>` the configuration's data folder, `paths.data`, which reads the rerun's file in place of the configuration's
+`reference.h5`, puts it in the units and on the clock of the $256^2$ grid, and sets the $64^2$
+analysis grid its evaluation uses, with the overrides recorded in its JSON.* The candidate files hold every 50th frame of the realisation, about a
 sixth to a third of a turnover time apart, so this is a slideshow, not continuous motion. Read
 against the first video, it shows a candidate going wrong: at frame 150 it is the same flow with
 blurred filaments, and by frame 550 some of its vortices are no longer where the realisation's
@@ -332,8 +337,9 @@ of slideshow.
 
 ![Vorticity at five times over the evaluated period, Re = 5e4](_generated/kinet_hit_re50k_vorticity.png)
 
-*Drawn by `python -m fmeval.cards dynamics kinet_hit_re50k` from five frames spread over the
-evaluated period of the default realisation, on the stored grid; density and the two velocity
+*Drawn by `python -m fmeval.cards dynamics kinet_hit_re50k` from five of the nine tested frames
+of the default realisation, 150, 250, 350, 450 and 550, on the $128^2$ analysis grid the metrics
+are tested on (the stored $256^2$ grid block-averaged by 2); density and the two velocity
 components, and the two other Reynolds numbers (`kinet_hit_re12p5k`, `kinet_hit_re25k`), are drawn
 the same way, and the numbers behind each are in `docs/datasets/_generated/kinet_hit_re*_*.json`.*
 

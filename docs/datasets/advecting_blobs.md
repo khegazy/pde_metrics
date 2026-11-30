@@ -183,8 +183,8 @@ The options of the feature population are listed in its section below.
 
 *The density of `advecting_blobs`, the exact solution its reader computes: 101 frames from
 $t = 0$ to 10, 0.1 apart, every one drawn (a stride of 1), shown at 10 per second on one colour
-range shared by every frame, $[1, 1.153]$, on the $64^2$ grid. The configuration evaluates 21 of
-these times, 0.5 apart; the video samples the same closed form at 101 under the override
+range shared by every frame, $[1, 1.153]$, on the $64^2$ grid the metrics are tested on (the configuration sets no
+coarser analysis grid). The configuration evaluates 21 of these times, 0.5 apart; the video samples the same closed form at 101 under the override
 `+dataset.reader.n_frames=101`, by
 `python -m fmeval.cards dynamics advecting_blobs --video density --override +dataset.reader.n_frames=101`,
 with the frames, the override and the colour range in
@@ -200,8 +200,8 @@ property the dataset exists for. The top of the colour range, 1.153, is above a 
 peak of 1.1 because at the end of the window the first and third bumps come within 0.088 of
 each other and their tails add (our measurement on the reader's frames).
 
-The figure shows the density at five times across the window, on shared colour limits. It was
-drawn by `python -m fmeval.cards dynamics advecting_blobs`, and the numbers behind it are in the
+The figure shows the density at five of the 21 tested times, frames 0, 5, 10, 15 and 20, on
+shared colour limits, on the $64^2$ grid the metrics are tested on. It was drawn by `python -m fmeval.cards dynamics advecting_blobs`, and the numbers behind it are in the
 JSON beside it under `docs/datasets/_generated/`.
 
 ![Density at five times](_generated/advecting_blobs_density.png)
@@ -211,7 +211,7 @@ JSON beside it under `docs/datasets/_generated/`.
 *The density of the deformed side of `transport_pairs`, the blobs at height 3 pulled back
 through Saumier's potential by eq. (6), the exact closed form its reader computes: 101 frames
 from $t = 0$ to 10, 0.1 apart, every one drawn (a stride of 1), shown at 10 per second on one
-colour range shared by every frame, $[0.304, 8.30]$, on the $64^2$ grid. The configuration holds
+colour range shared by every frame, $[0.304, 8.30]$, on the $64^2$ grid the metrics are tested on. The configuration holds
 this field as its candidate, which the video command cannot draw; under the overrides
 `+dataset.reader.potential=[[1,1,0.45,1.5707963267948966],[1,-1,-0.45,1.5707963267948966]]` and
 `'dataset.reader.candidate={potential:null}'` the reader's own frames become that candidate,
@@ -243,7 +243,7 @@ population](#the-feature-population).
 ![Pressure of feature_population, one static frame](_generated/feature_population_pressure.png)
 
 *The pressure of `feature_population`, the exact field its reader computes, in its one static
-frame ($t = 0$) on the $128^2$ grid, on the colour range $[1, 2.5]$: the circle of radius 0.1 at
+frame ($t = 0$), the one frame tested, on the $128^2$ grid the metrics are tested on, on the colour range $[1, 2.5]$: the circle of radius 0.1 at
 the lower left, the ellipse 0.12 by 0.06 at 30° above it, and the stripe along $y$ at
 $x = 0.75$, each a jump of 1.5 on the level 1.*
 

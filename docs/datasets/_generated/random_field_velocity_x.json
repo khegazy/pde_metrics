@@ -1,5 +1,11 @@
 {
+  "analysis_resolution": null,
+  "coarsening_factor": 1,
   "dataset": "random_field",
+  "drawn_grid": [
+    256,
+    256
+  ],
   "field": "velocity_x",
   "frame_index": [
     0,
@@ -42,6 +48,11 @@
       }
     }
   },
+  "remap": "block_mean",
+  "stored_grid": [
+    256,
+    256
+  ],
   "time": [
     0.0,
     2.0,

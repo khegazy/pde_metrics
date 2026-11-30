@@ -202,7 +202,7 @@ sections "Runs of the second batch" and "Two-dimensional shock cases of the PonD
 
 *Density, velocity and pressure of `sod_shock_tube`, the exact solution its reader computes: 100
 frames from $t = 0.0025$ to 0.25, 0.0025 apart, every one drawn (a stride of 1), shown at 10 per
-second on one pair of axis limits per field, on the 2048 cells. The configuration evaluates 10
+second on one pair of axis limits per field, on the 2048 cells the metrics are tested on. The configuration evaluates 10
 times between $t = 0.1$ and 0.2; the video samples the same exact solution from just after the
 diaphragm bursts to $t = 0.25$, before the shock reaches the wall at 0.2854, under the overrides `+dataset.reader.t_start=0.0025`,
 `+dataset.reader.t_end=0.25` and `+dataset.reader.n_frames=100`, by
@@ -226,7 +226,7 @@ square, not the exact solution the configuration scores it against: all 22 frame
 $t = 0$ to 0.2, about 0.01 apart (the solver's step is adaptive), every one drawn (a stride of
 1), shown at 2 per second on one colour range shared by every frame, $[0.12293, 1.00213]$ (the
 run under- and overshoots the two states slightly). The configuration evaluates only $t = 0.2$,
-in a window of cells 68 to 331; the video draws the run's saved frames, converted to a file on
+in a window of cells 68 to 331 of these same cells (it sets no coarser analysis grid); the video draws the run's saved frames, converted to a file on
 scratch, under the overrides
 `dataset.path=/pscratch/sd/k/khegazy/tmp_dataset_pages/sod_work/obl30_N400_every1.h5`,
 `dataset.time.start=0`, `dataset.format=kinet_raw`, `+dataset.reader.include_redundant=true` and
@@ -255,7 +255,8 @@ The figure shows each field of `sod_shock_tube` at five times across the evaluat
 
 ![Density, velocity and pressure at five times between t = 0.1 and t = 0.2](_generated/sod_shock_tube.png)
 
-*Each field at five times across the evaluated window, from the configuration below. Drawn by
+*Each field at five of the ten tested times (frames 0, 2, 4, 6 and 9 of the evaluated window), on
+the 2048 cells the metrics are tested on. Drawn by
 `python -m fmeval.cards dynamics sod_shock_tube`; the numbers behind it are in
 `docs/datasets/_generated/sod_shock_tube.json`.* From left to right: the left state, the
 rarefaction fan where all three fields fall smoothly, a plateau, the contact where only the

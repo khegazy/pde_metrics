@@ -1,5 +1,10 @@
 {
+  "analysis_resolution": null,
+  "coarsening_factor": 1,
   "dataset": "burgers",
+  "drawn_grid": [
+    256
+  ],
   "frame_index": [
     0,
     1,
@@ -30,6 +35,10 @@
       }
     }
   },
+  "remap": "block_mean",
+  "stored_grid": [
+    256
+  ],
   "time": [
     0.5,
     1.0,

@@ -155,18 +155,22 @@ project did not run the solver.
 
 *The density of `well_radiative_layer_tcool0p32`, the published run itself, over the whole
 record: every stored frame (a stride of 1) from frame 0 to frame 100, $t = 0$ to 159.7, 101
-frames shown at ten per second, on one colour range shared by every frame (0.843 to 109); made by
+frames shown at ten per second, on one colour range shared by every frame (0.843 to 109), on
+the stored $128 \times 384$ cells, the grid an evaluation of it uses (the configuration sets no
+coarser analysis grid); made by
 `python -m fmeval.cards dynamics well_radiative_layer_tcool0p32 --video density --override dataset.time.start=0`,
 with the frames and the colour range in
 `docs/datasets/_generated/well_radiative_layer_tcool0p32_dynamics.json`. The override draws the
-roll-up before the evaluated window, which starts at frame 50 ($t \approx 80$). The axes run from
+roll-up before the evaluated window, which starts at frame 50 ($t \approx 80$) and takes every
+fifth frame to frame 100. The axes run from
 0, so the plotted $y$ is the domain's $y$ plus 1 and the plotted $x$ its $x$ plus 0.5.* If the
 video does not play (Safari before version 16, or Safari on iOS before 17.4),
 [download it](_generated/well_radiative_layer_tcool0p32_dynamics.webm).
 
 ![Density at five times across the proposed window](_generated/well_radiative_layer_tcool0p32_density.png)
 
-*Drawn by `python -m fmeval.cards dynamics well_radiative_layer_tcool0p32`; the numbers behind
+*Frames 50, 60, 75, 85 and 100, five of the eleven in the evaluated window, on the stored
+$128 \times 384$ cells. Drawn by `python -m fmeval.cards dynamics well_radiative_layer_tcool0p32`; the numbers behind
 it, and the same figure for each velocity component and the pressure, are in
 `docs/datasets/_generated/`.* The dense layer (density 100 at $t = 0$) is at the bottom and the
 dilute one (density 1) at the top.

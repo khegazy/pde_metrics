@@ -208,7 +208,7 @@ The runs, their identity keys and save cadences, and the conversion are listed i
 *The vorticity of `taylor_green_2d`, the exact solution its reader computes: 101 frames from
 $t = 0$ to 50, 0.5 apart, every one drawn (a stride of 1), shown at 10 per second on one colour
 range shared by every frame, $[-1.9997, 1.9997]$ (the extremes of $2\sin x\sin y$ at the cell
-centres), on the $256^2$ grid. The configuration evaluates 10 of these times; the video samples
+centres), on the $256^2$ grid the metrics are tested on. The configuration evaluates 10 of these times; the video samples
 the same closed form at 101 under the override `+dataset.reader.n_frames=101`, by
 `python -m fmeval.cards dynamics taylor_green_2d --video vorticity --override +dataset.reader.n_frames=101`,
 with the frames, the override and the colour range in
@@ -224,7 +224,7 @@ reason every frame is a scalar multiple of the first.
 
 *The pressure of `helmholtz_mixture_2d`, computed by its reader: 89 frames from $t = 0$ to
 1.1, 0.0125 apart, every one drawn (a stride of 1), shown at 9 per second on one colour range
-shared by every frame, $[-2.304, 3.277]$, on the $64^2$ grid. The configuration evaluates 9 of
+shared by every frame, $[-2.304, 3.277]$, on the $64^2$ grid the metrics are tested on. The configuration evaluates 9 of
 these times; the video samples the same closed form at 89 under the override
 `dataset.reader.n_frames=89`, by
 `python -m fmeval.cards dynamics helmholtz_mixture_2d --video pressure --override dataset.reader.n_frames=89`,
@@ -254,8 +254,8 @@ range can show. No dynamics figure is drawn for these datasets: their frames are
 figures of `taylor_green_2d` below already show, and the runs differ from it by less than a
 figure can show.
 
-The figures show each field of `taylor_green_2d` at five times across the evaluated window, on shared colour
-limits, so the decay is visible as fading. They were drawn by
+The figures show each field of `taylor_green_2d` at five of its ten tested times (frames 0, 2, 4,
+6 and 9), on shared colour limits, on the $256^2$ grid the metrics are tested on, so the decay is visible as fading. They were drawn by
 `python -m fmeval.cards dynamics taylor_green_2d`, and the numbers behind each are in the JSON
 beside it under `docs/datasets/_generated/`.
 

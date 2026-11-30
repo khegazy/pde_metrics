@@ -222,48 +222,22 @@ and
 
 ## The dynamics
 
-<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/kinet_double_mach_reflection_dynamics.webm"></video>
-
-*The density of the native $480 \times 120$ run, not of the stored field, in the window that
-`kinet_double_mach_reflection` reads: every one of that run's 31 saved frames (a stride of 1),
-frames 0 to 30, $t = 0$ to 0.2, 100 steps apart (0.0065 to 0.0094 in time; the last 67 steps,
-0.0044), shown at three per second on one colour range shared by every frame (0.455 to 22.2),
-drawn from those frames converted to a scratch file under the overrides
-`dataset.path=<that file>` and `dataset.time.start=0` by
-`python -m fmeval.cards dynamics kinet_double_mach_reflection --video density --override dataset.path=/pscratch/sd/k/khegazy/tmp_dataset_pages/dmr_work/native/N120_every1.h5 --override dataset.time.start=0`,
-with the frames, the overrides and the colour range in
-`docs/datasets/_generated/kinet_double_mach_reflection_dynamics.json`.* The frame titles name the
-configuration because the drawing command does; the field is the coarser run's. It is the same
-case, viscosity and boundaries as the stored field, run directly on cells of $1/120$ rather than
-on cells of $1/480$ and block-averaged, and its numerical errors are larger: the incident shock
-trails Eq. (1) by 1.39 to 2.21 cells instead of 0.28 to 0.65, the two bands of excess density are
-about three to four times stronger (5.6 % and 8.5 % against 1.8 % and 2.3 %), and in 5 of its 31
-frames a cell falls below the unshocked state (the log, decisions 7 and 8 and the entry of
-2026-11-28), each one at the incident shock, within 1.4 cells of Eq. (1) (measured for this page);
-the lowest, at $t = 0.130$, sets the bottom of the colour range, 0.455.
-The faint lines parallel to the incident shock in the post-shock gas are those bands (our reading
-of the frames). At
-$t = 0.071$, 0.137 and 0.2 its frames are exactly the file `N120.h5`. If the video does not play
-(Safari before version 16, or Safari on iOS before 17.4),
-[download it](_generated/kinet_double_mach_reflection_dynamics.webm).
-
-**Why there is no video of the stored field.** The stored file holds three frames, $t = 0.071$,
-0.137 and 0.2, and the video command draws only those: three frames at one per second, the
-three stills below shown in turn, which does not read as motion (drawn and checked for this page,
-not committed). The $1920 \times 480$ run saved 3022 frames, but they were deleted from scratch
-once the run was reduced and checked, by the owner's rule for fine-grid output, and so were the
-$960 \times 240$ run's; only the native run's saved frames remain, on scratch until it is purged.
-A video of the stored field would need the $1920 \times 480$ run made again from its archived
-configuration, about 20 node-hours (the log, entry of 2026-11-30), and reduced the same way.
+The metrics score each of the three stored frames on its own, and no test uses the motion
+between them, so the page shows those three frames rather than a video (the owner's decision,
+2026-11-30).
 
 ![Density at three times](_generated/kinet_double_mach_reflection_density.png)
 
 ![Pressure at three times](_generated/kinet_double_mach_reflection_pressure.png)
 
-*Density and pressure at the three evaluated times, on shared colour limits, in the window read.
-Drawn by `python -m fmeval.cards dynamics kinet_double_mach_reflection`; the two velocity
-components are drawn beside them, and the numbers behind each figure are in the JSON beside it
-under `docs/datasets/_generated/`.* The curved reflected shock, the incident shock entering from
+*Density and pressure at exactly the three frames the metrics score, frames 1, 2 and 3 of the
+stored file ($t = 0.0708$, 0.137 and 0.2), each scored on its own, on shared colour limits
+(density 1.4 to 22.5, pressure 1 to 546), on the $384 \times 120$ cells of the window read, which
+is the grid the metrics are tested on (the configuration sets no coarser analysis grid). Drawn by
+`python -m fmeval.cards dynamics kinet_double_mach_reflection`; the two velocity components are
+drawn beside them, and the numbers behind each figure are in the JSON beside it under
+`docs/datasets/_generated/`.* Density and pressure are both shown because the shock metrics read
+the pressure; on these colour limits the two show the same fronts. The curved reflected shock, the incident shock entering from
 the top, the Mach stem at the right end of the pattern and the jet along the wall grow together.
 The foot of the Mach stem moves along the wall at a steady rate, from $x = 0.169$ at $t = 0$ to
 1.083 at $t = 0.071$ and 2.766 at $t = 0.2$, so the pattern grows about linearly in time.

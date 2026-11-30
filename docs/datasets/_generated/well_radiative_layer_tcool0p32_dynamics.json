@@ -1,10 +1,16 @@
 {
+  "analysis_resolution": null,
   "channels": [
     "density"
   ],
+  "coarsening_factor": 1,
   "codec": "libvpx-vp9",
   "crf": 34,
   "dataset": "well_radiative_layer_tcool0p32",
+  "drawn_grid": [
+    128,
+    384
+  ],
   "first_frame": 0,
   "fps": 10,
   "frame_index": [
@@ -124,6 +130,11 @@
   "pixels": [
     600,
     500
+  ],
+  "remap": "block_mean",
+  "stored_grid": [
+    128,
+    384
   ],
   "stride": 1,
   "time": [

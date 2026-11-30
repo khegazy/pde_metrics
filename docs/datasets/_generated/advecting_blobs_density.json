@@ -1,5 +1,11 @@
 {
+  "analysis_resolution": null,
+  "coarsening_factor": 1,
   "dataset": "advecting_blobs",
+  "drawn_grid": [
+    64,
+    64
+  ],
   "field": "density",
   "frame_index": [
     0,
@@ -42,6 +48,11 @@
       }
     }
   },
+  "remap": "block_mean",
+  "stored_grid": [
+    64,
+    64
+  ],
   "time": [
     0.0,
     2.5,

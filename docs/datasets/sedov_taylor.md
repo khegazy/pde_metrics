@@ -148,7 +148,7 @@ states nothing beyond the reader's defaults. The key variables, where each is se
 
 *The density of `sedov_taylor`, the exact solution its reader computes: 100 frames from
 $t = 0.016$ to 1.6, 0.016 apart, every one drawn (a stride of 1), shown at 10 per second on one
-colour range shared by every frame, $[4.2 \times 10^{-10}, 5.9991]$, on the $128^2$ cells. The
+colour range shared by every frame, $[4.2 \times 10^{-10}, 5.9991]$, on the $128^2$ cells the metrics are tested on. The
 configuration evaluates 4 times between $t = 0.25$ and 1; the video samples the same exact
 solution from a front 6 cells in radius to one 61 cells in radius, before it reaches the
 edge of the domain at $t = 1.778$, under the overrides `+dataset.reader.t_start=0.016`,
@@ -171,7 +171,7 @@ few cells across and drawn as a stepped polygon of cells.
 
 ![Pressure at four times](_generated/sedov_taylor_pressure.png)
 
-*The pressure at the four evaluated times: the front grows as $t^{1/2}$ and its jump falls as $1/t$; behind it the pressure falls smoothly to a finite value on the axis. Drawn by
+*The pressure at the four evaluated times, the frames testing uses, on the $128^2$ cells the metrics are tested on: the front grows as $t^{1/2}$ and its jump falls as $1/t$; behind it the pressure falls smoothly to a finite value on the axis. Drawn by
 `python -m fmeval.cards dynamics sedov_taylor`, which also draws density and both velocity
 components; the numbers behind each are in `docs/datasets/_generated/sedov_taylor_*.json`.*
 

@@ -212,20 +212,25 @@ of numerical artifacts as the first; the measured costs and the reasoning are in
 
 <video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/kinet_forced_re40k_dynamics.webm"></video>
 
-*The vorticity of `kinet_forced_re40k` over its evaluation period: every stored frame (a stride
-of 1) from frame 35 to frame 55, steps 140 000 to 220 000, 21 frames 4000 steps apart shown at
-two per second, on one colour range shared by every frame and on the stored $1024^2$ grid; made
-by `python -m fmeval.cards dynamics kinet_forced_re40k --video vorticity`, with the frames and
-the colour range in `docs/datasets/_generated/kinet_forced_re40k_dynamics.json`. The stored
-frames are about two velocity correlation times apart, so each frame is a nearly independent
-sample of the flow rather than the next moment of the last one.* If the video does not play
-(Safari before version 16, or Safari on iOS before 17.4), [download it](_generated/kinet_forced_re40k_dynamics.webm).
+*The vorticity of `kinet_forced_re40k` as a slideshow of every third tested frame: frames 35,
+38, ..., 53 (a stride of 3), steps 140 000 to 212 000, 7 frames 12 000 steps apart shown at one
+per second (7 seconds), on one colour range shared by every frame, $[-0.0402, 0.0347]$, on the
+$256^2$ analysis grid the metrics are tested on, the stored $1024^2$ grid block-averaged by 4 with
+the vorticity recomputed from the coarse velocity; made by
+`python -m fmeval.cards dynamics kinet_forced_re40k --video vorticity --stride 3`, with the
+frames, the grids and the colour range in
+`docs/datasets/_generated/kinet_forced_re40k_dynamics.json`. Testing uses all 21 stored frames
+from 35 to 55, 4000 steps apart, about two velocity correlation times, so each frame is a nearly
+independent sample of the flow rather than the next moment of the last one.* If the video does
+not play (Safari before version 16, or Safari on iOS before 17.4), [download it](_generated/kinet_forced_re40k_dynamics.webm).
 
 ![Vorticity at five times over the evaluation period](_generated/kinet_forced_re40k_vorticity.png)
 
-*Drawn by `python -m fmeval.cards dynamics kinet_forced_re40k` from five frames spread over the
-evaluated period, on the native grid; density and the two velocity components are drawn beside
-it, and the numbers behind each are in `docs/datasets/_generated/kinet_forced_re40k_*.json`.*
+*Drawn by `python -m fmeval.cards dynamics kinet_forced_re40k` from five of the 21 tested
+frames, 35, 40, 45, 50 and 55, on the $256^2$ analysis grid the metrics are tested on (the stored
+$1024^2$ grid block-averaged by 4); density and the two velocity components are drawn beside it
+the same way, and the numbers behind each are in
+`docs/datasets/_generated/kinet_forced_re40k_*.json`.*
 
 ## Governing equations
 

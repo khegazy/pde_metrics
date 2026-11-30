@@ -1,10 +1,15 @@
 {
+  "analysis_resolution": null,
   "channels": [
     "velocity"
   ],
+  "coarsening_factor": 1,
   "codec": "libvpx-vp9",
   "crf": 34,
   "dataset": "burgers",
+  "drawn_grid": [
+    256
+  ],
   "first_frame": 0,
   "fps": 10,
   "frame_index": [
@@ -126,6 +131,10 @@
   "pixels": [
     600,
     500
+  ],
+  "remap": "block_mean",
+  "stored_grid": [
+    256
   ],
   "stride": 1,
   "time": [

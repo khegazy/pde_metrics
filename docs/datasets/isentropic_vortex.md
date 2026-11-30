@@ -200,7 +200,9 @@ configuration is archived too, in
 `kinet_isentropic_vortex_mu1em5`: the $256^2$ run at $\mu = 10^{-5}$ (identity key `3ef597e9`),
 every one of its 42 saved frames (a stride of 1), frames 0 to 41, $t = 0$ to 10, about 0.248
 apart except the last, which the adaptive step lands on $t = 10$ only 0.088 after the one
-before; shown at four per second on one colour range shared by every frame (0.494 to 1.00003).
+before; shown at four per second on one colour range shared by every frame (0.494 to 1.00003), on the
+run's own $256^2$ cells, the grid on which the configuration scores that run (it sets no coarser
+analysis grid).
 It was drawn from every saved frame of that run, converted to a scratch file, under the
 overrides `dataset.path=<that file>`, `dataset.time.start=0`, `dataset.format=kinet_raw` and
 `+dataset.reader.include_redundant=true` (the last two read the run rather than the exact

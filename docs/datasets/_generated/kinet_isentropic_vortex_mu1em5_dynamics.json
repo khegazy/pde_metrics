@@ -1,10 +1,16 @@
 {
+  "analysis_resolution": null,
   "channels": [
     "density"
   ],
+  "coarsening_factor": 1,
   "codec": "libvpx-vp9",
   "crf": 34,
   "dataset": "kinet_isentropic_vortex_mu1em5",
+  "drawn_grid": [
+    256,
+    256
+  ],
   "first_frame": 0,
   "fps": 4,
   "frame_index": [
@@ -68,6 +74,11 @@
   "pixels": [
     600,
     500
+  ],
+  "remap": "block_mean",
+  "stored_grid": [
+    256,
+    256
   ],
   "stride": 1,
   "time": [

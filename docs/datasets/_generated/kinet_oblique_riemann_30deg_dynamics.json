@@ -1,10 +1,16 @@
 {
+  "analysis_resolution": null,
   "channels": [
     "density"
   ],
+  "coarsening_factor": 1,
   "codec": "libvpx-vp9",
   "crf": 34,
   "dataset": "kinet_oblique_riemann_30deg",
+  "drawn_grid": [
+    400,
+    400
+  ],
   "first_frame": 0,
   "fps": 2,
   "frame_index": [
@@ -49,6 +55,11 @@
   "pixels": [
     600,
     500
+  ],
+  "remap": "block_mean",
+  "stored_grid": [
+    400,
+    400
   ],
   "stride": 1,
   "time": [

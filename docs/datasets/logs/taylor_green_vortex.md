@@ -734,3 +734,9 @@ norm (Roy 2005, Eqs. 7 and 8).
 - **Verified:** a script compared the page before and after: every number, link and backticked
   token survives, apart from that anchor; the default test suite, `python -m fmeval.cards check --all` and
   `mkdocs build --strict` pass. No number changed.
+
+## 2026-11-30: the pictures drawn on the tested grid (pictures agent)
+
+- **Why.** Kareem, 2026-11-30: "When displaying results, you should show them at the spatial resolution that the metrics are being tested on, unless the video becomes way too large." `python -m fmeval.cards dynamics` now draws every frame through `fmeval.remap.onto_analysis_grid`, the function the evaluation calls, with the configuration's `analysis_grid.resolution`, after recomputing derived fields as `evaluate.py` does (`RecomputingTrajectory` when `recompute_derived` is set); each JSON records `stored_grid`, `analysis_resolution`, `coarsening_factor`, `remap` and `drawn_grid`, and each frame title names the grid drawn.
+- **What changed.** The four stills and the two videos (`taylor_green_2d`, `helmholtz_mixture_2d`) redrawn with the page's commands; both configurations are tested on their stored grids, so the numbers are unchanged but for round-off in the recomputed vorticity's mean. Captions now say so and name the stills' tested frames (0, 2, 4, 6, 9 of 10).
+- **Verified.** Every new frame title, still and an extracted pair of frames of every video looked at; the default test suite, `python -m fmeval.cards check --all` and `mkdocs build --strict` pass (details in the commit messages).

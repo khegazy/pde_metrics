@@ -1,10 +1,16 @@
 {
+  "analysis_resolution": null,
   "channels": [
     "pressure"
   ],
+  "coarsening_factor": 1,
   "codec": "libvpx-vp9",
   "crf": 34,
   "dataset": "helmholtz_mixture_2d",
+  "drawn_grid": [
+    64,
+    64
+  ],
   "first_frame": 0,
   "fps": 9,
   "frame_index": [
@@ -112,6 +118,11 @@
   "pixels": [
     600,
     500
+  ],
+  "remap": "block_mean",
+  "stored_grid": [
+    64,
+    64
   ],
   "stride": 1,
   "time": [

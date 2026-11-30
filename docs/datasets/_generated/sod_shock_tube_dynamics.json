@@ -1,12 +1,17 @@
 {
+  "analysis_resolution": null,
   "channels": [
     "density",
     "velocity",
     "pressure"
   ],
+  "coarsening_factor": 1,
   "codec": "libvpx-vp9",
   "crf": 34,
   "dataset": "sod_shock_tube",
+  "drawn_grid": [
+    2048
+  ],
   "first_frame": 0,
   "fps": 10,
   "frame_index": [
@@ -135,6 +140,10 @@
   "pixels": [
     600,
     500
+  ],
+  "remap": "block_mean",
+  "stored_grid": [
+    2048
   ],
   "stride": 1,
   "time": [

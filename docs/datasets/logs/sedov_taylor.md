@@ -204,3 +204,9 @@ override it. The frames are deterministic, so each is one known answer, not a sa
   (`/pscratch/sd/k/khegazy/tmp_dataset_pages/sedov_work/txt/kt_clean.txt`), as were Eqs. 12–16,
   the removable case $\omega_3$ (Eq. 11) and the standard spherical energy 0.851072 (Sect. 4.1),
   which the docstring now calls an energy. Docstring only; no code changed.
+
+### 2026-11-30: the pictures drawn on the tested grid (pictures agent)
+
+- **Why.** Kareem, 2026-11-30: "When displaying results, you should show them at the spatial resolution that the metrics are being tested on, unless the video becomes way too large." `python -m fmeval.cards dynamics` now draws every frame through `fmeval.remap.onto_analysis_grid`, the function the evaluation calls, with the configuration's `analysis_grid.resolution`, after recomputing derived fields as `evaluate.py` does (`RecomputingTrajectory` when `recompute_derived` is set); each JSON records `stored_grid`, `analysis_resolution`, `coarsening_factor`, `remap` and `drawn_grid`, and each frame title names the grid drawn.
+- **What changed.** The four stills and the video redrawn with the page's commands; the stored $128^2$ cells are the tested grid, so the numbers are unchanged. Captions now say so.
+- **Verified.** Every new frame title, still and an extracted pair of frames of every video looked at; the default test suite, `python -m fmeval.cards check --all` and `mkdocs build --strict` pass (details in the commit messages).
