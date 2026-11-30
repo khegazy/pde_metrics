@@ -651,3 +651,127 @@ step 18). Two grids give an observed order.
 - Only $t = 0.2$ is evaluated (issue 149); the raw runs are on scratch until it is purged, about
   eight weeks after 2026-11-27, and are reproducible from the archived configurations.
 - No dynamics figure: each configuration evaluates one frame per run.
+
+## 2026-11-30: the page brought to the dataset-page standard, with two videos (page agent)
+
+- **The page** (`docs/datasets/sod_shock_tube.md`) now opens with the five sections of
+  `docs/recipes/add-a-dataset.md`, step 6, in order. Existing text was moved, not rewritten, and
+  no number, backticked name or link of the previous version was lost (checked by
+  `/pscratch/sd/k/khegazy/tmp_dataset_pages/vortex_work/compare.py` against the previous text,
+  saved at `/pscratch/sd/k/khegazy/tmp_dataset_pages/sod_work/old_page.md`). Moved: the still
+  figure and its caption from "The problem" to "The dynamics"; the paragraph on the reader's
+  options and the withdrawn runs, and the opening paragraphs of "The kinet grid sequence against
+  the exact solution" (the three runs) and "The tube rotated in a square" (the solver and states),
+  to "How it was generated"; the table "Variations of this problem in the repository" to a
+  subsection of "How it was generated", each configuration gaining GitHub links to its
+  configuration, the shared fragment and the solver configuration of each of the seven runs.
+  "The exact solution at a shifted time", "The kinet grid sequence against the exact solution"
+  and "The tube rotated in a square" went from subsections of the variations table to sections
+  after the five, keeping their headings (the configs quote them); "Equations", "How it is
+  sampled", "Boundaries" (linked from the Sedov–Taylor and Noh pages), "What the evaluation
+  sees", "Citing it as evidence" and "References" keep their headings and text. Equation numbers
+  are unchanged.
+- **New:** a paragraph naming the four configurations under "The problem"; "What it tests" with a
+  per-configuration table, from this log's "What it is for" sections, `configs/cards/default.yaml`,
+  build-order steps 7, 17 and 18, spec 02, Sect. 5.2, spec 03, Sects. 1, 3.6 and 4.1, and
+  `proposals/EXP-shock_set_distance-2d-shock-dataset.md`; "Why this is the right test" with its
+  limits; the table of key variables with where each is set, read from the four configurations,
+  the fragment, `SodShockTube`'s defaults, every run's `config.yaml` (the three tube runs differ
+  from `sod_g1p4_N751/config.yaml` only in grid, length, steps, viscosity and
+  `simulation_subdir`; the four rotated runs from `obl30_N200/config.yaml` only in grid,
+  resolution, normal and `simulation_subdir`, checked by `diff`) and `RUN.txt` (commands, save
+  cadences, jobs, wall times); two videos with captions; two references (Roy 2005; Banks, Aslam
+  and Rider 2008, which was already cited inline).
+- **The refinement runs' states are now stated on the page.** Their configurations give
+  $(\rho, T) = (1, 0.2)$ and $(0.125, 0.16)$, so $(\rho, p) = (1, 0.2)$ and $(0.125, 0.02)$ with
+  kinet's $p = \rho T$ (decision 3 of the withdrawn runs' section), Sod's states with both
+  pressures times 0.2 (my arithmetic). The page had said only "the $\gamma = 1.4$ case".
+- **Gaps filled, each from a source opened on 2026-11-30** (copies under
+  `/pscratch/sd/k/khegazy/tmp_dataset_pages/sod_work/src/` unless stated):
+  - That the exact Riemann solution is "an invaluable reference solution" for assessing numerical
+    methods, and that it has no closed form but is computed iteratively "to any desired, practical,
+    degree of accuracy": Toro 2009, pp. 115–116 (the start of Chapter 4), in Springer's preview
+    PDF (`toro_ch4_preview.pdf`; chapter page `toro_ch4.html`, pp. 115–162).
+  - That the problem "contains both gradual changes and discontinuities" and a smooth case is not
+    a sufficient challenge (Introduction); the shock's Mach number relative to the gas ahead,
+    1.65563, and the star values (Table 2), the same as Toro's Table 4.3 as the page quotes it:
+    Marzouk 2020, the journal version posted as arXiv:2108.01709 (`marzouk_arxiv.pdf`, text by
+    ghostscript in `marzouk_arxiv.txt`).
+  - The order of accuracy test as the most rigorous verification test (Sect. 2.3, p. 134) and
+    first-order convergence with shocks, reported from Carpenter and Casper 1999 (Sect. 3.5.6,
+    p. 154): Roy 2005, the journal copy saved by the isentropic-vortex page agent at
+    `/pscratch/sd/k/khegazy/tmp_dataset_pages/src_vortex/roy2005.txt`. Carpenter and Casper was
+    not opened.
+  - First-order convergence of shocks, $p/(p+1)$ for linearly degenerate discontinuities, and
+    that these rates "eventually dominate the global rate of convergence": the abstract of Banks,
+    Aslam and Rider 2008 on Sandia's publication page (read through a summarising web reader, with
+    the three phrases confirmed as verbatim). The abstract does not name the L1 norm; spec 02 and
+    the page's existing bullet say L1.
+  - The detector's threshold, Mach 1.3 and ratio 1.805, from `metrics/shock_set_distance/card.md`;
+    $p_*/p_R = 3.03$ is my arithmetic.
+  - Marked on the page as our reading: that the ten frames of `sod_shock_tube` are one profile
+    stretched in time, not independent samples; the scaling of the refinement runs' exact
+    solution in the "no third video" paragraph.
+- **Existing citations.** Verified this session: Marzouk 2020 (Table 2 values, evaluation time
+  $t = 0.2$, volume and article number); Sod 1978's volume, issue and pages (Crossref record,
+  `sod_crossref.json`) and that it compares difference methods on a shock tube problem (the OSTI
+  abstract, through a summarising reader; OSTI misprints the volume as 26); Toro 2009's chapter
+  pages and DOI, and the Euler equations of its eq. (4.1). Not verified: the full text of Sod
+  1978 (ScienceDirect answered 403, the HAL deposit an anti-bot challenge); Toro's Table 4.1,
+  Table 4.3, Prop. 4.1, eqs. 4.5 to 4.9 and 4.53 to 4.59, Sects. 3.1, 4.2 and 4.5, and that Toro
+  shows $t = 0.25$ (beyond the preview; they rest on the earlier authors' reading, and the
+  References now say so); LeVeque 2002, Sect. 7.3.3 (not opened; the References say so).
+- **Wording corrected, no number changed.** "The problem" said the problem is the standard first
+  test "because every one of its features has a closed form"; Toro (p. 115) says the Riemann
+  problem has no closed-form solution, the star pressure being the root of eq. (3), found
+  iteratively. It now says every feature has a closed form once that root is found. The Banks,
+  Aslam and Rider citation said "recalled, not checked against the paper here"; it now says the
+  abstract was read and states the rate $p/(p+1)$.
+- **The videos.**
+  - `python -m fmeval.cards dynamics sod_shock_tube --video --override +dataset.reader.t_start=0.0025 --override +dataset.reader.t_end=0.25 --override +dataset.reader.n_frames=100`
+    wrote `docs/datasets/_generated/sod_shock_tube_dynamics.webm` (55 533 bytes) and its JSON:
+    the exact solution (a computed configuration), every field as line plots, 100 frames from
+    $t = 0.0025$ to 0.25, 0.0025 apart, a stride of 1, 10 per second, 10.0 s. The overrides sample
+    the same closed form from just after the burst, where the waves are still together, to
+    $t = 0.25$; nothing evaluated changed. It can be redrawn at any time.
+  - The rotated tube, 30 degrees, $400^2$: the run's rollout
+    (`/pscratch/sd/k/khegazy/kinet_datasets/shocks_2d/oblique_riemann/oblique_riemann/default/024f7fdf/tiers/full/rollout.h5`,
+    22 saved frames, $t = 0$ to 0.2) was converted to scratch only, by
+    `python -m fmeval.data.convert_kinet <rollout> /pscratch/sd/k/khegazy/tmp_dataset_pages/sod_work/obl30_N400_every1.h5 --every 1`
+    (22 frames, 112 665 096 bytes). Chosen over $200^2$ (also 22 frames) as the better resolved,
+    and over $45°$ as the less symmetric front. The configuration's reader, `sod_kinet`, returns
+    the exact solution in its window, not the run (checked by
+    `/pscratch/sd/k/khegazy/tmp_dataset_pages/sod_work/which_reader.py`: as configured, frame 10
+    is a $264^2$ window with density exactly 0.125 to 1 and differs from the run by up to 0.094;
+    with `dataset.format=kinet_raw`, `+dataset.reader.include_redundant=true` and
+    `~dataset.reader.normal`, frame 10 is the whole $400^2$ square, equal to the run to 0.0). So
+    the video draws the run:
+
+    ```bash
+    python -m fmeval.cards dynamics kinet_oblique_riemann_30deg --video density \
+        --override dataset.path=/pscratch/sd/k/khegazy/tmp_dataset_pages/sod_work/obl30_N400_every1.h5 \
+        --override dataset.time.start=0 --override dataset.format=kinet_raw \
+        --override +dataset.reader.include_redundant=true --override '~dataset.reader.normal'
+    ```
+
+    `docs/datasets/_generated/kinet_oblique_riemann_30deg_dynamics.webm` (24 356 bytes) and its
+    JSON: frames 0 to 21 at a stride of 1, 22 frames at 2 per second, 11.0 s, colour range
+    0.12293 to 1.00213 (the run's under- and overshoot). The caption says the field is the run's.
+  - ffprobe of both: VP9, yuv420p, 600 by 500, 100 and 22 frames. Frames 0, 10 and 99 of the
+    first ($t = 0.0025$, 0.0275, 0.25: at 0.25 the shock at $x \approx 0.94$ and the fan's head at
+    0.20) and 0, 10 and 21 of the second ($t = 0$, 0.098, 0.2: a straight interface, then three
+    parallel bands that bend where they meet the top and bottom faces) were extracted and looked
+    at.
+  - **Cannot be regenerated after the purge.** The rollout and the converted file are on scratch,
+    purged about eight weeks after 2026-11-27 and 2026-11-30. After that the second video cannot
+    be redrawn without rerunning the run from
+    `docs/datasets/logs/kinet_runs/shocks_2d/obl30_N400/RUN.txt` (same kinet commit, one A100,
+    487 s wall) and converting it again with the command above.
+  - **No third video**, decided by the agent: `kinet_sod_refinement`'s reader returns the exact
+    solution (the first video's, rescaled), the runs differ from it only by smeared jumps, and a
+    $45°$ video would be the $30°$ one turned. The open points "No dynamics figure" of
+    `kinet_sod_refinement` and of the rotated tube are closed for the rotated tube's video only;
+    no still figures are drawn for the kinet configurations.
+- **Verified:** the default test suite, `python -m fmeval.cards check --all`, and
+  `mkdocs build --strict`, with both videos' `src` resolving in the built page and the generated
+  "Metrics tested on it" section present. **Not verified:** playback in a browser.
