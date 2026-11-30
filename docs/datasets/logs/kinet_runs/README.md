@@ -267,9 +267,11 @@ not copied.
 
 ## Decaying isotropic turbulence (`kinet_hit_re12p5k`, `kinet_hit_re25k`, `kinet_hit_re50k`)
 
-Since 2026-11-28 these datasets read reruns of the same realisations on $512^2$ (section
-"Fine-grid isotropic realisations" below); this section records the archived runs of 2026-11-06 to
-11-08, whose initial fields those reruns start from, and whose converted files stay on CFS unread.
+These datasets read reruns of the same realisations simulated on $1024^2$, rebuilt on 2026-11-28
+and 2026-11-29 (section "The 1024² isotropic realisations" below), which replaced the $512^2$
+reruns they read from 2026-11-28 (section "Fine-grid isotropic realisations"); this section records
+the archived runs of 2026-11-06 to 11-08, whose initial fields those reruns start from, and whose
+converted files stay on CFS unread.
 
 - **Data:** the archive `/global/cfs/cdirs/m4790/Data/neurde/hit_scaling/Re-{12p5k,25k,50k}_Ma-1en1_2d/<key>/`
   (`config.yaml`, `manifest.yaml`, `tiers/<tier>/rollout.h5`), and the 31 converted files under

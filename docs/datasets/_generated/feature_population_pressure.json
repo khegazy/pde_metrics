@@ -1,0 +1,20 @@
+{
+  "dataset": "feature_population",
+  "field": "pressure",
+  "frame_index": [
+    0
+  ],
+  "panels": {
+    "field": {
+      "t = 0": {
+        "max": 2.5,
+        "mean": 1.174612345415408,
+        "min": 1.0,
+        "rms": 1.267783929134325
+      }
+    }
+  },
+  "time": [
+    0.0
+  ]
+}

@@ -154,7 +154,7 @@ The key variables, where each is set:
 | Blobs: starting centres | drawn uniformly on the square from `seed` 0: $(0.637, 0.270)$, $(0.041, 0.017)$ and $(0.813, 0.913)$ (rounded; read from the reader) | reader option `seed` (default); `numpy.random.default_rng(seed)` in `AdvectingBlobs.__init__` |
 | Blobs: width, height, diffusivity | $w = 0.06$; $a = 0.1$ (`advecting_blobs`) or $a = 3$ (`transport_pairs`); $\kappa = 0$ | reader options `width`, `amplitude`, `diffusivity` (defaults); `reader.amplitude` in `transport_pairs.yaml` |
 | Feature population: kinds and placement | eleven features, all at rest: four bumps (density), four vortices (vorticity, with their velocity), three fronts (pressure); the Gaussians on cell centres 0.5 apart, at $(0.25390625, 0.25390625)$ and the three other corners of that square | `reader.kinds`, `reader.velocities` and `reader.centres` in `feature_population.yaml` |
-| Feature population: Gaussians | width $w = 0.025$ (3.2 cells); bump heights 1, 0.8, 0.6 and 0.3 on the level 1; vortex peaks $+1$, $-1$, $-0.5$ and $+0.5$, net circulation 0. The table of variations below still gives the width as 0.03, its value before the change to 0.025 recorded in the log's step-12 entry, which puts the features 20 widths apart | `reader.width` and `reader.amplitude` in `feature_population.yaml` |
+| Feature population: Gaussians | width $w = 0.025$ (3.2 cells); bump heights 1, 0.8, 0.6 and 0.3 on the level 1; vortex peaks $+1$, $-1$, $-0.5$ and $+0.5$, net circulation 0 | `reader.width` and `reader.amplitude` in `feature_population.yaml` |
 | Feature population: fronts | pressure jump 1.5 on the level 1; a circle of radius 0.1; an ellipse of radius 0.12 and aspect 0.5 (0.12 by 0.06) at 30°; a stripe along $y$ of half-width 0.03125 centred at $x = 0.75$, whose fronts lie on the cell faces $x = 92/128$ and $100/128$; thickness $\delta$ a quarter cell | `reader.width`, `reader.amplitude`, `reader.aspect`, `reader.orientation` and `reader.directions` in `feature_population.yaml`; `front_thickness` (default) |
 | Feature population: background | none | reader option `background` (default) |
 | Transport pair: potential | Saumier et al.'s (2015, Sect. 5.1) $u = (1/k)\cos(2\pi x)\sin(2\pi y)$ at $\lambda = (2\pi)^2/k = 0.45$, written as the two oblique modes $[1, 1, 0.45, \pi/2]$ and $[1, -1, -0.45, \pi/2]$ of eq. (5), so $\sum_j \lvert a_j \rvert = 0.9 < 1$; on the candidate, the blobs being the reference | `reader.candidate` in `transport_pairs.yaml` |
@@ -170,7 +170,7 @@ The key variables, where each is set:
 | Configuration | What it is | Readable here |
 |---|---|---|
 | `advecting_blobs` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/advecting_blobs.yaml)) | Three bumps of width 0.06 and height 0.1 on $64^2$ cells, 21 frames from $t = 0$ to $t = 10$, velocities $(0.05, 0)$, $(0, 0.08)$ and $(-0.06, 0.04)$ domain lengths per unit time, starting centres drawn from seed 0 | Yes, computed |
-| `feature_population` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/feature_population.yaml)) | One static frame on $128^2$ cells: four density bumps of height 1, 0.8, 0.6 and 0.3, four vortices of peak vorticity $+1$, $-1$, $-0.5$ and $+0.5$ with their velocity, all of width 0.03 on cell centres 0.5 apart, and three pressure fronts of jump 1.5 (a circle of radius 0.1, an ellipse 0.12 by 0.06 at 30°, a straight stripe of half-width 0.03), described below | Yes, computed |
+| `feature_population` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/feature_population.yaml)) | One static frame on $128^2$ cells: four density bumps of height 1, 0.8, 0.6 and 0.3, four vortices of peak vorticity $+1$, $-1$, $-0.5$ and $+0.5$ with their velocity, all of width 0.025 on cell centres 0.5 apart, and three pressure fronts of jump 1.5 (a circle of radius 0.1, an ellipse 0.12 by 0.06 at 30°, a straight stripe of half-width 0.03125), described below | Yes, computed |
 | `transport_pairs` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/transport_pairs.yaml)) | The default blobs at height 3 against their density pulled back through Saumier's periodic potential, a pair whose quadratic Wasserstein distance is known exactly in each of the 21 frames (0.0497 to 0.0515), described below | Yes, computed |
 
 The grid, window, velocities, width, height, diffusivity and seed are reader options, for
@@ -232,11 +232,20 @@ another colour range, so it has no video of its own. The exact distance between 
 changes from frame to frame, from 0.0497 to 0.0515 across the evaluated frames, because the
 bumps cross regions that the map moves by different amounts (our reading of eq. (7)).
 
-`feature_population` has no video and no figure. It is one static frame: nothing in it moves,
-so a video would show one picture, and the still-figure command draws five times of a window
-and refuses a selection of fewer than two frames. Its features are listed under [How it was
-generated](#how-it-was-generated) and described under [The feature
+`feature_population` has no video. It is one static frame: nothing in it moves, so a video
+would show one picture. The figure below is that frame's pressure, which holds the three
+fronts; it was drawn by `python -m fmeval.cards dynamics feature_population`, which also draws
+the density, both velocity components and the vorticity of the same frame, each with the
+numbers behind it in a JSON beside it under `docs/datasets/_generated/`. Its features are
+listed under [How it was generated](#how-it-was-generated) and described under [The feature
 population](#the-feature-population).
+
+![Pressure of feature_population, one static frame](_generated/feature_population_pressure.png)
+
+*The pressure of `feature_population`, the exact field its reader computes, in its one static
+frame ($t = 0$) on the $128^2$ grid, on the colour range $[1, 2.5]$: the circle of radius 0.1 at
+the lower left, the ellipse 0.12 by 0.06 at 30° above it, and the stripe along $y$ at
+$x = 0.75$, each a jump of 1.5 on the level 1.*
 
 ## Equations
 

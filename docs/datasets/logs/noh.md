@@ -184,3 +184,17 @@ override it. The frames are deterministic, so each is one known answer, not a sa
   changes sign across the centre. Nothing evaluated changed, nothing was written to scratch or
   CFS for the video, and it can be redrawn at any time. Three frames ($t = 0.03$, 1.5 and 2.97)
   were extracted and looked at.
+
+### 2026-11-30: two attributions corrected (fix agent)
+
+- **Corrected on the page:** "Sutherland's Table 10 sets $10^{-6}$ 'as an approximation to zero
+  pressure'" now gives the quoted phrase to the text of his Sect. 6.1.6 and the value to Table 10
+  as well, as the previous entry found. Checked against the page agent's text of the paper
+  (`/pscratch/sd/k/khegazy/tmp_dataset_pages/noh_work/src/sutherland.txt`). The reader's docstring
+  (`Noh` in `fmeval/data/analytic.py`) carried the same attribution and is corrected the same way.
+- **Corrected in the specification:** `dataset_specs/03_two_dimensional_shocks.md`, Sect. 3.4,
+  attributed "wall heating" to Liska and Wendroff (2003), Sect. 4.5. It now quotes what that
+  section says, that Lagrangian codes "suffer from a very large error in the density at the
+  center", and that they refer to Rider (2000), "Revisiting wall heating", for an analysis
+  (checked in `/pscratch/sd/k/khegazy/tmp_dataset_pages/noh_work/src/lw03.txt`). Rider (2000) is
+  added to the specification's references as not opened.

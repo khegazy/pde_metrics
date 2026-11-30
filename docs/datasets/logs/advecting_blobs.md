@@ -716,3 +716,35 @@ Decided by the agent on 2026-11-27 (step 3 of `docs/recipes/add-a-dataset.md`); 
     configuration's values and says that the row is stale. Reported to the coordinator.
   - The docstring of `AdvectingBlobs` still says "the ``advecting_blobs`` configuration is not an
     evidence dataset", superseded by the registration of 2026-11-27 above. Code, not edited.
+
+## 2026-11-30: stale values corrected and a still of `feature_population` (fix agent)
+
+- **Corrected on the page:** the `feature_population` row of "Variations of this problem in the
+  repository" now gives the Gaussians' width as 0.025 and the stripe's half-width as 0.03125,
+  the values of `configs/dataset/feature_population.yaml` (`reader.width`), where it gave 0.03 and
+  0.03; the sentence in the key-variables table saying the row was stale is deleted.
+- **Corrected in the code's docstring:** `AdvectingBlobs` said the `advecting_blobs`
+  configuration "is not an evidence dataset"; it was registered on 2026-11-27
+  (`evidence_datasets` in `configs/cards/default.yaml`), and the docstring now says so.
+- **Corrected in the configuration's comment:** `configs/dataset/transport_pairs.yaml` said the
+  candidate's density "ranges over a factor of 25". It now gives the ratio of its maximum to its
+  minimum, 17.8 to 27.3 across the 21 frames and 24.6 at $t = 0$, the previous entry's
+  measurement, which was repeated for this entry with the reader (17.80 to 27.33, 24.55 at
+  $t = 0$). The phrase "a factor of 25" stays in this log's entry where it was first written. The
+  docstring of `test_saumiers_manufactured_map_has_its_exact_distance_both_ways` in
+  `tests/test_analytic_datasets.py` also says "a factor of 25", on a $64 \times 48$ grid of three
+  frames; it was not measured there and is left.
+- **A still of `feature_population`.** The still-figure command refused a time selection of
+  fewer than two frames, so this one-frame configuration had no picture. It now draws a single
+  frame as one panel: `fmeval.cards.dataset_figures.generate` refuses only an empty selection,
+  its titles say "at one time" for a single frame, and `fmeval.cards.figures.exemplar_panel`
+  accepts one column when it draws a time series (`limits_from_every_column`) while still
+  requiring two for a degradation comparison. The video keeps its two-frame requirement. The
+  still figures of `advecting_blobs` and `burgers` were redrawn to scratch and are byte-identical
+  to the committed ones. `python -m fmeval.cards dynamics feature_population` wrote five figures
+  with their JSON (density, both velocity components, vorticity, pressure); the pressure, which
+  holds the three fronts, is embedded in "The dynamics" with a caption saying it is one static
+  frame, and the page's statement that no figure can be drawn is replaced. The figures were
+  looked at: the bumps, the vortices of both signs and the three fronts are where the
+  configuration puts them. `test_the_dynamics_figures_are_drawn_with_their_numbers` gained the
+  case.

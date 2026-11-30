@@ -289,3 +289,16 @@ severities each, which would save about 6 s of the 42 s per frame.
 - **The binned spread–error figure** needs a separate change to `spread_skill`.
 - **Issue 111** misreads the profile rows of `flow_dependence` and `member_shape` until it is
   fixed.
+
+## 2026-11-30: "no ensemble of real flow exists yet" corrected in the code and configuration (fix agent)
+
+- The page's statement was corrected on 2026-11-30; the same out-of-date statement is now
+  corrected in the comments of `configs/dataset/synthetic_ensemble.yaml`, the module docstring of
+  `fmeval/data/synthetic_ensemble.py` and the `synthetic_ensemble` comment of
+  `configs/cards/default.yaml`. Each now says that the physical ensemble
+  `kinet_shear_layer_ensemble` has existed since 2026-11-27 and that runs from different
+  initial-condition seeds (issue 004) do not exist yet.
+- **Not changed:** the hand-written paragraph "What these numbers are evidence of" of
+  `metrics/crps/card.md` (lines 256 to 258) still says that when an ensemble of real runs exists
+  (issue 004) the card should be regenerated against it, as if none existed; a metric card is not
+  edited here, and the sentence was reported to the coordinator.

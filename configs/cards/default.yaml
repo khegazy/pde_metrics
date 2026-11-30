@@ -25,9 +25,10 @@
 # says "this estimator computes what it claims to compute", which is exactly what a first
 # implementation needs to demonstrate and is checkable against arithmetic rather than
 # opinion. It says nothing about turbulence. The probabilistic metrics are the only ones
-# that can use it, because they are the only ones with no physical ensemble to run on
-# (issue 004); when one exists their cards should be regenerated against it and this entry
-# reconsidered.
+# that can use it. Since 2026-11-27 they also have a physical ensemble to run on,
+# `kinet_shear_layer_ensemble` (below), perturbed runs of one shear layer; runs from different
+# initial-condition seeds do not exist yet (issue 004). When their cards cite the physical
+# ensemble, this entry should be reconsidered.
 #
 # `sod_shock_tube` is admitted on the same footing: an analytic check. It is the exact
 # solution of Sod's shock tube, with a shock, a contact and a rarefaction at known places,

@@ -61,5 +61,6 @@ time:
   reduction: 1
 
 notes: "Decaying 2D isotropic turbulence, Ma=0.1: a kinet rerun degraded on purpose (coarser grid,
-  wrong viscosity or plain BGK) from a realisation's initial field, scored against that
-  realisation; cells and solver steps of the 256^2 grid. See docs/datasets/decaying_isotropic_2d.md."
+  wrong viscosity or plain BGK), or at Re 2.5e4 an OpenFOAM incompressible rerun, from a
+  realisation's initial field, scored against that realisation; cells and solver steps of the
+  256^2 grid. See docs/datasets/decaying_isotropic_2d.md."

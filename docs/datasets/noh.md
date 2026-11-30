@@ -234,8 +234,9 @@ changes while the front grows.
 - **Domain and grid.** The square $[0, 2)^2$ with the axis at its centre, on $128^2$ cells:
   the full plane of Sutherland's quarter domain $(0, 1)^2$, which he closes with reflecting
   walls on the axes. Every value is the solution at a cell centre.
-- **Pressure ahead of the shock.** The exact solution has zero pressure there. Sutherland's
-  Table 10 sets $10^{-6}$ "as an approximation to zero pressure", and the detector needs a
+- **Pressure ahead of the shock.** The exact solution has zero pressure there. Sutherland
+  sets $10^{-6}$ "as an approximation to zero pressure" (Sect. 6.1.6; the value is also in his
+  Table 10), and the detector needs a
   positive pressure (`dataset_specs/03_two_dimensional_shocks.md`, Sect. 2), so the reader
   stores $10^{-6}$ ahead of the shock. No pressure is derived from the density.
 - **Time window.** Four frames from $t = 0.5$ to $2$, Sutherland's end time: the shock grows

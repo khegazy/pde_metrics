@@ -1804,3 +1804,13 @@ Added by the page agent. Nothing about the data, the configurations or the runs 
   candidate).
 - **Not verified:** playback in a browser; the full texts of McWilliams (1984); the journal
   reference of Kochkov et al. (2021).
+
+## 13. Two notes corrected (2026-11-30, fix agent)
+
+- `docs/datasets/logs/kinet_runs/README.md`, at the top of its section on decaying isotropic
+  turbulence, said these datasets read the $512^2$ reruns. It now says they read the $1024^2$
+  reruns of 2026-11-28 and 11-29 (its section "The 1024² isotropic realisations"), which replaced
+  the $512^2$ ones.
+- The `notes:` string of `configs/dataset/_isotropic_candidates.yaml` now names the OpenFOAM
+  candidate (at Re 2.5e4) beside the kinet ones. No committed file quotes that string, so nothing
+  was regenerated.

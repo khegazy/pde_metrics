@@ -198,7 +198,7 @@ filled from which sources.
 **The figures and the video.** Draw them with
 
 ```bash
-python -m fmeval.cards dynamics <name>                    # stills: five frames of the time selection
+python -m fmeval.cards dynamics <name>                    # stills: up to five frames of the time selection
 python -m fmeval.cards dynamics <name> --video <channel>  # 2D: one channel, e.g. vorticity, velocity_x
 python -m fmeval.cards dynamics <name> --video            # 1D: every field, as line plots
 ```

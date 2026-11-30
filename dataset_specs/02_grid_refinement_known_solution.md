@@ -394,7 +394,8 @@ evaluated in their exponentially scaled form, `scipy.special.ive`, because I_n(1
 for small ν). The benchmark of Basdevant et al. (1986), u(x, 0) = −sin πx on (−1, 1) with
 ν = 0.01/π and Dirichlet ends, is the standard one, known here only through Burkardt's code
 pages (secondary source); it steepens into a layer of width about ν that a 64-cell grid cannot
-resolve, so for a refinement study choose ν = 0.1 (Re = 10 on the 2π box), which keeps the 64-
+resolve, so for a refinement study choose ν = 0.1 (Re = 10 with the unit amplitude and the unit
+length scale 1/k, k = 1 the wavenumber; on the domain length 2π it is about 63), which keeps the 64-
 cell grid in the asymptotic range (the author's choice, not sourced). Compare at t = 0.5, 1
 and 2.
 

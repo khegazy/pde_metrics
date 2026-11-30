@@ -1447,20 +1447,26 @@ def test_a_wrong_sound_speed_is_an_error_in_the_dilatational_part_only(grid):
 
 
 
-@pytest.mark.parametrize("name, figures", [
-    ("sod_shock_tube", ["sod_shock_tube"]),
+@pytest.mark.parametrize("name, figures, n_times", [
+    ("sod_shock_tube", ["sod_shock_tube"], dataset_figures.N_SNAPSHOTS),
     ("taylor_green_2d", [f"taylor_green_2d_{f}" for f in
-                         ("velocity_x", "velocity_y", "pressure", "vorticity")]),
+                         ("velocity_x", "velocity_y", "pressure", "vorticity")],
+     dataset_figures.N_SNAPSHOTS),
+    ("feature_population", [f"feature_population_{f}" for f in
+                            ("density", "velocity_x", "velocity_y", "vorticity", "pressure")],
+     1),                                                # one static frame, one panel
 ])
-def test_the_dynamics_figures_are_drawn_with_their_numbers(name, figures, tmp_path):
+def test_the_dynamics_figures_are_drawn_with_their_numbers(name, figures, n_times, tmp_path):
     """`python -m fmeval.cards dynamics` draws one figure per field (per component of a
-    vector), or one for every field of a 1D dataset, each with its numbers beside it."""
+    vector), or one for every field of a 1D dataset, each with its numbers beside it, at
+    ``N_SNAPSHOTS`` times, or at the one time of a static configuration."""
     written = dataset_figures.generate(name, out=tmp_path)
     assert sorted(p.stem for p in written) == sorted(figures)
     for path in written:
         record = json.loads(path.with_suffix(".json").read_text())
         assert record["dataset"] == name and record["panels"]
-        assert len(record["time"]) == dataset_figures.N_SNAPSHOTS
+        assert len(record["time"]) == n_times
+        assert all(len(times) == n_times for times in record["panels"].values())
 
 
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is not on the path")

@@ -1,0 +1,20 @@
+{
+  "dataset": "feature_population",
+  "field": "vorticity",
+  "frame_index": [
+    0
+  ],
+  "panels": {
+    "field": {
+      "t = 0": {
+        "max": 1.0,
+        "mean": 0.0,
+        "min": -1.0,
+        "rms": 0.07006239020497411
+      }
+    }
+  },
+  "time": [
+    0.0
+  ]
+}

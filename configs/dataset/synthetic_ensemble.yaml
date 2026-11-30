@@ -8,9 +8,10 @@
 # rank histograms are flat, the spread-to-skill ratio is one, and CRPS matches the closed
 # form for a normal predictive distribution. A metric that disagrees here is wrong.
 #
-# No ensemble of real flow realizations exists yet (issues/004-independent-realizations.md);
-# when one does, these metrics will already have been validated where there are no unknowns.
-# Use kinet_re5e4 for any physical conclusion.
+# Here the metrics are validated where there are no unknowns. For a physical conclusion use the
+# ensemble of real flow, kinet_shear_layer_ensemble (16 perturbed runs of the kinet_re5e4 shear
+# layer against a 17th, since 2026-11-27), or kinet_re5e4; runs from different initial-condition
+# seeds do not exist yet (issues/004-independent-realizations.md).
 # The name carries no `_dev` suffix on purpose. In this repository that suffix means "a
 # reduced version of a real dataset, for exercising the code path quickly", and a card
 # citing such a run fails its tests. This is not a reduced version of anything: it is the

@@ -213,3 +213,10 @@ override it. The frames are deterministic, so each is one known answer, not a sa
 - **Not changed:** "What the evaluation sees" says the calibration puts "almost all" the
   velocity's energy in the first mode; this log's first entry says half the energy at $k = 1$
   and 90% by 1.5, which on integer wavenumbers is 90% in the first mode. Left as written.
+
+### 2026-11-30: the specification's Reynolds number worded as the page has it (fix agent)
+
+- **Corrected:** `dataset_specs/02_grid_refinement_known_solution.md`, Sect. 4.5, said
+  "Re = 10 on the 2π box". With unit amplitude and $\nu = 0.1$ the value 10 holds for the length
+  scale $1/k = 1$; on the domain length $2\pi$ it is $2\pi / 0.1 \approx 63$. The specification now
+  says so, as this page's "How it was generated" does. No number changed.

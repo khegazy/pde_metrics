@@ -519,3 +519,10 @@ in `docs/datasets/logs/kinet_runs/forced_turbulence_2d/` (the README section lis
   laws is not quantified.
 - Issues 095 and 150 (the two known-answer tests the harness cannot run), 144
   (`persistence_wasserstein`).
+
+## 2026-11-30: the video's record regenerated (fix agent)
+
+- `python -m fmeval.cards dynamics kinet_forced_re40k --video vorticity`, the caption's command,
+  was run again so the video's JSON records its (empty) `overrides`, which the video command did
+  not record when it was first drawn. The new video is byte-identical to the old (263 114 bytes),
+  and the JSON differs only by `"overrides": []`.

@@ -882,3 +882,10 @@ forecast dataset with a label". Earlier the same day, on the cost of a compliant
 - **Verified:** the default test suite, `python -m fmeval.cards check --all`, and
   `mkdocs build --strict`, with the video's `src` resolving in the built page and the generated
   "Metrics tested on it" section present. **Not verified:** playback in a browser.
+
+## 2026-11-30: the video's record regenerated (fix agent)
+
+- `python -m fmeval.cards dynamics kinet_re5e4 --video vorticity`, the caption's command, was run
+  again so the video's JSON records its (empty) `overrides`, which the video command did not
+  record when it was first drawn. The new video is byte-identical to the old (115 075 bytes), and
+  the JSON differs only by `"overrides": []`.

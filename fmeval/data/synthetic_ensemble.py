@@ -3,9 +3,10 @@
 Every other reader in this package opens a file. This one computes its frames, because
 what it exists to provide is not data but a *calibrated null*: an ensemble for which the
 correct value of every probabilistic metric can be written down and checked, so a metric
-that disagrees is wrong rather than merely surprising. No ensemble of real flow
-realizations exists yet (see ``issues/004-independent-realizations.md``); when one does,
-these metrics will already have been validated against a case with no unknowns in it.
+that disagrees is wrong rather than merely surprising. It validates these metrics against a
+case with no unknowns in it; the ensemble of real flow is ``kinet_shear_layer_ensemble``
+(perturbed runs of one shear layer), and runs from different initial-condition seeds do not
+exist yet (see ``issues/004-independent-realizations.md``).
 
 **The construction.** For each field, frame and cell,
 

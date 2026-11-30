@@ -190,3 +190,17 @@ override it. The frames are deterministic, so each is one known answer, not a sa
   100 across the window, and a velocity component changes sign across the centre and vanishes along one axis.
   Nothing evaluated changed, nothing was written to scratch or CFS, and it can be redrawn at any
   time. The first and last frames were extracted and looked at.
+
+### 2026-11-30: the reader's docstring cites the report's equation numbers (fix agent)
+
+- **Corrected:** the docstring of `SedovTaylor` in `fmeval/data/analytic.py` cited equation
+  numbers as Timmes's Fortran code numbers them and said the report could not be rendered. It now
+  cites the report, LA-UR-07-2849, by its own numbers, as the page's paragraph of 2026-11-30 does:
+  $V_0$ Eq. 61 and $V_2$ Eq. 5 (were 18, 28), the exponents and combinations Eqs. 19–29 and
+  $x_1$ to $x_4$ Eqs. 30–33 (were "combinations of Eqs. 29–37 and exponents of Eqs. 42–47"),
+  $\lambda$ Eq. 34 (was 38), $u/u_2$, $\rho/\rho_2$, $p/p_2$ Eqs. 36–38 (were 39–41), and the
+  energy integral the report's Eq. 54 at $j = 2$ as well as its Eq. 57. The numbers were checked
+  against the text extracted from the report by the page agent
+  (`/pscratch/sd/k/khegazy/tmp_dataset_pages/sedov_work/txt/kt_clean.txt`), as were Eqs. 12–16,
+  the removable case $\omega_3$ (Eq. 11) and the standard spherical energy 0.851072 (Sect. 4.1),
+  which the docstring now calls an energy. Docstring only; no code changed.

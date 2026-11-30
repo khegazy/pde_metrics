@@ -1,12 +1,13 @@
 """Figures and videos of each dataset's dynamics, for its page under ``docs/datasets/``.
 
 ``python -m fmeval.cards dynamics <dataset>`` opens the dataset as ``evaluate.py`` does, takes
-:data:`N_SNAPSHOTS` frames spread evenly over the time selection its config makes, and draws
-each field at those times. A two-dimensional field is one panel per time on shared colour
-limits, through the same :func:`fmeval.cards.figures.exemplar_panel` the degradation gallery
-uses; a one-dimensional dataset is one axes per field with the times overlaid. Every figure is
-written with the numbers behind it in a JSON beside it, as the committed card figures are,
-and none is ever drawn or edited by hand.
+:data:`N_SNAPSHOTS` frames spread evenly over the time selection its config makes (all of them
+when it holds fewer, one for a static configuration), and draws each field at those times. A
+two-dimensional field is one panel per time on shared colour limits, through the same
+:func:`fmeval.cards.figures.exemplar_panel` the degradation gallery uses; a one-dimensional
+dataset is one axes per field with the times overlaid. Every figure is written with the numbers
+behind it in a JSON beside it, as the committed card figures are, and none is ever drawn or
+edited by hand.
 
 ``python -m fmeval.cards dynamics <dataset> --video <channel>`` writes a video of the
 configuration's evaluated window instead (:func:`video`), with its frames, times and limits in
@@ -90,14 +91,13 @@ def generate(name: str, *, out: Path = FIGURES) -> list[Path]:
     Raises:
         FileNotFoundError: If a file-backed dataset has no local copy; figures are drawn where
             the data lives, never over the network.
-        ValueError: If the time selection holds fewer than two frames.
+        ValueError: If the time selection holds no frame.
     """
     job = build_job(compose_config(f"dataset={name}"))
     with open_trajectory(job.dataset, job.paths, allow_url=False) as trajectory:
         indices = job.dataset.time.resolve(len(trajectory))
-        if len(indices) < 2:
-            raise ValueError(f"{name}: its time selection holds {len(indices)} frame(s); a "
-                             "picture of the dynamics needs at least two")
+        if len(indices) == 0:
+            raise ValueError(f"{name}: its time selection holds no frame to draw")
         chosen = indices[np.unique(np.linspace(0, len(indices) - 1, N_SNAPSHOTS).astype(int))]
         frames = [trajectory.frame(int(i), job.dataset.fields) for i in chosen]
     grid = frames[0].grid
@@ -105,6 +105,7 @@ def generate(name: str, *, out: Path = FIGURES) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     record = {"dataset": name, "frame_index": [f.index for f in frames],
               "time": [f.time for f in frames]}
+    times = f"{len(frames)} times" if len(frames) > 1 else "one time"
 
     if grid.n_spatial == 1:
         path = out / f"{name}.png"
@@ -127,7 +128,7 @@ def generate(name: str, *, out: Path = FIGURES) -> list[Path]:
                 ax.set_ylabel(field)
             axes[-1, 0].set_xlabel(grid.dims[0])
             axes[0, 0].legend(fontsize="x-small", loc="upper right")
-            fig.suptitle(f"{name}: each field at {len(frames)} times", fontsize="medium")
+            fig.suptitle(f"{name}: each field at {times}", fontsize="medium")
             fig.set_layout_engine("tight")
             fig.savefig(path, dpi=dpi, metadata={"Software": None})
             plt.close(fig)
@@ -140,7 +141,7 @@ def generate(name: str, *, out: Path = FIGURES) -> list[Path]:
         columns = [Column(title=f"t = {f.time:.3g}", data=f.fields[field][c:c + 1])
                    for f in frames]
         panel = exemplar_panel(columns, ["field"], path=path,
-                               title=f"{name}: {label} at {len(frames)} times",
+                               title=f"{name}: {label} at {times}",
                                grid=grid, dpi=dpi, limits_from_every_column=True)
         write_strict_json(path.with_suffix(".json"), {**record, "field": label,
                                                      "panels": panel.statistics})

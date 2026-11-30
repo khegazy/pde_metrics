@@ -577,21 +577,21 @@ class SedovTaylor(ClosedFormTrajectory):
 
     Formulas are those of Kamm & Timmes (2007), "On efficient generation of numerically robust
     Sedov solutions", Los Alamos report LA-UR-07-2849, https://cococubed.com/papers/la-ur-07-2849.pdf,
-    as implemented in Timmes's public ``sedov_library_qp.f90`` (https://cococubed.com/codes/sedov/),
-    whose comments number them as Kamm's equations; the report's PDF could not be rendered here,
-    so the numbers are the code's. With geometry ``j = 2``, uniform ambient density
-    (``omega = 0``) and ``gamma`` in ``(1, 2)`` the solution is the "standard" case, nonzero from
-    the shock to the axis, where the pressure is finite. In the similarity variable ``V`` running
-    from ``V_0 = 1/(2 gamma)`` at the axis to ``V_2 = 1/(gamma + 1)`` at the shock (Eqs. 18, 28)
-    and ``s = 2 gamma V - 1``, the combinations of Eqs. 29-37 and exponents of Eqs. 42-47
+    also implemented in Timmes's public ``sedov_library_qp.f90``
+    (https://cococubed.com/codes/sedov/); the equation numbers below are the report's. With
+    geometry ``j = 2``, uniform ambient density (``omega = 0``) and ``gamma`` in ``(1, 2)`` the
+    solution is the "standard" case, nonzero from the shock to the axis, where the pressure is
+    finite. In the similarity variable ``V`` running from ``V_0 = 1/(2 gamma)`` at the axis
+    (Eq. 61) to ``V_2 = 1/(gamma + 1)`` at the shock (Eq. 5) and ``s = 2 gamma V - 1``, the
+    exponents and combinations of Eqs. 19-29 and the functions ``x_1`` to ``x_4`` of Eqs. 30-33
     specialise at ``j = 2, omega = 0`` to (our algebra, checked against the general expressions
     to 2e-15 at gamma = 1.2, 1.4 and 5/3)::
 
         x_1 = (gamma + 1) V,  x_2 = (gamma + 1) s / (gamma - 1),
         x_3 = (gamma + 1)(1 - gamma V),  x_4 = (gamma + 1)(1 - 2 V) / (gamma - 1),
-        lambda = r / r_2 = x_1^(-1/2) x_2^((gamma - 1)/(2 gamma)) x_3^(-1/2)     (Eq. 38)
+        lambda = r / r_2 = x_1^(-1/2) x_2^((gamma - 1)/(2 gamma)) x_3^(-1/2)     (Eq. 34)
         u / u_2 = x_1 lambda,   rho / rho_2 = x_2^(1/gamma) (x_3/x_4)^(2/(2 - gamma)),
-        p / p_2 = x_1 (x_3/x_4)^(gamma/(2 - gamma))                            (Eqs. 39-41)
+        p / p_2 = x_1 (x_3/x_4)^(gamma/(2 - gamma))                            (Eqs. 36-38)
 
     ``lambda`` increases from 0 to 1 with ``s``; the reader inverts it by bisection in
     ``log s``, which resolves the axis, where ``lambda ~ s^((gamma - 1)/(2 gamma))`` (s ~ 1e-21
@@ -603,17 +603,18 @@ class SedovTaylor(ClosedFormTrajectory):
         p_2 = 2 rho_0 u_s^2 / (gamma + 1),
 
     and ``alpha`` makes the energy inside the front ``E``; equating ``E`` with
-    ``int (rho u^2 / 2 + p / (gamma - 1)) 2 pi r dr`` gives (our algebra; it equals the code's
-    ``(j - 1) pi (J_1 + 2 J_2 / (gamma - 1))``, Eq. 57)
+    ``int (rho u^2 / 2 + p / (gamma - 1)) 2 pi r dr`` gives (our algebra; it is the report's
+    Eq. 54 at ``j = 2`` and equals its ``(j - 1) pi (J_1 + 2 J_2 / (gamma - 1))``, Eq. 57)
 
         alpha = pi / (gamma^2 - 1) int_0^1 (g f^2 + h) lambda d lambda,
 
     with ``f, g, h`` the three profiles above, integrated by 128-point Gauss-Legendre in
     ``lambda``. At gamma = 1.4, ``alpha = 0.9840740`` (``tests/test_analytic_datasets.py``; the
-    same integral at ``j = 3`` reproduces Kamm & Timmes's spherical 0.851072 to 7 digits). Their
-    standard cylindrical energy ``E = 0.311357`` (Sect. 4.1, as ``dataset_specs/03``, Sect. 3.1
-    reads it), the default, puts the front at ``r_2 = 0.749994`` at ``t = 1``, not their stated
-    0.75: the printed energy implies ``alpha = 0.98404``, 3.3e-5 below this integral.
+    same integral at ``j = 3`` reproduces Kamm & Timmes's standard spherical energy 0.851072 to
+    7 digits). Their standard cylindrical energy ``E = 0.311357`` (Sect. 4.1, as
+    ``dataset_specs/03``, Sect. 3.1 reads it), the default, puts the front at ``r_2 = 0.749994``
+    at ``t = 1``, not their stated 0.75: the printed energy implies ``alpha = 0.98404``, 3.3e-5
+    below this integral.
 
     The similarity solution is the limit of zero ambient pressure. The shock detector needs a
     positive one (``dataset_specs/03``, Sect. 2), so ``pressure`` ``p_0`` fills the gas ahead of
@@ -750,7 +751,8 @@ class Noh(ClosedFormTrajectory):
         r < t/3:  rho = 16,          u = 0,     p = 16/3
         r > t/3:  rho = 1 + t / r,   u_r = -1,  p = 0,      shock speed 1/3,
 
-    and his Table 10 sets the initial pressure to 1e-6 "as an approximation to zero pressure",
+    and he sets the initial pressure to 1e-6 "as an approximation to zero pressure" (Sect. 6.1.6;
+    the value is also in his Table 10),
     the reader's default ``pressure`` ahead of the shock (``dataset_specs/03``, Sect. 3.4; the
     detector needs a positive pressure). For other ``gamma``, ``rho_0`` and ``u_0`` the same
     construction (our derivation, which the tests check against the Rankine-Hugoniot conditions
@@ -1210,8 +1212,9 @@ class AdvectingBlobs(ClosedFormTrajectory):
     advection-diffusion equation for that velocity, blob by blob; a single uniform velocity
     would carry every blob alike. With distinct velocities the blobs' relative positions change,
     so an error measured on it changes from frame to frame; with one blob, or one velocity, it
-    would not. It tests the time-dependent machinery, not physics (``docs/decisions.md``), and the
-    ``advecting_blobs`` configuration is not an evidence dataset.
+    would not. It tests the time-dependent machinery, not physics (``docs/decisions.md``); the
+    ``advecting_blobs`` configuration is registered as evidence under an analytic-check label
+    (``evidence_datasets`` in ``configs/cards/default.yaml``).
 
     Periodic wrap-around is the minimum image only: at a width of 0.06 the bump has fallen to
     ``exp(-0.5^2 / (2 * 0.06^2)) = 8.3e-16`` of its peak at the half-domain distance, so the

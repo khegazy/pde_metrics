@@ -224,8 +224,9 @@ exactly one closed curve. The stored pre-shock pressure must be the solver's sma
 value, never zero (constraint 1 of Sect. 2). **Limits.** γ = 5/3, not the detector's 1.4; the
 detector's ratio R is fixed at γ = 1.4 (card), so on this field the threshold corresponds
 to a different Mach number but still fires, since p₂/p₁ = (16/3)/10⁻⁶. Known numerical
-pathology at the origin ("wall heating", Liska and Wendroff 2003, Sect. 4.5) affects
-density, not the front.
+pathology at the origin affects density, not the front: Liska and Wendroff (2003, Sect. 4.5)
+write that Lagrangian codes "suffer from a very large error in the density at the center" and
+refer to Rider (2000), "Revisiting wall heating", for an analysis.
 
 ### 3.5 The Guderley converging shock
 
@@ -662,6 +663,8 @@ Each entry says what was read.
 - Rault, A., Chiavassa, G. and Donat, R. (2003). Shock–vortex interactions at high Mach
   numbers. *Journal of Scientific Computing* 19, 347–371,
   https://doi.org/10.1023/A:1025316311633. **Metadata only; not opened.**
+- Rider, W. J. (2000). Revisiting wall heating. *Journal of Computational Physics* 162(2),
+  395–410. **Not opened; named as Liska and Wendroff's (2003) reference [40].**
 - Roberts, N. M. and Lean, H. W. (2008). Scale-selective verification of rainfall
   accumulations from high-resolution forecasts of convective events. *Monthly Weather
   Review* 136(1), 78–97, https://doi.org/10.1175/2007MWR2123.1. **Via the repository

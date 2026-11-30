@@ -100,17 +100,18 @@ def exemplar_panel(
         dpi: Fixed so regenerating an unchanged panel produces an unchanged file.
         limits_from_every_column: Take an unsigned row's colour limits from every column
             rather than from the first. The degradation panels keep the default, so a damaged
-            field is judged on the original's scale; a time series sets it.
+            field is judged on the original's scale; a time series sets it, and may then be a
+            single column, the one frame of a static dataset.
 
     Returns:
         The panel, with per-cell statistics keyed by row and column title.
 
     Raises:
         ValueError: If a row names a diagnostic that is not registered, or if fewer than
-            two columns are given -- a panel with nothing to compare against is not a
-            comparison.
+            two columns are given to a comparison (``limits_from_every_column`` False) --
+            a panel with nothing to compare against is not a comparison -- or none at all.
     """
-    if len(columns) < 2:
+    if len(columns) < (1 if limits_from_every_column else 2):
         raise ValueError(
             f"an exemplar panel needs the original and at least one degraded column, "
             f"got {len(columns)}"

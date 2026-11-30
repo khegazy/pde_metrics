@@ -434,3 +434,14 @@ configuration read it, and the orchestrator deleted it on 2026-11-28 on Kareem's
   pitot deficit were not investigated. What a degradation of the candidate does to a reference
   set with a margin of 1.4 to 4.3% (the empty-set conventions of issues 102 and 120) is reasoning,
   not measured on the ladder.
+
+### 2026-11-30: build-order wording and the video's record (fix agent)
+
+- **Corrected:** `dataset_specs/BUILD_ORDER.md`, step 28, called this run "the only
+  two-dimensional solver shock on disk". It now says it was the only one when the step was
+  planned, and that step 18 has since added the oblique Riemann runs and
+  `kinet_double_mach_reflection`. The same phrase in this log's entry of 2026-11-27 stays.
+- **Regenerated:** `python -m fmeval.cards dynamics kinet_supersonic_cylinder --video pressure`,
+  the caption's command, so the video's JSON records its (empty) `overrides`, which the video
+  command did not record when it was first drawn. The new video is byte-identical to the old
+  (22 341 bytes), and the JSON differs only by `"overrides": []`.

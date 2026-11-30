@@ -1,0 +1,20 @@
+{
+  "dataset": "feature_population",
+  "field": "velocity_y",
+  "frame_index": [
+    0
+  ],
+  "panels": {
+    "field": {
+      "t = 0": {
+        "max": 0.011365503831966967,
+        "mean": 0.0,
+        "min": -0.011365503831966967,
+        "rms": 0.002548003387628183
+      }
+    }
+  },
+  "time": [
+    0.0
+  ]
+}
