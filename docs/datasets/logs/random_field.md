@@ -201,6 +201,102 @@ frames matter. Nothing is stored, so the disk used is zero.
   something waited on it rewritten to state the decision. No code, configuration or card number
   changed.
 
+### 2026-11-30: the page brought to the dataset-page standard, with stills and no video (page agent)
+
+- **Reorganised** `docs/datasets/random_field.md` into the five standard sections of step 6 of
+  `docs/recipes/add-a-dataset.md`, followed by the existing "Equations" and "What the tests
+  assert" (with its "Boundaries" paragraph) and a new "References". The old "Configurations"
+  section moved under "How it was generated" as "### Configurations", its row linked to the
+  configuration on GitHub; the overrides table gained a middle column, "What it sets", stating
+  each family's defining parameters; the candidate and "What part is evaluated" paragraphs moved
+  with it unchanged. Two scripts
+  (`/pscratch/sd/k/khegazy/tmp_dataset_pages/rf_src/compare.py` and `compare2.py`, against the
+  previous text saved at `/pscratch/sd/k/khegazy/tmp_dataset_pages/rf_src/random_field_old.md`)
+  found no number, backticked name, link or equation lost; every old paragraph survives verbatim
+  except the four changed on purpose: the first paragraph of "The problem" (below), the
+  configuration row ("(of density and velocity)" and the link added), the line introducing the
+  overrides table (lengthened) and the overrides table (the new column).
+- **Corrected wording, no number changed:**
+  - "the kinet flows decay" in "The problem" became "the kinet flows decay, or, in the forced run
+    of forced stationary two-dimensional turbulence, are known only through scaling laws". The
+    forced run `kinet_forced_re40k` is stationary (`docs/datasets/forced_turbulence_2d.md`), and
+    spec 09, Sect. 4, Option C says its statistics are known only as scaling laws. The claim the
+    sentence makes, that no flow has a known increment law, is unchanged.
+  - "shell spectrum $k^{-5/3}$ ..." in the configuration row now says "(of density and
+    velocity)": the vorticity's transfer function is $2\pi\lvert\mathbf k\rvert T$
+    (`RandomField.__init__`), so its shell spectrum is $k^2$ times the stated one.
+  - Three terms are now defined where first used: "increment", "flatness" and "Hill estimate".
+- **Written new:** a paragraph saying the dataset is a null with known statistics, not a flow;
+  "What it tests", a table of statistic, metric, family and status (asserted or only derived),
+  from this log ("What the dataset is for", decisions, open points), spec 09 (Sects. 1, 3.2–3.9,
+  8) and `tests/test_analytic_datasets.py`; "Why this is the right test" and its limits, from the
+  same and `CLAUDE.md` ("Evaluation protocol"), including the comparison with the
+  `gaussian_impostor` degradation (`degradations/gaussian_impostor/degradation.py`; spec 09,
+  Sects. 3.1 and 3.8); the key-variables table of "How it was generated", each row checked
+  against `RandomField` and `band_transfer` in `fmeval/data/analytic.py` and the configuration;
+  "The dynamics"; the references.
+- **Gaps filled, with sources opened this session:**
+  - Porcu, Bevilacqua, Schaback and Oates (2023), arXiv:2303.02759 on ar5iv: Eq. 9 and Eq. 23
+    are the Matérn correlation and its spectral density in $d$ dimensions,
+    $\propto (1 + \alpha^2 z^2)^{-(\nu + d/2)}$, as the page cites them.
+  - Lakhal, Ponson, Benzaquen and Bouchaud, arXiv:2310.01927 on ar5iv: Eq. 2 (the fractional
+    operator on white noise), Eq. 3 (the volatility's correlations), Eq. 4
+    ($\zeta_q = qH - \tfrac{\lambda}{2}q(q-2)$), and the text's $C_\omega \approx -\lambda\log$,
+    $\lambda$ multiplying the logarithm. The arXiv page states no journal reference; the page
+    keeps spec 09's (Phys. Rev. Research 7, L012003), not checked.
+  - Bacry, Delour and Muzy, arXiv:cond-mat/0005405 on ar5iv: Eqs. 7–10 (the walk and the
+    covariance $\lambda^2\ln\rho$), 12 and 13, as cited. The journal reference is spec 09's, not
+    checked.
+  - Peyré and Cuturi, arXiv:1803.00567 on ar5iv: Remark 2.30, Eq. 2.36, $W_p$ on the line as
+    the $L^p$ distance between quantile functions; the source of the Gaussian $W_1$ answer.
+  - Boucheron and Thomas (2015), arXiv:1503.05077 on ar5iv: Sect. 1 (the Hill estimator) and
+    Remark 3.4 (for a pure Pareto law, $k\hat\gamma(k)/\gamma$ is gamma of shape $k$, scale 1).
+    This is the page's citation for the Hill estimate's mean $1/\alpha$ on spikes; the mean is
+    our step from the gamma law, which the remark does not state in words.
+  - Gillespie (1996), the published article as copied at zenodo.org/records/1233795 (PDF saved
+    to `/pscratch/sd/k/khegazy/tmp_dataset_pages/rf_src/gillespie.pdf`, text extracted with
+    Ghostscript): Eq. 1.10 (also Eq. 3.5a), the exact Ornstein–Uhlenbeck update for any step,
+    which is Eq. (3) of the page with the stationary variance $c\tau/2$ set to the mode's.
+    Spec 09 had read only its abstract.
+  - Bishop, Oughton, Parashar and Perrott (2026), arXiv:2602.02865v2 (PDF saved to
+    `/pscratch/sd/k/khegazy/tmp_dataset_pages/rf_src/bishop.pdf`, text extracted with
+    Ghostscript): Sect. I states that $E(k) \propto k^{-\beta}$ gives $S_2 \propto
+    \ell^{\beta - 1}$ for $1 < \beta < 3$. Cited for the continuum relation, which spec 09 had
+    derived itself. The classical source, Babiano, Basdevant and Sadourny (1985, J. Atmos. Sci.
+    42, 941–949), could not be opened (the publisher returned 403), and a NASA report with the
+    same relation was a scan without text; neither is cited.
+- **Computed for the page** (script
+  `/pscratch/sd/k/khegazy/tmp_dataset_pages/rf_src/check.py`, and two one-line checks with the
+  reader):
+  - the Hill population value at $k = 256$, $n = 65\,536$, by quadrature: 0.092795, confirming
+    spec 09's 0.0928;
+  - the density's $S_2(\ell)/2C(0)$ from spec 09, Eq. 3, on the reader's transfer function:
+    0.048, 0.1417, 0.3281, 0.6287, 0.9765, 1.0976, 0.9321, 0.9709 at $\ell = 1, 2, \dots, 128$
+    cells, the same along $x$ and $y$, so local log-slopes of 1.56, 1.21, 0.94, 0.64, 0.17,
+    $-0.24$ and 0.06 between successive octaves: no $r^{2/3}$ range on this band;
+  - the correlation between successive density frames of the configuration: $-0.073$ to $0.127$,
+    root mean square 0.058, against $(\sum T^4)^{1/2}/\sum T^2 = 0.049$ expected between
+    independent draws (about 410 effective modes);
+  - the density's standard deviation per frame, 0.0457 to 0.0539 over the 12 frames.
+- **The figures, and why no video.** The configuration's frames are independent draws:
+  `RandomField._noise` seeds frame $n$ with `derive_rng(seed, "random_field", n, field)`, and
+  with `tau` 0 nothing carries from one frame to the next (`decay` is zero). A video of the 12
+  frames would show 12 unrelated pictures at about one a second, which the five stills show as
+  well, so none was made. `python -m fmeval.cards dynamics random_field` drew
+  `docs/datasets/_generated/random_field_{density,velocity_x,velocity_y,vorticity}.png` with
+  their JSON (frames 0, 2, 5, 8 and 11; density colour range $[0.79, 1.19]$); the page embeds the
+  density and names the others. The tool titles them "at 5 times" and labels the panels
+  "t = ..."; the caption says that these are frame indices of independent draws. The figures are
+  computed, so nothing was written to scratch or CFS for them. **To reverse:** the only family
+  with correlated frames is the stationary one (`tau` 8), whose modes relax in place without
+  moving; `python -m fmeval.cards dynamics random_field --video density --override
+  +dataset.reader.tau=8 --override dataset.reader.n_frames=201 --override
+  dataset.reader.t_end=200` should draw it (not run), captioned as a stationary random process in
+  which nothing is transported. The coordinator may put it to the owner.
+- **Not verified:** the journal versions of every arXiv source above; the energy distance,
+  `tail_exceedance` and `spectrum_l2` answers the page lists as derived but not asserted (as
+  before).
+
 ## Open points
 
 1. A configuration per family, each with its own `evidence_datasets` label, if the other
@@ -208,7 +304,8 @@ frames matter. Nothing is stored, so the disk used is zero.
 2. Spec 09's Eq. (6) (`energy_distance`), the `tail_exceedance` bias with spikes and the
    expected `spectrum_l2` floor between two draws are derived but not asserted.
 3. The Pareto option should move to the X4 `pareto_spikes` degradation when that is built.
-4. The dynamics figures (`python -m fmeval.cards dynamics random_field`) are not drawn.
+4. The still figures are drawn (entry of 2026-11-30); there is no video, by the page agent's
+   choice, which the owner may reverse (that entry, "The figures, and why no video").
 5. `persistence_wasserstein` costs more than 30 min per 256² frame on the default ladder, so the
    full panel takes more than 6 h on 12 frames; whether to run it on a coarser analysis grid
    here is the team's call. Its exact per-frame cost was not measured to the end.
