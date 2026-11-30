@@ -148,3 +148,68 @@ override it. The frames are deterministic, so each is one known answer, not a sa
    that a caller reads.
 2. A cell-average sampling option (the alternative of decision 2) and an upwind scheme are not
    built.
+
+### 2026-11-30: the page brought to the dataset-page standard, with a video (page agent)
+
+- **The page** (`docs/datasets/burgers.md`) now opens with the five sections of
+  `docs/recipes/add-a-dataset.md`, step 6, in order. Existing text was moved, not rewritten, and
+  no number, backticked name or link of the previous version was lost (checked by
+  `/pscratch/sd/k/khegazy/tmp_dataset_pages/vortex_work/compare.py` against the previous text,
+  saved at `/pscratch/sd/k/khegazy/tmp_dataset_pages/burgers_work/old_page.md`). Moved: the still
+  figure and its caption from "The problem" to "The dynamics"; the table "Variations of this
+  problem in the repository" and its list of reader overrides to a subsection of "How it was
+  generated", the configuration gaining a GitHub link to its file, and the grid-sequence command
+  of the configuration's comment block added after it. "Equations", "How it is sampled",
+  "Boundaries", "What the evaluation sees" and "References" keep their headings and text;
+  equation numbers are unchanged.
+- **New:** two paragraphs under "The problem" (where the front forms and when, and that the page
+  holds one configuration); "What it tests", from spec 02 (header, Sect. 6), build-order steps 5
+  and 32, issue 126 and `configs/cards/default.yaml`; "Why this is the right test" with its
+  limits; "How it was generated" with the reader and the candidate scheme, GitHub links to
+  `configs/dataset/burgers.yaml`, `fmeval/data/analytic.py` and `tests/test_analytic_datasets.py`,
+  and a table of key variables read from `Burgers` and the configuration; the video and its
+  caption; references to Burgers (1940) and the arXiv link of Gesztesy and Holden.
+- **Gaps filled, each from a source opened on 2026-11-30** (copies under
+  `/pscratch/sd/k/khegazy/tmp_dataset_pages/burgers_work/src/` unless stated):
+  - Lemma 3.1 and Eqs. 3.1–3.2 (the transformation) and Sect. 1, p. 4 (Burgers introduced the
+    equation in 1940 "as a simple model of turbulence"; the volume and pages of Hopf 1950,
+    Cole 1951 and Burgers 1940 from the reference list): Gesztesy and Holden 1998, the arXiv PDF
+    (`gh1998.pdf`, text by ghostscript in `gh1998.txt`).
+  - DLMF 10.35.2, re-read on the DLMF page (not saved).
+  - Roy 2005, from the journal copy saved by the isentropic-vortex page agent at
+    `/pscratch/sd/k/khegazy/tmp_dataset_pages/src_vortex/roy2005.txt`: the order of accuracy test
+    as the most rigorous verification test (Sect. 2.3, p. 134); the asymptotic range (Sect. 2.3.2,
+    p. 135); two grids suffice when the exact solution is known (Eq. 6, p. 136); round-off and
+    iterative error at least 100 times below the discretisation error (p. 136); exact solutions
+    of nonlinear equations are few and simplified (Sect. 2.4, p. 136); Reynolds numbers near
+    unity and smooth solutions for manufactured solutions (Sect. 2.5, p. 137), which the page
+    applies to this exact solution as its own reasoning; Eq. 8 (p. 140).
+  - Our arithmetic and computation, marked as such on the page: the inviscid breaking time
+    $t = 1$ by characteristics; the steepest slope $-3.72$ at $t \approx 1.62$, the peak velocity
+    0.82 there and 0.37 at $t = 5$, measured on the exact solution on 4096 cells by the reader;
+    the Reynolds number on the domain length, about 63.
+- **Existing citations.** Verified this session: Gesztesy and Holden 1998 (Lemma 3.1,
+  Eqs. 3.1–3.2), DLMF 10.35.2, Roy 2005 Eqs. 5 to 8 (Eq. 7 the $L_\infty$ and $L_2$ norms that
+  `max_error` and `rmse` compute, p. 139), and the journal, volume and pages of
+  Hopf 1950 and Cole 1951 as Gesztesy and Holden list them (they note that Hopf's printed title
+  has a misprint, $\mu$ for $\mu u_{xx}$; the page keeps the corrected form). Not verified: the
+  texts of Hopf 1950, Cole 1951 and Burgers 1940 (not opened; the References say so).
+- **Wording corrected, no number changed.** "How it is sampled" called $\nu = 0.1$ "a Reynolds
+  number of 10 on the domain". With the unit amplitude, $\mathrm{Re} = UL/\nu = 10$ holds for the
+  length $L = 1/k = 1$ of the sine, not the domain's $2\pi$ (about 63); spec 02, Sect. 4.5, says
+  "Re = 10 on the 2π box", which has the same slip. The page now names the length.
+- **The video.**
+  `python -m fmeval.cards dynamics burgers --video --override +dataset.reader.t_start=0 --override +dataset.reader.t_end=5 --override +dataset.reader.n_frames=101`
+  wrote `docs/datasets/_generated/burgers_dynamics.webm` (61 276 bytes) and its JSON: the exact
+  solution (a computed configuration; the reader returns the closed form, not the candidate
+  scheme), velocity as a line plot, 101 frames from $t = 0$ to 5, 0.05 apart, a stride of 1, 10
+  per second, 10.1 s, VP9, yuv420p, 600 by 500, axis limits $\pm 0.99992$. The reader allows any
+  $0 \le$ `t_start` $\le$ `t_end` and any `n_frames` of at least one, and at $t = 0$ the series
+  is accurate to 1e-12 (decision 4), so the window was widened to show the steepening (to
+  $t \approx 1.6$) and the decay; $t = 5$ was chosen so the decay is clear while the frames stay
+  0.05 apart without striding. Nothing evaluated changed, nothing was written to scratch or CFS,
+  and it can be redrawn at any time. Two frames were extracted and looked at ($t = 0.8$ and
+  4.75).
+- **Not changed:** "What the evaluation sees" says the calibration puts "almost all" the
+  velocity's energy in the first mode; this log's first entry says half the energy at $k = 1$
+  and 90% by 1.5, which on integer wavenumbers is 90% in the first mode. Left as written.
