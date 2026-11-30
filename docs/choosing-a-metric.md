@@ -119,10 +119,13 @@ false alarm. They differ in how they weigh an error.
 
 **Experiments.** The research fields test these on rollouts from many initial conditions and on
 grid refinement against a known solution. Grid sequences against a known solution exist and have
-not been run for the pages yet: kinet's Taylor–Green vortex on 64² to 512²
+not been run for the pages yet: NeurDE's Taylor–Green vortex on 64² to 512²
 (`kinet_taylor_green_diffusive`), its Sod tube on three grids (`kinet_sod_refinement`) and the
 analytic Burgers equation with a second-order candidate (`burgers`), each read by
-`fmeval.analysis.observed_order`. Model rollouts from many initial conditions do not exist
+`fmeval.analysis.observed_order`. NeurDE
+([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named kinet; the
+configuration names, the reader `kinet_raw` and the data paths keep the old name. Model
+rollouts from many initial conditions do not exist
 ([EXP-nrmse-rollouts-over-many-initial-conditions](https://github.com/khegazy/pde_metrics/blob/main/proposals/EXP-nrmse-rollouts-over-many-initial-conditions.md)). The nearest is `forecast_re5e4`, one model's error against lead time from two
 starting times; its three runs at different resolutions are not a refinement sequence
 ([issue 126](https://github.com/khegazy/pde_metrics/blob/main/issues/126-forecast-runs-as-a-refinement-sequence.md)).
@@ -370,7 +373,7 @@ the two share. A shock smeared over more than a few cells is not detected. Withi
 **Experiments.** The group needs pressure. Of the measured runs it has run only on
 `sod_shock_tube`: an analytic check of how a metric scores one known shock, which says nothing
 about turbulence. These exist and have not been run for the pages yet: the exact Sod solution
-displaced by a physically consistent amount (its `time_offset` candidate), kinet's Sod runs
+displaced by a physically consistent amount (its `time_offset` candidate), NeurDE's Sod runs
 scored against the exact solution (`kinet_sod_refinement`), the Sedov–Taylor and Noh blast
 waves (`sedov_taylor`, `noh`), the segmentation field's geometric cases as pressure fronts
 (`feature_population`), a solver's two-dimensional bow shock (`kinet_supersonic_cylinder`), whose translations are the perturbed cases, a solver's

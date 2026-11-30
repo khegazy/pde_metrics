@@ -259,7 +259,9 @@ about where the error sits, since it is a sum over the whole domain.
   of a mode with $m$ periods across the box weighs about $(2\pi m)^2$ against 1, so on these
   fields the number is close to a relative gradient error. The same formula with the derivative
   taken in the dataset's own unit of length (`judgements/017`) would make the slope term negligible
-  on kinet, whose box is 256 long, and the number would be the relative L^2 error.
+  on NeurDE, whose box is 256 long, and the number would be the relative L^2 error. NeurDE
+  ([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named kinet;
+  the configuration names, the reader `kinet_raw` and the data paths keep the old name.
 - **At a shock the slope term measures the grid.** A discontinuity is not in H^1; the centred
   difference across a jump grows with the cell count, so on a shocked flow the value depends on
   the resolution as much as on the prediction.

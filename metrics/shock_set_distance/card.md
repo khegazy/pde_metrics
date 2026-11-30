@@ -171,13 +171,15 @@ Three fields meet in this metric, and each reports it differently.
 runs it has run only on `sod_shock_tube`, an analytic check. These shock experiments with known
 answers exist and have not been run for this card yet: the exact Sod solution at a shifted time,
 which displaces each wave by its own speed and keeps every jump (`sod_shock_tube` with
-`'+dataset.reader.candidate={time_offset:dt}'`; `docs/datasets/sod_shock_tube.md`); kinet's Sod
+`'+dataset.reader.candidate={time_offset:dt}'`; `docs/datasets/sod_shock_tube.md`); NeurDE's Sod
 grid sequence scored against the exact solution (`kinet_sod_refinement`); the Sedov–Taylor blast wave and Noh's problem, closed circular shocks
 oblique to the grid everywhere, each with a time-offset candidate (`sedov_taylor`, `noh`); the
 geometric fronts of `feature_population`; the bow shock of `kinet_supersonic_cylinder`; a
 solver's straight shocks oblique to the grid at 30 and 45 degrees against their exact solution
 (`kinet_oblique_riemann_30deg`, `kinet_oblique_riemann_45deg`); and a solver's pattern of several
-interacting shocks with no exact answer (`kinet_double_mach_reflection`).
+interacting shocks with no exact answer (`kinet_double_mach_reflection`). NeurDE
+([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named kinet; the
+configuration names, the reader `kinet_raw` and the data paths keep the old name.
 
 ## Performance
 

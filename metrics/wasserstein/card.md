@@ -70,16 +70,18 @@ positive determinant (Sylvester's criterion), both from the three distinct secon
 derivatives; in any other dimension both come from the eigenvalues of $I + D^2 u$. The
 answer is fixed by the residual of step 1, so these
 choices change the number of iterations and not the value: over the 9499 values of the
-kinet evidence run, the plain Laplacian step and this one differ by a relative
+NeurDE evidence run, the plain Laplacian step and this one differ by a relative
 $5 \times 10^{-11}$ in the median and $1.4 \times 10^{-6}$ at worst, both far below the three
-figures the tables report. Without step 3's division and step 4's damping the iteration overshoots, and
+figures the tables report. NeurDE ([`khegazy/kinet`](https://github.com/khegazy/kinet) on
+GitHub) was previously named kinet; the configuration names, the reader `kinet_raw` and the data
+paths keep the old name. Without step 3's division and step 4's damping the iteration overshoots, and
 diverges, once the candidate density exceeds about twice its mean. Derivatives of $u$ are spectral, with the wavevectors
 $k_j = 2\pi\,\mathrm{fftfreq}(N_j, h_j)$ that [h_minus_one](../../metrics/h_minus_one/card.md)
 uses; [@saumier2015] also solve the linear step by FFT (Sect. 4.2). The candidate is
 evaluated at the displaced points by a periodic cubic B-spline. That is my choice: they use
 nearest-neighbour values and name linear interpolation as the common alternative (Sect. 4).
 If the solve has not converged after 500 iterations, or no damping lowers the residual,
-the value is NaN with a warning that says which. Kinet density needs 4 to 7 iterations.
+the value is NaN with a warning that says which. NeurDE density needs 4 to 7 iterations.
 Limitations gives the measured range in which the solve converges. A cell
 that is not positive and finite in either field makes the value NaN: Equation (2) is
 defined between measures, and any value given to a signed field would be one of the
@@ -114,14 +116,14 @@ b^{-1/2} \, H \;\le\; W_2(f, g) \;\le\; 2\,a^{-1/2} \, H \tag{5}
 $$
 
 with the lower bound for the flat torus, where the Ricci curvature is zero. These bounds
-alone are loose: on kinet density, whose normalised values lie between about 0.96 and 1.007,
+alone are loose: on NeurDE density, whose normalised values lie between about 0.96 and 1.007,
 they allow a ratio between about 1 and 2. What makes the two close is the linearisation:
 as $f - g$ shrinks, $W_2$ equals the $\dot H^{-1}$ norm weighted by the reference density
 ([@peyre2018], Eq. (5)), and that weighted norm lies within $b^{-1/2}$ and $a^{-1/2}$ of $H$
 ([@peyre2018], Lemma 2), so to first order the factor 2 drops out. This step is my reading of
 Peyre's results, not a theorem he states. `test_metric.py` checks Equation (5), which is a
 consistency check and not a tight one. `h_minus_one` is not mass-normalised, so the two values
-also differ by the factor $\langle\rho\rangle$, which is close to 1 on kinet density.
+also differ by the factor $\langle\rho\rangle$, which is close to 1 on NeurDE density.
 
 **Shift and background.** The property that recommends this distance for a displaced
 feature is that $W_2^2$ of a signal moved by $s$ is $s^2$ whatever its profile
@@ -178,7 +180,7 @@ Three communities use this distance, and each evaluates it differently.
 **The transport map is not stored.** The displacement $\nabla u$ is drawn as arrows in a
 seismic registration example ([@engquist2014], Fig. 2(d)) and for closed-form maps in a
 textbook ([@peyrecuturi2019], Fig. 2.12), both as illustrations; [@saumier2015] draw none, and
-no source read evaluates a distance by its map. On kinet density the displacements are far below
+no source read evaluates a distance by its map. On NeurDE density the displacements are far below
 a cell, so an arrow plot would show little. The map would be a second, named field companion of
 this metric; the cost density $f |\nabla u|^2$, the companion that is stored, already shows where
 mass moves and how far.
@@ -289,7 +291,7 @@ negative, because neither is then a pile of mass.
 ## Reading the output
 
 - **Range and units.** From zero up to at most half the domain's diagonal, in the grid's
-  units of length: cells on kinet, whose spacing is 1.
+  units of length: cells on NeurDE, whose spacing is 1.
 - **Direction.** Lower is better. Zero means the two normalised densities are identical.
 - **What is a good value.** A distance moved, so compare it with the scales of the flow: a
   value far below a cell means the prediction has the mass in nearly the right places. On a
@@ -310,7 +312,7 @@ negative, because neither is then a pile of mass.
   `test_metric.py`). Pair it with a metric that sees the mean or the amplitude.
 - **On a density with a large mean it is close to `h_minus_one`.** To first order in the
   difference the two are within $b^{-1/2}$ and $a^{-1/2}$ of each other (Definition), and on a
-  field like kinet's density, whose values lie within a few percent of its mean, those factors
+  field like NeurDE's density, whose values lie within a few percent of its mean, those factors
   are close to 1. Read "Compared with the other metrics" before using both in one panel.
 - **It does not measure the size of a shift.** The background makes the growth with a
   displacement far weaker than "distance squared": a large shift of the whole density costs
@@ -333,7 +335,7 @@ negative, because neither is then a pile of mass.
   its step then lowers the residual. A strong shock compresses density by more than that, so
   a shock-dominated field can score NaN with a warning. A full Newton step, solving their
   linearised operator (Eq. (5)) iteratively as their Sect. 4.2 does, would be the remedy.
-- **It costs about thirty times `h_minus_one`.** Timed in one process on kinet density at step
+- **It costs about thirty times `h_minus_one`.** Timed in one process on NeurDE density at step
   6000 against five candidates (mean field, a 16-cell shift, an eighth-cell shift, a blur and
   noise), interleaved over nine rounds with medians (my measurement,
   `.agent/scratch/interleaved_timing.py` in the build records): 74.7 ms per call against 2.71 ms
@@ -564,7 +566,7 @@ Rank correlation over every degradation, computed separately for each physical f
 
 <!-- END GENERATED results_summary -->
 
-[h_minus_one](../../metrics/h_minus_one/card.md) orders the ladder almost exactly as this metric does on density, the highest correlation in the table, followed by `max_error` and the pointwise errors. The least alike are `increment_flatness` (-0.111) and `tail_index` (-0.0811). On every axis but two, the largest damage and the elasticity of the two metrics, and both trap-test damages, agree to within about one percent (the two fingerprints). The exceptions are `bias`, which this metric orders and `h_minus_one` does not see, and `multiplicative_noise`, whose harshest level this metric cannot score. That agreement is the first-order relation in the Definition at work on a density this close to uniform; Equation (5) alone would allow a factor of two. On kinet density the two metrics carry nearly the same information, and this one costs 0.267 s per evaluation in this run, 1.09e+03 times the cheapest metric (Profile), many times what `h_minus_one` costs in the same run (its card's Profile); Limitations gives the ratio measured in one process.
+[h_minus_one](../../metrics/h_minus_one/card.md) orders the ladder almost exactly as this metric does on density, the highest correlation in the table, followed by `max_error` and the pointwise errors. The least alike are `increment_flatness` (-0.111) and `tail_index` (-0.0811). On every axis but two, the largest damage and the elasticity of the two metrics, and both trap-test damages, agree to within about one percent (the two fingerprints). The exceptions are `bias`, which this metric orders and `h_minus_one` does not see, and `multiplicative_noise`, whose harshest level this metric cannot score. That agreement is the first-order relation in the Definition at work on a density this close to uniform; Equation (5) alone would allow a factor of two. On NeurDE density the two metrics carry nearly the same information, and this one costs 0.267 s per evaluation in this run, 1.09e+03 times the cheapest metric (Profile), many times what `h_minus_one` costs in the same run (its card's Profile); Limitations gives the ratio measured in one process.
 
 ### Damage beside the other metrics
 

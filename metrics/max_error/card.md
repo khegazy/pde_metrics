@@ -98,10 +98,12 @@ benchmarks is [max_error_channel_mean](../../metrics/max_error_channel_mean/card
 **The experiments here.** The three runs of `forecast_re5e4` are not a refinement sequence as
 they stand (`docs/datasets/reynolds_ladder_2d.md`, "Can the three runs be read as a
 grid-refinement sequence?"). Grid sequences against a known solution exist, each read by
-`fmeval.analysis.observed_order`, and have not been run for this card yet: kinet's
+`fmeval.analysis.observed_order`, and have not been run for this card yet: NeurDE's
 Taylor–Green vortex on 64² to 512² (`kinet_taylor_green_diffusive`), its Sod tube on three
 grids (`kinet_sod_refinement`) and the Burgers equation with a second-order candidate
-(`burgers`); the card does not yet draw the error against grid spacing.
+(`burgers`); the card does not yet draw the error against grid spacing. NeurDE
+([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named kinet; the
+configuration names, the reader `kinet_raw` and the data paths keep the old name.
 `forecast_re5e4` gives one model's error against lead time from two starting times; a test set of
 many initial conditions is
 [EXP-nrmse-rollouts-over-many-initial-conditions](https://github.com/khegazy/pde_metrics/blob/main/proposals/EXP-nrmse-rollouts-over-many-initial-conditions.md).

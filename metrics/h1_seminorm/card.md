@@ -80,10 +80,13 @@ Two fields report an H^1 error, differently, and each is its own bundle.
   $r = \ln(E_i/E_{i-1}) / \ln(h_i/h_{i-1})$, in a table against the mesh size
   ([@langtangen2016], Sect. 5.5.4). The experiment is a sequence of refined meshes on a problem
   with a known exact or manufactured solution. Such sequences exist here and have not been
-  run for this card yet: kinet's Taylor–Green vortex on 64² to 512²
+  run for this card yet: NeurDE's Taylor–Green vortex on 64² to 512²
   (`kinet_taylor_green_diffusive`), its Sod tube on three grids (`kinet_sod_refinement`) and
   the Burgers equation with a second-order candidate (`burgers`), each read by
-  `fmeval.analysis.observed_order`. `forecast_re5e4` has three resolutions, but no exact solution and no record of
+  `fmeval.analysis.observed_order`. NeurDE
+  ([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named kinet;
+  the configuration names, the reader `kinet_raw` and the data paths keep the old name.
+  `forecast_re5e4` has three resolutions, but no exact solution and no record of
   how the predictions were produced, so it is not a convergence study (`issues/126`).
 - **Neural-operator learning** reports a *relative, inhomogeneous* H^1 error, with the
   zeroth-order term included and the reference's norm as the denominator:

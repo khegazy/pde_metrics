@@ -164,8 +164,10 @@ of a base period's percentile.
   beside the registered number (`judgements/014`).
 - **The experiments** of both fields are long records: a verification sample of many forecasts,
   and a base period of decades against which later years are counted. Here the reference
-  trajectory of kinet decays, so no base period is stationary; the experiment is
+  trajectory of NeurDE decays, so no base period is stationary; the experiment is
   [proposals/EXP-tail_exceedance-base-period-climatology.md](https://github.com/khegazy/pde_metrics/blob/main/proposals/EXP-tail_exceedance-base-period-climatology.md).
+  NeurDE ([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named
+  kinet; the configuration names, the reader `kinet_raw` and the data paths keep the old name.
   A degradation with a known effect on the count is missing too:
   [proposals/EXP-tail_index-pareto-spike-injection.md](https://github.com/khegazy/pde_metrics/blob/main/proposals/EXP-tail_index-pareto-spike-injection.md)
   and

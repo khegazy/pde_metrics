@@ -72,8 +72,11 @@ increment statistics are the physics criteria Granero-Belinchón and Cabeza Gall
 into one tail. Equation (4) averages per-pair estimates rather than estimating once from every
 pair's increments pooled, so that each channel and axis has an equal say: pooled, the $k$
 largest values come from whichever pair has the largest increments. When every velocity pair
-was read, a single transverse pair of the four supplied all of them on kinet frames 2000 and
-8000, and the four estimates differed by a factor of 4 to 7. The two longitudinal pairs read now
+was read, a single transverse pair of the four supplied all of them on NeurDE frames 2000 and
+8000, and the four estimates differed by a factor of 4 to 7. NeurDE
+([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named kinet; the
+configuration names, the reader `kinet_raw` and the data paths keep the old name. The two
+longitudinal pairs read now
 agree closely: at $\theta = 1/2$ on the 256 by 256 grid they score 0.0712 and 0.0703 at frame
 2000, 0.0368 and 0.0356 at frame 5000, and 0.1543 and 0.1552 at frame 8000, and pooled they share
 the $k$ largest values about evenly (53%, 53% and 48% from the first). The mean is still a mixture
