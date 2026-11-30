@@ -207,3 +207,50 @@ error is carried by a moving vortex rather than a decaying standing pattern.
   the errors measured here". In `rmse` it is; in `max_error` on the $512^2$ run at $\mu = 10^{-7}$
   the seam's error is a quarter of the largest velocity error, not far below it. The sentence is
   kept and now points to the limit on the seam.
+
+### 2026-11-30, page agent, follow-up (the video, drawn from a run's saved frames)
+
+- **What supersedes the entry above.** The video command gained `--override KEY=VALUE`
+  (commit `7dd4b8a`, the coordinator's), so the statement above that no video can be drawn no
+  longer holds. "The dynamics" now carries a video; nothing evaluated changed, no configuration
+  changed, nothing was written to CFS, and judgement 019 is not reversed. The open point "No
+  dynamics figure" is closed for the video; no still figures are drawn (they take no override and
+  the evaluated selection is one frame).
+- **Source run.** `vortex_N256_t10`: $256^2$ at $\mu = 10^{-5}$ to $t = 10$, identity key
+  `3ef597e9`, 42 saved frames (every 128th step; the last, step 5166, lands on $t = 10$). Chosen
+  over $64^2$ and $128^2$ (also 42 frames over the full period) as the best resolved, 25.6 cells per
+  core radius, and over the $\mu = 10^{-7}$ runs, which saved 12 frames over a quarter period.
+- **Converted, to scratch only.**
+
+  ```bash
+  python -m fmeval.data.convert_kinet \
+      /pscratch/sd/k/khegazy/kinet_datasets/shocks_2d/isentropic_vortex/isentropic_vortex/default/3ef597e9/tiers/full/rollout.h5 \
+      /pscratch/sd/k/khegazy/tmp_dataset_pages/vortex_work/N256_mu1em5_every1.h5 --every 1
+  ```
+
+  42 frames, $t = 0$ to 10, density, velocity and absolute pressure, 88 105 480 bytes.
+- **Drawn.** The configuration's reader, `isentropic_vortex_kinet`, returns the exact solution
+  at the run's times, not the run (checked: under the first two overrides alone, frame 20 equals
+  the exact solution to 0.0 and differs from the run by $2.29 \times 10^{-4}$; with the format
+  overridden to `kinet_raw` the reverse). So the video reads the file as `kinet_raw`, with
+  `include_redundant` for the pressure the configuration lists
+  (`/pscratch/sd/k/khegazy/tmp_dataset_pages/vortex_work/which_reader.py`):
+
+  ```bash
+  python -m fmeval.cards dynamics kinet_isentropic_vortex_mu1em5 --video density \
+      --override dataset.path=/pscratch/sd/k/khegazy/tmp_dataset_pages/vortex_work/N256_mu1em5_every1.h5 \
+      --override dataset.time.start=0 --override dataset.format=kinet_raw \
+      --override +dataset.reader.include_redundant=true
+  ```
+
+  `docs/datasets/_generated/kinet_isentropic_vortex_mu1em5_dynamics.webm` and its JSON: frames 0
+  to 41 at a stride of 1, 42 frames at 4 per second, 10.5 s, 24 192 bytes, VP9 yuv420p,
+  600 × 500, colour range 0.49385 to 1.0000346 (the run overshoots 1 by $3.5 \times 10^{-5}$).
+  ffprobe read 42 frames; frames 10 ($t = 2.478$, the vortex at (7.5, 7.5)) and 20 ($t = 4.956$,
+  split across the four corners) were extracted and looked at. The frame titles name the
+  configuration; the caption says the field is the run's.
+- **Cannot be regenerated after the purge.** The source rollout is on scratch, which is purged
+  about eight weeks after 2026-11-27, and so is the converted file. After that the committed video
+  cannot be redrawn without rerunning the run from
+  `docs/datasets/logs/kinet_runs/shocks_2d/vortex_N256_t10/RUN.txt` (same kinet commit, one A100,
+  598 s wall) and converting it again with the command above.

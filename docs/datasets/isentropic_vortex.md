@@ -190,24 +190,37 @@ configuration is archived too, in
 
 ## The dynamics
 
-No dynamics figure is drawn, and no video: each configuration evaluates one frame per run, and
-the vortex at its last time is the initial vortex moved back to its start (or a quarter of the
-way round). The page's drawing
-command, `python -m fmeval.cards dynamics <name> --video <channel>`, draws the stored frames
-from the first to the last evaluated frame, and on both configurations it stops with "its time
-selection holds 1 frame(s); a video of the dynamics needs at least two" (run on 2026-11-30 with
-`--video density`). The converted files hold no frames between the start and the end, so even
-both stored frames would show no motion at $\mu = 10^{-5}$ and one jump of a quarter period at
-$\mu = 10^{-7}$.
+<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/kinet_isentropic_vortex_mu1em5_dynamics.webm"></video>
 
-What a video would show is the closed form itself: the density dip of Eq. (3), about half the
-far-field density at its centre, moving along the diagonal at speed $\sqrt2$, its centre
+*The density of the solver run itself, not the exact solution, behind
+`kinet_isentropic_vortex_mu1em5`: the $256^2$ run at $\mu = 10^{-5}$ (identity key `3ef597e9`),
+every one of its 42 saved frames (a stride of 1), frames 0 to 41, $t = 0$ to 10, about 0.248
+apart except the last, which the adaptive step lands on $t = 10$ only 0.088 after the one
+before; shown at four per second on one colour range shared by every frame (0.494 to 1.00003).
+It was drawn from every saved frame of that run, converted to a scratch file, under the
+overrides `dataset.path=<that file>`, `dataset.time.start=0`, `dataset.format=kinet_raw` and
+`+dataset.reader.include_redundant=true` (the last two read the run rather than the exact
+solution the configuration's reader computes), by
+`python -m fmeval.cards dynamics kinet_isentropic_vortex_mu1em5 --video density --override dataset.path=/pscratch/sd/k/khegazy/tmp_dataset_pages/vortex_work/N256_mu1em5_every1.h5 --override dataset.time.start=0 --override dataset.format=kinet_raw --override +dataset.reader.include_redundant=true`,
+with the frames, the overrides and the colour range in
+`docs/datasets/_generated/kinet_isentropic_vortex_mu1em5_dynamics.json`. The title above each
+frame names the configuration; the field is the run's.* If the video does not play (Safari
+before version 16, or Safari on iOS before 17.4),
+[download it](_generated/kinet_isentropic_vortex_mu1em5_dynamics.webm).
+
+The evaluation itself uses one frame per run, the last, because the adaptive step gives the grids
+no other shared time (issue 149), and its converted files hold only the initial condition and
+that frame; the video draws the intermediate frames the run saved, which the evaluation does not
+read, so that the motion can be seen. What it shows is the density dip of Eq. (3), about half
+the far-field density at its centre, moving along the diagonal at speed $\sqrt2$, its centre
 reaching the box's corner, where the periodic images meet, at $t = 5$, and back at its start at
-$t = 10$. Density is the
-channel that would show it best, a single dip on a uniform background, where each velocity
-component also carries the uniform flow (our choice). The runs' 42 and 12 saved frames are on
-scratch until about eight weeks after 2026-11-27; a video of the runs' own motion would need
-them converted again, the reversal judgement 019 describes, which this page does not make.
+$t = 10$. Density is shown because it is a single dip on a uniform background, where each
+velocity component also carries the uniform flow (our choice). The run's error, at most
+$2.3 \times 10^{-4}$ in density at $t = 4.96$ (measured for this page), is far below what the
+colour range can show, so the video looks the same as the exact solution would. The $256^2$ run
+was chosen as the best resolved of the three runs that saved 42 frames over a full period; the
+$\mu = 10^{-7}$ runs saved 12 frames over a quarter period. The video cannot be redrawn once
+scratch is purged (the log, 2026-11-30 follow-up).
 
 ## Equations
 
