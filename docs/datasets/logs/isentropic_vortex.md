@@ -138,3 +138,72 @@ error is carried by a moving vortex rather than a decaying standing pattern.
 - No dynamics figure: each configuration evaluates one frame per run.
 - The drop of the $\mu = 10^{-5}$ order from 2.00 to 1.90 between the two coarser pairs is read as the
   viscous error appearing on $256^2$; not tested by a run at $\mu = 10^{-7}$ on $64^2$ and $128^2$.
+
+### 2026-11-30, page agent (the page brought to the dataset-page standard; no video)
+
+- **What changed on the page.** `docs/datasets/isentropic_vortex.md` now opens with the five
+  standard sections (`docs/recipes/add-a-dataset.md`, step 6). Existing text was moved, not
+  rewritten: "The runs" became the start of "How it was generated"; "Variations of this problem in
+  the repository" became its subsection "Configurations", with links to the two configurations,
+  the shared fragment and each run's solver configuration on GitHub; the paragraph on the files
+  became its subsection "What is on disk"; the sentence "No dynamics figure is drawn" moved to
+  "The dynamics". "Equations", "How a run is compared", "What the evaluation sees" and
+  "References" follow the five. A script
+  (`/pscratch/sd/k/khegazy/tmp_dataset_pages/vortex_work/compare.py`) compared the old and new
+  text: every number, every backticked name and every link of the old page is still there. New:
+  a definition of the order of accuracy and the observed order, the vortex's size in numbers,
+  "What it tests" with a configuration table, "Why this is the right test" with its limits, the
+  table of key variables with where each is set, and two references.
+- **One wording correction, no number changed.** "The exact solution" said that at the box's edge
+  "the swirl is $e^{-12}$ of its peak and $\theta - 1$ is $e^{-24}$ of its own". By Eq. (3) the
+  swirl at five core radii is $5 e^{-12} \approx 3.1 \times 10^{-5}$ of its peak (at one core
+  radius); $e^{-12}$ is the value of its Gaussian factor $e^{(1-r^2)/2}$, and $e^{-24}$ that of
+  $\theta - 1$'s factor $e^{1-r^2}$, each against its value at one core radius. The sentence now
+  says so.
+- **No video and no still figure.** Both configurations evaluate one frame per run (`time:
+  {start: 1}` over two stored frames), and `python -m fmeval.cards dynamics <name> --video
+  density` refuses both: "its time selection holds 1 frame(s); a video of the dynamics needs at
+  least two" (run 2026-11-30; nothing written). Even the two stored frames would show no motion
+  at $\mu = 10^{-5}$ (the vortex is back at its start at $t = 10$) and one jump at $\mu = 10^{-7}$.
+  A video would need the runs' saved frames (42 and 12) converted again from scratch before it is
+  purged, the reversal of judgement 019, which also changes what is evaluated; not done, left to
+  the owner. Density is the channel named for it on the page (one dip on a uniform background;
+  each velocity component also carries the uniform flow). The open point "No dynamics figure"
+  stands.
+- **Gaps filled, and their sources** (each opened on 2026-11-30):
+  - Why the problem is the field's order-of-accuracy test, the exact solution, the warnings on
+    resolution, on reading the order at several times and on the periodic seam: Spiegel, Huynh &
+    DeBonis 2015, AIAA 2015-2444, the NTRS PDF read as text (Ghostscript) at
+    `/pscratch/sd/k/khegazy/tmp_dataset_pages/src_vortex/`: Sect. IV.A, Sect. IV.B.1 with Eq. 26
+    and Fig. 2, Sect. IV.D, recommendations 1 to 3.
+  - What spoils an observed order, the asymptotic range, Eqs. 5 to 8: Roy 2005, *J. Comput. Phys.*
+    205, 131–156, read from a copy of the journal version (Sect. 2.3.2, p. 135; Eq. 8, p. 140).
+  - The DUGKS scheme's design order, second in space and time in smooth regions: Guo, Wang & Xu
+    2015, *Phys. Rev. E* 91, 033313, arXiv:1406.5668, read via ar5iv (abstract, Sect. IV), the
+    quoted phrase checked on the arXiv abstract page. That
+    kinet's version with MP5 reconstruction keeps that order is not established beyond the
+    measured orders; the page says so.
+- **Existing citations checked.** Against the Spiegel et al. PDF: Eqs. 20 to 24, Table 1's Shu row
+  ($\alpha = 45°$, $M_\infty = \sqrt{2/\gamma}$, $\rho_\infty = p_\infty = T_\infty = 1$,
+  $R = \sigma = 1$, $\beta_S = M_\infty 5\sqrt2 e^{1/2}/(4\pi)$, $L = 5$), Sect. IV.A on Shu's
+  first use, the quotation of Sect. IV.B.1, Fig. 2 "after one period", and their reference 20 (Shu
+  1998, LNM 1697, 325–432), all as the page states. Against Roy's journal copy: the volume, pages
+  and Eq. 8. Not checked: Shu's chapter and ICASE Report 98-32 (not opened, as before), and
+  `kinet/reference/vortex.py` (not read in this session).
+- **Measured for the page** (`/pscratch/sd/k/khegazy/tmp_dataset_pages/vortex_work/seam.py`, the
+  converted files through `IsentropicVortexKinet`, last frame, no evaluation pipeline): the
+  largest velocity error, over both components, within three cells of the seam where the
+  nearest-image exact solution jumps, against the largest anywhere (always within three core
+  radii of the centre): $64^2$, $128^2$, $256^2$ at $\mu = 10^{-5}$: $6.5 \times 10^{-4}$ against
+  $1.8 \times 10^{-2}$, $1.6 \times 10^{-4}$ against $3.6 \times 10^{-3}$, $5.0 \times 10^{-5}$
+  against $9.3 \times 10^{-4}$; $256^2$, $512^2$ at $\mu = 10^{-7}$: $2.0 \times 10^{-5}$ against
+  $3.3 \times 10^{-4}$, $1.9 \times 10^{-5}$ against $8.2 \times 10^{-5}$ (the last equals the job's
+  `max_velocity_x`, 8.2240e-05). The tangential jump at the middle of an edge is
+  $4.9 \times 10^{-5}$ by Eq. (3). *Inference:* the seam's error has stopped falling on the
+  $\mu = 10^{-7}$ pair, as Spiegel et al.'s Fig. 2 shows for their high-order runs on the same box;
+  it does not set the orders read here, but one grid finer than $512^2$ would bring the vortex's
+  largest error down to it. The page states this as a limit.
+- **Found doubtful, not changed.** "The exact solution" ends "so the images' overlap is far below
+  the errors measured here". In `rmse` it is; in `max_error` on the $512^2$ run at $\mu = 10^{-7}$
+  the seam's error is a quarter of the largest velocity error, not far below it. The sentence is
+  kept and now points to the limit on the seam.
