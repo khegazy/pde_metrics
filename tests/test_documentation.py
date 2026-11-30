@@ -22,6 +22,7 @@ from degradations import registry as deg_registry
 from fmeval import REPO
 from fmeval import analysis as an
 from fmeval.cards.catalog import metrics_tested_markdown
+from fmeval.cards.dataset_figures import FIGURES
 from fmeval.cards.prose import check_math
 from fmeval.config import dataset_family
 from fmeval.io import RunFolder, copy_documentation
@@ -465,6 +466,54 @@ def test_every_dataset_is_on_the_page_of_its_problem(config):
     assert f"({family}.md)" in (DATASETS / "README.md").read_text(), (
         f"docs/datasets/README.md does not link {family}.md"
     )
+
+
+#: The five sections of the dataset-page standard, in order, with the recipe's exact headings
+#: (docs/recipes/add-a-dataset.md, step 6, "The page standard"). The recipe states them in
+#: prose, so they are written here once and the test checks the recipe still names each.
+PAGE_STANDARD_HEADINGS = ("## The problem", "## What it tests", "## Why this is the right test",
+                          "## How it was generated", "## The dynamics")
+
+#: Pages not yet converted to the page standard. Remove a page from this set when it is
+#: converted; the set is empty once every page meets the standard.
+#: double_mach_reflection.md waits for its data to be rebuilt (issue 151).
+PAGES_NOT_YET_ON_THE_STANDARD = {"double_mach_reflection.md"}
+
+
+@pytest.mark.parametrize("page", sorted(p.name for p in DATASETS.glob("*.md")
+                                        if p.name != "README.md"))
+def test_a_dataset_page_follows_the_page_standard(page):
+    """A dataset page opens with the standard's five second-level sections, exactly as the
+    recipe words them and in its order, before any other; and every video it embeds names a
+    file under ``docs/datasets/_generated/`` with the JSON of its numbers beside it.
+
+    A page without a video (its frames are independent draws, or it is one static frame) is
+    held only to the headings.
+    """
+    recipe = (REPO / "docs" / "recipes" / "add-a-dataset.md").read_text()
+    assert all(f"`{heading}`" in recipe for heading in PAGE_STANDARD_HEADINGS), (
+        "docs/recipes/add-a-dataset.md no longer names every heading of PAGE_STANDARD_HEADINGS; "
+        "update the constant with the recipe"
+    )
+    if page in PAGES_NOT_YET_ON_THE_STANDARD:
+        pytest.skip(f"docs/datasets/{page} is not yet converted to the page standard")
+    text = (DATASETS / page).read_text()
+    headings = tuple(re.findall(r"^## .*?\s*$", text, re.M))
+    first = tuple(h.rstrip() for h in headings[:len(PAGE_STANDARD_HEADINGS)])
+    assert first == PAGE_STANDARD_HEADINGS, (
+        f"docs/datasets/{page} opens with the sections {first}, not the standard's "
+        f"{PAGE_STANDARD_HEADINGS}; see docs/recipes/add-a-dataset.md step 6"
+    )
+    for tag in re.findall(r"<video\b[^>]*>", text):
+        source = re.search(r'\ssrc="\.\./_generated/([^"/]+\.webm)"', tag)
+        assert source, (f"docs/datasets/{page} embeds a video whose src is not "
+                        f'"../_generated/<name>.webm": {tag}')
+        video = FIGURES / source.group(1)
+        assert video.is_file() and video.with_suffix(".json").is_file(), (
+            f"docs/datasets/{page} embeds {video.name}, but docs/datasets/_generated/ lacks it "
+            f"or its {video.with_suffix('.json').name}; draw it with "
+            "`python -m fmeval.cards dynamics <name> --video <channel>` and commit both"
+        )
 
 
 def test_a_dataset_page_lists_every_metric_once_from_the_records():

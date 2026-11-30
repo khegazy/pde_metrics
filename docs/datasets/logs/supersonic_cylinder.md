@@ -445,3 +445,9 @@ configuration read it, and the orchestrator deleted it on 2026-11-28 on Kareem's
   the caption's command, so the video's JSON records its (empty) `overrides`, which the video
   command did not record when it was first drawn. The new video is byte-identical to the old
   (22 341 bytes), and the JSON differs only by `"overrides": []`.
+
+### 2026-11-30: the axis offset recorded as an issue (fix agent)
+
+- The video's $y$ axis counts the window's rows from 0 rather than from 6, as its caption says.
+  The cause, the shared field drawing ignoring the grid's origin, and what fixing it requires are
+  now issue 153; the drawing code and the video are unchanged.

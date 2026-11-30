@@ -352,3 +352,10 @@ session on 2026-11-26. The tests are in `tests/test_loader_contract.py`.
 - `dataset_specs/11_regime_data.md` Sect. 3.3 and step 27's status in
   `dataset_specs/BUILD_ORDER.md` still name the deleted `tests/test_well_boundaries.py`; the
   tests are now in `tests/test_loader_contract.py`.
+
+### 2026-11-30: the axis offset recorded as an issue (fix agent)
+
+- The video's axes run from 0, so its plotted coordinates are the domain's shifted by
+  $(0.5, 1)$, as its caption says. The cause, the shared field drawing ignoring the grid's
+  origin, and what fixing it requires are now issue 153; the drawing code and the video are
+  unchanged.
