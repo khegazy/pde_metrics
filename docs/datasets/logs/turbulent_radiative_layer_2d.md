@@ -280,6 +280,66 @@ The references to the deleted `tests/test_well_boundaries.py` in
 `dataset_specs/BUILD_ORDER.md`, listed under "Open points", were fixed by the coordinating
 session on 2026-11-26. The tests are in `tests/test_loader_contract.py`.
 
+#### 2026-11-30: the page brought to the dataset-page standard, with a video (page agent)
+
+- **Done.** `docs/datasets/turbulent_radiative_layer_2d.md` now has the five standard sections
+  before its own ("Grid, boundaries and fields", "The proposed window", "What the evaluation
+  sees", "References"). Every number, configuration name in backticks and link of the old page
+  survives (checked by a script comparing the two texts). The old "Variations" table moved
+  under "How it was generated" as "Configurations", with links to the configuration and the
+  reader on GitHub; the still figure moved under "The dynamics". Two sentences were added to
+  existing sections from this log, no number changed: "The proposed window" now states the
+  stride of 5 (11 frames), and "What the evaluation sees" now says its scales come from the
+  64-cell smoke run while the configuration evaluates on the native grid.
+- **Gaps filled, and from what.**
+  - *What $t_\mathrm{cool}$ means and how the cooling acts.* Ohana et al. (2024), arXiv source of
+    2412.00568, the appendix "Dataset Details", subsection on `turbulent_radiative_layer_2D`
+    (the sink "removes thermal energy ... fastest for intermediate temperatures"); The Well's
+    Hugging Face card (README fetched 2026-11-30: thermal equilibrium of each phase, the
+    suggested evaluation, 90 runs, cost); Fielding et al. (2020), arXiv source of 2003.08390,
+    Sect. 3 (log-normal cooling curve peaked at $T_\mathrm{mix}$, about 100 times weaker at
+    either phase; $t_\mathrm{cool}$ is the cooling time at $T_\mathrm{mix}$; at least 60 shear
+    times; survey $\chi$ 10 to 1000, $\mathcal{M}$ 0.1 to $10^{0.5}$), Eq. 1 (the three
+    dimensionless numbers), Sect. 4 with Figs. 2 and 5 (steep thermal profiles under strong
+    cooling; total cooling converged at $\Delta x \lesssim L/128$; pressure dips up to 30% at low
+    resolution; cooling averaged over 20 to 40 shear times). That The Well's 2D parameter means
+    the paper's $t_\mathrm{cool}$ is marked on the page as our reading: The Well does not say so.
+  - *Grid, run count, precision.* Ohana et al. (2024), Table 1 and the appendix (fp32, uniform
+    grid); the solver's citation, Stone et al. (2020), is taken from The Well's bibliography and
+    marked not opened.
+  - *Density contrast, pressure, shear speed, Mach number.* Not stated by The Well. Read from
+    frame 0 of the file on 2026-11-30: density 100 below $y = 0$ and 1 above, changing over two
+    rows; pressure 1 everywhere; mean $v_x$ $-0.0401$ for $y < -0.2$ and $+0.0404$ for
+    $y > 0.2$, $v_\mathrm{rel} = 0.0806$; std of $v_y$ 0.0048. With $\gamma = 5/3$ and the stored
+    pressure and density, $c_\mathrm{s,hot} = 1.291$, $\mathcal{M} = 0.062$ (0.62 against
+    $c_\mathrm{s,cold} = 0.129$), and $t_\mathrm{sh} = 1/v_\mathrm{rel} \approx 12.4$ taking
+    $L$ as the box width. No pressure was computed.
+  - *Measured for "Why this is the right test".* The fraction of cells with $\rho > 50$: 0.3333,
+    0.3455, 0.3592, 0.3750, 0.3777 at frames 0, 25, 50, 75, 100. The largest ratio of a cell's
+    two neighbours' pressures along $x$ (periodic) or $y$ (no wrap) over all 101 frames: 1.249.
+    Stored pressure over the record: 0.524 to 1.187; density 0.843 to 109.4 (largest at
+    frame 82).
+  - *What it tests and its status.* From this log ("What it is for"), `dataset_specs/11_regime_data.md`
+    Sects. 1 and 7, `dataset_specs/03_two_dimensional_shocks.md` Sect. 2 need (d) and Sect. 4,
+    BUILD_ORDER decision 16, `docs/decisions.md`, and `docs/datasets/noh.md` (the $t = 0$ frame
+    as another no-shock case).
+- **The video.** `python -m fmeval.cards dynamics well_radiative_layer_tcool0p32 --video density --override dataset.time.start=0`
+  wrote `docs/datasets/_generated/well_radiative_layer_tcool0p32_dynamics.webm` (121 632 bytes)
+  and its JSON: frames 0 to 100 at stride 1, 101 frames at 10 per second, 10.1 s, VP9, yuv420p,
+  600 by 500 pixels (`ffprobe`), colour range 0.843 to 109.4. It is drawn from the published
+  file on CFS, read in place; nothing was converted or written to scratch for it, so nothing
+  will be purged. The override only moves the window's start, so the roll-up before frame 50
+  shows; the configuration is unchanged. The domain fills about 135 by 405 of the 600 by 500
+  pixels at its true 1:3 aspect: small but readable, with the billows visible from $t \approx 8$.
+  The plotting tool draws the axes from 0 rather than from the domain's lower corner, so the
+  caption says the plotted $y$ is the domain's plus 1.
+- **Verified:** the default test suite, `python -m fmeval.cards check --all` and
+  `mkdocs build --strict`. **Not verified:** playback in a browser; whether The Well's 2D runs
+  use Fielding et al.'s cooling curve, initial perturbation and boundary treatment (the paper's
+  vertical boundary holds $\rho$, $P$ and $v_x$ fixed, while The Well states zero-gradient).
+- **Already resolved.** The last open point below, on the deleted test file, was fixed by the
+  coordinating session on 2026-11-26 (the entry above).
+
 ### Open points
 
 - Whether the reader change stays is Kareem's call, since no existing metric needs this dataset.
