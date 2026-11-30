@@ -68,6 +68,8 @@ option, `configs/dataset_family/reynolds_ladder_2d.yaml`, was removed with it, b
 needs two members (`tests/test_configs.py`); it and `configs/dataset/kinet_re1e6.yaml` are in
 the git history. Four members planned at $\mathrm{Re} = 6.25 \times 10^4$ to $10^5$ exist on
 disk but cannot be read ([issue 011](https://github.com/khegazy/pde_metrics/blob/main/issues/011-cross-dataset-comparison.md), which also says what a new member needs).
+Kareem ruled on 2026-11-29 that nothing is simulated above $\mathrm{Re} = 5 \times 10^4$, so a new
+member is at a lower Reynolds number.
 
 ## What the evaluation sees
 

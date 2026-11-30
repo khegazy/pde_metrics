@@ -807,7 +807,8 @@ forecast dataset with a label". Earlier the same day, on the cost of a compliant
   family tag on the shear-layer configurations (`_reynolds_ladder_2d.yaml`), the sweep's code
   (`fmeval.io.FamilyComparison`) and report section 12 stay for the next member; `issues/011`
   says what one needs: a run simulated fine enough for its Reynolds number, a lower one being
-  the cheaper choice, and the option restored from the git history.
+  the cheaper choice, and the option restored from the git history. Since 2026-11-29 a lower one
+  is the only choice: Kareem ruled out any simulation above Re 5e4 (`BUILD_ORDER.md`, decision 20).
 - **`forecast_re5e4` kept as it is.** Its targets are the archived 256^2 run (`dc804f`, section
   4), which differs from the 2048^2 run `kinet_re5e4` now reads by up to 6% of the rms velocity
   and half the rms vorticity over frames 2000 to 10000. Its label in `evidence_datasets` now

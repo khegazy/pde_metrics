@@ -397,6 +397,14 @@ Taken by Kareem on 2026-11-27:
     The forecasts' targets are frames of the archived 256² shear-layer run, and the label of
     `forecast_re5e4` now says so (`docs/datasets/logs/reynolds_ladder_2d.md`, "The reference
     rebuilt on a fine grid", section 7).
+20. **No simulation above Re = 5e4; another Reynolds number is a lower one** ("Because this is
+    a chaotic system there will be a divergence unless the resolution becomes very fine.
+    Simulating at 1024 is too expensive. Do not simulate above Re=50000, if you want other
+    Reynolds numbers the pick smaller ones", 2026-11-29). A new member of the Reynolds ladder (`issues/011`), or of any other family, is
+    simulated at Re ≤ 5e4. The same message made 1024² the finest grid of the decaying isotropic
+    sets: their late-frame point-for-point difference from 2048² is the expected divergence of a
+    chaotic flow, and no finer grid is run to chase it
+    (`docs/datasets/logs/decaying_isotropic_2d.md`, section 10).
 
 Open (from spec 11, none blocking the first regime item):
 
