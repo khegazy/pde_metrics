@@ -1,0 +1,6 @@
+How openfoam.h5 and grid512.h5 line up with the 1024^2-based reference through the kinet_raw reader (cell 1).
+c95586 | grid512: grid (512, 512) spacing (0.5, 0.5) domain (256.0, 256.0) frames 21 clock==reference True | openfoam: grid (256, 256) spacing (1.0, 1.0) domain (256.0, 256.0) frames 21 clock==reference True
+49a8ad | grid512: grid (512, 512) spacing (0.5, 0.5) domain (256.0, 256.0) frames 21 clock==reference True | openfoam: grid (256, 256) spacing (1.0, 1.0) domain (256.0, 256.0) frames 21 clock==reference True
+2bf18d | grid512: grid (512, 512) spacing (0.5, 0.5) domain (256.0, 256.0) frames 21 clock==reference True | openfoam: grid (256, 256) spacing (1.0, 1.0) domain (256.0, 256.0) frames 21 clock==reference True
+0789a4 | grid512: grid (512, 512) spacing (0.5, 0.5) domain (256.0, 256.0) frames 21 clock==reference True | openfoam: grid (256, 256) spacing (1.0, 1.0) domain (256.0, 256.0) frames 21 clock==reference True
+e72a16 | grid512: grid (512, 512) spacing (0.5, 0.5) domain (256.0, 256.0) frames 21 clock==reference True | openfoam: grid (256, 256) spacing (1.0, 1.0) domain (256.0, 256.0) frames 21 clock==reference True

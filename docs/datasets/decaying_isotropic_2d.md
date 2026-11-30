@@ -112,9 +112,8 @@ that exist only in the $512^2$ folders; it is not part of the subset. Each reali
 started from, is kept in `<folder>_step0/<key>.h5` (the rollout's `initial_conditions` group and
 root attributes, 25 180 184 bytes each), for the reruns below and for an independent solver started from the
 same field (build-order step 25); the same field on $512^2$, from the superseded $512^2$ runs, stays
-in `sys_Re-<Re>_Ma-1en1_sim512_step0/`. OpenFOAM was run from these fields on 2026-11-28 but is not a candidate:
-its solution did not converge to the criterion the realisations met within the step's budget, and
-whether to use it anyway is open (section 9 of the log).
+in `sys_Re-<Re>_Ma-1en1_sim512_step0/`; at Re $2.5 \times 10^4$ the OpenFOAM candidate below started
+from it.
 
 ## Degraded solver runs scored against their realisations
 
@@ -132,6 +131,7 @@ and C of `dataset_specs/05_initial_conditions_and_degraded_solver_runs.md`, step
 | `bgk` | Plain BGK collision with the polynomial equilibrium, instead of entropic BGK with the entropic equilibrium | $1024^2$ |
 | `grid512` | One grid coarser than the realisation, started from the same initial field carried to $512^2$ the way the realisation's was carried to $1024^2$ | $512^2$ |
 | `grid256`, `grid128`, `grid64` | A coarser grid, started from the realisation's stored step-0 fields averaged over $1 \times 1$, $2 \times 2$ or $4 \times 4$ blocks; `grid64` needs `dataset.analysis_resolution=64` | $256^2$, $128^2$, $64^2$ |
+| `openfoam` | Another solver: OpenFOAM's incompressible finite-volume `pisoFoam`, from the same $512^2$ velocity as `grid512`; **Re $2.5 \times 10^4$ only**, density exactly 1, scored on velocity and vorticity (below) | $512^2$, stored on $256^2$ |
 
 The first five run on the realisation's own $1024^2$ grid, so each differs from it in one way only.
 They and `grid512` are stored on their own grids, and the harness block-averages them to the
@@ -193,6 +193,42 @@ that one candidate file name serves every realisation. The evaluated part is fra
 (the realisation's 150 to 550), on the $128^2$ grid ($64^2$ for `grid64`). The runs'
 configurations, commands and checks are in `docs/datasets/logs/kinet_runs/isotropic_1024/`;
 the reasoning and costs in the log, sections 7, 8 and 10.
+
+### An independent solver: `openfoam` (Re $2.5 \times 10^4$ only)
+
+The five evaluated realisations at Re $2.5 \times 10^4$ were also run by a different code,
+OpenFOAM v2406 `pisoFoam` (laminar, incompressible, second-order finite volume, `cyclic` patches),
+on $512^2$ cells from the same $512^2$ step-0 velocity as `grid512`, at kinet's viscosity in the same
+units and on the same clock (build-order step 25). Its error is a solver-to-solver discrepancy that no
+degradation operator imitates: an incompressible solution against a weakly compressible one, from a
+different discretisation. Kareem chose to use the $512^2$ runs (2026-11-29); they are not converged
+by the criterion the realisations met, and that is part of what they measure (log, sections 9 and
+11). Each run was written in kinet's layout, reduced to $256^2$ by kinet's coarse graining (block
+mean) and converted like the reruns, so `openfoam.h5` is read with `cell: 1` on the realisation's
+clock and frames.
+
+- **Density is exactly 1**, the constant an incompressible solver assumes, which is also the
+  realisation's spatial mean: on density the candidate *is* the anchor, so every density score equals
+  the anchor's, and `increment_flatness` and `tail_index`, which divide by the predicted field's own
+  spread, are undefined (NaN). Score it on velocity and vorticity, `fields=[velocity,vorticity]`.
+- **How far it is** (median of the five, frame 150 / 550, the realisation's $256^2$ grid): $u$ 0.0653 /
+  0.746, $\omega$ 0.213 / 1.12; energy 0.998 / 0.996 and enstrophy 0.991 / 0.976 of the realisation's. At
+  frame 150 that is beside `bgk` (0.0551, 0.185) and farther than every grid rerun in velocity. At
+  step 0 it is 1.1e-4 away, as `grid512` is: both start from the $512^2$ field.
+- **How much of that is OpenFOAM's own error**: comparing its $512^2$ run of `c95586` with an
+  OpenFOAM run on $1024^2$, about 25% in velocity and 41% in vorticity at frame 150 on the $128^2$
+  analysis grid (a lower estimate; log, section 11). The rest is the difference between the two
+  solvers; the realisation's compressible (dilatational) velocity, 0.29 to 0.45% of its norm, is a
+  part of it no incompressible run can reproduce.
+
+```bash
+python evaluate.py -m 'metrics=[mse]' dataset=kinet_hit_re25k_candidates \
+    dataset.trajectory=c95586,49a8ad,2bf18d,0789a4,e72a16 \
+    dataset.reader.candidate=openfoam.h5 'fields=[velocity,vorticity]'
+```
+
+The five files are `sys_Re-25k_Ma-1en1_sim1024_candidates/<key>/openfoam.h5` (44 069 384 bytes each);
+the runs, scripts and checks are in `docs/datasets/logs/kinet_runs/openfoam_isotropic/`.
 
 ## The dynamics
 

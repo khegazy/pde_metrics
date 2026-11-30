@@ -1,0 +1,3 @@
+c95586 coarse_grain rc=0 wall_s=247
+c95586 convert+roundtrip rc=0 wall_s=37 bytes=44069384 /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates/c95586/openfoam.h5: 21 frames, worst {"u": 0.0, "w": 5.7670357057312795e-15, "rho": 0.0, "clock": 0.0}, smallest swapped distance 1.359, ok True
+working folder /pscratch/sd/k/khegazy/kinet_datasets/_work/openfoam_isotropic/stage_20261128_173342

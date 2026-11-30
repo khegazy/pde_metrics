@@ -1625,3 +1625,112 @@ Every deletion is listed with its size in `kinet_runs/isotropic_1024/deleted.txt
   produced stand, but it no longer reruns as archived. Its candidate starts from the $512^2$ step-0
   fields, which stay.
 - No metric has been run on the rebuilt sets; the cards' runs on the earlier files predate them.
+
+## 11. The OpenFOAM candidate, made from the $512^2$ runs (2026-11-30)
+
+Added by the agent of section 9. It supersedes section 9's "not made" and its open choice; section
+9's measurements stand, apart from the error share corrected below.
+
+### The decision
+
+Kareem was given section 9's three options and answered, verbatim: "Is this something that NeurDE
+can simulate? Otherwise run at 512". kinet's learned solver has no trained model for a weakly
+compressible case and training is outside this project (the coordinating session's reading of
+kinet's code), so the answer is option 1: the five $512^2$ OpenFOAM runs are the candidate, labelled
+with their own error. His later rule ("Simulating at 1024 is too expensive. Do not simulate above
+Re=50000", 2026-11-29; build-order decision 20) rules out an OpenFOAM run on $1024^2$, so nothing was
+simulated for this section.
+
+### What was done
+
+1. **Files made** (2026-11-28, before the realisations were rebuilt): each run's grouped rollout
+   reduced to $256^2$ by `python -m kinet.apps.coarse_grain` (block mean, `task.temporal_factor=1`),
+   converted by `python -m fmeval.data.convert_kinet --every 5` (frames 0, 50, ..., 1000, as every
+   kinet kind), and checked against the OpenFOAM case it came from (`roundtrip_check.py`: velocity
+   equal to the block mean bitwise, vorticity to the spectral curl within 9.0e-15, clock exact,
+   1.36 or more from its own x-y transpose). Five debug jobs of `stage_candidates.sh`, 0.49 node-hours;
+   on the login node the coarse graining would have taken about an hour per key, because it writes
+   all 10 000 time slots densely and recomputes vorticity on each (about 21 GB per key).
+2. **Placed on CFS** (2026-11-30) as `sys_Re-25k_Ma-1en1_sim1024_candidates/<key>/openfoam.h5`, five
+   files of 44 069 384 bytes, compared byte for byte with the staged copies.
+3. **Read as the other kinds are** (`reader_check.py`, `checks/cfs_reader_check.txt`): with the
+   candidates configs' `cell: 1` and `candidate: openfoam.h5`, 21 frames on $256^2$ with density,
+   velocity and vorticity, the clock equal to `reference.h5`'s (steps 0 to 10 000 of the $256^2$
+   grid), every value finite, density exactly 1.
+4. **Lined up as `grid512.h5` is** (`checks/cfs_alignment_with_grid512.txt`): the same domain (256 by
+   256), clock and frames. It differs in how it is stored: `grid512.h5` is stored on $512^2$ and read
+   with cells of 0.5, `openfoam.h5` was already reduced to $256^2$ by kinet's coarse graining and is
+   read with cells of 1, so the harness labels its rows with resolution 256, not 512. Storing it on
+   $512^2$ would need its rollout rewritten on the $512^2$ grid's step count, because its clock counts
+   steps of the $256^2$ grid (section 9); the reduction is the block mean the harness would apply
+   anyway.
+
+### Measured against the $1024^2$-based realisations
+
+`candidate_files_check.py` over every kind of the candidates folders (`checks/candidate_files_sim1024.txt`);
+relative $L^2$ distances on the realisation's $256^2$ grid, median of the five realisations.
+
+| Frame | $d_u$ openfoam | $d_\omega$ openfoam | energy ratio | enstrophy ratio | $d_u$ bgk | $d_u$ grid512 | $d_u$ grid128 |
+|---|---|---|---|---|---|---|---|
+| 0 | 1.13e-4 | 1.51e-4 | 1 | 1 | 3e-16 | 1.13e-4 | 1e-15 |
+| 50 | 0.0143 | 0.0354 | | | 0.0123 | 0.00036 | 0.0108 |
+| 150 | 0.0653 | 0.213 | 0.998 | 0.991 | 0.0551 | 0.00209 | 0.0496 |
+| 550 | 0.746 | 1.12 | 0.996 | 0.976 | 0.729 | 0.0315 | 0.414 |
+
+- **Step 0 is no longer zero**: the realisations now start from the $1024^2$ field and the OpenFOAM
+  runs from the $512^2$ one; `grid512` starts from the same $512^2$ field and is the same 1.13e-4 away.
+- Against the $512^2$-based realisations (stage 1, `checks/staged_candidate_files.txt`) the medians
+  were 0.0655 and 0.212 at frame 150 and 0.757 and 1.12 at 550: the change of reference moves them by
+  at most 1.5%.
+- OpenFOAM is farther than every kinet kind in velocity at every evaluated frame for all five
+  realisations, except `bgk` from frame 450 on (3 to 4 of 5). In vorticity it is nearer than
+  `grid128` at frame 150 for 4 of 5 and farther from frame 250 on.
+- **The share that is OpenFOAM's own error**, remeasured (`checks/own_error_share.txt`): OpenFOAM's
+  $512^2$ run of `c95586` against its $1024^2$ run at frame 150 (section 9) over the candidate's
+  distance from the new realisation, both on the same grid: **25% in velocity and 41% in vorticity on
+  the $128^2$ analysis grid**, 26% and 50% on the $256^2$ stored grid. `c95586` is also the median
+  realisation at that frame. It is a lower estimate: the $1024^2$ OpenFOAM run has an error of its own.
+  Section 9's "roughly 25% and 35%" divided an own error on the $128^2$ grid by a distance on the
+  $256^2$ grid, which understated the vorticity share; these figures replace it.
+- **The part only compressibility explains** (`checks/dilatational_part.txt`): the realisations'
+  dilatational velocity is 0.29 to 0.45% of their velocity norm at frames 50 to 550, which no
+  incompressible run reproduces.
+
+### Density
+
+The candidate's density is exactly 1, and the realisation's spatial mean is 1, so on density the
+candidate is the `mean_field` anchor. One evaluated frame of `c95586` scored on density alone with
+the 20 metrics that read it (login node; `checks/density_probe.txt`) gave the candidate exactly the
+anchor's value under every metric, and NaN under `increment_flatness` and `tail_index`, which are
+computed on the prediction itself and are zero over zero on a constant field. The candidate is
+therefore scored with `fields=[velocity,vorticity]`; the configurations' comments, the page and
+`configs/cards/default.yaml` say so.
+
+### Decisions and why
+
+1. **`openfoam` is a kind of the existing candidates datasets, not a dataset of its own.** Why: the
+   kind is chosen by file name, so the only changes are a file in each realisation's folder and the
+   comments that list the kinds; it combines across realisations like every other kind. Reverse:
+   delete the five files and the comment lines.
+2. **Stored on $256^2$** (decision above). Reverse: rewrite the rollouts on the $512^2$ step count and
+   convert without coarse graining; the runs would have to be regenerated, since the rollouts are
+   deleted.
+3. **Density left in the file and excluded on the command line.** Why: the file layout is the same
+   for every kind, and a constant density is the honest output of the solver; leaving it out would
+   make the reader report fewer fields for one kind. Reverse: drop `observables/density` from the
+   rollout writer.
+4. **Issue 152 deleted**: the candidate exists and its error share is measured; nothing it asked for
+   remains open.
+
+### Deleted
+
+On scratch (`kinet_runs/openfoam_isotropic/deleted.txt`, 196.5 GB over sections 9 and 11): the five
+$512^2$ rollouts (635 723 776 bytes each) and the staged copies (44 069 384 bytes each), after the
+files on CFS were checked; before them, the cases, the sensitivity and $256^2$ runs, the $1024^2$
+case and the coarse-grained tiers. Nothing on CFS was deleted or overwritten. `energy_budget.py`
+reads inputs that no longer exist; its recorded output stands.
+
+### Open points
+
+- No metric has been run on the candidate for a card; the evidence step is reserved.
+- The own-error share rests on one realisation's $1024^2$ OpenFOAM run, to frame 150 only.

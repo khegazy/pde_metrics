@@ -47,3 +47,37 @@ Result (measured; checks/ holds every table)
 Node-hours, every OpenFOAM job of this work: 6.40 (sacct).
 Kept on scratch: everything under openfoam_isotropic/Re-25k/ (the five 512^2 rollouts are 3.18 GB; the
 512^2 cases about 44 GB; the 1024^2 case to t = 1500, 4.4 GB), pending the owner's decision.
+
+Stage 1 of the owner's decision (2026-11-28 evening): the candidate is the 512^2 runs, labelled with their
+own error (owner: "Is this something that NeurDE can simulate? Otherwise run at 512"; NeurDE has no
+trained model for this case, so option 1). Staged, not on CFS:
+  /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates/<key>/openfoam.h5
+  five files of 44 069 384 bytes, 21 frames (the realisation's 0, 50, ..., 1000) on 256^2, made by
+  stage_candidates.sh in debug jobs 62191072, 62191077, 62191078, 62191227, 62191228 (coarse graining
+  247 to 354 s each, conversion and round trip under 40 s). Checks against the 512^2-based references of
+  sys_Re-25k_Ma-1en1_sim512_candidates (to be remeasured on the 1024^2-based ones in stage 2):
+  checks/stage_candidates.txt (round trip: velocity equal to the block mean bitwise, vorticity to
+  <= 9.0e-15, clock exact), checks/staged_reader_check.txt (21 frames, clock equal to reference.h5's
+  through the kinet_raw reader with cell 1, all finite, density exactly 1), checks/staged_candidate_files.txt
+  (step 0 distance 0; median d_u 0.0144 / 0.0655 / 0.757 at frames 50 / 150 / 550, d_w 0.212 / 1.12 at
+  150 / 550; E 0.998 and Z 0.991 at 150, 0.996 and 0.975 at 550).
+Deleted after the checks (deleted.txt, 166.4 GB): the 512^2 case folders, grid512_dthalf, every 256^2
+run, the 1024^2 case and the five coarse-grained tiers. Kept until stage 2: the five 512^2 rollouts
+(3.18 GB) and the staged files.
+
+Stage 2 (2026-11-30): the candidate exists. After the isotropic sets were rebuilt from 1024^2
+simulations (Kareem, 2026-11-29: "Simulating at 1024 is too expensive"; no OpenFOAM run above 512^2),
+the five staged files were copied to
+  /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/
+  sys_Re-25k_Ma-1en1_sim1024_candidates/<key>/openfoam.h5   (44 069 384 bytes each, compared byte for byte)
+and checked against the 1024^2-based reference.h5: checks/cfs_reader_check.txt (21 frames, clock equal,
+finite, density 1), checks/cfs_alignment_with_grid512.txt (same domain, clock and frames as grid512.h5;
+stored on 256^2, cell 1, where grid512.h5 is stored on 512^2, cell 0.5), checks/candidate_files_sim1024.txt
+(step 0: 1.13e-4, as grid512; frame 150 median d_u 0.0653, d_w 0.213; frame 550 0.746, 1.12),
+checks/own_error_share.txt (OpenFOAM's own error 25% of the velocity distance and 41% of the vorticity
+distance at frame 150 on the 128^2 grid; 26% and 50% on 256^2; a lower estimate), checks/density_probe.txt
+(on density every score equals the anchor's; increment_flatness and tail_index NaN), and
+checks/dilatational_part.txt (the realisations' dilatational velocity, 0.29 to 0.45% of the norm).
+Deleted (deleted.txt): the five 512^2 rollouts and the staged copies (3.40 GB), the empty folders and
+the one-frame density probe's run folders. Nothing of the runs remains on scratch but logs and checks.
+energy_budget.py no longer reruns (its inputs are gone); checks/energy_budget.txt stands.

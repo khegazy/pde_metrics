@@ -1767,7 +1767,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -2209,7 +2209,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -4034,7 +4034,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -4651,7 +4651,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -5096,7 +5096,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -5937,7 +5937,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -7800,7 +7800,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -9891,7 +9891,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -11884,7 +11884,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -13918,7 +13918,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -15917,7 +15917,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -17944,7 +17944,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -18964,7 +18964,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -21289,7 +21289,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -24709,7 +24709,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -28099,7 +28099,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -30085,7 +30085,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -33498,7 +33498,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -35950,7 +35950,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -37372,7 +37372,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -37973,7 +37973,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -38433,7 +38433,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -38875,7 +38875,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -40679,7 +40679,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -44083,7 +44083,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -45080,7 +45080,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -45905,7 +45905,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -46730,7 +46730,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -47555,7 +47555,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -48380,7 +48380,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -49205,7 +49205,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -50072,7 +50072,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -51993,7 +51993,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -52610,7 +52610,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -54480,7 +54480,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -56538,7 +56538,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -57168,7 +57168,7 @@
           "state": "not applicable"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -58962,7 +58962,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,
@@ -61420,7 +61420,7 @@
           "state": "not yet run"
         },
         {
-          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit",
+          "claim": "decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is scored on velocity and vorticity only",
           "dataset": "kinet_hit_re25k_candidates",
           "note": null,
           "primary": false,

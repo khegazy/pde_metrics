@@ -96,7 +96,10 @@
 #   viscosity, plain BGK collision), against the realisation each started from; the kind of rerun
 #   is a reader option, so one configuration holds every kind. The realisations ran on 1024^2 cells;
 #   the control, wrong-viscosity and plain-BGK reruns ran on 1024^2 too, so each differs from its
-#   realisation in one way, and the grid reruns on 512^2, 256^2, 128^2 and 64^2.
+#   realisation in one way, and the grid reruns on 512^2, 256^2, 128^2 and 64^2. At Re 2.5e4 only,
+#   `openfoam.h5` is another solver's run (OpenFOAM's incompressible finite-volume pisoFoam on
+#   512^2): its density is exactly 1, which is the anchor, so it is scored on velocity and vorticity
+#   only; on density `increment_flatness` and `tail_index` are undefined for it.
 # - `kinet_isentropic_vortex_mu1em5` and `kinet_isentropic_vortex_mu1em7` are grid sequences of
 #   a finite-volume solver's isentropic vortex against the exact solution, read by
 #   `observed_order` at the one time each sequence's grids share, the end time; at mu = 1e-7 the
@@ -204,7 +207,9 @@ evidence_datasets:
     decaying two-dimensional isotropic turbulence at Re = 2.5e4: one lattice-Boltzmann rerun
     degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the
     run's candidate file) scored against the 1024^2 realisation it started from, whose undegraded
-    rerun on 1024^2 reproduces it to the bit
+    rerun on 1024^2 reproduces it to the bit; or, as openfoam.h5, an independent incompressible
+    finite-volume run on 512^2 (OpenFOAM), not converged, whose density is exactly 1 and which is
+    scored on velocity and vorticity only
   kinet_hit_re50k_candidates: >-
     decaying two-dimensional isotropic turbulence at Re = 5e4: one lattice-Boltzmann rerun
     degraded on purpose (a coarser grid, a wrong viscosity or plain BGK collision, named by the
@@ -311,9 +316,10 @@ evidence_dataset_properties:
 #   metrics on `degradation=ensemble_miscalibration`, the others on the default ladder.
 # - kinet_hit_re*_candidates: every kind of rerun for each of the five realisations, `-m
 #   dataset.trajectory=<k1>,...,<k5> dataset.reader.candidate=<kind>.h5,...`, with
-#   `dataset.analysis_resolution=64` for grid64.h5 (each config's comments list the keys and
-#   kinds), and the five realisations of one kind gathered with `fmeval.io.combine_runs(...,
-#   across="trajectory")`. A card cites one run per dataset, so which kind it cites is open.
+#   `dataset.analysis_resolution=64` for grid64.h5 and `fields=[velocity,vorticity]` for
+#   openfoam.h5 (each config's comments list the keys and kinds), and the five realisations of one
+#   kind gathered with `fmeval.io.combine_runs(..., across="trajectory")`. A card cites one run per
+#   dataset, so which kind it cites is open.
 # - kinet_isentropic_vortex_mu1em5 and _mu1em7: the grids, `-m dataset.trajectory=N64,N128,N256`
 #   and `N256,N512`, each at its native resolution, read together by `observed_order`.
 # - kinet_oblique_riemann_30deg and _45deg: the two grids, `-m dataset.trajectory=N200,N400`,

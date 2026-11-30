@@ -17,9 +17,14 @@
 #   grid256.h5, grid128.h5,         256^2, 128^2 or 64^2 cells, started from the realisation's
 #   grid64.h5                       stored step-0 fields block-averaged; grid64 also needs
 #                                   dataset.analysis_resolution=64
+#   openfoam.h5                     Re 2.5e4 only: not kinet but OpenFOAM's incompressible
+#                                   finite-volume pisoFoam, on 512^2 from grid512's initial velocity,
+#                                   stored on 256^2 by kinet's coarse graining; its density is
+#                                   exactly 1 (the anchor), so it is scored with
+#                                   fields=[velocity,vorticity] (docs/datasets/decaying_isotropic_2d.md)
 # The 1024^2 and 512^2 kinds are stored on their own grids and the harness block-averages them to
 # the analysis grid, as kinet's coarse graining reduced the realisation; the coarser grid kinds keep
-# their own grids.
+# their own grids, and openfoam.h5 is already reduced to 256^2.
 #
 # Files: ${paths.data}/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/
 # sys_Re-<Re>_Ma-1en1_sim1024_candidates/<key>/{reference,<kind>}.h5, written by

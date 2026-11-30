@@ -9,6 +9,10 @@
 #   python evaluate.py -m 'metrics=[...]' dataset=kinet_hit_re25k_candidates \
 #       dataset.trajectory=c95586,49a8ad,2bf18d,0789a4,e72a16 \
 #       dataset.reader.candidate=grid64.h5 dataset.analysis_resolution=64
+# and, at this Reynolds number only, the OpenFOAM run, whose density is the constant 1:
+#   python evaluate.py -m 'metrics=[...]' dataset=kinet_hit_re25k_candidates \
+#       dataset.trajectory=c95586,49a8ad,2bf18d,0789a4,e72a16 \
+#       dataset.reader.candidate=openfoam.h5 'fields=[velocity,vorticity]'
 # and gather the five realisations of one kind with
 # fmeval.io.combine_runs(<folders>, stamp, across="trajectory").
 defaults:

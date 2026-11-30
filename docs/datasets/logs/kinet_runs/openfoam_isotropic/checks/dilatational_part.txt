@@ -1,0 +1,8 @@
+The compressible (dilatational) part of the 1024^2-based realisations' velocity, |u_d| / |u| by the
+spectral Helmholtz projection on the stored 256^2 grid: the part of the velocity an incompressible
+candidate cannot reproduce, so a floor under its velocity distance at every frame.
+c95586 frame 50: 4.48e-03; frame 150: 4.53e-03; frame 550: 4.29e-03
+49a8ad frame 50: 3.43e-03; frame 150: 3.54e-03; frame 550: 2.94e-03
+2bf18d frame 50: 4.30e-03; frame 150: 3.71e-03; frame 550: 2.98e-03
+0789a4 frame 50: 3.53e-03; frame 150: 4.18e-03; frame 550: 3.70e-03
+e72a16 frame 50: 4.00e-03; frame 150: 3.42e-03; frame 550: 3.67e-03

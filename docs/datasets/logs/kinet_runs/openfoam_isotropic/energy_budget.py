@@ -12,6 +12,11 @@ own grid, vorticity as the spectral curl (per cell of the 256^2 grid), nu the ro
 
 Usage (kinet's environment): python energy_budget.py OUT_DIR KEY RE KIND [KIND ...]
   OUT_DIR/Re-<RE>/<KIND>/<KEY>/rollout.h5 for each kind; prints one line per run and the realisation.
+
+Its inputs are no longer on disk: the OpenFOAM rollouts were deleted once the candidate files were
+made, and the 512^2 realisation files (DATA/sys_Re-25k_Ma-1en1_sim512/<key>.h5) when the realisations
+were rebuilt on 1024^2. What it printed, checks/energy_budget.txt, stands as the record; rerunning it
+needs the runs regenerated (run_job.sh) and, for the kinet line, a realisation file to compare with.
 """
 
 from __future__ import annotations

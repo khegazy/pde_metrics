@@ -66,3 +66,26 @@ scancel 62161865 (1024^2 49a8ad on regular, never started; a second convergence 
   (chunk 3, job 62170215, failed at once: shifter 'FAILED to lookup docker image' on nid003820; resubmitted to stop at frame 150)
 sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --export=ALL,RE=25k,KIND=grid1024,CELLS=1024,DELTAT=0.3125,NP=64,CONVERT=0,END=5500,CHUNK=100 run_job.sh c95586
 Submitted batch job 62174544
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --job-name=of_stage --output=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/logs/slurm-%j.out stage_candidates.sh /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates c95586
+Submitted batch job 62191064
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --job-name=of_stage --output=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/logs/slurm-%j.out stage_candidates.sh /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates 49a8ad
+Submitted batch job 62191065
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --job-name=of_stage --output=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/logs/slurm-%j.out stage_candidates.sh /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates 2bf18d
+Submitted batch job 62191066
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --job-name=of_stage --output=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/logs/slurm-%j.out stage_candidates.sh /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates 0789a4
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --job-name=of_stage --output=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/logs/slurm-%j.out stage_candidates.sh /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates e72a16
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+scancel 62191064 62191065 62191066 (script resolved its folder from Slurm's spool copy; fixed)
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --job-name=of_stage --output=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/logs/slurm-%j.out stage_candidates.sh /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates c95586
+Submitted batch job 62191072
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --job-name=of_stage --output=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/logs/slurm-%j.out stage_candidates.sh /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates 49a8ad
+Submitted batch job 62191077
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --job-name=of_stage --output=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/logs/slurm-%j.out stage_candidates.sh /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates 2bf18d
+Submitted batch job 62191078
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --job-name=of_stage --output=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/logs/slurm-%j.out stage_candidates.sh /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates 0789a4
+Submitted batch job 62191227
+sbatch --account=m4790 --constraint=gpu --nodes=1 --gpus-per-node=1 --qos=debug --time=00:30:00 --job-name=of_stage --output=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/logs/slurm-%j.out stage_candidates.sh /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates e72a16
+Submitted batch job 62191228

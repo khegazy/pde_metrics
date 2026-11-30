@@ -508,12 +508,16 @@ def test_the_shear_layer_ensemble_reproduces_the_jobs_spread_and_single_truth_ra
 
 #: The candidate jobs' distances (``candidates_checks.py``), per realisation, kind and frame.
 CANDIDATES = REPO / "docs/datasets/logs/kinet_runs/isotropic_1024/candidates_checks.json"
+#: The same distances for the OpenFOAM kind, from its own check of the files on CFS
+#: (``candidate_files_check.py``, with the definitions of ``candidates_checks.py``).
+OPENFOAM_CHECKS = (REPO / "docs/datasets/logs/kinet_runs/openfoam_isotropic/checks/"
+                   "candidate_files_sim1024.json")
 
 
 @pytest.mark.data
 @pytest.mark.parametrize("reynolds,kind,cells", [
     ("25k", "grid64", 64), ("25k", "grid128", 128), ("25k", "re0.5", 256), ("25k", "bgk", 256),
-    ("50k", "grid512", 256), ("50k", "grid256", 256)])
+    ("50k", "grid512", 256), ("50k", "grid256", 256), ("25k", "openfoam", 256)])
 def test_the_isotropic_candidates_reproduce_the_jobs_distances(reynolds, kind, cells):
     """On the evaluated frames of ``kinet_hit_re<Re>_candidates`` (frames 3 to 11, the
     realisation's frames 150 to 550), the candidate scored through the pipeline on its own grid,
@@ -521,7 +525,8 @@ def test_the_isotropic_candidates_reproduce_the_jobs_distances(reynolds, kind, c
     recomputed as ``evaluate.py`` does, is at the job's relative L2 distances from the realisation
     block-averaged onto that grid: ``nrmse`` on vorticity is d_w, and ``mse`` on
     velocity times the two channels and the cells, over the reference's squared norm, is d_u
-    squared (the job printed five significant figures; asserted 1e-4)."""
+    squared (the job printed five significant figures; asserted 1e-4). The OpenFOAM kind, stored
+    on the realisation's 256 grid already, is checked against its own check's distances."""
     job = build_job(compose_config(f"dataset=kinet_hit_re{reynolds}_candidates",
                                    f"dataset.reader.candidate={kind}.h5",
                                    f"dataset.analysis_resolution={cells}", "paths.data_url=null"))
@@ -533,7 +538,8 @@ def test_the_isotropic_candidates_reproduce_the_jobs_distances(reynolds, kind, c
                prediction=RecomputingTrajectory(reference.predictions())).rows
     scored = rows[rows["lead_step"].notna() & (rows["level"] > 0)].set_index(
         ["metric", "field", "frame_index"])["value"]
-    expected = json.loads(CANDIDATES.read_text())["Re"][reynolds][job.dataset.trajectory][kind]
+    checks = OPENFOAM_CHECKS if kind == "openfoam" else CANDIDATES
+    expected = json.loads(checks.read_text())["Re"][reynolds][job.dataset.trajectory][kind]
     factor = 256 // cells
     for t in range(3, 12):
         want = expected["series"][str(50 * t)]

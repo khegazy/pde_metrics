@@ -1,0 +1,15 @@
+c95586 coarse_grain rc=0 wall_s=247
+c95586 convert+roundtrip rc=0 wall_s=37 bytes=44069384 /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates/c95586/openfoam.h5: 21 frames, worst {"u": 0.0, "w": 5.7670357057312795e-15, "rho": 0.0, "clock": 0.0}, smallest swapped distance 1.359, ok True
+working folder /pscratch/sd/k/khegazy/kinet_datasets/_work/openfoam_isotropic/stage_20261128_173342
+49a8ad coarse_grain rc=0 wall_s=260
+49a8ad convert+roundtrip rc=0 wall_s=38 bytes=44069384 /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates/49a8ad/openfoam.h5: 21 frames, worst {"u": 0.0, "w": 8.305424111861032e-15, "rho": 0.0, "clock": 0.0}, smallest swapped distance 1.326, ok True
+working folder /pscratch/sd/k/khegazy/kinet_datasets/_work/openfoam_isotropic/stage_20261128_173825
+2bf18d coarse_grain rc=0 wall_s=343
+2bf18d convert+roundtrip rc=0 wall_s=36 bytes=44069384 /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates/2bf18d/openfoam.h5: 21 frames, worst {"u": 0.0, "w": 6.817991914369845e-15, "rho": 0.0, "clock": 0.0}, smallest swapped distance 1.324, ok True
+working folder /pscratch/sd/k/khegazy/kinet_datasets/_work/openfoam_isotropic/stage_20261128_173924
+0789a4 coarse_grain rc=0 wall_s=354
+0789a4 convert+roundtrip rc=0 wall_s=39 bytes=44069384 /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates/0789a4/openfoam.h5: 21 frames, worst {"u": 0.0, "w": 8.175802316282146e-15, "rho": 0.0, "clock": 0.0}, smallest swapped distance 1.441, ok True
+working folder /pscratch/sd/k/khegazy/kinet_datasets/_work/openfoam_isotropic/stage_20261128_174642
+e72a16 coarse_grain rc=0 wall_s=327
+e72a16 convert+roundtrip rc=0 wall_s=37 bytes=44069384 /pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates/e72a16/openfoam.h5: 21 frames, worst {"u": 0.0, "w": 8.968172893068124e-15, "rho": 0.0, "clock": 0.0}, smallest swapped distance 1.222, ok True
+working folder /pscratch/sd/k/khegazy/kinet_datasets/_work/openfoam_isotropic/stage_20261128_175337

@@ -1,0 +1,5 @@
+c95586: frames 21, grid (256, 256), fields ('density', 'velocity', 'vorticity'), clock equal to the reference's True (steps 0 to 10000), all finite True, max |density - 1| 0, ok True
+49a8ad: frames 21, grid (256, 256), fields ('density', 'velocity', 'vorticity'), clock equal to the reference's True (steps 0 to 10000), all finite True, max |density - 1| 0, ok True
+2bf18d: frames 21, grid (256, 256), fields ('density', 'velocity', 'vorticity'), clock equal to the reference's True (steps 0 to 10000), all finite True, max |density - 1| 0, ok True
+0789a4: frames 21, grid (256, 256), fields ('density', 'velocity', 'vorticity'), clock equal to the reference's True (steps 0 to 10000), all finite True, max |density - 1| 0, ok True
+e72a16: frames 21, grid (256, 256), fields ('density', 'velocity', 'vorticity'), clock equal to the reference's True (steps 0 to 10000), all finite True, max |density - 1| 0, ok True
