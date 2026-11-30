@@ -248,3 +248,13 @@ def compose_config(*overrides: str) -> DictConfig:
         with open_dict(cfg):
             del cfg["hydra"]
         return cfg
+
+
+def dataset_family(name: str) -> str:
+    """The physical problem a dataset configuration belongs to: its ``complexity.family``.
+
+    It names the configuration's page, ``docs/datasets/<family>.md``. Read from the composed
+    config, so a family that a ``_``-prefixed fragment supplies through ``defaults:`` is found
+    the way Hydra finds it.
+    """
+    return compose_config(f"dataset={name}").dataset.complexity.family

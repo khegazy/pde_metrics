@@ -21,6 +21,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from fmeval import REPO
 from fmeval import analysis as an
 from fmeval.config import compose_config, load_cards_config
 
@@ -203,6 +204,50 @@ def experiments(bundle: Bundle) -> list[dict[str, Any]]:
                      and declared["arity"] != "ensemble" else None),
         })
     return rows
+
+
+def metrics_tested_markdown(datasets: list[str], catalog: dict[str, Any]) -> str:
+    """The section ``## Metrics tested on it`` of a dataset page, for its configurations.
+
+    Read from every metric's ``experiments`` records (:func:`experiments`), the source the
+    site's coverage page and each card's *Across the experiments* table read, so the three
+    cannot disagree and no list of metrics is typed by hand. Per configuration: the metrics
+    measured on it or not yet run, each linked to its page, then those not applicable, grouped
+    by the reason. A configuration no record covers is not a registered experiment; the
+    sentence saying so points to the dataset index where the index's prose names it, since
+    that is where the reason is written.
+    """
+    metrics = [e for e in catalog["entries"] if e["kind"] == "metric"]
+    index = (REPO / "docs" / "datasets" / "README.md").read_text().split("\n| Problem |")[0]
+    lines = ["## Metrics tested on it", "",
+             "*Generated when the site is built, from each metric card's record of the "
+             "experiments it is run on; [the coverage page](../coverage.md) shows every "
+             "experiment at once.* A metric is **measured** where its page cites a run on the "
+             "configuration, **not yet run** where it can run and no run is cited yet, and "
+             "**not applicable** where it cannot run, for the reason given.", ""]
+    for dataset in datasets:
+        lines += [f"### `{dataset}`", ""]
+        records = [(e["name"], r) for e in metrics for r in e["experiments"]
+                   if r["dataset"] == dataset]
+        if not records:
+            lines += [f"`{dataset}` is not a registered experiment (`evidence_datasets` in "
+                      "`configs/cards/default.yaml`), so no metric's page cites a run on it"
+                      + ("; [the dataset index](README.md) says why." if f"`{dataset}`" in index
+                         else "."), ""]
+            continue
+        for state in ("measured", "not yet run"):
+            named = [f"[{m}](../metrics/{m}.md)" + (f" (run `{r['run']}`)" if r["run"] else "")
+                     for m, r in records if r["state"] == state]
+            if named:
+                lines += [f"**{state.capitalize()} ({len(named)}):** {', '.join(named)}.", ""]
+        reasons: dict[str, list[str]] = {}
+        for m, r in records:
+            if r["state"] == "not applicable":
+                reasons.setdefault(r["reason"], []).append(f"[{m}](../metrics/{m}.md)")
+        if reasons:
+            lines += [f"**Not applicable ({sum(map(len, reasons.values()))}):**", ""]
+            lines += [f"- {why}: {', '.join(named)}." for why, named in reasons.items()] + [""]
+    return "\n".join(lines)
 
 
 def entry(bundle: Bundle) -> dict[str, Any]:

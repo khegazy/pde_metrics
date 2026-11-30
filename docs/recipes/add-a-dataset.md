@@ -155,18 +155,73 @@ anything.
 ## 6. Write its page and draw its dynamics
 
 Every dataset config appears on the page of its physical problem, `docs/datasets/<family>.md`,
-named by the config's `complexity.family`; a test enforces it. A new variation of an existing
-problem joins that page's table. A new problem gets a page of its own, linked from
-`docs/datasets/README.md`. Say what the problem is and what the evaluation measurably sees on
-it. A computed dataset also gives its equations, each cited to its source with the equation
-number. Draw its fields over time with
+named by the config's `complexity.family` (`fmeval.config.dataset_family`); a test enforces it.
+A new variation of an existing problem joins that page. A new problem gets a page of its own,
+linked from `docs/datasets/README.md`. The readers are researchers who know fluid dynamics or
+machine learning but not this repository: write plain, complete sentences and define each
+technical term where it is first used.
+
+**The page standard.** After the title and any opening note, a page has these second-level
+sections, with exactly these headings, in this order, before any other section:
+
+1. `## The problem`: what the flow or field is.
+2. `## What it tests`: which dynamics or behaviours metrics are tested on with it; on a page
+   with several configurations, per configuration (a table is fine).
+3. `## Why this is the right test`: why it is a sound test of them (an exact answer is known, a
+   property is controlled, the feature of interest is isolated), and its limits.
+4. `## How it was generated`: the solver or the closed form, and a table of the key
+   configuration variables, the ones a reader needs to understand or reproduce the data, with
+   their values and where each is set. Each configuration links to its config file, and a
+   simulated one also to its solver configuration under `docs/datasets/logs/kinet_runs/`.
+   Those files are not published, so link them on GitHub through the site's `repo_url`, as
+   `https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/<name>.yaml`
+   (`docs/ideas/README.md` links issues the same way).
+5. `## The dynamics`: one video, or, where the configurations are visibly different setups,
+   one per setup, each captioned with its configuration; then the still figures.
+
+Every other section (equations, boundaries, what the evaluation sees, references) follows these
+five. The site appends a sixth, `## Metrics tested on it`, when it is built (`docs/gen_pages.py`,
+from the `experiments` records in `docs/catalog.json`), so never list metrics on a page by hand.
+
+**Writing it.** Take what it tests and why it is the right test first from the dataset's log,
+its specification under `dataset_specs/` and `dataset_specs/BUILD_ORDER.md`. Move and
+reorganise text that exists rather than rewriting it: lose no information, change no number,
+keep every configuration named in backticks and every link working. Where the notes leave a
+gap, research it and fill it, citing every fact that is not common graduate-level knowledge,
+with author, year, venue, a link, and the equation, section or figure number of a key result,
+in the page's `## References`. Open and read every source in the session in which you cite it;
+never cite from memory, and a source you could not open is not cited. Mark your own reasoning
+as reasoning. Equations use only the dollar forms, and never write the word "rung"
+(`tests/test_documentation.py`). Record in the log (step 7) what you changed and which gaps you
+filled from which sources.
+
+**The figures and the video.** Draw them with
 
 ```bash
-python -m fmeval.cards dynamics <name>
+python -m fmeval.cards dynamics <name>                    # stills: five frames of the time selection
+python -m fmeval.cards dynamics <name> --video <channel>  # 2D: one channel, e.g. vorticity, velocity_x
+python -m fmeval.cards dynamics <name> --video            # 1D: every field, as line plots
 ```
 
-which writes the figures, and the numbers behind them, to `docs/datasets/_generated/`. Commit
-both. Never draw or edit them by hand.
+which write to `docs/datasets/_generated/`, each with the numbers behind it in a JSON beside it.
+The video takes every Nth stored frame from the first to the last evaluated frame, N the
+smallest stride that keeps at most `N_VIDEO_FRAMES` (120); `time.reduction` is not used. Every
+frame shares one colour range (2D) or one pair of axis limits (1D). It is VP9 in WebM, yuv420p,
+600 by 500 pixels, about ten seconds at up to 12 frames a second, and needs ffmpeg with the
+`libvpx-vp9` encoder on the path. A committed video may not pass `VIDEO_MAX_BYTES` (2 MB; a test
+checks it); aim well under 1 MB. For a dataset with visibly different setups, make one video per
+setup. Commit the figures, the videos and their JSON; never draw or edit them by hand. Embed a
+video with plain HTML, give a plain link to the file as the fallback for browsers that cannot
+play WebM (Safari before 16, Safari on iOS before 17.4), and caption it in one sentence naming
+the configuration, the field, the frames with their stride, and the command that made it:
+
+```html
+<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/<name>_dynamics.webm"></video>
+```
+
+The `src` starts with `../` because the site serves each page as a directory
+(`datasets/<family>/`) and does not rewrite a path inside HTML, as it does a Markdown link; the
+fallback link is Markdown, `[download it](_generated/<name>_dynamics.webm)`.
 
 ## 7. Keep the dataset's log
 

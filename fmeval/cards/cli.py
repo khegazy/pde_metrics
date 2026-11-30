@@ -270,8 +270,10 @@ def cmd_exemplars(args: argparse.Namespace) -> int:
 
 
 def cmd_dynamics(args: argparse.Namespace) -> int:
-    """Draw one dataset's dynamics for its page in docs/datasets/."""
-    for path in dataset_figures.generate(args.dataset):
+    """Draw one dataset's dynamics for its page in docs/datasets/: still figures, or a video."""
+    written = (dataset_figures.generate(args.dataset) if args.video is None
+               else [dataset_figures.video(args.dataset, args.video or None)])
+    for path in written:
         print(f"wrote {path}")
     return 0
 
@@ -350,6 +352,11 @@ def build_parser() -> argparse.ArgumentParser:
     dynamics = sub.add_parser(
         "dynamics", help="draw a dataset's fields over time for its page in docs/datasets/")
     dynamics.add_argument("dataset", help="a configs/dataset/ option, e.g. sod_shock_tube")
+    dynamics.add_argument(
+        "--video", nargs="?", const="", default=None, metavar="CHANNEL",
+        help="write a video of the evaluated window instead of the still figures; on a 2D "
+             "dataset name the channel (vorticity, velocity_x, ...), on a 1D dataset name one "
+             "field or nothing for every field")
     dynamics.set_defaults(func=cmd_dynamics)
 
     overview = sub.add_parser(

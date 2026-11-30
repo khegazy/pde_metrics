@@ -48,6 +48,7 @@ transport pairs check the exact distances of ``dataset_specs/07_transport_known_
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -1460,6 +1461,40 @@ def test_the_dynamics_figures_are_drawn_with_their_numbers(name, figures, tmp_pa
         record = json.loads(path.with_suffix(".json").read_text())
         assert record["dataset"] == name and record["panels"]
         assert len(record["time"]) == dataset_figures.N_SNAPSHOTS
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is not on the path")
+@pytest.mark.parametrize("name, channel, channels, stride", [
+    ("advecting_blobs", "density", ["density"], 3),     # 21 frames, at most 8 kept
+    ("burgers", None, ["velocity"], 1),                 # 4 frames, every one kept
+])
+def test_the_dynamics_video_strides_the_window(name, channel, channels, stride, tmp_path,
+                                               monkeypatch):
+    """`python -m fmeval.cards dynamics <name> --video` takes every stride-th frame of the
+    evaluated window, the smallest stride that keeps at most ``N_VIDEO_FRAMES`` (set to 8 here
+    so a stride shows on a cheap dataset), and records them, with one pair of limits per
+    channel shared by every frame, beside a non-empty video."""
+    monkeypatch.setattr(dataset_figures, "N_VIDEO_FRAMES", 8)
+    path = dataset_figures.video(name, channel, out=tmp_path)
+    record = json.loads(path.with_suffix(".json").read_text())
+    assert path.name == f"{name}_dynamics.webm" and path.stat().st_size > 0
+    assert record["channels"] == channels and record["stride"] == stride
+    indices = record["frame_index"]
+    assert indices[0] == record["first_frame"] == 0 and indices[-1] == record["last_frame"]
+    assert (np.diff(indices) == stride).all() and record["n_frames"] == len(indices) <= 8
+    assert len(record["time"]) == len(indices)
+    assert all(lo < hi for lo, hi in record["limits"].values())
+    if channel is not None:
+        with pytest.raises(ValueError, match="name the one channel"):
+            dataset_figures.video(name, None, out=tmp_path)
+
+
+def test_every_committed_dataset_video_is_under_the_size_ceiling():
+    """The videos are committed to a public repository, so none may pass ``VIDEO_MAX_BYTES``."""
+    sizes = {p.name: p.stat().st_size for p in dataset_figures.FIGURES.glob("*.webm")}
+    too_big = {n: s for n, s in sizes.items() if s > dataset_figures.VIDEO_MAX_BYTES}
+    assert not too_big, (f"{too_big} pass the {dataset_figures.VIDEO_MAX_BYTES}-byte ceiling; "
+                         "make fewer frames or raise VIDEO_CRF")
 
 
 # --- advecting blobs: the time-dependent test bed --------------------------------------------

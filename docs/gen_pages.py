@@ -31,10 +31,12 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from fmeval.cards.catalog import build as build_catalog  # noqa: E402
+from fmeval.cards.catalog import metrics_tested_markdown  # noqa: E402
 from fmeval.cards.loader import iter_bundles  # noqa: E402
 from fmeval.cards.overview import page_markdown  # noqa: E402
 from fmeval.cards.prose import FRONTMATTER  # noqa: E402
 from fmeval.cards.schema import CATEGORIES  # noqa: E402
+from fmeval.config import dataset_family  # noqa: E402
 from fmeval.report.vocabulary import FAMILY_INFO  # noqa: E402
 
 #: Cards link to each other by repository-relative path so GitHub resolves them. On the
@@ -212,6 +214,7 @@ def main() -> None:
         print(page_markdown(catalog=catalog), file=f)
     _write_gallery(catalog)
     _write_coverage(catalog)
+    _append_metrics_tested(catalog)
     _write_protocol()
     _write_nav(nav_metrics, nav_degradations)
     _write_machine_surfaces(catalog)
@@ -330,6 +333,25 @@ def _write_coverage(catalog: dict) -> None:
         print("\nWhat a run on each experiment is evidence of:\n", file=f)
         for x in experiments:
             print(f"- `{x['dataset']}`: {x['claim']}.", file=f)
+
+
+def _append_metrics_tested(catalog: dict) -> None:
+    """Append ``## Metrics tested on it`` to every hand-written page under ``docs/datasets/``.
+
+    A page holds the configurations whose ``complexity.family`` names it. The section is
+    generated (``fmeval.cards.catalog.metrics_tested_markdown``) so that no page lists metrics
+    by hand; the page's edit link is pointed back at the hand-written file.
+    """
+    problems = defaultdict(list)
+    for config in sorted((REPO / "configs" / "dataset").glob("*.yaml")):
+        if not config.name.startswith("_"):
+            problems[dataset_family(config.stem)].append(config.stem)
+    for page in sorted((REPO / "docs" / "datasets").glob("*.md")):
+        if page.name == "README.md":
+            continue
+        with mkdocs_gen_files.open(f"datasets/{page.name}", "a") as f:
+            print("\n" + metrics_tested_markdown(problems[page.stem], catalog), file=f)
+        mkdocs_gen_files.set_edit_path(f"datasets/{page.name}", f"docs/datasets/{page.name}")
 
 
 def _write_protocol() -> None:
