@@ -632,3 +632,87 @@ Decided by the agent on 2026-11-27 (step 3 of `docs/recipes/add-a-dataset.md`); 
 - **Not done:** no metric was run on it for a card; every metric card's *Across the experiments*
   table shows it as *not yet run* or *not applicable* with the reason (`python -m fmeval.cards
   catalog`). Producing that evidence is its own step in `BUILD_ORDER.md` and needs compute.
+
+## 2026-11-30: the page brought to the dataset-page standard, with two videos (page agent)
+
+- **Reorganised** `docs/datasets/advecting_blobs.md` into the five standard sections of step 6
+  of `docs/recipes/add-a-dataset.md`, followed by the existing "Equations" (with "Candidates
+  with a known error"), "The feature population", "Transport pairs with a known distance" and
+  "Boundaries", and a new "References". "What it is for" moved, unchanged in wording, into the
+  `advecting_blobs` row of the "What it tests" table and was deleted where it stood; the table
+  of configurations became "Variations of this problem in the repository" under "How it was
+  generated", each configuration linked on GitHub; the density figure moved under "The
+  dynamics". A script (`/pscratch/sd/k/khegazy/tmp_dataset_pages/vortex_work/compare.py`, against
+  the previous text saved at `/pscratch/sd/k/khegazy/tmp_dataset_pages/blobs_work/old_page.md`)
+  found no number, backticked name or link lost; every old line survives verbatim except the
+  three configuration rows (a link appended) and the two bullets of "What it is for" (joined into
+  the table cell).
+- **Written new:** a paragraph under "The problem" naming the three configurations as checks
+  with closed-form answers, not flows; "What it tests", one row per configuration, from this
+  log's "What it is for" sections, issue 094, spec 05 (Sects. 3.1, 3.4), spec 06 (Sects. 1, 3.5),
+  spec 07 (Sects. 1, 3.1) and build-order steps 9, 12 and 13; "Why this is the right test" and
+  its limits, from the same, the decisions and open points above, and `CLAUDE.md` ("Core problem
+  framing"); the key-variables table of "How it was generated", each row checked against
+  `AdvectingBlobs` in `fmeval/data/analytic.py` and the three configuration files; "The
+  dynamics" with two videos and their descriptions; the references.
+- **Gaps filled, with sources opened this session:**
+  - Saumier, Agueh and Khouider (2015), arXiv:1009.6039 v2, PDF downloaded to
+    `/pscratch/sd/k/khegazy/tmp_dataset_pages/blobs_work/saumier/` and its text extracted with
+    Ghostscript. Read: Sect. 2, Eq. 3 (the transport problem between 1-periodic densities on
+    $[0,1]^d$) and Theorem 2.1 (attributed to Cordero-Erausquin: a convex $\Psi$ with additive
+    gradient, unique and invertible) and the remark after it ($\Psi = |x|^2/2 + u$ with $u$
+    periodic); Sect. 3.1, Eq. 4 ($g(x + \nabla u)\det(I + D^2 u) = f$); Sect. 5.1, the potential
+    $(1/k)\cos(2\pi\gamma x_1)\sin(2\pi\gamma x_2)$. This is the citation for the closed form of the
+    distance on the page ("Why this is the right test"). The arXiv v2 title ends "with
+    Applications to Image processing", the journal's "with periodic densities"; numbering is
+    the arXiv version's.
+  - McCann (2001), the MiS Leipzig preprint 41/1999 (link from the institute's preprint page,
+    which gives the journal record GAFA 11(3), 589–608, doi:10.1007/PL00001679), text extracted
+    with Ghostscript to `/pscratch/sd/k/khegazy/tmp_dataset_pages/blobs_work/mccann/`. Read: the
+    theorems titled "Unique Optimal Maps" and "Existence and Characterization of Optimal Maps"
+    (compact connected manifold without boundary, cost $d^2/2$) and the remark that
+    Cordero-Erausquin independently solved the flat torus. Theorem numbers were lost in the
+    extraction, so the page cites them by title. The application to the torus maps here remains
+    spec 07's argument, and the page says so.
+  - Existing citations checked: Gallay and Wayne (2005), arXiv:math/0402449 on ar5iv, Sect. 1,
+    Eqs. (7) and (8) are the Oseen vortex and its Gaussian profile, with the viscosity "rescaled
+    to 1", as the page and the reader's docstring say ("the viscosity restored"); Delon, Salomon
+    and Sobolevski (2010), arXiv:0902.3527 v3 HTML, Eq. 14 is in Sect. 5, Definition 17, the
+    average cost per period of the shifted plan, as the page cites it. Neither was checked
+    against the journal's numbering.
+  - Measured for the page with the reader (scratch scripts, not kept): the starting centres of
+    seed 0, $(0.637, 0.270)$, $(0.041, 0.017)$, $(0.813, 0.913)$; the first and third blobs come
+    within 0.088 of each other at $t = 10$, which puts the density's maximum at 1.153; the exact
+    $W_2$ of `transport_pairs` recomputed on $256^2$, 0.04970 to 0.05155 across the 21 frames,
+    matching the 0.0497 to 0.0515 already stated; the candidate's density ratio per frame, 17.8
+    to 27.3 across the 21 frames (24.6 at $t = 0$), against "a factor of 25" in this log and the
+    configuration (left unchanged).
+- **The videos.**
+  - `python -m fmeval.cards dynamics advecting_blobs --video density --override +dataset.reader.n_frames=101`
+    wrote `docs/datasets/_generated/advecting_blobs_dynamics.webm` (51 102 bytes) and its JSON:
+    the exact solution (a computed configuration), density, 101 frames from $t = 0$ to 10, 0.1
+    apart, a stride of 1, 10 per second, 10.1 s, VP9, yuv420p, 600 by 500, colour range
+    $[1, 1.153]$. The configuration's 21 frames are 0.5 apart, 1.6 to 2.6 cells of motion, too
+    coarse to read as motion at 2 frames a second.
+  - `python -m fmeval.cards dynamics transport_pairs --video density --override '+dataset.reader.potential=[[1,1,0.45,1.5707963267948966],[1,-1,-0.45,1.5707963267948966]]' --override 'dataset.reader.candidate={potential:null}' --override +dataset.reader.n_frames=101`
+    wrote `docs/datasets/_generated/transport_pairs_dynamics.webm` (49 648 bytes) and its JSON:
+    the deformed side of the pair, which the configuration holds as its candidate and the video
+    command cannot draw. With the potential on the reader and the candidate `{potential: null}`,
+    the reader's own frames are that candidate, equal to it to the bit at $t = 0$, 5 and 10
+    (checked). 101 frames, stride 1, 10 per second, 10.1 s, VP9, yuv420p, 600 by 500, colour range
+    $[0.304, 8.30]$. The reference side, the plain blobs at height 3, would repeat the first video
+    on another colour range, so it has none.
+  - `feature_population` has neither a video nor a still: it is one static frame, and the
+    still-figure command (`fmeval.cards.dataset_figures.generate`) refuses a selection of fewer
+    than two frames. Not worked around; reported to the coordinator.
+  - Both videos are computed closed forms: nothing was written to scratch or CFS for them, and
+    they can be redrawn at any time. Frames at $t = 0$, 4.5 and 9.9 of each were extracted and
+    looked at.
+- **Found and not changed:**
+  - The "Variations" row of `feature_population` gives the Gaussians' width as 0.03 and the
+    stripe's half-width as 0.03; `configs/dataset/feature_population.yaml` sets 0.025 and
+    0.03125, and this log's step-12 entry records the change from 0.03 to 0.025. The row was left
+    as it was, since correcting it changes a number; the key-variables table states the
+    configuration's values and says that the row is stale. Reported to the coordinator.
+  - The docstring of `AdvectingBlobs` still says "the ``advecting_blobs`` configuration is not an
+    evidence dataset", superseded by the registration of 2026-11-27 above. Code, not edited.

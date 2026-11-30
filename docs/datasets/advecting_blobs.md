@@ -18,23 +18,225 @@ over seeds 0 to 3. With a single bump, or one shared velocity, every frame would
 copy of the first, and every frame would give the same error to round-off
 (`tests/test_analytic_datasets.py`).
 
+The page holds three configurations of one reader, `AdvectingBlobs`, each a closed form
+evaluated on the fly. `advecting_blobs` is the moving blobs above. `feature_population` places
+a list of bumps, vortices and pressure fronts at positions given in advance, in one static
+frame ([The feature population](#the-feature-population)). `transport_pairs` pairs the blobs
+with the same blobs pulled back through a known optimal map, so that the quadratic Wasserstein
+distance between the two densities is known exactly in every frame ([Transport pairs with a
+known distance](#transport-pairs-with-a-known-distance)). None of the three is a flow: they are
+checks of the harness and of the metrics against answers known in closed form.
+
+## What it tests
+
+Every number these configurations ask a metric for is known before the metric runs: a
+displacement, a count of features and the error each one carries, or a transport distance. So
+they test whether a metric, a degradation and the harness around them compute what they claim,
+not how a metric behaves on a flow. Each configuration's label in `evidence_datasets`
+(`configs/cards/default.yaml`) begins "an analytic check" and ends "nothing about turbulence".
+
+| Configuration | What metrics are tested on with it |
+|---|---|
+| `advecting_blobs` | **Time-dependent degradations.** A ladder entry of an ordinal, uncalibrated operator whose severity 0 is the identity may set `per_unit_time: true`. Its severity is then a rate, multiplied by the time elapsed since the trajectory's first frame: a translation becomes a wrong advection speed, a displacement growing linearly in time, and noise an error growing in time. On the first frame such an entry does nothing, and its rows there are flagged as no experiment. The `response_along_time` figure shows the result, one line per level against time. **The dynamics family.** The valid prediction time, the decorrelation time, the temporal autocorrelation and the invariant measure are recorded in [issue 094](https://github.com/khegazy/pde_metrics/blob/main/issues/094-dynamics-family-has-a-test-bed-but-no-rollout-input.md), which names this dataset as their test bed. **Candidates with a known error.** A wrong advection speed, a wrong diffusivity, persistence and an unrelated realisation, each scored at every step as a forecast is, against the exact error of eq. (2) for one bump ([Candidates with a known error](#candidates-with-a-known-error); build-order step 9; `dataset_specs/05_initial_conditions_and_degraded_solver_runs.md`, Sects. 3.1 and 3.4). **The default degradation ladder** on 21 frames that differ from one another, with every metric that runs on a periodic density (the log, "What part is evaluated") |
+| `feature_population` | **Single-feature candidates with known answers** for the pointwise norms (`mse` and its siblings), the increment family (`increment_w1`), the persistence pair (`persistence_distance`) and the shock metrics (`shock_set_distance`, `shock_set_hausdorff`): one feature moved, rescaled, removed, added, flipped in sign or rotated while every other stays put ([Single-feature candidates](#single-feature-candidates); [Known answers asserted by the tests](#known-answers-asserted-by-the-tests); build-order step 12; `dataset_specs/06_feature_population_generator.md`, Sects. 1 and 3.5). **The double penalty**, the central failure of pointwise norms in this repository (`CLAUDE.md`, "Core problem framing"), in the form spec 06, Sect. 1 quotes from the catalog as "the double-penalty case in its purest form, which the global translations cannot produce": one bump moved scores worse under the mean squared error than the same bump removed once the move exceeds $1.665\,w$. Four named candidates, one per family of answers, are listed with their measured values in the log, section `feature_population`. **The default degradation ladder** on one static frame of density, velocity, vorticity and pressure |
+| `transport_pairs` | **`wasserstein` against the exact distance** in every one of 21 frames, on a genuinely two-dimensional map (its Hessian has off-diagonal terms) to a target with three bumps, at a density ratio of about 25 (spec 07, Sect. 3.1, "What it tests"; build-order step 13). `h_minus_one`, a different distance, reads 1.28 to 1.30 times $W_2$ on this pair (the log, 2026-11-27 entry). Other pairs with an exact answer are overrides of the same configuration, among them one mode against a uniform density, where `wasserstein` and `h_minus_one` must agree exactly ([Transport pairs with a known distance](#transport-pairs-with-a-known-distance)). The planned sliced and Sinkhorn transport metrics (issues 048 and 067) are not built; the pairs are meant to check them when they are (spec 07, Sect. 1) |
+
+## Why this is the right test
+
+- **The right answer is known exactly.** Every field is a closed form at the cell centres, so a
+  candidate's error is known before a metric runs: for a wrong speed, a displacement
+  $(\mathbf{u}' - \mathbf{u}) t$ and the mean squared error of eq. (2); for a single-feature
+  edit, one known term in one field; for a transport pair, the distance of eq. (7).
+  `tests/test_analytic_datasets.py` asserts these through the pipeline, mostly to $10^{-12}$ or
+  $10^{-10}$ and the transport distances to $10^{-5}$. A metric that disagrees with its known
+  answer has found a fault in itself or in the harness, not in the reference.
+- **Each blob is an exact solution, and its error is a pure displacement.** A Gaussian carried
+  at constant velocity and widened by the heat kernel solves the advection–diffusion equation
+  exactly ([Equations](#equations)). A wrong speed therefore moves a bump without changing its
+  shape, by a distance that grows linearly in time: the double penalty unfolding along a
+  trajectory (our reading). On the log's wrong-speed experiment the mean squared error is 0 at
+  $t = 0$, rises to $2.26 \times 10^{-4}$, and returns to 0 at $t = 10$, when the wrong bump has
+  gone once round the domain (the log, "What part is evaluated").
+- **The frames differ from one another.** The blobs move at different velocities, so an error
+  measured on them changes from frame to frame ([The problem](#the-problem)); one blob, or one
+  velocity, would give the same error in every frame. That is what a time-dependent degradation
+  or a dynamics metric needs from its test bed (issue 094).
+- **Each feature is isolated, so each edit has one known effect.** In `feature_population`
+  bumps, vortices and fronts live in different fields, and features of one field are 20 widths
+  apart, where a Gaussian's tail is $e^{-50}$ of its peak, below the round-off of a field of
+  order 1; at 12 widths the tails measurably broke the exact answers (the log, decision 14). Each
+  Gaussian is 3.2 cells wide, so its integrals over the cell centres and its spectral
+  Biot–Savart inversion are exact to round-off (the log, section `feature_population`). The
+  fronts' pressure ratio, 2.5, is above the shock detector's threshold of 1.805, and a front's
+  tanh profile is a closed form at any sub-cell position, so a moved front never rings (the log,
+  decision 10).
+- **The transport distance is known without solving a transport problem.** Saumier, Agueh and
+  Khouider (2015, Theorem 2.1, which they attribute to Cordero-Erausquin) state that between two
+  periodic densities on the unit square there is a convex $\Psi$ whose gradient pushes one onto
+  the other, with $\nabla\Psi(\mathbf{x} + \mathbf{p}) = \nabla\Psi(\mathbf{x}) + \mathbf{p}$
+  for every integer vector $\mathbf{p}$, unique and invertible; they note that this makes
+  $\nabla\Psi = \mathbf{x} + \nabla u$ with $u$ periodic, and that $u$ satisfies eq. (6), their
+  Eq. 4. The construction runs this backwards: choose $u$, compute $f$ from eq. (6), and the
+  optimal map from $f$ to $g$ is $\mathbf{x} + \nabla u$, whose cost in their Eq. 3, divided by
+  the mean of $f$, is eq. (7).
+  That $\nabla u$ is also the shortest displacement on the torus, so that eq. (7) is the
+  distance `wasserstein` reports, is spec 07's argument (Sect. 3.1) from McCann's (2001) theorem
+  on unique optimal maps on a compact manifold with the cost $d^2/2$. The tests evaluate eq. (7)
+  on a grid refined four times, and `wasserstein` matches it in every frame to within
+  $7 \times 10^{-7}$ (the log, section `transport_pairs`).
+- **Why a manufactured map and not a translation.** The obvious exact answer, $W_2 = \lvert s
+  \rvert$ for a density translated by $s$, holds on the plane but is usually wrong on the torus:
+  for a density positive almost everywhere the optimal periodic map has zero mean displacement
+  over the domain, so it is not the translation and costs less (spec 07, Sect. 3.3, its author's
+  derivation from McCann's theorem). The manufactured map gives an exact answer for a positive,
+  multi-bump density on the torus, which a translation cannot.
+- **It is cheap.** Nothing is stored. Every metric but `persistence_wasserstein`, on the default
+  ladder, took 75 s for the 21 frames of `advecting_blobs`; the ladder and the four candidates of
+  `feature_population` are projected at about two minutes, and the whole of `transport_pairs` took
+  under 20 s (the log, each configuration's "What part is evaluated").
+
+**Its limits.**
+
+- **None of the three is evidence about a real flow.** The blobs are a passive density carried
+  by velocities that nothing produces; the vortices neither strain nor merge, the pressure is
+  not in balance with the velocity, and the fronts carry no Rankine–Hugoniot states
+  ([The feature population](#the-feature-population)); a transport pair is a density and its
+  image under a chosen map. A metric that passes here computes what it claims; whether it ranks
+  predictions of a real flow sensibly is shown elsewhere.
+- **Few, smooth, isolated features.** The north-star case of this repository is many small
+  shocks embedded in compressible turbulence (`CLAUDE.md`, "Core problem framing"). Here the
+  features are three bumps, or eleven features placed 20 widths apart, so a metric that matches
+  features one to one is never confused by crowding, overlap or a background of turbulence (our
+  reading). The `background` option adds a random field, but no configuration uses it.
+- **Known answers, not samples.** The frames are deterministic: the 21 frames of
+  `advecting_blobs` and `transport_pairs` are 21 known answers, and how many independent samples
+  they hold was not measured; `feature_population` is one frame (the log).
+- **Not every answer is pinned.** The mean squared error of eq. (2) is asserted for one bump; with
+  several bumps the cross terms between bumps also enter, and no test covers them. Persistence
+  and the unrelated realisation were run but have no closed-form test. Several of spec 06's
+  answers, among them the ellipse's rotation and the circle's distances, are not pinned (the log,
+  open points).
+- **`persistence_wasserstein` stalls on `advecting_blobs`** under the default 21-frame selection,
+  for reasons not found (the log, "What part is evaluated"); it did not stall on
+  `transport_pairs`.
+- **The transport solve has a reach.** From the uniform side `wasserstein` returns NaN from a
+  one-mode amplitude between 0.94 and 0.965 ([Transport pairs with a known
+  distance](#transport-pairs-with-a-known-distance)); on the configured pair it converged in every
+  frame (the log, section `transport_pairs`).
+- **Not built.** The upwind and Lax–Friedrichs scheme candidates, the mean and spread over many
+  seeds, spec 06's time-dependent and background-sweep configurations, and spec 07's exact
+  background-ratio sweep, Gaussian pairs and signed fields (the log, open points).
+
+## How it was generated
+
+**The closed forms.** All three configurations are computed on the fly by the reader
+`AdvectingBlobs` (format `advecting_blobs`, a `ClosedFormTrajectory` in
+[`fmeval/data/analytic.py`](https://github.com/khegazy/pde_metrics/blob/main/fmeval/data/analytic.py))
+at the cell centres of the periodic unit square: eq. (1) for the blobs, eqs. (3) and (4) and the
+tanh fronts for the feature population, and eq. (6) for a transport pair, all below. No solver is
+run, nothing is stored, and the only random draw is the blobs' starting centres from `seed`. The
+tests that check them are in
+[`tests/test_analytic_datasets.py`](https://github.com/khegazy/pde_metrics/blob/main/tests/test_analytic_datasets.py).
+The configurations are
+[`configs/dataset/advecting_blobs.yaml`](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/advecting_blobs.yaml),
+which states nothing beyond the reader's defaults,
+[`configs/dataset/feature_population.yaml`](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/feature_population.yaml)
+and
+[`configs/dataset/transport_pairs.yaml`](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/transport_pairs.yaml).
+The key variables, where each is set:
+
+| Variable | Value | Where it is set |
+|---|---|---|
+| Solution | Eq. (1) for `advecting_blobs`; eqs. (3) and (4) and the tanh front for `feature_population`; eq. (6), with the blobs of eq. (1) as $g$, for `transport_pairs` | `AdvectingBlobs.__init__` and `AdvectingBlobs.solution` in `fmeval/data/analytic.py` |
+| Domain, grid and boundaries | $[0, 1)^2$, periodic on both axes with the minimum-image distance; $64^2$ cells (`advecting_blobs`, `transport_pairs`), $128^2$ (`feature_population`) | reader option `grid` (default) and `reader.grid` in `feature_population.yaml`; `boundary` in `AdvectingBlobs.__init__` |
+| Window | 21 frames from $t = 0$ to $t = 10$, 0.5 apart (`advecting_blobs`, `transport_pairs`); one frame at $t = 0$ (`feature_population`) | reader options `n_frames`, `t_start`, `t_end` (defaults); `reader.n_frames` and `reader.t_end` in `feature_population.yaml` |
+| Blobs: number and velocities | three, one per velocity: $(0.05, 0)$, $(0, 0.08)$ and $(-0.06, 0.04)$ domain lengths per unit time, so they travel between 0.5 and 0.8 of the domain over the window (`advecting_blobs`, `transport_pairs`) | reader option `velocities` (default) |
+| Blobs: starting centres | drawn uniformly on the square from `seed` 0: $(0.637, 0.270)$, $(0.041, 0.017)$ and $(0.813, 0.913)$ (rounded; read from the reader) | reader option `seed` (default); `numpy.random.default_rng(seed)` in `AdvectingBlobs.__init__` |
+| Blobs: width, height, diffusivity | $w = 0.06$; $a = 0.1$ (`advecting_blobs`) or $a = 3$ (`transport_pairs`); $\kappa = 0$ | reader options `width`, `amplitude`, `diffusivity` (defaults); `reader.amplitude` in `transport_pairs.yaml` |
+| Feature population: kinds and placement | eleven features, all at rest: four bumps (density), four vortices (vorticity, with their velocity), three fronts (pressure); the Gaussians on cell centres 0.5 apart, at $(0.25390625, 0.25390625)$ and the three other corners of that square | `reader.kinds`, `reader.velocities` and `reader.centres` in `feature_population.yaml` |
+| Feature population: Gaussians | width $w = 0.025$ (3.2 cells); bump heights 1, 0.8, 0.6 and 0.3 on the level 1; vortex peaks $+1$, $-1$, $-0.5$ and $+0.5$, net circulation 0. The table of variations below still gives the width as 0.03, its value before the change to 0.025 recorded in the log's step-12 entry, which puts the features 20 widths apart | `reader.width` and `reader.amplitude` in `feature_population.yaml` |
+| Feature population: fronts | pressure jump 1.5 on the level 1; a circle of radius 0.1; an ellipse of radius 0.12 and aspect 0.5 (0.12 by 0.06) at 30°; a stripe along $y$ of half-width 0.03125 centred at $x = 0.75$, whose fronts lie on the cell faces $x = 92/128$ and $100/128$; thickness $\delta$ a quarter cell | `reader.width`, `reader.amplitude`, `reader.aspect`, `reader.orientation` and `reader.directions` in `feature_population.yaml`; `front_thickness` (default) |
+| Feature population: background | none | reader option `background` (default) |
+| Transport pair: potential | Saumier et al.'s (2015, Sect. 5.1) $u = (1/k)\cos(2\pi x)\sin(2\pi y)$ at $\lambda = (2\pi)^2/k = 0.45$, written as the two oblique modes $[1, 1, 0.45, \pi/2]$ and $[1, -1, -0.45, \pi/2]$ of eq. (5), so $\sum_j \lvert a_j \rvert = 0.9 < 1$; on the candidate, the blobs being the reference | `reader.candidate` in `transport_pairs.yaml` |
+| Transport pair: exact distance | $W_2$ of eq. (7), from 0.0497 to 0.0515 across the 21 frames (recomputed on a $256^2$ grid for this page) | the reader's `displacement`; eq. (7) is evaluated in `tests/test_analytic_datasets.py` |
+| Candidates | none configured in `advecting_blobs` and `feature_population`; their named candidates are overrides listed in each configuration's comments and below | reader option `candidate` |
+| Fields | density (`advecting_blobs`, `transport_pairs`); density, velocity, vorticity and pressure (`feature_population`) | `fields` in each configuration; `AdvectingBlobs.FIELDS` |
+| Cell value | the closed form at the cell centre, a point value | `ClosedFormTrajectory` and `AdvectingBlobs.solution` |
+| Analysis grid | the native grid, no remap | `analysis_grid.resolution` left at its default |
+| Precision | float64 | NumPy in `AdvectingBlobs.solution` |
+
+### Variations of this problem in the repository
+
+| Configuration | What it is | Readable here |
+|---|---|---|
+| `advecting_blobs` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/advecting_blobs.yaml)) | Three bumps of width 0.06 and height 0.1 on $64^2$ cells, 21 frames from $t = 0$ to $t = 10$, velocities $(0.05, 0)$, $(0, 0.08)$ and $(-0.06, 0.04)$ domain lengths per unit time, starting centres drawn from seed 0 | Yes, computed |
+| `feature_population` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/feature_population.yaml)) | One static frame on $128^2$ cells: four density bumps of height 1, 0.8, 0.6 and 0.3, four vortices of peak vorticity $+1$, $-1$, $-0.5$ and $+0.5$ with their velocity, all of width 0.03 on cell centres 0.5 apart, and three pressure fronts of jump 1.5 (a circle of radius 0.1, an ellipse 0.12 by 0.06 at 30°, a straight stripe of half-width 0.03), described below | Yes, computed |
+| `transport_pairs` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/transport_pairs.yaml)) | The default blobs at height 3 against their density pulled back through Saumier's periodic potential, a pair whose quadratic Wasserstein distance is known exactly in each of the 21 frames (0.0497 to 0.0515), described below | Yes, computed |
+
+The grid, window, velocities, width, height, diffusivity and seed are reader options, for
+example `+dataset.reader.seed=1`. One bump per velocity. The diffusivity is zero by default.
+The options of the feature population are listed in its section below.
+
+## The dynamics
+
+<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/advecting_blobs_dynamics.webm"></video>
+
+*The density of `advecting_blobs`, the exact solution its reader computes: 101 frames from
+$t = 0$ to 10, 0.1 apart, every one drawn (a stride of 1), shown at 10 per second on one colour
+range shared by every frame, $[1, 1.153]$, on the $64^2$ grid. The configuration evaluates 21 of
+these times, 0.5 apart; the video samples the same closed form at 101 under the override
+`+dataset.reader.n_frames=101`, by
+`python -m fmeval.cards dynamics advecting_blobs --video density --override +dataset.reader.n_frames=101`,
+with the frames, the override and the colour range in
+`docs/datasets/_generated/advecting_blobs_dynamics.json`.* If the video does not play (Safari
+before version 16, or Safari on iOS before 17.4),
+[download it](_generated/advecting_blobs_dynamics.webm).
+
+The three bumps cross the periodic square at their three velocities, leaving through one edge
+and coming back through the opposite one, and move between 0.005 and 0.008 of the domain (a
+third to a half of a cell) from one frame of the video to the next. Their shapes never change,
+since the diffusivity is zero; only their positions relative to one another do, which is the
+property the dataset exists for. The top of the colour range, 1.153, is above a single bump's
+peak of 1.1 because at the end of the window the first and third bumps come within 0.088 of
+each other and their tails add (our measurement on the reader's frames).
+
 The figure shows the density at five times across the window, on shared colour limits. It was
 drawn by `python -m fmeval.cards dynamics advecting_blobs`, and the numbers behind it are in the
 JSON beside it under `docs/datasets/_generated/`.
 
 ![Density at five times](_generated/advecting_blobs_density.png)
 
-## Configurations
+<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/transport_pairs_dynamics.webm"></video>
 
-| Configuration | What it is | Readable here |
-|---|---|---|
-| `advecting_blobs` | Three bumps of width 0.06 and height 0.1 on $64^2$ cells, 21 frames from $t = 0$ to $t = 10$, velocities $(0.05, 0)$, $(0, 0.08)$ and $(-0.06, 0.04)$ domain lengths per unit time, starting centres drawn from seed 0 | Yes, computed |
-| `feature_population` | One static frame on $128^2$ cells: four density bumps of height 1, 0.8, 0.6 and 0.3, four vortices of peak vorticity $+1$, $-1$, $-0.5$ and $+0.5$ with their velocity, all of width 0.03 on cell centres 0.5 apart, and three pressure fronts of jump 1.5 (a circle of radius 0.1, an ellipse 0.12 by 0.06 at 30°, a straight stripe of half-width 0.03), described below | Yes, computed |
-| `transport_pairs` | The default blobs at height 3 against their density pulled back through Saumier's periodic potential, a pair whose quadratic Wasserstein distance is known exactly in each of the 21 frames (0.0497 to 0.0515), described below | Yes, computed |
+*The density of the deformed side of `transport_pairs`, the blobs at height 3 pulled back
+through Saumier's potential by eq. (6), the exact closed form its reader computes: 101 frames
+from $t = 0$ to 10, 0.1 apart, every one drawn (a stride of 1), shown at 10 per second on one
+colour range shared by every frame, $[0.304, 8.30]$, on the $64^2$ grid. The configuration holds
+this field as its candidate, which the video command cannot draw; under the overrides
+`+dataset.reader.potential=[[1,1,0.45,1.5707963267948966],[1,-1,-0.45,1.5707963267948966]]` and
+`'dataset.reader.candidate={potential:null}'` the reader's own frames become that candidate,
+the same pair the other way round (equal to the configuration's candidate to the bit, checked
+at three times), and `+dataset.reader.n_frames=101` samples it at 101 times where the
+configuration evaluates 21, by
+`python -m fmeval.cards dynamics transport_pairs --video density --override '+dataset.reader.potential=[[1,1,0.45,1.5707963267948966],[1,-1,-0.45,1.5707963267948966]]' --override 'dataset.reader.candidate={potential:null}' --override +dataset.reader.n_frames=101`,
+with the frames, the overrides and the colour range in
+`docs/datasets/_generated/transport_pairs_dynamics.json`.* If the video does not play,
+[download it](_generated/transport_pairs_dynamics.webm).
 
-The grid, window, velocities, width, height, diffusivity and seed are reader options, for
-example `+dataset.reader.seed=1`. One bump per velocity. The diffusivity is zero by default.
-The options of the feature population are listed in its section below.
+The uniform background of the blobs becomes $\det(I + D^2 u)$, a fixed pattern of denser and
+emptier patches that does not move. The three bumps move as in the first video, but each sits
+where the map sends it, displaced by about $-\nabla u$ from its place in the reference, and grows,
+shrinks, brightens or fades as it crosses the patches (our reading of eq. (6)). The other side
+of the pair, the reference, is the plain blobs at height 3, which look like the first video on
+another colour range, so it has no video of its own. The exact distance between the two sides
+changes from frame to frame, from 0.0497 to 0.0515 across the evaluated frames, because the
+bumps cross regions that the map moves by different amounts (our reading of eq. (7)).
+
+`feature_population` has no video and no figure. It is one static frame: nothing in it moves,
+so a video would show one picture, and the still-figure command draws five times of a window
+and refuses a selection of fewer than two frames. Its features are listed under [How it was
+generated](#how-it-was-generated) and described under [The feature
+population](#the-feature-population).
 
 ## Equations
 
@@ -274,20 +476,36 @@ amplitude between 0.94 and 0.965 (density ratio 32 to 56), on four grids and two
 and not monotonically in between, so no test pins the threshold
 ([the log](logs/advecting_blobs.md) has the scan).
 
-## What it is for
-
-- **Time-dependent degradations.** A ladder entry of an ordinal, uncalibrated operator whose
-  severity 0 is the identity may set `per_unit_time: true`. Its severity is then a rate,
-  multiplied by the time elapsed since the trajectory's first frame: a translation becomes a
-  wrong advection speed, a displacement growing linearly in time, and noise an error growing in
-  time. On the first frame such an entry does nothing, and its rows there are flagged as no
-  experiment. The `response_along_time` figure shows the result, one line per
-  level against time.
-- **The dynamics family.** The valid prediction time, the decorrelation time, the temporal
-  autocorrelation and the invariant measure are recorded in
-  [issue 094](https://github.com/khegazy/pde_metrics/blob/main/issues/094-dynamics-family-has-a-test-bed-but-no-rollout-input.md),
-  which names this dataset as their test bed.
-
 ## Boundaries
 
 Both axes are periodic.
+
+## References
+
+- Delon, J., Salomon, J. and Sobolevski, A. (2010). Fast transport optimization for Monge costs
+  on the circle. *SIAM Journal on Applied Mathematics* 70(7), 2239–2258.
+  <https://doi.org/10.1137/090772708>; arXiv:0902.3527, read on 2026-11-30 in the arXiv HTML of
+  version 3: Sect. 5, Definition 17, Eq. 14, the average cost per period of the shifted plan,
+  as `circle_w2` integrates it.
+- Gallay, T. and Wayne, C. E. (2005). Global stability of vortex solutions of the
+  two-dimensional Navier–Stokes equation. *Communications in Mathematical Physics* 255, 97–129.
+  <https://doi.org/10.1007/s00220-004-1254-9>; arXiv:math/0402449, read on 2026-11-30 on ar5iv:
+  Sect. 1, Eqs. (7) and (8), the Oseen vortex, with the kinematic viscosity "rescaled to 1".
+- McCann, R. J. (2001). Polar factorization of maps on Riemannian manifolds. *Geometric and
+  Functional Analysis* 11(3), 589–608. <https://doi.org/10.1007/PL00001679>. Read on 2026-11-30
+  in the preprint, MiS Leipzig Preprint 41/1999
+  (<https://files-www.mis.mpg.de/mpi-typo3/preprints/1999/preprint1999_41.pdf>, text extracted
+  with Ghostscript): the theorems "Unique Optimal Maps" and "Existence and Characterization of
+  Optimal Maps", on a connected compact manifold without boundary with the cost $d^2/2$, whose
+  numbers the extraction lost, and the remark that Cordero-Erausquin solved the problem on the
+  flat torus independently. The step from these theorems to the torus maps here is spec 07's
+  argument, not McCann's.
+- Saumier, L.-P., Agueh, M. and Khouider, B. (2015). An efficient numerical algorithm for the L2
+  optimal transport problem with periodic densities. *IMA Journal of Applied Mathematics* 80(1),
+  135–157. <https://doi.org/10.1093/imamat/hxt032>; arXiv:1009.6039, read on 2026-11-30 in the
+  arXiv PDF of version 2 (text extracted with Ghostscript), whose title ends "with Applications
+  to Image processing": Sect. 2, Eq. 3 (the transport problem between periodic densities) and
+  Theorem 2.1 (Cordero-Erausquin's periodic optimal map) with the remark after it; Sect. 3.1,
+  Eq. 4 (the Monge–Ampère equation in $u$); Sect. 5.1 (the potential
+  $u = (1/k)\cos(2\pi\gamma x_1)\sin(2\pi\gamma x_2)$). Numbers as in the arXiv version, not
+  checked against the journal's.
