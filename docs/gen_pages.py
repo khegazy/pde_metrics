@@ -389,9 +389,12 @@ def _write_nav(metrics: list, degradations: list) -> None:
         print("- [Choosing a metric](choosing-a-metric.md)", file=f)
         print("- [Working in the repository](working-with-the-repo.md)", file=f)
         print("- [Catalogue](catalogue.md)", file=f)
-        # One hand-written page per physical problem under docs/datasets/; literate-nav builds
-        # the sub-tree from the directory, as for the ideas.
-        print("- [Datasets](datasets/)", file=f)
+        # One hand-written page per physical problem under docs/datasets/, matched by a
+        # literate-nav wildcard that reaches only the folder's own pages. Literate-nav lists
+        # excluded files as well, so building the sub-tree from the whole directory, as for the
+        # ideas, would put the unpublished dataset logs under datasets/logs/ in the sidebar.
+        print("- Datasets", file=f)
+        print("    - datasets/*.md", file=f)
         print("- [Sensitivity at a glance](sensitivity.md)", file=f)
         print("- [Coverage: every metric on every experiment](coverage.md)", file=f)
         print("- Metrics", file=f)
