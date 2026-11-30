@@ -367,3 +367,70 @@ configuration read it, and the orchestrator deleted it on 2026-11-28 on Kareem's
 - No dynamics figure.
 - `persistence_wasserstein`'s cost here is not measured.
 - The wake, behind the body, is not a dataset (decision 5).
+
+### 2026-11-30, page agent (the page brought to the dataset-page standard, with its video)
+
+- **What changed on the page.** `docs/datasets/supersonic_cylinder.md` now opens with the five
+  standard sections (`docs/recipes/add-a-dataset.md`, step 6). Existing text was moved, not
+  rewritten: the sentence on the planned test of a shock detector moved from "The problem" to
+  "What it tests", and "What is on disk" became a subsection of "How it was generated". A script
+  compared the old and new text: every number, every backticked name and every link of the old
+  page is still there. "The window upstream of the body" and "Spectral metrics" are unchanged,
+  after the five. New: an explanation of a detached bow shock; "What it tests" with a
+  configuration table; "Why this is the right test" with its limits; a table of the key
+  variables with where each is set; GitHub links to the configuration, the solver configuration,
+  `RUN.txt` and the run folders; the video; references.
+- **The video.** `python -m fmeval.cards dynamics kinet_supersonic_cylinder --video pressure`
+  wrote `docs/datasets/_generated/kinet_supersonic_cylinder_dynamics.webm` and its JSON: frames
+  120 to 200 at a stride of 1, 81 frames at 8 per second, 10.1 s, 22 341 bytes, VP9 yuv420p,
+  600 × 500, colour range 0.2 to 0.916. Pressure was chosen because the detector reads it and
+  its jump (3.6) is larger than density's (2.4); density also peaks at 3.45 against the
+  isothermal wall, which would squeeze the shock into the lower part of its colour range. The
+  flow is steady over the window, so the caption says the video barely changes. The start-up
+  before frame 120 is not drawn: the command draws only the evaluated frames, and drawing it
+  would need a change to the configuration. No still figures were drawn: the three evaluated
+  frames are near copies, and the video shows the same field. This closes the open point "No
+  dynamics figure" above.
+- **Gaps filled, and their sources** (each opened on 2026-11-30):
+  - The normal-shock relations and the Rayleigh pitot formula: Ames Research Staff 1953, NACA
+    Report 1135, Eqs. 93, 94, 96 and 100, pp. 618–619, read from the scanned report on NTRS
+    (rendered with Ghostscript). At Mach 1.8 they give $p_2/p_1 = 3.613$,
+    $\rho_2/\rho_1 = 2.3592$, $M_2 = 0.617$ and $p_{t_2}/p_1 = 4.670$, so $p_{t_2} = 0.934$.
+  - Billig's stand-off and vertex-curvature correlation for a cylinder: Roohi 2026,
+    arXiv:2609.17593, Sect. 5.10.3, Eq. 8, which also reports an Euler solution at Mach 2.7
+    reading its stand-off 7.7 to 12.3% above Billig's, and says agreement with Billig "checks
+    the Euler solution and the detector together". Billig 1967 itself was not opened (AIAA
+    paywall). The constant 4.67 is checked twice: Roohi's Billig value at Mach 2.7,
+    $\Delta/D = 0.36624$, and Cengizci and Uğur 2026 (arXiv:2608.14883, Table 1), $\Delta/R = 1.241$
+    at Mach 2, both follow from Eq. 8 with 4.67. Huang et al. 2026 (arXiv:2604.00953, Eq. 4)
+    print 4.76, which neither value fits; it is not cited.
+  - Stand-off against Mach number as a kinetic solver's validation on a 2D cylinder:
+    Bhadauria and Karlin 2023, arXiv:2306.03821, Sect. V.C, Fig. 7 (read via ar5iv).
+- **Measured for the page** (scratch script `/pscratch/sd/k/khegazy/tmp_dataset_pages/cyl_work/arc.py`
+  through the configuration's reader, and the converted file read directly):
+  - The pressure at the last fluid node ahead of the nose, (145, 150): 0.9265, 0.9257 and
+    0.9253 at frames 120, 160 and 200, 0.8 to 0.9% below the pitot value 0.934.
+  - The largest two-cell pressure ratio per row (the detector's ratio, both axes), frames 120 and
+    200: 1.830 and 1.882 on the centre line (y 150), 1.781 and 1.791 at y 180, 1.713 and 1.706
+    at y 190, 1.48 at y 250, against $R = 1.805$. The pressure six cells behind the front, over
+    the inflow: 3.735 and 3.708 at y 150, 3.388 and 3.395 at y 190, 2.703 and 2.744 at y 250.
+    Cells at or above 1.805: 51 and 49, y 125 to 175, as the page's 45 to 56.
+  - *Inference:* the flagged set ends where the front, spread over three to four cells, stops
+    giving a two-cell ratio of 1.805, not where the shock weakens to a normal Mach number of 1.3
+    (spec 03, constraint 2 rather than constraint 3). Spec 03, Sect. 4.7, expected the flagged
+    set to be an arc truncated where the shock weakens toward the threshold, and the build
+    order's "a real curved front" follows it; on this run the flagged set is a short, nearly
+    straight segment. The page states this under "Its limits".
+  - Billig's correlation at Mach 1.8 gives a stand-off of 32.6 cells for $R = 20$; the run's
+    37 cells is 13% larger, and the 1000 × 600 run's 36 to 37 cells shows it is not the grid.
+    The cause is not established.
+- **Found doubtful, not changed on the page.** The first entry of the section above
+  (2026-11-27) and build-order step 28 call this "the repository's only two-dimensional solver
+  shock"; the double Mach reflection (`kinet_double_mach_reflection`) is now a second one, with
+  moving shocks. The page does not repeat the claim; it says this front is the one that stands
+  still compared with the double Mach reflection.
+- **Not verified.** The suite and the site build were run on the final text (the commit
+  message records the counts). The causes of the 13% stand-off excess and of the 0.8 to 0.9%
+  pitot deficit were not investigated. What a degradation of the candidate does to a reference
+  set with a margin of 1.4 to 4.3% (the empty-set conventions of issues 102 and 120) is reasoning,
+  not measured on the ladder.
