@@ -204,6 +204,10 @@ python -m fmeval.cards dynamics <name> --video            # 1D: every field, as 
 ```
 
 which write to `docs/datasets/_generated/`, each with the numbers behind it in a JSON beside it.
+Where a configuration evaluates too few frames to show motion but its run saved more, add
+`--override KEY=VALUE` (repeatable) to the video command to draw those frames, for example
+`--override dataset.time.start=0` or `--override dataset.path=<the densely saved frames>`; the
+JSON records the overrides, and the caption states them.
 The video takes every Nth stored frame from the first to the last evaluated frame, N the
 smallest stride that keeps at most `N_VIDEO_FRAMES` (120); `time.reduction` is not used. Every
 frame shares one colour range (2D) or one pair of axis limits (1D). It is VP9 in WebM, yuv420p,

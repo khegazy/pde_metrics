@@ -16,6 +16,7 @@ a JSON beside it.
 from __future__ import annotations
 
 import shutil
+from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
@@ -147,7 +148,8 @@ def generate(name: str, *, out: Path = FIGURES) -> list[Path]:
     return written
 
 
-def video(name: str, channel: str | None = None, *, out: Path = FIGURES) -> Path:
+def video(name: str, channel: str | None = None, *, overrides: Sequence[str] = (),
+          out: Path = FIGURES) -> Path:
     """Write a video of one dataset config's evaluated window and return its path.
 
     The frames are every ``stride``-th stored frame from the first to the last frame the
@@ -167,6 +169,11 @@ def video(name: str, channel: str | None = None, *, out: Path = FIGURES) -> Path
         channel: The one channel to show, labelled as the still figures are (``vorticity``,
             ``velocity_x``); required on a 2D dataset. None on a 1D dataset shows every field,
             one axes each.
+        overrides: Config overrides applied after ``dataset=<name>``, written as on
+            ``evaluate.py``'s command line, for motion the configuration's own selection
+            cannot show: a run's densely saved frames in place of the few it evaluates
+            (``dataset.path=...``, ``dataset.time.start=0``). They are recorded in the JSON,
+            so a video always says what it was drawn from.
         out: Directory to write into.
 
     Raises:
@@ -178,7 +185,7 @@ def video(name: str, channel: str | None = None, *, out: Path = FIGURES) -> Path
     if shutil.which("ffmpeg") is None:
         raise FileNotFoundError("ffmpeg is not on the path; a dataset video is encoded by "
                                 "matplotlib's ffmpeg writer with the libvpx-vp9 encoder")
-    job = build_job(compose_config(f"dataset={name}"))
+    job = build_job(compose_config(f"dataset={name}", *overrides))
     with open_trajectory(job.dataset, job.paths, allow_url=False) as trajectory:
         evaluated = job.dataset.time.resolve(len(trajectory))
         grid = trajectory.grid
@@ -232,7 +239,8 @@ def video(name: str, channel: str | None = None, *, out: Path = FIGURES) -> Path
                 writer.grab_frame()
         plt.close(fig)
     write_strict_json(path.with_suffix(".json"), {
-        "dataset": name, "channels": list(chosen), "stride": int(stride),
+        "dataset": name, "overrides": list(overrides), "channels": list(chosen),
+        "stride": int(stride),
         "n_frames": len(frames), "first_frame": frames[0].index,
         "last_frame": frames[-1].index, "frame_index": [f.index for f in frames],
         "time": [f.time for f in frames], "limits": limits, "fps": fps,

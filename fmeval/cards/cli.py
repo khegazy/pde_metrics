@@ -271,8 +271,12 @@ def cmd_exemplars(args: argparse.Namespace) -> int:
 
 def cmd_dynamics(args: argparse.Namespace) -> int:
     """Draw one dataset's dynamics for its page in docs/datasets/: still figures, or a video."""
+    if args.override and args.video is None:
+        raise SystemExit("--override applies to --video only: the still figures are always "
+                         "the configuration's own evaluated frames")
     written = (dataset_figures.generate(args.dataset) if args.video is None
-               else [dataset_figures.video(args.dataset, args.video or None)])
+               else [dataset_figures.video(args.dataset, args.video or None,
+                                           overrides=args.override)])
     for path in written:
         print(f"wrote {path}")
     return 0
@@ -357,6 +361,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="write a video of the evaluated window instead of the still figures; on a 2D "
              "dataset name the channel (vorticity, velocity_x, ...), on a 1D dataset name one "
              "field or nothing for every field")
+    dynamics.add_argument(
+        "--override", action="append", default=[], metavar="KEY=VALUE",
+        help="with --video, a config override applied after dataset=<name>, repeatable, to "
+             "draw frames the configuration does not evaluate (dataset.time.start=0, "
+             "dataset.path=<a run's densely saved frames>); recorded in the video's JSON")
     dynamics.set_defaults(func=cmd_dynamics)
 
     overview = sub.add_parser(

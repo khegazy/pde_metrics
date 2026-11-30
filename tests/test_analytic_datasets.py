@@ -1489,6 +1489,15 @@ def test_the_dynamics_video_strides_the_window(name, channel, channels, stride, 
             dataset_figures.video(name, None, out=tmp_path)
 
 
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is not on the path")
+def test_the_dynamics_video_is_drawn_under_its_overrides_and_records_them(tmp_path):
+    """An override changes which frames the video shows, here the first of them, and the
+    JSON names it, so a video drawn from more than the configuration evaluates says so."""
+    path = dataset_figures.video("burgers", overrides=["dataset.time.start=1"], out=tmp_path)
+    record = json.loads(path.with_suffix(".json").read_text())
+    assert record["overrides"] == ["dataset.time.start=1"] and record["first_frame"] == 1
+
+
 def test_every_committed_dataset_video_is_under_the_size_ceiling():
     """The videos are committed to a public repository, so none may pass ``VIDEO_MAX_BYTES``."""
     sizes = {p.name: p.stat().st_size for p in dataset_figures.FIGURES.glob("*.webm")}
