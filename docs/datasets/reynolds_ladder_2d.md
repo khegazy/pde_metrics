@@ -172,22 +172,26 @@ without the project's file system could not read `kinet_re5e4` or `kinet_re5e4_d
 
 *The vorticity of `kinet_re5e4` over its default time selection: every 83rd stored frame (a
 stride of 83) from frame 1 to frame 9878, $t = 0.0002$ to $2.228$, 120 frames shown at 12 per
-second, on one colour range, $[-0.0177, 0.0177]$, shared by every frame, on the stored $256^2$
-grid; made by `python -m fmeval.cards dynamics kinet_re5e4 --video vorticity`, with the frames and
-the colour range in `docs/datasets/_generated/kinet_re5e4_dynamics.json`. Consecutive frames are
-83 steps of the $256^2$ clock, 0.019 time units, apart, so the motion is continuous; the
-developed-flow window the metric pages cite, frames 2000 to 10000, is its last four fifths, from
-$t = 0.451$.* If the video does not play (Safari before version 16, or Safari on iOS before
+second (10 seconds), on one colour range, $[-0.0177, 0.0177]$, shared by every frame, on the
+stored $256^2$ grid, which is the grid the metrics are tested on (the configuration sets no
+coarser analysis grid); made by `python -m fmeval.cards dynamics kinet_re5e4 --video vorticity`,
+with the frames, the grid and the colour range in
+`docs/datasets/_generated/kinet_re5e4_dynamics.json`. Consecutive frames are 83 steps of the
+$256^2$ clock, 0.019 time units, apart, so the motion is continuous. Testing uses every 50th
+frame, frames 1, 51, ..., 9951 by default and frames 2000 to 10000 in the runs the metric pages
+cite, the video's last four fifths, from $t = 0.451$.* If the video does not play (Safari before version 16, or Safari on iOS before
 17.4), [download it](_generated/kinet_re5e4_dynamics.webm).
 
 There is one video. The other configurations are the same flow, and the video command draws
 only a configuration's own fields: the truth of `kinet_shear_layer_ensemble` without its members,
 the targets of `forecast_re5e4` without their predictions, and the $512^2$ reference of
 `kinet_shear_layer_refinement` without its candidate. Each such video would look like this one and
-would not show what makes the configuration different.
+would not show what makes the configuration different; the stills at the end of this section
+show, for each of the three, the reference beside what the metrics score against it.
 
-The figures show each field at five times spread over the whole trajectory, on colour limits
-shared across the row. They were drawn by `python -m fmeval.cards dynamics kinet_re5e4`, and
+The figures show each field at five of the tested frames, 1, 2451, 4951, 7451 and 9951, spread
+over the whole trajectory, on colour limits shared across the row, on the stored $256^2$ grid the
+metrics are tested on. They were drawn by `python -m fmeval.cards dynamics kinet_re5e4`, and
 the numbers behind each are in the JSON beside it under `docs/datasets/_generated/`.
 
 ![Density at five times](_generated/kinet_re5e4_density.png)
@@ -201,8 +205,37 @@ the numbers behind each are in the JSON beside it under `docs/datasets/_generate
 ![Vorticity of the development dataset at five times](_generated/kinet_re5e4_dev_vorticity.png)
 
 *The development dataset covers only the first 100 solver steps: the shear layers are still
-straight.* The other fields of `kinet_re5e4_dev` are drawn beside these figures under
+straight. Frames 1, 25, 50, 75 and 100 of the 100 it tests, on the stored $256^2$ grid it is
+tested on.* The other fields of `kinet_re5e4_dev` are drawn beside these figures under
 `docs/datasets/_generated/`.
+
+The three stills below show what is scored against a reference, each at the last frame its
+configuration tests, on the grid it is tested on, with the fields on one colour range and, below
+each, its difference from the reference on one signed range. Each was drawn by
+`python -m fmeval.cards dynamics <configuration> --scored vorticity`, with the numbers in the JSON
+beside it under `docs/datasets/_generated/`.
+
+![The ensemble's truth beside four of its members](_generated/kinet_shear_layer_ensemble_scored.png)
+
+*`kinet_shear_layer_ensemble` from start 2000 at lead 5000 steps (frame 500, its last tested
+frame) on its stored $256^2$ test grid: the truth, the 17th run (`member_00`), beside the first four
+of the 16 members it is scored against; the members depart from the truth on the filaments, by up
+to $6.9 \times 10^{-3}$ against a field range of $\pm 0.016$, and the vortices agree.*
+
+![A 64 x 64 target beside its prediction](_generated/forecast_re5e4_scored.png)
+
+*`forecast_re5e4` at frame 59, the tenth prediction step (1250 solver steps, lead time 1.128) of
+the $64^2$ run's forecast from step 1250 (`F-906861_64_Re_50k_from_256_to_64/forecast_t0-1250`),
+on the common $64^2$ grid the pooled runs are tested on (`--override analysis_grid.resolution=64`):
+the target beside its prediction, whose vortex peaks are about a quarter lower (0.0118 against
+0.0160) and whose fine filaments are gone (our reading of the figure).*
+
+![The 512 x 512 reference beside the 256 x 256 run](_generated/kinet_shear_layer_refinement_scored.png)
+
+*`kinet_shear_layer_refinement` at frame 100, $t = 0.451$, its last tested frame, on the $256^2$
+grid it is tested on: the $512^2$ reference block-averaged by 2 beside the $256^2$ run scored
+against it, whose departure, up to 1.26 against a field range of $\pm 73.6$ (vorticity in the
+units of `box: 1`), lies along the two rolling shear layers.*
 
 ## The Reynolds ladder
 
@@ -461,8 +494,10 @@ The first compares the three runs on one $64^2$ grid, block-averaging the finer 
 that pools frames from different grids without a common analysis grid stops and says so. The
 second scores one run at its own resolution.
 
-No dynamics figure is drawn for this configuration: `python -m fmeval.cards dynamics` draws one
-grid per figure, and these runs are on three. The $256^2$ targets are frames of the archived
+The still at the end of [The dynamics](#the-dynamics) shows one target beside its prediction on
+the common $64^2$ grid; the time-series figures are not drawn for this configuration, because
+`python -m fmeval.cards dynamics` draws one grid per figure and these runs are on three. The
+$256^2$ targets are frames of the archived
 $256^2$ run; the current `kinet_re5e4`, drawn at the top of this page, is the same flow on a finer
 grid, and the archived run differs from it by up to 6% of the rms velocity and half the rms
 vorticity over frames 2000 to 10000 ([below](#the-grid)). A score on this dataset therefore says

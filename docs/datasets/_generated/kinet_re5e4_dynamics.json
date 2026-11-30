@@ -1,10 +1,16 @@
 {
+  "analysis_resolution": null,
   "channels": [
     "vorticity"
   ],
+  "coarsening_factor": 1,
   "codec": "libvpx-vp9",
   "crf": 34,
   "dataset": "kinet_re5e4",
+  "drawn_grid": [
+    256,
+    256
+  ],
   "first_frame": 1,
   "fps": 12,
   "frame_index": [
@@ -132,8 +138,8 @@
   "last_frame": 9878,
   "limits": {
     "vorticity": [
-      -0.017741570792671375,
-      0.017741570792951095
+      -0.01774157079267137,
+      0.017741570792951127
     ]
   },
   "n_frames": 120,
@@ -141,6 +147,11 @@
   "pixels": [
     600,
     500
+  ],
+  "remap": "block_mean",
+  "stored_grid": [
+    256,
+    256
   ],
   "stride": 83,
   "time": [

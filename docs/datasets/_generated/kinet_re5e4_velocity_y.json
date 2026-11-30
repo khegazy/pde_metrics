@@ -1,5 +1,11 @@
 {
+  "analysis_resolution": null,
+  "coarsening_factor": 1,
   "dataset": "kinet_re5e4",
+  "drawn_grid": [
+    256,
+    256
+  ],
   "field": "velocity_y",
   "frame_index": [
     1,
@@ -42,6 +48,11 @@
       }
     }
   },
+  "remap": "block_mean",
+  "stored_grid": [
+    256,
+    256
+  ],
   "time": [
     0.00022552744890219753,
     0.5527677772592862,

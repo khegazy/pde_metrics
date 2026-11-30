@@ -302,3 +302,9 @@ severities each, which would save about 6 s of the 42 s per frame.
   `metrics/crps/card.md` (lines 256 to 258) still says that when an ensemble of real runs exists
   (issue 004) the card should be regenerated against it, as if none existed; a metric card is not
   edited here, and the sentence was reported to the coordinator.
+
+## 2026-11-30: the pictures drawn on the tested grid (pictures agent)
+
+- **Why.** Kareem, 2026-11-30: "When displaying results, you should show them at the spatial resolution that the metrics are being tested on, unless the video becomes way too large." `python -m fmeval.cards dynamics` now draws every frame through `fmeval.remap.onto_analysis_grid`, the function the evaluation calls, with the configuration's `analysis_grid.resolution`, after recomputing derived fields as `evaluate.py` does (`RecomputingTrajectory` when `recompute_derived` is set); each JSON records `stored_grid`, `analysis_resolution`, `coarsening_factor`, `remap` and `drawn_grid`, and each frame title names the grid drawn.
+- **What changed.** The truth's still redrawn (the $64^2$ grid is the tested grid; numbers unchanged), and a new still, `synthetic_ensemble_scored.png`, drawn by `python -m fmeval.cards dynamics synthetic_ensemble --scored density`: at frame 11, the last tested frame, the truth beside the first four of the 16 members, on one colour range, with each member's difference from the truth below it. Embedded in "The dynamics" with a caption.
+- **Verified.** Every new frame title, still and an extracted pair of frames of every video looked at; the default test suite, `python -m fmeval.cards check --all` and `mkdocs build --strict` pass (details in the commit messages).

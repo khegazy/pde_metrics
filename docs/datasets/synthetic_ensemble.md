@@ -287,9 +287,19 @@ noise. Five frames side by side show the same.
 
 *The truth at five frames: the two-scale pattern drifting from frame to frame, under the
 noise. Drawn by `python -m fmeval.cards dynamics synthetic_ensemble`.* The frames are the
-reader's computed frames 0, 2, 5, 8 and 11, on one colour range shared by all five,
-$[-1.86, 1.99]$, on the native $64^2$ grid; the members are not drawn. The numbers behind the
-figure are in `docs/datasets/_generated/synthetic_ensemble_density.json`.
+reader's computed frames 0, 2, 5, 8 and 11, five of the 12 tested, on one colour range shared
+by all five, $[-1.86, 1.99]$, on the stored $64^2$ grid the metrics are tested on; the members are
+drawn in the next figure. The numbers behind the figure are in
+`docs/datasets/_generated/synthetic_ensemble_density.json`.
+
+![The truth beside four of its members](_generated/synthetic_ensemble_scored.png)
+
+*The truth at frame 11, the last tested frame, beside the first four of the 16 members it is
+scored against, on one colour range, $[-2.06, 1.95]$, with each member's difference from the
+truth below it on one signed range, on the $64^2$ test grid: the same drifting pattern under
+independent noise, so the differences are noise alone. Drawn by
+`python -m fmeval.cards dynamics synthetic_ensemble --scored density`; the numbers are in
+`docs/datasets/_generated/synthetic_ensemble_scored.json`.*
 
 ## What the evaluation sees
 
