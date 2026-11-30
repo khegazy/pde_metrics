@@ -1,0 +1,3 @@
+job_62313120 n500_re300_bgk simulate lane=0 rc=0 wall_s=234.73 start=1796065686.009081993 end=1796065920.742661050
+[2026-11-30 11:11:56] Rollout finished in 166.6 s (stop_reason=completed, accepted=2000, rejects=0)
+[2026-11-30 11:11:56]                 elapsed=2m 46s recent 100 steps=3.7s (36.91 ms/step) eta=0.0s

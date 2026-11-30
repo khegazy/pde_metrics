@@ -1,0 +1,4 @@
+coarse tier steps [200. 400. 600. 800.] ... 3000.0
+pressure max |coarse_grain - block mean| / max, steps 1000, 2000, 3000: 0.0e+00
+density max |coarse_grain - block mean| / max, steps 1000, 2000, 3000: 0.0e+00
+velocity max |coarse_grain - block mean| / max, steps 1000, 2000, 3000: 0.0e+00

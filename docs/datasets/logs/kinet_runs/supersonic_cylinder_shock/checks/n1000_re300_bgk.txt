@@ -1,0 +1,45 @@
+--- frame 1200: standoff 36.16  nose p 0.9302 (pitot 0.9339)  width(p, max slope) 2.48  flagged window 344 upstream 344
+    contiguous flagged rows [57, 243]  reach [93, 93]  Mn(geom) at ends [1.602 1.602]  Mn(p) at ends [1.599 1.599]  x_s at ends [136.3 136.3]
+    rows where Mn(geom) first <= 1.3: below None above None
+    overshoot fall (rows 0, 40, 80) [np.float64(0.0), np.float64(0.00319), np.float64(0.05106)]  ripple: layer y 1.95e-04, upstream y 1.57e-09, upstream x 3.41e-09
+    y 150 (off   0): x_s  109.9 rmax 2.379 flag 1 Mn_geom 1.800 Mn_p 1.853 p_behind/p1 3.838
+    y 120 (off  30): x_s  113.0 rmax 2.315 flag 1 Mn_geom 1.763 Mn_p 1.788 p_behind/p1 3.563
+    y 180 (off  30): x_s  113.0 rmax 2.315 flag 1 Mn_geom 1.763 Mn_p 1.788 p_behind/p1 3.563
+    y 110 (off  40): x_s  115.3 rmax 2.333 flag 1 Mn_geom 1.742 Mn_p 1.752 p_behind/p1 3.412
+    y 190 (off  40): x_s  115.3 rmax 2.333 flag 1 Mn_geom 1.742 Mn_p 1.752 p_behind/p1 3.412
+    y  90 (off  60): x_s  121.7 rmax 2.095 flag 1 Mn_geom 1.688 Mn_p 1.688 p_behind/p1 3.157
+    y 210 (off  60): x_s  121.7 rmax 2.095 flag 1 Mn_geom 1.688 Mn_p 1.688 p_behind/p1 3.157
+    y  70 (off  80): x_s  130.0 rmax 1.930 flag 1 Mn_geom 1.635 Mn_p 1.631 p_behind/p1 2.938
+    y 230 (off  80): x_s  130.0 rmax 1.930 flag 1 Mn_geom 1.635 Mn_p 1.631 p_behind/p1 2.938
+    y  50 (off 100): x_s  140.0 rmax 1.799 flag 0 Mn_geom 1.586 Mn_p 1.582 p_behind/p1 2.752
+    y 250 (off 100): x_s  140.0 rmax 1.799 flag 0 Mn_geom 1.586 Mn_p 1.582 p_behind/p1 2.752
+--- frame 1600: standoff 36.70  nose p 0.9292 (pitot 0.9339)  width(p, max slope) 2.29  flagged window 355 upstream 355
+    contiguous flagged rows [51, 249]  reach [99, 99]  Mn(geom) at ends [1.597 1.597]  Mn(p) at ends [1.588 1.588]  x_s at ends [138.2 138.2]
+    rows where Mn(geom) first <= 1.3: below None above None
+    overshoot fall (rows 0, 40, 80) [np.float64(0.0), np.float64(0.00347), np.float64(0.04866)]  ripple: layer y 1.94e-04, upstream y 1.74e-09, upstream x 4.59e-09
+    y 150 (off   0): x_s  109.3 rmax 2.544 flag 1 Mn_geom 1.800 Mn_p 1.846 p_behind/p1 3.811
+    y 120 (off  30): x_s  112.3 rmax 2.414 flag 1 Mn_geom 1.767 Mn_p 1.786 p_behind/p1 3.555
+    y 180 (off  30): x_s  112.3 rmax 2.414 flag 1 Mn_geom 1.767 Mn_p 1.786 p_behind/p1 3.555
+    y 110 (off  40): x_s  114.6 rmax 2.280 flag 1 Mn_geom 1.744 Mn_p 1.752 p_behind/p1 3.413
+    y 190 (off  40): x_s  114.6 rmax 2.280 flag 1 Mn_geom 1.744 Mn_p 1.752 p_behind/p1 3.413
+    y  90 (off  60): x_s  120.8 rmax 2.028 flag 1 Mn_geom 1.693 Mn_p 1.689 p_behind/p1 3.161
+    y 210 (off  60): x_s  120.8 rmax 2.028 flag 1 Mn_geom 1.693 Mn_p 1.689 p_behind/p1 3.161
+    y  70 (off  80): x_s  129.0 rmax 1.931 flag 1 Mn_geom 1.641 Mn_p 1.634 p_behind/p1 2.947
+    y 230 (off  80): x_s  129.0 rmax 1.931 flag 1 Mn_geom 1.641 Mn_p 1.634 p_behind/p1 2.947
+    y  50 (off 100): x_s  138.8 rmax 1.805 flag 0 Mn_geom 1.595 Mn_p 1.585 p_behind/p1 2.765
+    y 250 (off 100): x_s  138.8 rmax 1.805 flag 0 Mn_geom 1.595 Mn_p 1.585 p_behind/p1 2.765
+--- frame 2000: standoff 36.93  nose p 0.9288 (pitot 0.9339)  width(p, max slope) 2.52  flagged window 348 upstream 348
+    contiguous flagged rows [50, 250]  reach [100, 100]  Mn(geom) at ends [1.598 1.598]  Mn(p) at ends [1.587 1.587]  x_s at ends [138.2 138.2]
+    rows where Mn(geom) first <= 1.3: below None above None
+    overshoot fall (rows 0, 40, 80) [np.float64(0.0), np.float64(0.00188), np.float64(0.0512)]  ripple: layer y 1.94e-04, upstream y 2.04e-09, upstream x 5.54e-09
+    y 150 (off   0): x_s  109.1 rmax 2.484 flag 1 Mn_geom 1.800 Mn_p 1.847 p_behind/p1 3.812
+    y 120 (off  30): x_s  112.1 rmax 2.358 flag 1 Mn_geom 1.766 Mn_p 1.786 p_behind/p1 3.555
+    y 180 (off  30): x_s  112.1 rmax 2.358 flag 1 Mn_geom 1.766 Mn_p 1.786 p_behind/p1 3.555
+    y 110 (off  40): x_s  114.3 rmax 2.331 flag 1 Mn_geom 1.745 Mn_p 1.751 p_behind/p1 3.412
+    y 190 (off  40): x_s  114.3 rmax 2.331 flag 1 Mn_geom 1.745 Mn_p 1.751 p_behind/p1 3.412
+    y  90 (off  60): x_s  120.5 rmax 2.141 flag 1 Mn_geom 1.693 Mn_p 1.690 p_behind/p1 3.164
+    y 210 (off  60): x_s  120.5 rmax 2.141 flag 1 Mn_geom 1.693 Mn_p 1.690 p_behind/p1 3.164
+    y  70 (off  80): x_s  128.6 rmax 1.969 flag 1 Mn_geom 1.645 Mn_p 1.635 p_behind/p1 2.952
+    y 230 (off  80): x_s  128.6 rmax 1.969 flag 1 Mn_geom 1.645 Mn_p 1.635 p_behind/p1 2.952
+    y  50 (off 100): x_s  138.2 rmax 1.857 flag 1 Mn_geom 1.598 Mn_p 1.587 p_behind/p1 2.771
+    y 250 (off 100): x_s  138.2 rmax 1.857 flag 1 Mn_geom 1.598 Mn_p 1.587 p_behind/p1 2.771

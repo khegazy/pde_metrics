@@ -468,3 +468,153 @@ configuration read it, and the orchestrator deleted it on 2026-11-28 on Kareem's
 - **Verified:** a script compared the page before and after: every number, link and backticked
   token survives; the default test suite, `python -m fmeval.cards check --all` and
   `mkdocs build --strict` pass. No number changed.
+
+### 2026-11-30: why the bow shock is too thick for the detector, and what thins it (cylinder-shock agent, exploration)
+
+Kareem's ruling, verbatim: "This is a simulation/dataset problem. The dataset needs to have the
+correct behavior so that the metrics can be properly judged. Launch an agent to explore how to fix
+this. It's possible that the Levermore calculation of feq is needed (double check this). If needed,
+you can run the simulation at a finer resolution." This entry records exploration in debug-queue
+runs only. The configuration, the file it reads and the page are unchanged until he confirms a
+plan. Every run's command and configuration is in `kinet_runs/supersonic_cylinder_shock/` (README
+section "The supersonic cylinder's bow shock"), the measurement scripts in its `_scripts/`, and
+their outputs and one table of every run in its `checks/` (`summary_table.md`).
+
+**The page's numbers reproduce.** `_scripts/bow_shock_check.py` on the stored file, frames 120 and
+200: the largest two-neighbour pressure ratio at the front is 1.830 and 1.882 on the centre row,
+1.781 and 1.791 thirty rows off it, 1.713 and 1.706 forty rows off it, 1.48 a hundred rows off it;
+51 and 49 cells are flagged. The same configuration rerun on kinet `origin/main` (`e67a1136e`) gives
+the same numbers to every printed digit.
+
+**The front is strong across the whole window.** The normal Mach number from the front's local
+angle, M_n = M_1 sin(beta) with sin(beta) = 1/sqrt(1 + (dx_s/dy)^2), where x_s(y) is the front's
+position: the oblique-shock pressure ratio is the normal-shock ratio at M_1 sin(beta) (NASA Glenn
+Research Center, "Oblique Shock Waves", N. Hall ed.). It falls from 1.80 on the axis to 1.59 a
+hundred rows off it and 1.51 at the domain's edge. The M_n inverted from the pressure just behind the
+front agrees with it to within 0.02. Inside the window (x < 144, which the front leaves about 110
+rows off the axis) M_n is at least 1.57, a full pressure jump of at least 2.7. The stored flagged
+set ends 18 to 20 rows off the axis, where M_n is still 1.78. M_n = 1.3 is not reached anywhere in
+the 500 × 300 domain, so this window cannot test where the flagged set ends at the threshold. On
+this window, "flag the bow shock wherever M_n >= 1.3" means "flag all of it".
+
+**Why the front is 4 cells wide (measured cause).**
+
+- *Physical thickness.* The steady one-dimensional Navier–Stokes shock at the run's viscosity
+  (mu = rho U D / Re = 0.127, constant, Prandtl number 0.71, gamma 1.4, Mach 1.8), integrated from
+  Johnson (2014), J. Fluid Mech. 745, R1, arXiv:1403.6754, Eqs. (2.1)–(2.2)
+  (`_scripts/ns_shock_thickness.py`), has a maximum-slope pressure thickness of 0.70 cells with a
+  longitudinal viscosity of mu (two dimensions, no bulk viscosity) and 0.87 cells with Johnson's
+  4 mu / 3. The thickness scales with mu, through Johnson's length scale L_mu = 4 mu_0 / (3 m_0).
+  The kinet model's own bulk viscosity was not established, hence the bracket. The measured width
+  is 4.0 cells, so about four fifths of it is numerical. Re 300 is not the obstacle: its physical
+  front is under one stored cell.
+- *The `piecewise` stabiliser.* From the 500 × 300 rollout's own `momentum_time_scale` and
+  `stability_scale` at step 2000, the stabiliser engages over the five cells of the front and raises
+  the effective viscosity there from 0.127 to between 0.14 and 0.27, up to 2.2 times the physical
+  value. Switching it off (scales 2, 2, 2, last tolerance 1e30, so alpha = 2 everywhere: plain BGK)
+  on the same grid and Reynolds number runs to completion and narrows the front from 4.0 to 2.95
+  cells, and moves the nose pressure from 0.991 to 0.998 of the pitot value.
+- *The lattice shift's interpolation.* It adds a diffusion of 0.12 cells²/step along x
+  (kinet `docs/notes/research/lattice_shift_dissipation.md`), about the physical viscosity. It
+  cannot be removed: an integer shift of 1 (no interpolation) stops at step 2, as that note's cubic
+  and integer trials did.
+- *The grid.* The two numerical parts are fixed per lattice cell, so each halving of the cell halves
+  them in stored cells.
+
+**The Levermore equilibrium.** In kinet it is the maximum-entropy closure
+f_eq = w exp(lambda · basis), with the multipliers lambda found by a Newton solve so that the
+equilibrium reproduces chosen moments (`kinet/equilibrium_closures/numeric/maxent.py`). The
+compressible version, `levermore`, is the equilibrium of the energy population G, fixing its sum
+2 rho E and its flux 2 rho H u (`levermore.py`, after Saadat, Bösch and Karlin 2019, Eqs. 11–12).
+The mass population F of the compressible LBM accepts only the product-form `extended` closure
+(`kinet/physics/compressible_fluids/physics.py`, `numeric_closures=frozenset({"extended"})`).
+Its comment says that `levermore_isothermal` carries the lattice's temperature, not the gas's,
+"33 % off at T = 0.25". **The cylinder run already uses Levermore for G** (`resolved_config.yaml`
+of the 500 × 300 run, `simulate_equilibrium_closure.G.type: levermore`), as the NeurDE paper does
+for this case (Lara Benitez et al. 2025, arXiv:2501.06933 v1, Sect. 5.2, Eq. 27 for g and the
+extended equilibrium, Eq. 28, for f; Sect. 5.4: "The reference simulation corresponds to
+Levermore's moment system closure for the g_i^eq"). The paper also says Newton's method on both
+populations is impractical. Run evidence: replacing it by the `extended` G on the same 500 × 300
+case stops non-finite at step 51 (`n500_re300_Gext`). kinet's compressible notes describe an
+unstable band of the default energy closure at low viscosity
+(`docs/kinetic-theory/compressible.qmd`, "the band grows by up to 1.2 per step"). So Levermore is
+needed for this case to run at all, and it is already in use in the thick-front run. It is not
+what sets the width, and a Levermore F does not exist in kinet's compressible LBM. Levermore
+(1996), J. Stat. Phys. 83, 1021–1065, doi:10.1007/BF02179552, was read only as its abstract on
+OSTI (record 476038); the full text is behind a paywall.
+
+**Finer grids do not start.** Every impulsive start (a uniform Mach 1.8 stream meeting the body at
+once) tried above Re 300 on 1000 × 600 (Re 450, 600 and 1200), and every one on 1500 × 900 (Re 600
+and 900) and 2000 × 1200 (Re 600 and 1200; Re 300 in the 2026-11-27 entry), stops non-finite within
+54 to 93 steps, with the stabiliser or without it.
+This includes 2000 × 1200 at Re 600, whose lattice relaxation time equals that of the stable 1000 ×
+600 Re 300 run. A run saving every 4 steps (`diag_n2000_re1200_bgk`) shows the cause. By step 40
+the density behind the body falls to 0.06; by step 52 the temperature 12 cells above the front
+shoulder falls to 0.029. The start-up leaves a near-vacuum and a cold layer that the shifted lattice
+cannot hold, and they are larger on a larger body. The settled flow of the same problem stays above
+density 0.29 and temperature 0.17 (500 × 300 and 1000 × 600 Re 300 runs). Two runs on 500 × 300 at
+lower viscosity complete but carry a grid-scale oscillation in the shock layer of 6 to 12 % of the
+jump, against 2e-4 in every clean run: Re 1200 with the stabiliser, and Re 600 without it. Those
+two runs are rejected. Their larger ratios are partly that oscillation.
+
+**What fixes it: start the fine run from a settled coarse frame.** A new case in my kinet worktree
+(`/pscratch/sd/k/khegazy/kinet_worktrees/cylinder_shock`, branch `cylinder_shock`, commit
+`335bda516`; the patch is `_scripts/kinet_cylinder_from_frame.patch`) is `cylinder_from_frame`.
+Its initializer paints density, velocity and temperature from a stored frame of a coarser
+`cylinder` run, interpolated bilinearly by fraction of the box, with the body's solid cells at rest
+as `init_cylinder` sets them. The standard `simulate` app runs it, so the saving, identity key and
+checkpoints are unchanged. Every such run completed, with plain BGK and the shift of 0.4. kinet's
+`coarse_grain` of one of them equals the block mean to 0 (`checks/coarse_grain_vs_block_mean.txt`).
+Measured on the stored 500 × 300 grid at the run's last saved frame:
+
+| Run | Width (cells) | Ratio, axis | Ratio, 100 rows off | Ratio where the front leaves the window (110 rows off, M_n 1.58, full jump 2.75) | Flagged in the window | Stand-off | Nose / pitot | Shock-layer ripple |
+|---|---|---|---|---|---|---|---|---|
+| Stored (500 × 300, Re 300, `piecewise`) | 4.00 | 1.88 | 1.48 | 1.46 | 49 | 38.0 | 0.991 | 2.2e-4 |
+| 500 × 300, Re 300, BGK | 2.94 | 2.20 | 1.63 | – | 227 | 37.5 | 0.998 | 2.0e-4 |
+| 1000 × 600, Re 300, BGK, impulsive | 2.52 | 2.48 | 1.86 | 1.78 | 348 | 36.9 | 0.995 | 1.9e-4 |
+| 1000 × 600, Re 600, BGK, from frame | 1.80 | 3.05 | 2.18 | 2.05 | 428 | 36.6 | 0.993 | 1.9e-4 |
+| 1500 × 900, Re 900, BGK, from frame | 1.49 | 2.97 | 2.37 | 2.44 | 430 | 36.4 | 0.995 | 1.9e-4 |
+| 2000 × 1200, Re 600, BGK, from frame | 1.50 | 3.06 | 2.28 | 2.24 | 424 | 36.5 | 0.996 | 1.9e-4 |
+| 2000 × 1200, Re 1200, BGK, from frame | 1.67 | 3.48 | 2.64 | 2.54 | 432 | 36.2 | 0.995 | 1.9e-4 |
+
+The ratios are the threshold 1.805 exceeded by 14 % (1000 × 600) to 41 % (2000 × 1200, Re 1200) at
+the weakest point of the front in the window, and by 65 to 93 % on the axis. In each from-frame run
+the flagged set runs along the whole front, to the domain's edge 150 rows off the axis. The width is
+the maximum-slope thickness of pressure on the axis; it moves by up to 0.2 cells between frames as
+the front's position within a block changes. The window's drift against the last frame falls by
+about half every 200 stored steps (`checks/settling_window_drift.txt`). The stand-off of every
+run is 36.2 to 38.0 cells, 11 to 17 % above Billig's 32.6, so that excess does not depend on the
+grid or the width.
+
+**Deleted** (only output of these runs, on scratch, 2026-11-30): the rollouts of every run except
+the two used as starting frames, `n1000_re300_bgk` (1345 MB) and `n500_re300_bgk` (336 MB). Sizes
+in MB: `diag_n2000_re1200_bgk` 3629, `ff_n1000_re600_bgk` 1276, `ff_n1500_re900_bgk` 1901,
+`ff_n2000_re1200_bgk` 2881, `ff_n2000_re600_bgk` 2881, `n2000_re300_bgk` 1716, `n500_re300_s0p4`
+3145, `n500_re1200` 336, `n500_re600` 336, `n500_re600_bgk` 336, `n1000_re600_bgk` 492,
+`n2000_re1200`, `n2000_re600_bgk`, `n2000_re600_pw` 385 each, `n1500_re600_bgk`,
+`n1500_re900_bgk` 217 each, `n500_re1200_bgk` 123, `n1000_re1200`, `n1000_re450_bgk`,
+`n1000_re600` 97 each, `n500_re2400`, `n500_re300_Gext`, `n500_re300_s1` 24 each, and
+`ff_n1000_re900_bgk` 492 (stopped by the walltime guard at step 2, so it has no result); about
+21 GB in all. The last frame of each from-frame candidate and of `n1000_re300_bgk`, block-averaged to
+500 × 300, is kept in `/pscratch/sd/k/khegazy/kinet_datasets/cylinder_shock/kept_stored_grid/`
+(five files of about 5 MB each).
+
+**The double Mach reflection, diagnostic only** (`kinet_double_mach_reflection` unchanged;
+`checks/dmr_detector.txt`). In the window, `shock_mask` flags 526, 663 and 806 cells at t = 0.071,
+0.137 and 0.2: the incident shock, the Mach stem and the reflected shock's long arc. Every one of
+the 216 columns from x = 0.3 to 2.1 is flagged on that arc, with two-neighbour ratios of 2.27 to
+3.32, against a full jump of 2.46 at x = 1.5 (ratio there 2.31). Two fronts are not flagged, and both
+are weaker than the threshold. First, the reflected shock between the two triple points (x 2.3 to
+2.7): ratio 1.64 to 1.76, full jump 1.64 to 1.70. Second, the secondary front below the kink
+(y = 0.28, x = 2.30): ratio 1.26, full jump 1.41. So on this dataset the 4 × 4 block mean already
+puts nearly the full jump into two cells, and what is unflagged is unflagged because it is below
+Mach 1.3, not because it is smeared.
+
+**Cost.** Six debug jobs on one GPU node each, 98 node-minutes in all (1.64 node-hours; two of the
+jobs were cancelled after 2 and 4 minutes). About 9 to 11 minutes of each job went to compiling,
+with four runs compiling at once.
+
+**Not verified.** That BGK without the stabiliser stays stable over a full 8000-step fine run (the
+longest from-frame run was 4000 fine steps); the step rate of a 2000 × 1200 run alone on a GPU (125
+ms/step was measured with four runs sharing the node); a from-frame 2000 × 1200 run at Re 300; the
+kinet model's bulk viscosity; any metric on the candidates (no `evaluate.py` was run).

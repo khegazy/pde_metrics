@@ -1,0 +1,2 @@
+job_62314809 n1000_re600_bgk simulate lane=2 rc=0 wall_s=890.43 start=1796067062.067394742 end=1796067952.495787245
+[2026-11-30 11:45:50] Rollout finished in 278.2 s (stop_reason=shutdown, accepted=2, rejects=0)

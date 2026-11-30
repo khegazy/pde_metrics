@@ -1,0 +1,12 @@
+frame 1 t=0.0708: flagged 526, compressive cells with ratio 1.2-1.805 not flagged 194, max ratio 191.5
+frame 2 t=0.1367: flagged 663, compressive cells with ratio 1.2-1.805 not flagged 325, max ratio 205.6
+frame 3 t=0.2000: flagged 806, compressive cells with ratio 1.2-1.805 not flagged 445, max ratio 193.3
+Reflected shock between the two triple points (columns, front near y 0.39-0.45):
+  x=2.3: y=0.396 two-neighbour ratio 1.636 flagged False full jump 1.64
+  x=2.4: y=0.412 two-neighbour ratio 1.686 flagged False full jump 1.67
+  x=2.5: y=0.421 two-neighbour ratio 1.678 flagged False full jump 1.67
+  x=2.6: y=0.438 two-neighbour ratio 1.654 flagged False full jump 1.68
+  x=2.7: y=0.446 two-neighbour ratio 1.764 flagged False full jump 1.70
+Reflected arc, columns x 0.3-2.1: 216 columns, 216 with a flagged cell at the front; ratio min 2.265 median 2.465 max 3.324
+  arc at x=1.5: y=0.512 ratio 2.312; full jump 2.46
+Secondary front below the kink at y=0.28: x=2.304 ratio 1.259 flagged False full jump 1.41

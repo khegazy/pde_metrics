@@ -1,0 +1,191 @@
+diff --git a/simulations/flow_around_objects/cylinder_from_frame.yaml b/simulations/flow_around_objects/cylinder_from_frame.yaml
+new file mode 100644
+index 000000000..f5e90b6d8
+--- /dev/null
++++ b/simulations/flow_around_objects/cylinder_from_frame.yaml
+@@ -0,0 +1,73 @@
++# The cylinder case started from a stored frame of a coarser cylinder run (grid sequencing), not
++# from the impulsive uniform stream: on 1000 x 600 and finer grids at Reynolds numbers above 300
++# the impulsive start leaves a near-vacuum behind the body and a cold layer at its shoulders that
++# the shifted lattice cannot hold (non-finite by step 56 to 93). State the source on the command:
++#   case.initial_conditions.source=<rollout.h5> case.initial_conditions.step=<solver step>
++defaults:
++  - /physics: compressible_fluids
++  - /collision: entropic_bgk
++  - /lattice: d2q9
++  - /equilibrium_closure/numeric@simulate_equilibrium_closure.G: levermore
++  - /equilibrium_closure/numeric@simulate_equilibrium_closure.F: extended
++  - /collision/stabilizer@collision.stabilizer: piecewise
++  - /forecast: default
++id: cylinder_from_frame
++group: flow_around_objects
++features: [shocks]
++units: lattice
++N_simulations: 1
++discretization:
++  spatial:
++    grid:
++      - 500
++      - 300
++    resolution: 1
++  temporal:
++    grid: 1000
++    resolution: 1
++# lattice.shifts: stable window at this Mach, with no population clamp: docs/notes/research/lattice_shift_dissipation.md
++lattice:
++  shifts:
++    - 0.55
++    - 0.0
++  use_static_weights: false
++physics:
++  parameters:
++    mach: 1.8
++    reynolds: 300
++    freestream_hold: reynolds
++    specific_heat_ratio: 1.4
++    prandtl: 0.71
++    reference:
++      density: 1.0
++      temperature: 0.2
++  output_variables:
++    - all
++    - mach
++boundary_conditions:
++  x:
++    high:
++      type: neuman
++    low:
++      type: inlet
++  y:
++    low:
++      type: neuman
++    high:
++      type: neuman
++obstacles:
++  - kind: Cylinder
++    enforcement: link_wall
++    center: { cell: [166, 150] }
++    radius: 20
++    wall:
++      type: solid_wall
++      momentum: stationary_noslip
++      thermal: isothermal
++      wall_temperature: 0.2
++      interior: fixed_equilibrium
++      reconstruction: grad
++
++initial_conditions:
++  source: ???
++  step: ???
+diff --git a/simulations/flow_around_objects/initialize.py b/simulations/flow_around_objects/initialize.py
+index 83604639f..ca36a7067 100644
+--- a/simulations/flow_around_objects/initialize.py
++++ b/simulations/flow_around_objects/initialize.py
+@@ -14,9 +14,12 @@ one initializer for each state.
+ 
+ import math
+ 
++import h5py
++import numpy as np
+ import torch
+ from kinet.api.core import Fields
+ from kinet.api.initialization import (
++    InitialConditions,
+     InitializeContext,
+     ambient_macros,
+     initializer,
+@@ -64,6 +67,94 @@ def init_cylinder(solver: KineticSolver, ctx: InitializeContext) -> Fields:
+     )
+ 
+ 
++# ---- cylinder_from_frame ----
++class CylinderFromFrameIC(InitialConditions):
++    """The stored frame a ``cylinder_from_frame`` run starts from."""
++
++    # A grouped rollout (``observables/...``, ``time/time``) of a ``cylinder`` run of the same
++    # domain in physical units: same Mach number, temperature and cylinder relative to the box.
++    source: str
++    # The solver step of the frame, as ``time/time`` of the source records it.
++    step: int
++
++
++@initializer("cylinder_from_frame", initial_conditions=CylinderFromFrameIC)
++def init_cylinder_from_frame(
++    solver: KineticSolver, ctx: InitializeContext, ic: CylinderFromFrameIC
++) -> Fields:
++    """
++    Paint a stored frame of a coarser ``cylinder`` run onto this run's grid.
++
++    A grid-sequencing start: the impulsive start of ``init_cylinder`` (a Mach 1.8 stream that
++    meets the body all at once) leaves a near-vacuum behind the body and a cold layer at its
++    shoulders, density 0.06 and temperature 0.03 within 52 steps on 2000 x 1200, which the
++    shifted lattice cannot hold; the settled flow of the same problem stays above density 0.29
++    and temperature 0.17. Density, velocity and temperature are interpolated bilinearly at the
++    cell centres, the two grids matched by the fraction of the box (cell ``i`` of ``n`` at
++    ``(i + 1/2) / n``), and clamped at the box's edges. The solid cells of this run's body are
++    set at rest at the reference state, as :func:`init_cylinder` sets them. The populations are
++    seeded at equilibrium from these macros, so the first steps carry a kinetic transient.
++
++    Args:
++        solver: The solver that the state is painted for.
++        ctx: The case facts.
++        ic: The source file and step.
++
++    Returns:
++        The fields of the initial state.
++
++    Raises:
++        ValueError: If the source holds no frame at ``ic.step`` or has another dimension.
++    """
++    with h5py.File(ic.source, "r") as f:
++        steps = f["time/time"][:]
++        hit = np.flatnonzero(steps == ic.step)
++        if hit.size != 1:
++            raise ValueError(f"{ic.source} holds no single frame at step {ic.step}")
++        slot = int(hit[0])
++        rho = f["observables/density"][0, 0, slot]
++        vel = f["observables/velocity"][0, :, slot]
++        temp = f["observables/temperature"][0, 0, slot]
++    if rho.ndim != 2:
++        raise ValueError(f"cylinder_from_frame reads two-dimensional frames, got {rho.shape}")
++    ambient = ambient_macros(
++        solver,
++        ctx,
++        streaming_axes=ctx.boundary_conditions.inlet_axes(),
++        solid=solver.obstacles.case.link_wall_mask,
++    )
++    solid = solver.obstacles.case.link_wall_mask
++
++    def resample(field: np.ndarray, shape: tuple[int, int]) -> np.ndarray:
++        """Bilinear interpolation at the cell centres of ``shape``, by fraction of the box."""
++        out = field
++        for axis, n in enumerate(shape):
++            m = out.shape[axis]
++            src = (np.arange(m) + 0.5) / m
++            dst = np.clip((np.arange(n) + 0.5) / n, src[0], src[-1])
++            out = np.apply_along_axis(lambda line: np.interp(dst, src, line), axis, out)
++        return out
++
++    def macros(*cell_centres: torch.Tensor) -> dict[str, torch.Tensor]:
++        shape = tuple(c.numel() for c in cell_centres)
++        like = cell_centres[0]
++        base = ambient(*cell_centres)
++
++        def tensor(a: np.ndarray) -> torch.Tensor:
++            return torch.as_tensor(a, dtype=like.dtype, device=like.device)
++
++        density = tensor(resample(rho, shape))
++        temperature = tensor(resample(temp, shape))
++        velocity = torch.stack([tensor(resample(v, shape)) for v in vel], dim=-1)
++        if solid is not None:
++            density[solid] = base["density"][solid]
++            temperature[solid] = base["temperature"][solid]
++            velocity[solid] = 0.0
++        return {"density": density, "velocity": velocity, "temperature": temperature}
++
++    return paint_macros(solver, ctx, macros)
++
++
+ @initializer("cylinder_dugks", "cylinder_sl")
+ def init_cylinder_pond(solver: KineticSolver, ctx: InitializeContext) -> Fields:
+     """

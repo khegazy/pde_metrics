@@ -1,0 +1,4 @@
+job_62312926 n500_re300_s0p4 simulate lane=0 rc=1 wall_s=66.69 start=1796063767.376050566 end=1796063834.067896187
+job_62312926 n500_re300_s0p4 simulate lane=0 rc=0 wall_s=950.2 start=1796064564.517982805 end=1796065514.721358210
+[2026-11-30 11:05:08] Rollout finished in 858.8 s (stop_reason=completed, accepted=2000, rejects=0)
+[2026-11-30 11:05:07]                 elapsed=14m 16s recent 100 steps=6.0s (59.68 ms/step) eta=0.0s

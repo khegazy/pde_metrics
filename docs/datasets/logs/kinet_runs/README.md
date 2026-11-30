@@ -1444,6 +1444,40 @@ reduced by kinet's coarse graining.
   copies under `/pscratch/sd/k/khegazy/kinet_datasets/_provenance/openfoam_isotropic/` are purged with
   scratch.
 
+## The supersonic cylinder's bow shock: `supersonic_cylinder_shock/` (2026-11-30)
+
+Exploratory debug-queue runs that find why the bow shock of `kinet_supersonic_cylinder` is too thick
+for the shock detector and what thins it. No dataset reads them yet. The findings are in
+`docs/datasets/logs/supersonic_cylinder.md`, entry of 2026-11-30 ("why the bow shock is too thick").
+
+- **Code and environment.** kinet `origin/main` at `e67a1136e`, in a worktree of my own,
+  `/pscratch/sd/k/khegazy/kinet_worktrees/cylinder_shock`, on branch `cylinder_shock`. The batch-4
+  runs used its commit `335bda516`, which adds the case `flow_around_objects/cylinder_from_frame`
+  (`_scripts/kinet_cylinder_from_frame.patch`); the tree had no other change. kinet's `.venv`
+  unchanged, with the worktree put first by `PYTHONPATH` (`_scripts/env.sh`). One A100-SXM4-40GB per
+  run, torch `2.15.0+cu132`.
+- **Jobs.** `_scripts/run_lanes.sh` runs up to four runs at once on one GPU node, one GPU each, from
+  a runs file (`_scripts/runs_batch1.txt` to `runs_batch4.txt`), with each run's command written to
+  its folder's `command.txt`:
+  `sbatch --account=m4790 --constraint=gpu --qos=debug --nodes=1 --ntasks=1 --cpus-per-task=128
+  --gpus-per-node=4 --time=00:30:00 run_lanes.sh runs_batch<N>.txt`. The jobs were 62312926 (cancelled
+  after 1 min 55 s, a wrong IO key), 62313120 (batch 1), 62314809 (batch 2), 62315877 (cancelled
+  after 3 min 53 s; it shared a compile cache on Lustre with 62314809 and both stalled on its locks,
+  so later jobs give each run a node-local cache), 62316206 (batch 3) and 62317018 (batch 4).
+- **Each run's folder** holds `command.txt`, `config.yaml`, `resolved_config.yaml`,
+  `run_provenance.yaml` and `RUN.txt` (its job line, how it ended, its last step rate). The
+  `ff_*` runs start from a stored frame: `ff_n1000_*` and `ff_n1500_*` from step 2000 of
+  `n500_re300_bgk`, `ff_n2000_*` from step 4000 of `n1000_re300_bgk`. Both source rollouts are kept
+  under `/pscratch/sd/k/khegazy/kinet_datasets/cylinder_shock/runs/`. `ff_n1000_re600_bgk/` also
+  holds the `coarse_grain` command run on its rollout (login node, CPU).
+- **Checks.** `_scripts/bow_shock_check.py` (detector ratios, normal Mach number, stand-off, nose
+  pressure, width, overshoot and ripple on the stored grid), `_scripts/summarize.py` (the table in
+  `checks/summary_table.md`), `_scripts/ns_shock_thickness.py` (Navier–Stokes shock thickness),
+  `_scripts/dmr_detector.py` and `_scripts/dmr_jumps.py` (the double Mach reflection), with outputs
+  under `checks/`.
+- **Raw output deleted** on 2026-11-30, about 21 GB, every rollout except the two sources above;
+  the sizes are listed in the log entry. The runs files regenerate them.
+
 ## Other kinet data on CFS that no dataset here reads
 
 Not copied, because no configuration of this repository reads them; listed so that nothing
