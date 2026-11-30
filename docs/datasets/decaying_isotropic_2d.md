@@ -343,6 +343,55 @@ are tested on (the stored $256^2$ grid block-averaged by 2); density and the two
 components, and the two other Reynolds numbers (`kinet_hit_re12p5k`, `kinet_hit_re25k`), are drawn
 the same way, and the numbers behind each are in `docs/datasets/_generated/kinet_hit_re*_*.json`.*
 
+The three stills below show what a candidate configuration scores: the realisation beside one
+rerun at the last tested frame, on the grid the metrics are tested on, on one colour range, with
+the rerun's difference from the realisation below it on one signed range. The drawing tool draws
+one rerun beside its realisation per configuration, so each Reynolds number shows a different
+kind: `grid64`, the furthest from its realisation in the table under [Degraded solver runs scored
+against their realisations](#degraded-solver-runs-scored-against-their-realisations), at
+$1.25 \times 10^4$; `openfoam`, which exists only at $2.5 \times 10^4$; and `bgk`, a different
+collision model on the realisation's own grid, at $5 \times 10^4$. The other kinds (`control`, the
+wrong viscosities and the finer grids) are drawn the same way with another
+`dataset.reader.candidate`. Each title calls the rerun the "prediction", the tool's name for
+whatever is scored against the reference. In each, the relative distance is the rms of the
+difference over the rms of the realisation, our arithmetic from the numbers in the JSON.
+
+![The realisation beside its 64 x 64 rerun, Re = 1.25e4](_generated/kinet_hit_re12p5k_candidates_scored.png)
+
+*`kinet_hit_re12p5k_candidates` at frame 11, the last tested frame (the realisation's frame 550,
+step 5500 of the $256^2$ grid), on the $64^2$ grid this kind is tested on: the default realisation
+`c5ccb2`, stored on $256^2$ and block-averaged by 4, beside its `grid64` rerun on its own $64^2$
+cells, both with the vorticity recomputed from the velocity, the difference reaching 0.0182
+against a realisation range of $[-0.0157, 0.0148]$, a relative distance of 1.21; drawn by
+`python -m fmeval.cards dynamics kinet_hit_re12p5k_candidates --scored vorticity --override dataset.reader.candidate=grid64.h5 --override dataset.analysis_resolution=64`,
+with the numbers in `docs/datasets/_generated/kinet_hit_re12p5k_candidates_scored.json`.* Some of
+the rerun's vortices are no longer where the realisation's are, and where the realisation has
+filaments the rerun is grainy (our reading of the figure).
+
+![The realisation beside the OpenFOAM run, Re = 2.5e4](_generated/kinet_hit_re25k_candidates_scored.png)
+
+*`kinet_hit_re25k_candidates` at frame 11 (the realisation's frame 550, step 5500 of the $256^2$
+grid), on the $128^2$ analysis grid: the default realisation `c95586` beside the `openfoam` run
+started from the same $512^2$ step-0 velocity as `grid512` ([An independent solver](#an-independent-solver-openfoam-re-25-times-104-only)),
+both stored on $256^2$ and block-averaged by 2, the difference reaching 0.0198 against a realisation range of $[-0.0191, 0.0246]$, a relative distance of 1.11;
+drawn by
+`python -m fmeval.cards dynamics kinet_hit_re25k_candidates --scored vorticity --override dataset.reader.candidate=openfoam.h5`,
+with the numbers in `docs/datasets/_generated/kinet_hit_re25k_candidates_scored.json`.* The
+strongest vortices are still in the same places and the error lies along the filaments and the
+vortex edges (our reading of the figure).
+
+![The realisation beside the plain BGK rerun, Re = 5e4](_generated/kinet_hit_re50k_candidates_scored.png)
+
+*`kinet_hit_re50k_candidates` at frame 11 (the realisation's frame 550, step 5500 of the $256^2$
+grid), on the $128^2$ analysis grid: the default realisation `cf7333`, stored on $256^2$ and
+block-averaged by 2, beside its `bgk` rerun, stored on $1024^2$ and block-averaged by 8, the
+difference reaching 0.0241 against a realisation range of $[-0.0170, 0.0227]$, a relative
+distance of 1.05; drawn by
+`python -m fmeval.cards dynamics kinet_hit_re50k_candidates --scored vorticity --override dataset.reader.candidate=bgk.h5`,
+with the numbers in `docs/datasets/_generated/kinet_hit_re50k_candidates_scored.json`.* The large
+vortices sit in nearly the same places, slightly displaced, which the difference shows as paired
+patches of opposite sign beside them (our reading of the figure).
+
 ## The converted subset
 
 All 100 complete archive runs per Reynolds number could be rerun and scored; ten of each were

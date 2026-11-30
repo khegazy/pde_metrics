@@ -228,6 +228,37 @@ was chosen as the best resolved of the three runs that saved 42 frames over a fu
 $\mu = 10^{-7}$ runs saved 12 frames over a quarter period. The video cannot be redrawn once
 scratch is purged (the log, 2026-11-30 follow-up).
 
+The two stills below show what each configuration scores: the exact solution beside the run, at
+the one tested frame, on the run's own cells, on one colour range, with the run's difference from
+the exact solution below it on its own signed range, where the error the video cannot show
+becomes visible. Each title calls the exact solution the "reference" and the run the
+"prediction", the tool's names for the two sides. The drawing tool draws one run per
+configuration, so each is drawn on its configuration's default grid, the coarsest of its
+sequence; the finer grids are drawn the same way with `--override dataset.trajectory=N128` (or
+`N256`, `N512`), where the largest difference falls to $4.1 \times 10^{-4}$ on $256^2$ at
+$\mu = 10^{-5}$ and $3.4 \times 10^{-5}$ on $512^2$ at $\mu = 10^{-7}$ (measured for this page
+with the same command).
+
+![The exact solution beside the 64 x 64 run after one period](_generated/kinet_isentropic_vortex_mu1em5_scored.png)
+
+*`kinet_isentropic_vortex_mu1em5` at frame 1, $t = 10$ (one period), its one tested frame, on the
+$64^2$ cells of the `N64` run, the grid it is tested on: the exact density on those cells beside
+the run's, both on $[0.497, 1.0008]$, the difference reaching $6.1 \times 10^{-3}$ against a dip
+of about 0.5; drawn by
+`python -m fmeval.cards dynamics kinet_isentropic_vortex_mu1em5 --scored density`, with the
+numbers in `docs/datasets/_generated/kinet_isentropic_vortex_mu1em5_scored.json`.* The
+difference is a pair of lobes of opposite sign across the vortex's centre, the shape a small
+displacement or deformation of the dip leaves (our reading of the figure).
+
+![The exact solution beside the 256 x 256 run after a quarter period](_generated/kinet_isentropic_vortex_mu1em7_scored.png)
+
+*`kinet_isentropic_vortex_mu1em7` at frame 1, $t = 2.5$ (a quarter period), its one tested
+frame, on the $256^2$ cells of the `N256` run, the grid it is tested on: the exact density on
+those cells beside the run's, both on $[0.494, 1.00002]$, the difference reaching
+$1.3 \times 10^{-4}$, about 45 times smaller than at $64^2$ and $\mu = 10^{-5}$; drawn by
+`python -m fmeval.cards dynamics kinet_isentropic_vortex_mu1em7 --scored density`, with the
+numbers in `docs/datasets/_generated/kinet_isentropic_vortex_mu1em7_scored.json`.*
+
 ## Equations
 
 ### Governing equations

@@ -267,6 +267,36 @@ beside it under `docs/datasets/_generated/`.
 
 ![Vorticity at five times](_generated/taylor_green_2d_vorticity.png)
 
+The two stills below show what each NeurDE sequence scores: the exact solution beside the run, at
+the last tested frame, on the run's own cells, on one colour range, with the run's difference from
+the exact solution below it on its own signed range, where an error of $10^{-4}$ of the amplitude
+becomes visible. Each title calls the exact solution the "reference" and the run the "prediction",
+the tool's names for the two sides. The drawing tool draws one run per configuration, so each is
+drawn on its configuration's default grid, `N64`, the coarsest of the four. The finer grids are
+drawn the same way with `--override dataset.trajectory=N128` (to `N512`): on $512^2$ the largest
+difference falls to $6.1 \times 10^{-6}$ for the diffusive run but is $1.35 \times 10^{-3}$ for
+the fixed-Mach one, larger than on $64^2$, the floor described under [What it tests](#what-it-tests)
+(measured for this page with the same command at the same frames).
+
+![The exact solution beside the 64 x 64 diffusive run](_generated/kinet_taylor_green_diffusive_scored.png)
+
+*`kinet_taylor_green_diffusive` at frame 40, $t = 3.99 = 1.0029\,t_d$, its last tested frame, on
+the $64^2$ cells of the `N64` run, the grid it is tested on: the exact solution on those cells
+beside the run, both on $[-0.732, 0.732]$, the difference reaching $3.9 \times 10^{-4}$; drawn by
+`python -m fmeval.cards dynamics kinet_taylor_green_diffusive --scored vorticity`, with the
+numbers in `docs/datasets/_generated/kinet_taylor_green_diffusive_scored.json`.*
+
+![The exact solution beside the 64 x 64 run at Ma = 0.1](_generated/kinet_taylor_green_fixed_mach_scored.png)
+
+*`kinet_taylor_green_fixed_mach` at frame 32, $t = 3.99 = 1.0029\,t_d$, its last tested frame, on
+the $64^2$ cells of the `N64` run, the grid it is tested on: the exact solution on those cells
+beside the run, both on $[-0.733, 0.733]$, the difference reaching $6.3 \times 10^{-4}$; drawn by
+`python -m fmeval.cards dynamics kinet_taylor_green_fixed_mach --scored vorticity`, with the
+numbers in `docs/datasets/_generated/kinet_taylor_green_fixed_mach_scored.json`.* The two errors
+have different patterns, both smooth and repeating in each of the four vortex cells (our reading
+of the figures). At $64^2$ the diffusive run's Mach number is 0.08 and this one's 0.1, so the two
+runs differ in their Mach number as well as in their scaling.
+
 ## Candidates with a known error
 
 The reader option `candidate` names parameters of the solution to change. The reader then

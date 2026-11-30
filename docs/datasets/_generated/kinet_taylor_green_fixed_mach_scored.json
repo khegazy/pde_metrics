@@ -1,0 +1,68 @@
+{
+  "channel": "vorticity",
+  "columns": [
+    "reference, stored 64 x 64",
+    "prediction, stored 64 x 64"
+  ],
+  "dataset": "kinet_taylor_green_fixed_mach",
+  "frame_index": 32,
+  "lead_step": 32,
+  "lead_time": 3.990358601315279,
+  "overrides": [],
+  "panels": {
+    "difference": {
+      "prediction, stored 64 x 64": {
+        "max_abs": 0.000629433443775973,
+        "mean": 2.2234614865425384e-19,
+        "rms": 0.0002398585460267888
+      },
+      "reference, stored 64 x 64": {
+        "max_abs": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      }
+    },
+    "field": {
+      "prediction, stored 64 x 64": {
+        "max": 0.732501274777483,
+        "mean": -2.465924667694082e-19,
+        "min": -0.732501274782041,
+        "rms": 0.3668761308892701
+      },
+      "reference, stored 64 x 64": {
+        "max": 0.7318718413382659,
+        "mean": 2.687212025164268e-19,
+        "min": -0.7318718413382654,
+        "rms": 0.36681908775382666
+      }
+    }
+  },
+  "param_resolution": 64,
+  "prediction": {
+    "analysis_resolution": null,
+    "coarsening_factor": 1,
+    "drawn_grid": [
+      64,
+      64
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      64,
+      64
+    ]
+  },
+  "reference": {
+    "analysis_resolution": null,
+    "coarsening_factor": 1,
+    "drawn_grid": [
+      64,
+      64
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      64,
+      64
+    ]
+  },
+  "time": 3.990358601315279
+}

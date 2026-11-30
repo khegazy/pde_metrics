@@ -1,0 +1,68 @@
+{
+  "channel": "density",
+  "columns": [
+    "reference, stored 64 x 64",
+    "prediction, stored 64 x 64"
+  ],
+  "dataset": "kinet_isentropic_vortex_mu1em5",
+  "frame_index": 1,
+  "lead_step": 1,
+  "lead_time": 10.0,
+  "overrides": [],
+  "panels": {
+    "difference": {
+      "prediction, stored 64 x 64": {
+        "max_abs": 0.006092068855973909,
+        "mean": -3.684254507377305e-15,
+        "rms": 0.0007637514299583611
+      },
+      "reference, stored 64 x 64": {
+        "max_abs": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      }
+    },
+    "field": {
+      "prediction, stored 64 x 64": {
+        "max": 1.0008304928682707,
+        "mean": 0.9824174356019002,
+        "min": 0.49748366106008834,
+        "rms": 0.9846014681396585
+      },
+      "reference, stored 64 x 64": {
+        "max": 1.0,
+        "mean": 0.9824174356019038,
+        "min": 0.4987062505232778,
+        "rms": 0.9846075883548084
+      }
+    }
+  },
+  "param_resolution": 64,
+  "prediction": {
+    "analysis_resolution": null,
+    "coarsening_factor": 1,
+    "drawn_grid": [
+      64,
+      64
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      64,
+      64
+    ]
+  },
+  "reference": {
+    "analysis_resolution": null,
+    "coarsening_factor": 1,
+    "drawn_grid": [
+      64,
+      64
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      64,
+      64
+    ]
+  },
+  "time": 10.0
+}

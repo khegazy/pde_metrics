@@ -247,6 +247,22 @@ frame ($t = 0$), the one frame tested, on the $128^2$ grid the metrics are teste
 the lower left, the ellipse 0.12 by 0.06 at 30° above it, and the stripe along $y$ at
 $x = 0.75$, each a jump of 1.5 on the level 1.*
 
+`transport_pairs` is the one configuration here that scores a second field against its frames by
+default; `advecting_blobs` and `feature_population` do so only under a `candidate` override, and
+have no still of this kind.
+
+![The plain blobs beside the field pulled back through the map](_generated/transport_pairs_scored.png)
+
+*`transport_pairs` at frame 20, $t = 10$, its last tested frame, on the stored $64^2$ grid the
+metrics are tested on: the reference, the plain blobs of amplitude 3 (`reader.amplitude`), beside its candidate, the same
+blobs pulled back through the configured potential, which the title calls the "prediction" (the
+tool's name for whatever is scored against the reference), both on $[0.304, 8.06]$, the difference
+reaching 4.48; drawn by `python -m fmeval.cards dynamics transport_pairs --scored density`, with
+the numbers in `docs/datasets/_generated/transport_pairs_scored.json`.* The difference is largest
+where a bump sits at a different place on the two sides, a pair of opposite sign for each, and
+faint over the background, where the candidate's patches of $\det(I + D^2 u)$ lie (our reading of
+the figure).
+
 ## Equations
 
 On the unit square $[0, 1)^2$, with $N_b$ bumps of starting centre $\mathbf{c}_b$, velocity

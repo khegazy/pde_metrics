@@ -263,6 +263,39 @@ rarefaction fan where all three fields fall smoothly, a plateau, the contact whe
 density jumps, a second plateau, the shock where all three jump, and the undisturbed right
 state.
 
+The two stills below show what each rotated configuration scores: the exact solution beside the
+run, at the one tested frame, in the window of the run's cells that the configuration reads, on
+one colour range, with the run's difference from the exact solution below it on its own signed
+range. Each title calls the exact solution the "reference" and the run the "prediction", the
+tool's names for the two sides. The drawing tool draws one run per configuration, so each is
+drawn on its configuration's default grid, `N200`; on `N400`
+(`--override dataset.trajectory=N400`, a window of $264^2$ cells) the largest difference is
+0.0911 at 30 degrees and 0.0746 at 45 degrees (measured for this page with the same command),
+nearly as large, because it sits at the contact and the shock, steps in the exact solution that
+a run smears over a few cells on any grid.
+`kinet_sod_refinement` has no such still: its runs are 751 to 3001 nodes by 5, which the tool
+draws as an image 5 cells tall that shows nothing, and it has no line-plot form of this picture.
+
+![The exact solution beside the 200 x 200 run, tube at 30 degrees](_generated/kinet_oblique_riemann_30deg_scored.png)
+
+*`kinet_oblique_riemann_30deg` at frame 1, $t = 0.2$, its one tested frame, on the $132^2$ cells
+34 to 165 of the `N200` run's $200^2$, the window it is tested on: the exact density on those
+cells beside the run's, both on $[0.123, 1.002]$, the difference reaching 0.0923; drawn by
+`python -m fmeval.cards dynamics kinet_oblique_riemann_30deg --scored density`, with the numbers
+in `docs/datasets/_generated/kinet_oblique_riemann_30deg_scored.json`.* The difference lies on
+three bands parallel to the interface: a strong thin line of alternating sign at the contact, a
+weaker one further out at the shock, and a broad faint pair across the rarefaction fan (located
+for this page from the exact density at the cells where the difference passes 0.03, most of them
+on the two sides of the contact, 0.426 and 0.266, and the largest at the contact).
+
+![The exact solution beside the 200 x 200 run, tube at 45 degrees](_generated/kinet_oblique_riemann_45deg_scored.png)
+
+*`kinet_oblique_riemann_45deg` at frame 1, $t = 0.2$, its one tested frame, on the same window of
+the `N200` run: the exact density beside the run's, both on $[0.121, 1.004]$, the difference
+reaching 0.0790, on the same three bands turned by 15 degrees; drawn by
+`python -m fmeval.cards dynamics kinet_oblique_riemann_45deg --scored density`, with the numbers
+in `docs/datasets/_generated/kinet_oblique_riemann_45deg_scored.json`.*
+
 ## The exact solution at a shifted time
 
 The reader option `time_offset` evaluates every frame at $t + \delta t$, and as a candidate it

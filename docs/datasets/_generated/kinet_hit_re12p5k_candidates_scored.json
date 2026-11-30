@@ -1,0 +1,71 @@
+{
+  "channel": "vorticity",
+  "columns": [
+    "reference, stored 256 x 256",
+    "prediction, stored 64 x 64"
+  ],
+  "dataset": "kinet_hit_re12p5k_candidates",
+  "frame_index": 11,
+  "lead_step": 11,
+  "lead_time": 5500.0,
+  "overrides": [
+    "dataset.reader.candidate=grid64.h5",
+    "dataset.analysis_resolution=64"
+  ],
+  "panels": {
+    "difference": {
+      "prediction, stored 64 x 64": {
+        "max_abs": 0.018223502063976615,
+        "mean": -2.0328790734103208e-20,
+        "rms": 0.004283101282528353
+      },
+      "reference, stored 256 x 256": {
+        "max_abs": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      }
+    },
+    "field": {
+      "prediction, stored 64 x 64": {
+        "max": 0.015519149523869746,
+        "mean": 2.0328790734103208e-20,
+        "min": -0.017737058720859147,
+        "rms": 0.003575246834056841
+      },
+      "reference, stored 256 x 256": {
+        "max": 0.0148273601993912,
+        "mean": 2.710505431213761e-20,
+        "min": -0.01566241385623288,
+        "rms": 0.0035334638791344494
+      }
+    }
+  },
+  "param_resolution": 64,
+  "prediction": {
+    "analysis_resolution": 64,
+    "coarsening_factor": 1,
+    "drawn_grid": [
+      64,
+      64
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      64,
+      64
+    ]
+  },
+  "reference": {
+    "analysis_resolution": 64,
+    "coarsening_factor": 4,
+    "drawn_grid": [
+      64,
+      64
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      256,
+      256
+    ]
+  },
+  "time": 5500.0
+}
