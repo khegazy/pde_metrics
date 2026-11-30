@@ -270,13 +270,20 @@ def cmd_exemplars(args: argparse.Namespace) -> int:
 
 
 def cmd_dynamics(args: argparse.Namespace) -> int:
-    """Draw one dataset's dynamics for its page in docs/datasets/: still figures, or a video."""
-    if args.override and args.video is None:
-        raise SystemExit("--override applies to --video only: the still figures are always "
-                         "the configuration's own evaluated frames")
-    written = (dataset_figures.generate(args.dataset) if args.video is None
-               else [dataset_figures.video(args.dataset, args.video or None,
-                                           overrides=args.override)])
+    """Draw one dataset's dynamics for its page in docs/datasets/: still figures, a video, or
+    the reference beside what is scored against it."""
+    if args.override and args.video is None and args.scored is None:
+        raise SystemExit("--override applies to --video and --scored only: the still figures "
+                         "are always the configuration's own evaluated frames")
+    if args.stride is not None and args.video is None:
+        raise SystemExit("--stride applies to --video only")
+    if args.scored is not None:
+        written = [dataset_figures.scored(args.dataset, args.scored, overrides=args.override)]
+    elif args.video is not None:
+        written = [dataset_figures.video(args.dataset, args.video or None,
+                                         overrides=args.override, stride=args.stride)]
+    else:
+        written = dataset_figures.generate(args.dataset)
     for path in written:
         print(f"wrote {path}")
     return 0
@@ -356,16 +363,26 @@ def build_parser() -> argparse.ArgumentParser:
     dynamics = sub.add_parser(
         "dynamics", help="draw a dataset's fields over time for its page in docs/datasets/")
     dynamics.add_argument("dataset", help="a configs/dataset/ option, e.g. sod_shock_tube")
-    dynamics.add_argument(
+    picture = dynamics.add_mutually_exclusive_group()
+    picture.add_argument(
         "--video", nargs="?", const="", default=None, metavar="CHANNEL",
         help="write a video of the evaluated window instead of the still figures; on a 2D "
              "dataset name the channel (vorticity, velocity_x, ...), on a 1D dataset name one "
              "field or nothing for every field")
+    picture.add_argument(
+        "--scored", default=None, metavar="CHANNEL",
+        help="draw the reference beside the prediction or ensemble members scored against it, "
+             "at the last evaluated frame, instead of the still figures")
     dynamics.add_argument(
         "--override", action="append", default=[], metavar="KEY=VALUE",
-        help="with --video, a config override applied after dataset=<name>, repeatable, to "
-             "draw frames the configuration does not evaluate (dataset.time.start=0, "
-             "dataset.path=<a run's densely saved frames>); recorded in the video's JSON")
+        help="with --video or --scored, a config override applied after dataset=<name>, "
+             "repeatable, to draw frames the configuration does not evaluate "
+             "(dataset.time.start=0, dataset.path=<a run's densely saved frames>) or on the "
+             "grid a run evaluates it on; recorded in the JSON")
+    dynamics.add_argument(
+        "--stride", type=int, default=None, metavar="N",
+        help="with --video, show every Nth stored frame of the window rather than the smallest "
+             "stride that keeps the video short")
     dynamics.set_defaults(func=cmd_dynamics)
 
     overview = sub.add_parser(

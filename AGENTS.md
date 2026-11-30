@@ -191,7 +191,8 @@ Where the shared code already lives, so the search has somewhere to start:
 | Generated-block markers and front matter in `card.md` (`write_block`, `has_block`, `FRONTMATTER`) | `fmeval/cards/prose.py` |
 | Bundle paths and strict JSON output (`Bundle`, `write_strict_json`) | `fmeval/cards/loader.py` |
 | The config schema, building a config into it (`build_job`), composing the config outside `hydra.main` (`compose_config`), the card settings (`load_cards_config`), and the physical problem, so the page, of a dataset config (`dataset_family`) | `fmeval/config.py` |
-| A dataset page's still figures and video of its dynamics (`generate`, `video`; `python -m fmeval.cards dynamics`), and its generated `## Metrics tested on it` (`metrics_tested_markdown`) | `fmeval/cards/dataset_figures.py`, `fmeval/cards/catalog.py` |
+| A dataset page's still figures, video of its dynamics and still of what is scored against its reference (`generate`, `video`, `scored`; `python -m fmeval.cards dynamics`), and its generated `## Metrics tested on it` (`metrics_tested_markdown`) | `fmeval/cards/dataset_figures.py`, `fmeval/cards/catalog.py` |
+| A frame on the analysis grid, as the evaluation and the dataset pictures both draw it (`onto_analysis_grid`) | `fmeval/remap.py` |
 | The repository root and the configs directory (`REPO`, `CONFIGS`) | `fmeval/__init__.py` |
 | Run-folder layout, readers and YAML (`RunFolder`, `read_results`, `read_run_meta`, `read_config`, `read_yaml`, `dump_yaml`) | `fmeval/io.py` |
 | Error-map keys (`map_key`, `parse_map_key`) | `fmeval/pipeline.py` |

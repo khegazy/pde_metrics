@@ -29,6 +29,7 @@ import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from dataclasses import field as dc_field
+from functools import partial
 from typing import Any
 
 import numpy as np
@@ -46,7 +47,7 @@ from .ladder import (
     apply_prediction,
     apply_severity_level,
 )
-from .remap import DEFAULT_METHOD, RemapMethod, coarsen_factor, remap_frame
+from .remap import DEFAULT_METHOD, RemapMethod, coarsen_factor, onto_analysis_grid
 
 log = logging.getLogger(__name__)
 
@@ -291,11 +292,7 @@ def run(
     if prediction is not None and not np.array_equal(prediction.times, trajectory.times):
         raise ValueError("the prediction and its targets do not share one frame axis")
 
-    def to_analysis(frame: Frame) -> Frame:
-        """``frame`` on the analysis grid, coarsened by its own factor: a reader may hold runs
-        at several resolutions (``Trajectory.grid_at``)."""
-        return remap_frame(frame, coarsen_factor(frame.grid, analysis_resolution),
-                           method=remap_method)
+    to_analysis = partial(onto_analysis_grid, resolution=analysis_resolution, method=remap_method)
 
     # One analysis grid per run: every statistic pools frames, and a number computed on 64^2
     # cells pooled with one computed on 256^2 would be neither.

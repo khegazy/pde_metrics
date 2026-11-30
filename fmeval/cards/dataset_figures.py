@@ -11,7 +11,15 @@ edited by hand.
 
 ``python -m fmeval.cards dynamics <dataset> --video <channel>`` writes a video of the
 configuration's evaluated window instead (:func:`video`), with its frames, times and limits in
-a JSON beside it.
+a JSON beside it. ``--scored <channel>`` draws, at one evaluated frame, the reference beside what
+the metrics score against it, a prediction or ensemble members (:func:`scored`).
+
+Every picture shows the fields the metrics receive (:func:`_tested_frame`): derived fields
+recomputed when the configuration sets ``recompute_derived``, as ``evaluate.py`` reads them, and
+every field on the configuration's analysis grid (``analysis_grid.resolution``) through
+:func:`fmeval.remap.onto_analysis_grid`, the function the evaluation calls. A configuration with
+no analysis grid, or one equal to its stored grid, is drawn as stored. Every JSON records the
+stored grid, the analysis grid and the coarsening factor between them.
 """
 
 from __future__ import annotations
@@ -19,15 +27,18 @@ from __future__ import annotations
 import shutil
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 from matplotlib import animation, rc_context
 from matplotlib import pyplot as plt
 
 from fmeval import REPO
-from fmeval.config import build_job, compose_config, load_cards_config
-from fmeval.data.base import FIELDS, GridSpec
+from fmeval.config import Config, build_job, compose_config, load_cards_config
+from fmeval.data.base import FIELDS, Frame, GridSpec, Trajectory
 from fmeval.data.readers import open_trajectory
+from fmeval.derived import RecomputingTrajectory
+from fmeval.remap import coarsen_factor, onto_analysis_grid
 from fmeval.report import style
 
 from .diagnostics import DIAGNOSTICS, RowContext
@@ -40,6 +51,10 @@ FIGURES = REPO / "docs" / "datasets" / "_generated"
 
 #: Snapshots per figure: enough to show the evolution, few enough to read side by side.
 N_SNAPSHOTS = 5
+
+#: Ensemble members drawn beside the reference by :func:`scored`: enough to show their spread,
+#: few enough to read side by side.
+N_MEMBERS_SHOWN = 4
 
 #: Most frames in a video, short enough to keep the committed file small. The frames are a
 #: uniform stride of the window, never unevenly spaced indices.
@@ -81,6 +96,33 @@ def _channels(fields: list[str], grid: GridSpec) -> dict[str, tuple[str, int]]:
     return labels
 
 
+def _as_evaluated(job: Config, trajectory: Trajectory) -> Trajectory:
+    """``trajectory`` as ``evaluate.py`` reads it: its derived fields replaced by this
+    repository's operators (:class:`fmeval.derived.RecomputingTrajectory`) when the configuration
+    sets ``recompute_derived``, as they are at every analysis grid."""
+    return RecomputingTrajectory(trajectory) if job.dataset.recompute_derived else trajectory
+
+
+def _tested_frame(trajectory: Trajectory, job: Config, index: int) -> Frame:
+    """Frame ``index`` as the metrics receive it: every field the configuration lists, so a
+    derived field is recomputed from its inputs, on the configuration's analysis grid."""
+    return onto_analysis_grid(trajectory.frame(index, job.dataset.fields),
+                              job.analysis_grid.resolution, method=job.analysis_grid.method)
+
+
+def _cells(grid: GridSpec) -> str:
+    """A grid's cells as a title or caption names them, ``256 x 256``."""
+    return " x ".join(map(str, grid.shape))
+
+
+def _grids(job: Config, stored: GridSpec, drawn: GridSpec) -> dict[str, Any]:
+    """What a JSON records of the grid a field is stored on and the one it is drawn on."""
+    return {"stored_grid": list(stored.shape),
+            "analysis_resolution": job.analysis_grid.resolution,
+            "coarsening_factor": coarsen_factor(stored, job.analysis_grid.resolution),
+            "remap": job.analysis_grid.method, "drawn_grid": list(drawn.shape)}
+
+
 def generate(name: str, *, out: Path = FIGURES) -> list[Path]:
     """Draw the dynamics of one dataset config and return the figures written.
 
@@ -94,18 +136,21 @@ def generate(name: str, *, out: Path = FIGURES) -> list[Path]:
         ValueError: If the time selection holds no frame.
     """
     job = build_job(compose_config(f"dataset={name}"))
-    with open_trajectory(job.dataset, job.paths, allow_url=False) as trajectory:
+    with open_trajectory(job.dataset, job.paths, allow_url=False) as opened:
+        trajectory = _as_evaluated(job, opened)
         indices = job.dataset.time.resolve(len(trajectory))
         if len(indices) == 0:
             raise ValueError(f"{name}: its time selection holds no frame to draw")
         chosen = indices[np.unique(np.linspace(0, len(indices) - 1, N_SNAPSHOTS).astype(int))]
-        frames = [trajectory.frame(int(i), job.dataset.fields) for i in chosen]
+        stored = trajectory.grid_at(int(chosen[0]))
+        frames = [_tested_frame(trajectory, job, int(i)) for i in chosen]
     grid = frames[0].grid
     dpi = load_cards_config().figures.dpi
     out.mkdir(parents=True, exist_ok=True)
-    record = {"dataset": name, "frame_index": [f.index for f in frames],
-              "time": [f.time for f in frames]}
+    record = {"dataset": name, **_grids(job, stored, grid),
+              "frame_index": [f.index for f in frames], "time": [f.time for f in frames]}
     times = f"{len(frames)} times" if len(frames) > 1 else "one time"
+    cells = _cells(grid)
 
     if grid.n_spatial == 1:
         path = out / f"{name}.png"
@@ -128,7 +173,8 @@ def generate(name: str, *, out: Path = FIGURES) -> list[Path]:
                 ax.set_ylabel(field)
             axes[-1, 0].set_xlabel(grid.dims[0])
             axes[0, 0].legend(fontsize="x-small", loc="upper right")
-            fig.suptitle(f"{name}: each field at {times}", fontsize="medium")
+            fig.suptitle(f"{name}: each field at {times}, on {cells} cells",
+                         fontsize="medium")
             fig.set_layout_engine("tight")
             fig.savefig(path, dpi=dpi, metadata={"Software": None})
             plt.close(fig)
@@ -141,7 +187,7 @@ def generate(name: str, *, out: Path = FIGURES) -> list[Path]:
         columns = [Column(title=f"t = {f.time:.3g}", data=f.fields[field][c:c + 1])
                    for f in frames]
         panel = exemplar_panel(columns, ["field"], path=path,
-                               title=f"{name}: {label} at {times}",
+                               title=f"{name}: {label} at {times}, on {cells} cells",
                                grid=grid, dpi=dpi, limits_from_every_column=True)
         write_strict_json(path.with_suffix(".json"), {**record, "field": label,
                                                      "panels": panel.statistics})
@@ -150,20 +196,21 @@ def generate(name: str, *, out: Path = FIGURES) -> list[Path]:
 
 
 def video(name: str, channel: str | None = None, *, overrides: Sequence[str] = (),
-          out: Path = FIGURES) -> Path:
+          stride: int | None = None, out: Path = FIGURES) -> Path:
     """Write a video of one dataset config's evaluated window and return its path.
 
     The frames are every ``stride``-th stored frame from the first to the last frame the
-    config's time selection evaluates, the stride the smallest that keeps them to
+    config's time selection evaluates, by default the smallest stride that keeps them to
     :data:`N_VIDEO_FRAMES`. ``time.reduction`` is not used: it only makes an evaluation
-    cheaper, and the video shows the motion between the evaluated frames. Every frame is drawn
-    on limits shared by all of them, colour limits in 2D and axis limits in 1D, so the video
-    shows the field changing and never a rescaling, with the still figures' drawing: the
+    cheaper, and the video shows the motion between the evaluated frames. Each frame is the
+    field the metrics receive (:func:`_tested_frame`), drawn on limits shared by all of them,
+    colour limits in 2D and axis limits in 1D, so the video shows the field changing and never
+    a rescaling, with the still figures' drawing: the
     ``field`` row of the exemplar panels in 2D, their line style in 1D. It is encoded as VP9
     in WebM at :data:`VIDEO_CRF` in the yuv420p pixel format, lasting about
     :data:`VIDEO_SECONDS` at no more than :data:`VIDEO_FPS` frames a second, to
     ``<out>/<name>_dynamics.webm``, with ``<name>_dynamics.json`` beside it recording the
-    stride, frames, times, channels and limits.
+    stride, frames, times, channels, limits and grids.
 
     Args:
         name: A ``configs/dataset/`` option.
@@ -175,19 +222,24 @@ def video(name: str, channel: str | None = None, *, overrides: Sequence[str] = (
             cannot show: a run's densely saved frames in place of the few it evaluates
             (``dataset.path=...``, ``dataset.time.start=0``). They are recorded in the JSON,
             so a video always says what it was drawn from.
+        stride: Show every ``stride``-th stored frame of the window, for a slideshow of fewer
+            frames than the smallest stride gives (every third evaluated frame of a window
+            evaluated whole); None for the smallest stride.
         out: Directory to write into.
 
     Raises:
         FileNotFoundError: If ffmpeg is not on the path, or a file-backed dataset has no
             local copy.
-        ValueError: If the time selection holds fewer than two frames, or ``channel`` is
-            missing on a 2D dataset or names no channel of the dataset.
+        ValueError: If the time selection holds fewer than two frames, ``channel`` is
+            missing on a 2D dataset or names no channel of the dataset, or ``stride`` is below
+            one or leaves more than :data:`N_VIDEO_FRAMES` frames.
     """
     if shutil.which("ffmpeg") is None:
         raise FileNotFoundError("ffmpeg is not on the path; a dataset video is encoded by "
                                 "matplotlib's ffmpeg writer with the libvpx-vp9 encoder")
     job = build_job(compose_config(f"dataset={name}", *overrides))
-    with open_trajectory(job.dataset, job.paths, allow_url=False) as trajectory:
+    with open_trajectory(job.dataset, job.paths, allow_url=False) as opened:
+        trajectory = _as_evaluated(job, opened)
         evaluated = job.dataset.time.resolve(len(trajectory))
         grid = trajectory.grid
         available = _channels(list(job.dataset.fields), grid)
@@ -201,9 +253,14 @@ def video(name: str, channel: str | None = None, *, overrides: Sequence[str] = (
             raise ValueError(f"{name}: its time selection holds {len(evaluated)} frame(s); a "
                              "video of the dynamics needs at least two")
         window = np.arange(evaluated[0], evaluated[-1] + 1)
-        stride = -(-len(window) // N_VIDEO_FRAMES)
-        frames = [trajectory.frame(int(i), sorted({f for f, _ in chosen.values()}))
-                  for i in window[::stride]]
+        stride = -(-len(window) // N_VIDEO_FRAMES) if stride is None else stride
+        if stride < 1 or -(-len(window) // stride) > N_VIDEO_FRAMES:
+            raise ValueError(f"stride {stride} must be at least one and keep at most "
+                             f"{N_VIDEO_FRAMES} of the window's {len(window)} frames")
+        stored = trajectory.grid_at(int(window[0]))
+        frames = [_tested_frame(trajectory, job, int(i)) for i in window[::stride]]
+    grid = frames[0].grid
+    cells = _cells(grid)
     limits = {label: (min(float(f.fields[field][c].min()) for f in frames),
                       max(float(f.fields[field][c].max()) for f in frames))
               for label, (field, c) in chosen.items()}
@@ -236,14 +293,92 @@ def video(name: str, channel: str | None = None, *, overrides: Sequence[str] = (
                                      fontsize="small")
                 if grid.n_spatial == 1:
                     axes[-1, 0].set_xlabel(grid.dims[0])
-                fig.suptitle(f"{name}: t = {frame.time:.6g}", fontsize="medium")
+                fig.suptitle(f"{name} on {cells} cells: t = {frame.time:.6g}",
+                             fontsize="medium")
                 writer.grab_frame()
         plt.close(fig)
     write_strict_json(path.with_suffix(".json"), {
         "dataset": name, "overrides": list(overrides), "channels": list(chosen),
-        "stride": int(stride),
+        **_grids(job, stored, grid), "stride": int(stride),
         "n_frames": len(frames), "first_frame": frames[0].index,
         "last_frame": frames[-1].index, "frame_index": [f.index for f in frames],
         "time": [f.time for f in frames], "limits": limits, "fps": fps,
         "codec": "libvpx-vp9", "crf": VIDEO_CRF, "pixels": list(writer.frame_size)})
+    return path
+
+
+def scored(name: str, channel: str, *, overrides: Sequence[str] = (),
+           out: Path = FIGURES) -> Path:
+    """Draw the reference beside what the metrics score against it and return the figure.
+
+    What is scored is read from the reader, as ``evaluate.py`` reads it: the prediction its
+    ``predictions()`` pairs with every frame (a forecast, or a candidate run), or else the
+    ensemble members every frame carries, of which the first :data:`N_MEMBERS_SHOWN` are drawn.
+    The frame is the last one the configuration evaluates, where the scored field has had the
+    longest to depart from the reference. Every panel is on the analysis grid, a prediction
+    coarsened by its own factor. The fields share one colour range taken from all of them, and
+    a second row draws each one's difference from the reference on one signed range, since a
+    departure much smaller than the field is invisible beside it. Written to
+    ``<out>/<name>_scored.png``, with ``<name>_scored.json`` beside it recording the frame, the
+    reader's columns for it (a forecast's run and step), the overrides, each field's grids, the
+    panels' titles in order and every panel's numbers.
+
+    Args:
+        name: A ``configs/dataset/`` option.
+        channel: The channel to draw, labelled as the still figures are (``vorticity``,
+            ``velocity_x``).
+        overrides: Config overrides applied after ``dataset=<name>``, as in :func:`video`: the
+            common analysis grid a reader of runs on several grids is evaluated on, or a
+            selection ending at another evaluated frame. Recorded in the JSON.
+        out: Directory to write into.
+
+    Raises:
+        FileNotFoundError: If a file-backed dataset has no local copy.
+        ValueError: If the time selection holds no frame, ``channel`` names no channel of the
+            dataset, or the reader scores nothing against its frames.
+    """
+    job = build_job(compose_config(f"dataset={name}", *overrides))
+    with open_trajectory(job.dataset, job.paths, allow_url=False) as opened:
+        trajectory = _as_evaluated(job, opened)
+        indices = job.dataset.time.resolve(len(trajectory))
+        if len(indices) == 0:
+            raise ValueError(f"{name}: its time selection holds no frame to draw")
+        available = _channels(list(job.dataset.fields), trajectory.grid)
+        if channel not in available:
+            raise ValueError(f"{name} has no channel {channel!r}; it has {sorted(available)}")
+        field, c = available[channel]
+        index = int(indices[-1])
+        reference = _tested_frame(trajectory, job, index)
+        record = {"dataset": name, "overrides": list(overrides), "channel": channel,
+                  "frame_index": index, "time": reference.time,
+                  **trajectory.frame_columns(index),
+                  "reference": _grids(job, trajectory.grid_at(index), reference.grid)}
+        stored = _cells(trajectory.grid_at(index))
+        columns = [Column(title=f"reference, stored {stored}",
+                          data=reference.fields[field][c:c + 1])]
+        predictions = trajectory.predictions() if hasattr(trajectory, "predictions") else None
+        if predictions is not None:
+            with predictions:
+                predicted = _tested_frame(_as_evaluated(job, predictions), job, index)
+                record["prediction"] = _grids(job, predictions.grid_at(index), predicted.grid)
+                stored = _cells(predictions.grid_at(index))
+            columns.append(Column(title=f"prediction, stored {stored}",
+                                  data=predicted.fields[field][c:c + 1]))
+        elif reference.has_members:
+            members = reference.members[field]
+            record["n_members"] = len(members)
+            columns += [Column(title=f"member {k + 1} of {len(members)}",
+                               data=members[k][c:c + 1])
+                        for k in range(min(N_MEMBERS_SHOWN, len(members)))]
+        else:
+            raise ValueError(f"{name}: its reader pairs no prediction with its frames and "
+                             "carries no ensemble members, so nothing is scored against them")
+    path = out / f"{name}_scored.png"
+    panel = exemplar_panel(columns, ["field", "difference"], path=path,
+                           title=f"{name}: {channel} at frame {index}, t = {reference.time:.4g}, "
+                                 f"on {_cells(reference.grid)} cells",
+                           grid=reference.grid, dpi=load_cards_config().figures.dpi,
+                           limits_from_every_column=True)
+    write_strict_json(path.with_suffix(".json"), {
+        **record, "columns": [column.title for column in columns], "panels": panel.statistics})
     return path

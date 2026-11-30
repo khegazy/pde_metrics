@@ -180,7 +180,9 @@ sections, with exactly these headings, in this order, before any other section:
    `https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/<name>.yaml`
    (`docs/ideas/README.md` links issues the same way).
 5. `## The dynamics`: one video, or, where the configurations are visibly different setups,
-   one per setup, each captioned with its configuration; then the still figures.
+   one per setup, each captioned with its configuration; then the still figures; then, for each
+   configuration that scores a second field against its reference, the still of the two side by
+   side.
 
 Every other section (equations, boundaries, what the evaluation sees, references) follows these
 five. The site appends a sixth, `## Metrics tested on it`, when it is built (`docs/gen_pages.py`,
@@ -204,15 +206,23 @@ filled from which sources.
 python -m fmeval.cards dynamics <name>                    # stills: up to five frames of the time selection
 python -m fmeval.cards dynamics <name> --video <channel>  # 2D: one channel, e.g. vorticity, velocity_x
 python -m fmeval.cards dynamics <name> --video            # 1D: every field, as line plots
+python -m fmeval.cards dynamics <name> --scored <channel> # the reference beside what is scored against it
 ```
 
 which write to `docs/datasets/_generated/`, each with the numbers behind it in a JSON beside it.
+Every picture shows the fields the metrics receive: each frame goes through
+`fmeval.remap.onto_analysis_grid` with the configuration's analysis grid, as in the evaluation,
+with derived fields recomputed, so a configuration with an analysis grid coarser than its stored
+grid is drawn on the analysis grid. Each JSON records the stored grid, the analysis grid and the
+factor between them, and every caption names the grid drawn.
 Where a configuration evaluates too few frames to show motion but its run saved more, add
 `--override KEY=VALUE` (repeatable) to the video command to draw those frames, for example
 `--override dataset.time.start=0` or `--override dataset.path=<the densely saved frames>`; the
 JSON records the overrides, and the caption states them.
 The video takes every Nth stored frame from the first to the last evaluated frame, N the
-smallest stride that keeps at most `N_VIDEO_FRAMES` (120); `time.reduction` is not used. Every
+smallest stride that keeps at most `N_VIDEO_FRAMES` (120), or the N of `--stride N` for a
+slideshow of fewer frames; `time.reduction` is not used. A video may show more frames than are
+tested, and its caption then says which frames testing uses. Every
 frame shares one colour range (2D) or one pair of axis limits (1D). It is VP9 in WebM, yuv420p,
 600 by 500 pixels, about ten seconds at up to 12 frames a second, and needs ffmpeg with the
 `libvpx-vp9` encoder on the path. A committed video may not pass `VIDEO_MAX_BYTES` (2 MB; a test
@@ -229,6 +239,13 @@ the configuration, the field, the frames with their stride, and the command that
 The `src` starts with `../` because the site serves each page as a directory
 (`datasets/<family>/`) and does not rewrite a path inside HTML, as it does a Markdown link; the
 fallback link is Markdown, `[download it](_generated/<name>_dynamics.webm)`.
+
+**What is scored, side by side.** A configuration whose reader scores a second field against its
+reference, a prediction or a candidate run (`predictions()`) or ensemble members, gets one more
+still from `--scored <channel>`: at the last frame it evaluates, the reference beside the
+prediction or the first four members (`N_MEMBERS_SHOWN`), on one colour range, each panel titled
+with what it is, and below each its difference from the reference on one signed range; `--override` applies as to a video, for example the common analysis grid a run
+pooling several grids uses. Embed it in `## The dynamics` with a one-sentence caption.
 
 ## 7. Keep the dataset's log
 

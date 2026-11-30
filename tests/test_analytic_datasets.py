@@ -81,11 +81,12 @@ from fmeval.data.analytic import (
 )
 from fmeval.data.base import READERS, TimeSelection
 from fmeval.data.readers import open_trajectory
-from fmeval.derived import RecomputingTrajectory, helmholtz_split
+from fmeval.derived import RecomputingTrajectory, helmholtz_split, vorticity_from_velocity
 from fmeval.external.kinet_spectral import divergence, spectral_derivative, spectral_vorticity
 from fmeval.io import read_maps, read_results, read_run_meta
 from fmeval.ladder import build_ladder
 from fmeval.pipeline import DatasetInfo, parse_map_key, run
+from fmeval.remap import block_average
 from fmeval.wavenumbers import wavenumber_magnitude
 from metrics import registry as metric_registry
 from metrics.shock_set_distance.metric import shock_mask, surface_distances
@@ -1502,6 +1503,79 @@ def test_the_dynamics_video_is_drawn_under_its_overrides_and_records_them(tmp_pa
     path = dataset_figures.video("burgers", overrides=["dataset.time.start=1"], out=tmp_path)
     record = json.loads(path.with_suffix(".json").read_text())
     assert record["overrides"] == ["dataset.time.start=1"] and record["first_frame"] == 1
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is not on the path")
+def test_the_dynamics_pictures_draw_the_fields_the_metrics_receive(tmp_path, monkeypatch):
+    """On a 64^2 analysis grid the stills and the video of random_field draw what the metrics
+    receive: its 256^2 velocity block-averaged by 4, and the vorticity recomputed as the
+    spectral curl of that coarse velocity rather than the stored field averaged. Each JSON
+    records the stored grid, the drawn grid and the factor."""
+    grid64 = "analysis_grid.resolution=64"
+    monkeypatch.setattr(dataset_figures, "compose_config",
+                        lambda *overrides: compose_config(*overrides, grid64))
+    dataset_figures.generate("random_field", out=tmp_path)
+    still = json.loads((tmp_path / "random_field_vorticity.json").read_text())
+    moving = json.loads(dataset_figures.video("random_field", "vorticity", out=tmp_path)
+                        .with_suffix(".json").read_text())
+    job = build_job(compose_config("dataset=random_field", grid64))
+    with open_trajectory(job.dataset, job.paths) as trajectory:
+        expected = {}
+        for index in sorted({*still["frame_index"], *moving["frame_index"]}):
+            frame = trajectory.frame(index, ["velocity"])
+            expected[index] = vorticity_from_velocity(block_average(frame["velocity"], 4),
+                                                      frame.grid.coarsened(4))[0]
+    for record in (still, moving):
+        assert (record["stored_grid"], record["drawn_grid"]) == ([256, 256], [64, 64])
+        assert record["coarsening_factor"] == 4 and record["analysis_resolution"] == 64
+    for index, time in zip(still["frame_index"], still["time"], strict=True):
+        drawn, w = still["panels"]["field"][f"t = {time:.3g}"], expected[index]
+        assert [drawn[k] for k in ("min", "max", "mean", "rms")] == pytest.approx(
+            [w.min(), w.max(), w.mean(), np.sqrt((w**2).mean())], rel=1e-12, abs=1e-14)
+    assert moving["limits"]["vorticity"] == pytest.approx(
+        [min(expected[i].min() for i in moving["frame_index"]),
+         max(expected[i].max() for i in moving["frame_index"])], rel=1e-12)
+
+
+@pytest.mark.parametrize("name, overrides, titles", [
+    ("synthetic_ensemble", [],
+     ["reference, stored 64 x 64", *(f"member {k} of 16" for k in range(1, 5))]),
+    ("advecting_blobs", ["+dataset.reader.candidate={velocities:[[0.07,0.0]]}"],
+     ["reference, stored 64 x 64", "prediction, stored 64 x 64"]),
+])
+def test_the_scored_still_draws_the_reference_beside_what_is_scored(name, overrides, titles,
+                                                                   tmp_path):
+    """``--scored`` draws, at the last evaluated frame, the reference beside the first
+    ``N_MEMBERS_SHOWN`` ensemble members or beside the prediction the reader pairs with it,
+    each block-averaged onto the 32^2 analysis grid, and each one's difference from the
+    reference below it, with the numbers of every panel."""
+    overrides = ["analysis_grid.resolution=32", *overrides]
+    path = dataset_figures.scored(name, "density", overrides=overrides, out=tmp_path)
+    record = json.loads(path.with_suffix(".json").read_text())
+    panels = record["panels"]["field"]
+    assert path.name == f"{name}_scored.png" and record["columns"] == titles
+    job = build_job(compose_config(f"dataset={name}", *overrides))
+    with open_trajectory(job.dataset, job.paths) as trajectory:
+        index = int(job.dataset.time.resolve(len(trajectory))[-1])
+        frame = trajectory.frame(index, ["density"])
+        scored = (list(frame.members["density"][:dataset_figures.N_MEMBERS_SHOWN])
+                  if frame.has_members else
+                  [trajectory.predictions().frame(index, ["density"])["density"]])
+    assert record["frame_index"] == index and record["reference"]["coarsening_factor"] == 2
+    reference = block_average(frame["density"], 2)
+    for title, values in zip(titles, [frame["density"], *scored], strict=True):
+        coarse = block_average(values, 2)
+        assert [panels[title]["mean"], panels[title]["max"]] == pytest.approx(
+            [coarse.mean(), coarse.max()], rel=1e-12)
+        assert record["panels"]["difference"][title]["max_abs"] == pytest.approx(
+            np.abs(coarse - reference).max(), rel=1e-12, abs=0)
+
+
+def test_a_scored_still_needs_something_scored_against_the_reference(tmp_path):
+    """A configuration whose reader pairs no prediction and carries no members has nothing to
+    draw beside its reference, and says so rather than drawing the reference alone."""
+    with pytest.raises(ValueError, match="nothing is scored"):
+        dataset_figures.scored("advecting_blobs", "density", out=tmp_path)
 
 
 def test_every_committed_dataset_video_is_under_the_size_ceiling():
