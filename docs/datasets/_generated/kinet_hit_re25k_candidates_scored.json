@@ -2,7 +2,7 @@
   "channel": "vorticity",
   "columns": [
     "reference, stored 256 x 256",
-    "prediction, stored 256 x 256"
+    "candidate, stored 256 x 256"
   ],
   "dataset": "kinet_hit_re25k_candidates",
   "frame_index": 11,
@@ -13,7 +13,7 @@
   ],
   "panels": {
     "difference": {
-      "prediction, stored 256 x 256": {
+      "candidate, stored 256 x 256": {
         "max_abs": 0.019782459022679836,
         "mean": 0.0,
         "rms": 0.004312980242469758
@@ -25,7 +25,7 @@
       }
     },
     "field": {
-      "prediction, stored 256 x 256": {
+      "candidate, stored 256 x 256": {
         "max": 0.022565081691192534,
         "mean": -5.421010862427522e-20,
         "min": -0.017532798774491234,

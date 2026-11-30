@@ -2,7 +2,7 @@
   "channel": "vorticity",
   "columns": [
     "reference, stored 64 x 64",
-    "prediction, stored 64 x 64"
+    "candidate, stored 64 x 64"
   ],
   "dataset": "forecast_re5e4",
   "frame_index": 59,
@@ -13,7 +13,7 @@
   ],
   "panels": {
     "difference": {
-      "prediction, stored 64 x 64": {
+      "candidate, stored 64 x 64": {
         "max_abs": 0.004801985750101998,
         "mean": -1.8634724839594607e-20,
         "rms": 0.0007431638880104564
@@ -25,7 +25,7 @@
       }
     },
     "field": {
-      "prediction, stored 64 x 64": {
+      "candidate, stored 64 x 64": {
         "max": 0.011757758163435422,
         "mean": -5.421010862427522e-20,
         "min": -0.011783054873167356,

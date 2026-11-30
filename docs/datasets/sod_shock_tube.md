@@ -266,7 +266,7 @@ state.
 The two stills below show what each rotated configuration scores: the exact solution beside the
 run, at the one tested frame, in the window of the run's cells that the configuration reads, on
 one colour range, with the run's difference from the exact solution below it on its own signed
-range. Each title calls the exact solution the "reference" and the run the "prediction", the
+range. Each title calls the exact solution the "reference" and the run the "candidate", the
 tool's names for the two sides. The drawing tool draws one run per configuration, so each is
 drawn on its configuration's default grid, `N200`; on `N400`
 (`--override dataset.trajectory=N400`, a window of $264^2$ cells) the largest difference is

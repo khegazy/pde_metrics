@@ -352,7 +352,7 @@ against their realisations](#degraded-solver-runs-scored-against-their-realisati
 $1.25 \times 10^4$; `openfoam`, which exists only at $2.5 \times 10^4$; and `bgk`, a different
 collision model on the realisation's own grid, at $5 \times 10^4$. The other kinds (`control`, the
 wrong viscosities and the finer grids) are drawn the same way with another
-`dataset.reader.candidate`. Each title calls the rerun the "prediction", the tool's name for
+`dataset.reader.candidate`. Each title calls the rerun the "candidate", the tool's name for
 whatever is scored against the reference. In each, the relative distance is the rms of the
 difference over the rms of the realisation, our arithmetic from the numbers in the JSON.
 

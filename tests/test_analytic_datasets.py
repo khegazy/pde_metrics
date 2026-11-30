@@ -1541,7 +1541,7 @@ def test_the_dynamics_pictures_draw_the_fields_the_metrics_receive(tmp_path, mon
     ("synthetic_ensemble", [],
      ["reference, stored 64 x 64", *(f"member {k} of 16" for k in range(1, 5))]),
     ("advecting_blobs", ["+dataset.reader.candidate={velocities:[[0.07,0.0]]}"],
-     ["reference, stored 64 x 64", "prediction, stored 64 x 64"]),
+     ["reference, stored 64 x 64", "candidate, stored 64 x 64"]),
 ])
 def test_the_scored_still_draws_the_reference_beside_what_is_scored(name, overrides, titles,
                                                                    tmp_path):

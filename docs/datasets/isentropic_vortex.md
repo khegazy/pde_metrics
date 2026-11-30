@@ -232,7 +232,7 @@ The two stills below show what each configuration scores: the exact solution bes
 the one tested frame, on the run's own cells, on one colour range, with the run's difference from
 the exact solution below it on its own signed range, where the error the video cannot show
 becomes visible. Each title calls the exact solution the "reference" and the run the
-"prediction", the tool's names for the two sides. The drawing tool draws one run per
+"candidate", the tool's names for the two sides. The drawing tool draws one run per
 configuration, so each is drawn on its configuration's default grid, the coarsest of its
 sequence; the finer grids are drawn the same way with `--override dataset.trajectory=N128` (or
 `N256`, `N512`), where the largest difference falls to $4.1 \times 10^{-4}$ on $256^2$ at

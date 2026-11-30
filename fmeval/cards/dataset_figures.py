@@ -362,7 +362,9 @@ def scored(name: str, channel: str, *, overrides: Sequence[str] = (),
                 predicted = _tested_frame(_as_evaluated(job, predictions), job, index)
                 record["prediction"] = _grids(job, predictions.grid_at(index), predicted.grid)
                 stored = _cells(predictions.grid_at(index))
-            columns.append(Column(title=f"prediction, stored {stored}",
+            # "candidate", not "prediction": what is scored here is usually a solver run, a
+            # degraded rerun or an exact solution, which a reader should not take for a model.
+            columns.append(Column(title=f"candidate, stored {stored}",
                                   data=predicted.fields[field][c:c + 1]))
         elif reference.has_members:
             members = reference.members[field]

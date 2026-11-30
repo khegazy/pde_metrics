@@ -2,7 +2,7 @@
   "channel": "density",
   "columns": [
     "reference, stored 64 x 64",
-    "prediction, stored 64 x 64"
+    "candidate, stored 64 x 64"
   ],
   "dataset": "transport_pairs",
   "frame_index": 20,
@@ -11,7 +11,7 @@
   "overrides": [],
   "panels": {
     "difference": {
-      "prediction, stored 64 x 64": {
+      "candidate, stored 64 x 64": {
         "max_abs": 4.476106135513014,
         "mean": -4.85722573273506e-17,
         "rms": 0.7114522597865658
@@ -23,7 +23,7 @@
       }
     },
     "field": {
-      "prediction, stored 64 x 64": {
+      "candidate, stored 64 x 64": {
         "max": 8.064748888151989,
         "mean": 1.2035752039526186,
         "min": 0.3036917801486824,

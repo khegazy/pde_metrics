@@ -2,7 +2,7 @@
   "channel": "vorticity",
   "columns": [
     "reference, stored 64 x 64",
-    "prediction, stored 64 x 64"
+    "candidate, stored 64 x 64"
   ],
   "dataset": "kinet_taylor_green_diffusive",
   "frame_index": 40,
@@ -11,7 +11,7 @@
   "overrides": [],
   "panels": {
     "difference": {
-      "prediction, stored 64 x 64": {
+      "candidate, stored 64 x 64": {
         "max_abs": 0.0003880945610262865,
         "mean": -3.350015306390758e-19,
         "rms": 0.00019959181369618752
@@ -23,7 +23,7 @@
       }
     },
     "field": {
-      "prediction, stored 64 x 64": {
+      "candidate, stored 64 x 64": {
         "max": 0.731931020872115,
         "mean": -1.88623649441692e-19,
         "min": -0.7319310208297141,

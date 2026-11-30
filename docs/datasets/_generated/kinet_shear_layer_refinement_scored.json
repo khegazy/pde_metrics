@@ -2,7 +2,7 @@
   "channel": "vorticity",
   "columns": [
     "reference, stored 512 x 512",
-    "prediction, stored 256 x 256"
+    "candidate, stored 256 x 256"
   ],
   "dataset": "kinet_shear_layer_refinement",
   "frame_index": 100,
@@ -11,7 +11,7 @@
   "overrides": [],
   "panels": {
     "difference": {
-      "prediction, stored 256 x 256": {
+      "candidate, stored 256 x 256": {
         "max_abs": 1.2600736951930287,
         "mean": -1.3032110113275763e-16,
         "rms": 0.1709838976642862
@@ -23,7 +23,7 @@
       }
     },
     "field": {
-      "prediction, stored 256 x 256": {
+      "candidate, stored 256 x 256": {
         "max": 72.68496050943955,
         "mean": -1.1102230246251565e-16,
         "min": -72.68496051833829,

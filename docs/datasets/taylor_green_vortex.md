@@ -270,7 +270,7 @@ beside it under `docs/datasets/_generated/`.
 The two stills below show what each NeurDE sequence scores: the exact solution beside the run, at
 the last tested frame, on the run's own cells, on one colour range, with the run's difference from
 the exact solution below it on its own signed range, where an error of $10^{-4}$ of the amplitude
-becomes visible. Each title calls the exact solution the "reference" and the run the "prediction",
+becomes visible. Each title calls the exact solution the "reference" and the run the "candidate",
 the tool's names for the two sides. The drawing tool draws one run per configuration, so each is
 drawn on its configuration's default grid, `N64`, the coarsest of the four. The finer grids are
 drawn the same way with `--override dataset.trajectory=N128` (to `N512`): on $512^2$ the largest
