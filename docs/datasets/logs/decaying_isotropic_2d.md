@@ -1734,3 +1734,73 @@ reads inputs that no longer exist; its recorded output stands.
 
 - No metric has been run on the candidate for a card; the evidence step is reserved.
 - The own-error share rests on one realisation's $1024^2$ OpenFOAM run, to frame 150 only.
+
+## 12. The page brought to the dataset-page standard, with three videos (2026-11-30)
+
+Added by the page agent. Nothing about the data, the configurations or the runs changed.
+
+- **The page** (`docs/datasets/decaying_isotropic_2d.md`) now opens with the five sections of
+  `docs/recipes/add-a-dataset.md`, step 6, in order. Existing text was moved, not rewritten, and no
+  number, configuration name in backticks, code block or link was removed (checked by script
+  against the previous version). The solver paragraph and the archive paragraph of "The problem"
+  and the conversion paragraph went to "How it was generated"; the table "Variations of this
+  problem in the repository", with the evaluation commands below it, became a subsection of "How it
+  was generated", each configuration's first cell gaining GitHub links to its configuration and its
+  solver configuration (`isotropic_1024/job_62240650/Re-12p5k_grid1024_config.yaml`,
+  `job_62240653/Re-25k_...`, `job_62240655/Re-50k_...`; for the candidates the `isotropic_1024/`
+  folder with `job_62195586/Re-50k_bgk_config.yaml` as an example, and at Re 2.5e4 the OpenFOAM
+  `case_template/` and `runs/grid512/`), and a paragraph linking both fragments and the three run
+  archives. "The converted subset", "Degraded solver runs scored against their realisations" and
+  "An independent solver" follow unchanged, apart from one added sentence after the kinds table:
+  every realisation and kinet rerun but `bgk` uses the full entropic collision, and `bgk` is plain
+  BGK on purpose (section 8 records Kareem's request for the full entropic solver; spec 05,
+  Sect. 4.2, the different collision model).
+- **New:** a description of the flow and its three stages (from section 3 of this log, marked as
+  measured on 2026-11-26 on the files of that date); a per-configuration "What it tests" table and
+  list, from sections 1 and 7 of this log, spec 05 (Sects. 1, 4.1, 4.2), spec 01 (Sect. 1 and
+  Option C) and `CLAUDE.md`; "Why this is the right test" with its limits, including Kareem's
+  ruling of 2026-11-29 quoted verbatim from section 10, the result of judgement 021's test on the
+  $1024^2$ run (section 10), and the palinstrophy lost on the $128^2$ grid at Re 5e4 (section 3 and
+  the fragment's comment); a table of key variables, read from
+  `kinet_runs/isotropic_1024/job_62240650/Re-12p5k_grid1024_config.yaml` and its `RUN.txt`,
+  `coarse_grain/job_62240650_c5ccb2/resolved_config.yaml` and `isotropic_candidates/candidates_driver.py`;
+  three videos; a References section.
+- **Gaps filled, each from a source opened on 2026-11-30.** (1) That decaying two-dimensional
+  turbulence from a random field is a flow on which numerical methods are tested: San and Staples
+  (2012), read via ar5iv (arXiv:1212.0920), Sect. 6, quoted; its volume and pages taken from spec 01,
+  Sect. 8. Kochkov et al. (2021), read via ar5iv (arXiv:2102.01010), Sect. III.A.3 (the decaying
+  turbulence test and the numerical diffusion of a standard method at coarse resolution); its
+  journal reference taken from `docs/datasets/forced_turbulence_2d.md`, not checked here. (2) The
+  coherent vortices of two-dimensional turbulence: McWilliams (1984, *J. Fluid Mech.* 146, 21–43),
+  the abstract on the publisher's page only. That the flow tests the double penalty and that
+  independent realisations make a metric's behaviour a property of the flow are marked on the page
+  as our reasoning. Why independent realisations matter for the statistics is taken from the
+  repository (recipe step 3, section 3 of this log, `TEST_DESCRIPTION.md`), not from a published
+  source.
+- **The videos**, all on the stored data on CFS, so none depends on a scratch file:
+  1. `python -m fmeval.cards dynamics kinet_hit_re12p5k --video vorticity` wrote
+     `docs/datasets/_generated/kinet_hit_re12p5k_dynamics.webm` (231 129 bytes) and its JSON: the
+     default realisation `c5ccb2`, every 4th frame from 150 to 550, 101 frames at 10 per second,
+     10.1 s, colour range $[-0.0202, 0.0164]$.
+  2. `python -m fmeval.cards dynamics kinet_hit_re50k --video vorticity` wrote
+     `kinet_hit_re50k_dynamics.webm` (241 155 bytes): realisation `cf7333`, the same frames,
+     colour range $[-0.0175, 0.0239]$.
+  3. `python -m fmeval.cards dynamics kinet_hit_re12p5k_candidates --video vorticity` with
+     `--override 'dataset.path=<data>/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-12p5k_Ma-1en1_sim1024_candidates/c5ccb2/grid64.h5'`
+     and `--override dataset.reader.cell=4.0` (`<data>` written as the `paths.data` interpolation, as
+     the JSON records it) wrote `kinet_hit_re12p5k_candidates_dynamics.webm`
+     (56 157 bytes): the candidate `grid64` of `c5ccb2`, read as the trajectory in place of
+     `reference.h5`, in the units and on the clock of the $256^2$ grid (the `cell` option divides
+     vorticity by the cell and multiplies the clock by it), frames 3 to 11 (stride 1), solver steps
+     1500 to 5500, 9 frames at 1 per second, 9.0 s, colour range $[-0.0184, 0.0167]$. Without the
+     overrides the configuration draws `reference.h5`, which is the realisation, not a candidate.
+  `ffprobe`: VP9, yuv420p, 600 by 500 pixels for all three. Frames were extracted and looked at:
+  the first and last of each realisation video, and the first and last of the candidate beside
+  the realisation's at the same times. The candidate reads as the same flow with blurred filaments
+  at frame 150 and with displaced vortices by frame 550, so it was kept; it is a slideshow (frames
+  50 apart, a sixth to a third of a turnover time), which its caption says. No video of
+  `kinet_hit_re25k` (it would look like the other two) or of the other kinds (each nearer its
+  realisation than `grid64` in the median distances at frames 150 and 550, so less visibly a
+  candidate).
+- **Not verified:** playback in a browser; the full texts of McWilliams (1984); the journal
+  reference of Kochkov et al. (2021).

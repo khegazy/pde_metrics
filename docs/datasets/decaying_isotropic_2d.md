@@ -9,11 +9,167 @@
 ## The problem
 
 A two-dimensional, weakly compressible, isothermal flow on a doubly periodic square, started
-from kinet's random-mode initial condition (`k0: 4`) and left to decay. It is simulated with the
-kinet lattice-Boltzmann solver: D2Q9 lattice, entropic BGK collision with kinet's entropic
-stabiliser (the Newton solve for the entropic step) and entropic equilibrium, in dimensionless
-units, at Mach number 0.1 and Reynolds numbers $1.25 \times 10^4$, $2.5 \times 10^4$ and
-$5 \times 10^4$. Every run is 40 000 steps on $1024^2$ cells, stored coarse-grained by four in space
+from kinet's random-mode initial condition (`k0: 4`) and left to decay. *Weakly compressible*
+means that the solver does not impose incompressibility; at Mach number 0.1 the density departs
+only slightly from its mean (the [shear-layer page](reynolds_ladder_2d.md#the-problem) explains
+this for the same solver). *Isotropic* means that the flow's statistics are the same in every
+direction: the initial field is drawn at random, with its energy around wavenumber
+$|k| = 4$, and has no preferred direction. Nothing drives the flow, so viscosity slowly removes
+its energy.
+
+A *realisation* is one run of this flow from its own random initial field. The flow passes
+through three stages, measured on 2026-11-26 on the default realisation of each Reynolds number,
+in the files of that date (the log, `docs/datasets/logs/decaying_isotropic_2d.md`, section 3):
+
+1. **Frames 0 to 149, the initial transient.** Frame 0 is a random-phase field with no content
+   above $|k| = 32$; the small scales form within about one initial turnover time.
+2. **Frames 150 to 599, developed decaying turbulence.** Thin filaments of vorticity wind around
+   the vortices, and the energy peak moves from $|k| = 4$ towards the box scale. This is the
+   evaluated window.
+3. **Frames 600 to 1000, a box-scale condensate.** The energy sits at $|k| = 1$ and the flow
+   evolves slowly.
+
+The movement of energy to ever larger scales is the *inverse cascade* of two-dimensional
+turbulence, and the vortices that survive it are the coherent vortices that McWilliams (1984,
+abstract) found in numerical calculations of two-dimensional turbulent flow, with "vorticity
+concentrated in a small fraction of the spatial domain" and lifetimes long compared with an eddy
+turnover time.
+
+The flow is run at Mach number 0.1 and Reynolds numbers $1.25 \times 10^4$, $2.5 \times 10^4$
+and $5 \times 10^4$, and each realisation is the rerun, on a fine grid, of a run of kinet's
+archive, from that run's initial field ([How it was generated](#how-it-was-generated)).
+
+## What it tests
+
+Each metric in this repository is tested by damaging a trusted field in controlled steps, the
+*degradation ladder*, and asking whether its score grows with the damage, measured by a
+per-frame rank correlation, and whether it is fooled by a *Gaussian impostor*, a random field
+with the reference's energy spectrum but none of its structure (`CLAUDE.md`, "Evaluation
+protocol"). This page provides two kinds of test: the realisations are the ladder's trusted
+field, and the candidates replace the ladder's operators by real solver errors. What the flow
+puts in front of a metric is a population of coherent vortices and thin, moving filaments of
+vorticity, in every direction alike, in a flow that decays.
+
+| Configuration | What metrics are tested on with it |
+|---|---|
+| `kinet_hit_re12p5k` | The degradation ladder's reference at $\mathrm{Re} = 1.25 \times 10^4$: whether each metric's score rises with the strength of each damage, where it first departs from the clean field, and how it scores the Gaussian impostor, on five independent realisations, each an independent sample |
+| `kinet_hit_re25k` | The same at $\mathrm{Re} = 2.5 \times 10^4$ |
+| `kinet_hit_re50k` | The same at $\mathrm{Re} = 5 \times 10^4$, where the flow holds the most small-scale structure of the three |
+| `kinet_hit_re12p5k_candidates` | Real solver errors in place of the ladder's operators: a kinet rerun of each realisation with one stated change, a wrong viscosity (`re0.9`, `re0.75`, `re0.5`), a coarser grid (`grid512` to `grid64`) or a different collision model (`bgk`), scored against the realisation it started from, at $\mathrm{Re} = 1.25 \times 10^4$. Whether a metric puts the reruns in their known order, and how it reads an error that grows along the prediction (spec 05, Sect. 1) |
+| `kinet_hit_re25k_candidates` | The same at $\mathrm{Re} = 2.5 \times 10^4$, and also a different solver, `openfoam` (OpenFOAM's incompressible finite-volume `pisoFoam`): a solver-to-solver discrepancy that no degradation operator imitates |
+| `kinet_hit_re50k_candidates` | The same as at $\mathrm{Re} = 1.25 \times 10^4$, at $\mathrm{Re} = 5 \times 10^4$ |
+
+What the realisations and the candidates serve, from the log (section 1 and section 7, "What
+they are for") and `dataset_specs/BUILD_ORDER.md` (steps 2, 20 and 25):
+
+- **A reference set of many initial conditions.** Specification 05 uses the realisations as the
+  references against which degraded solver runs are scored
+  (`dataset_specs/05_initial_conditions_and_degraded_solver_runs.md`, Sect. 4.1, Option B). Its
+  thirteen per-step metric cards (`mse`, `nrmse`, `vrmse`, `spectrum_l2`, `enstrophy` and others)
+  say their field reports them as the error of a candidate against the reference at each step,
+  then a mean and a spread over the starts (spec 05, Sect. 1).
+- **A known answer, which is an ordering.** No exact error curve exists. What is known in advance
+  is that the control reproduces the realisation, that a coarser grid is further off than a finer
+  one, and that the error grows with the viscosity error (spec 05, Sects. 4.1 and 4.2). No
+  analysis in the repository reads that ordering across runs yet (issue 147).
+- **Two orthogonal degradation axes**, as the protocol asks: the grid and a wrong viscosity, with
+  a third kind, a different collision model, and at $\mathrm{Re} = 2.5 \times 10^4$ a fourth, a
+  different solver (spec 05, Sect. 4.2).
+- **Independent realisations of the same physics.** Any two realisations share their statistics
+  and no initial field, which is what `dataset_specs/01_physical_ensemble.md` (Sect. 1 and
+  Option C) asks for to measure a metric's score for an unrelated field. No configuration scores
+  one realisation against another today.
+
+The candidates are solver runs degraded on purpose; no machine-learning model is involved.
+
+## Why this is the right test
+
+- **It is a reference flow on which numerical methods are tested.** McWilliams (1984, abstract)
+  found in numerical calculations of two-dimensional turbulent flow the coherent vortices that
+  dominate it. San and Staples (2012, Sect. 6) solve "two-dimensional homogenous
+  decaying turbulence" from a random-phase initial field "to examine the accuracy and efficiency
+  of the presented finite difference approximations", using "exactly same initial vorticity field
+  when we compare the numerical schemes". Kochkov et al. (2021, Sect. III.A.3) test solvers on
+  decaying turbulence "by starting with a random initial condition with high wavenumber
+  components" and "letting the turbulence evolve in time without forcing", in which "the small
+  scales coalesce to form large scale structures", and report that "a standard numerical method
+  at the same resolution" as their coarse learned solver "is corrupted by numerical diffusion". The
+  candidates here follow the same design: every rerun starts from its realisation's own initial
+  field, so the only difference is the stated one.
+- **Independent realisations are independent samples.** The rank statistics are computed per
+  frame and never pooled across frames, so their precision comes from independent frames, and
+  frames of one run closer together than its autocorrelation time add cost, not information
+  (`docs/recipes/add-a-dataset.md`, step 3). Inside the window one realisation holds about 6 to
+  11 independent samples, at an integrated autocorrelation time of about 41 to 70 frames, while
+  separate realisations are independent outright, so five per Reynolds number give about 32 to 55
+  (the log, section 3, "Why this stride" and "Why five trajectories"). The analysis reads the
+  five as one sample, with the realisations independent and the frames within each dependent
+  (`TEST_DESCRIPTION.md`, "Several trajectories of one dataset"). A metric's behaviour is then a
+  property of the flow, not of one realisation's particular vortices (our reasoning).
+- **Its sharp features are the ones pointwise norms penalise twice.** The repository's central
+  problem is the *double penalty*: a norm such as $L^2$ charges a sharp feature that is correct in
+  shape but slightly displaced once where it should be and once where it is (`CLAUDE.md`, "Core
+  problem framing"). The vortices and filaments here are small and move, so a small error of
+  position is that case; and in a decaying flow the candidates' errors grow along the run, from
+  slight displacement towards decorrelation. That this makes the flow a good test of the double
+  penalty is our reasoning, not a cited result.
+- **Its grid error is small where the comparison is pointwise.** Against a $2048^2$ run of the same
+  initial field, the $1024^2$ run changes energy, enstrophy and vorticity flatness by at most 0.1%
+  and its velocity and vorticity by 0.05% and 0.37% on the $128^2$ analysis grid at the first
+  evaluated frame ([How it was generated](#how-it-was-generated); `judgements/021`).
+- **Every axis is periodic and the flow is isotropic**, so every metric and degradation runs on
+  it without boundary handling, and no direction is special. The evaluation protocol's reference
+  is isotropic and doubly periodic (`CLAUDE.md`, "Evaluation protocol"); the shear layer of
+  `kinet_re5e4` is not isotropic.
+- **The candidates' order is measured.** At every Reynolds number five orderings hold for all
+  five realisations at every evaluated frame, in velocity and in vorticity
+  ([below](#degraded-solver-runs-scored-against-their-realisations)), so a metric's ranking of
+  the reruns can be checked against an order known to hold in the data. That a metric of solver
+  error should respect that order is our reasoning.
+
+**Its limits.**
+
+- **Late frames diverge point for point from a finer grid.** The flow is chaotic: a small
+  difference grows. At frame 550 the $1024^2$ run differs from the $2048^2$ run by 2% in velocity
+  while their statistics still agree. Kareem ruled on 2026-11-29: "Because this is a chaotic
+  system there will be a divergence unless the resolution becomes very fine. Simulating at 1024 is
+  too expensive. Do not simulate above Re=50000, if you want other Reynolds numbers the pick
+  smaller ones". This is the expected divergence of a chaotic flow, and no finer grid is run. By
+  the stricter test of judgement 021 (the solver error below the mildest level of every
+  degradation axis but the two noise axes), the $1024^2$ run holds at frames 150 and 200 in every
+  field, reaches the level at frame 250 in vorticity and 300 in density, and fails from there on,
+  by 3.0, 8.9 and 18 times in velocity, vorticity and density at frame 550 (the log, section 10). A metric's pointwise
+  response at late frames therefore carries the trajectory's drift from a finer grid's; a metric
+  that reads statistics does not.
+- **The analysis grid loses small scales at $\mathrm{Re} = 5 \times 10^4$.** On the $128^2$
+  analysis grid about 30% of the palinstrophy (the mean squared vorticity gradient) is lost at
+  $\mathrm{Re} = 5 \times 10^4$, against 3 to 8% at the two lower Reynolds numbers, so the
+  gradient metrics (`palinstrophy`, `h1_seminorm`, `h1_relative`) see a field missing about a
+  third of its palinstrophy there (measured on 2026-11-26 on the files of that date; the log,
+  section 3, "Why the 128 grid"; the comment in `configs/dataset/_decaying_isotropic_2d.yaml`).
+- **It is two-dimensional and weakly compressible**, with no shocks. It is not the reference the
+  evaluation protocol asks for, direct numerical simulation at $\mathrm{Re} \approx 500$
+  (`issues/001`). Its stored pressure is the gauge $(\rho - 1) c_s^2$, so no shock metric runs.
+- **The OpenFOAM candidate's density is exactly 1**, the constant an incompressible solver assumes
+  and the realisation's spatial mean, so on density it *is* the anchor; it is scored on velocity
+  and vorticity only. It is not converged: by a lower estimate, about 25% of its velocity
+  distance and 41% of its vorticity distance at frame 150 are OpenFOAM's own grid error
+  ([below](#an-independent-solver-openfoam-re-25-times-104-only)).
+- **The flow decays**, so the frames of the window are samples of a changing flow, not of one
+  statistically steady state; the condensate after frame 600 is not evaluated.
+- **Not every realisation is readable.** 18 of 31 exist on $1024^2$; the other 13 remain as unread
+  $512^2$ files ([The converted subset](#the-converted-subset)).
+
+## How it was generated
+
+It is simulated with the kinet lattice-Boltzmann solver: D2Q9 lattice, entropic BGK collision
+with kinet's entropic stabiliser (the Newton solve for the entropic step) and entropic
+equilibrium, in dimensionless units, at Mach number 0.1 and Reynolds numbers
+$1.25 \times 10^4$, $2.5 \times 10^4$ and $5 \times 10^4$. A lattice-Boltzmann solver evolves the
+distribution of particles over a few discrete velocities, nine in two dimensions for D2Q9, whose
+moments are the density and the momentum; the BGK collision relaxes that distribution toward a
+local equilibrium, and the stabiliser adjusts the relaxation cell by cell. Every run is 40 000
+steps on $1024^2$ cells, stored coarse-grained by four in space
 and in time by kinet's coarse graining (a block mean over $4 \times 4$ cells, the state at every
 fourth step), so it is read on $256^2$ cells, as 1001 frames, one every 10 coarse steps, ending at
 dimensionless time 2.2553. $1024^2$ is Kareem's choice ("run at 1024", 2026-11-28), after $512^2$
@@ -36,6 +192,27 @@ above the stored grid's highest wavenumber. So a realisation keeps its archive k
 field. The archived runs themselves (simulated on $256^2$ at the two lower Reynolds numbers), as
 converted on 2026-11-26 into `sys_Re-<Re>_Ma-1en1/`, stay on CFS but no configuration reads them.
 
+The key variables of the realisations, as set in the composed solver configurations of the jobs
+that made them (for example
+[`Re-25k_grid1024_config.yaml`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/isotropic_1024/job_62240653/Re-25k_grid1024_config.yaml)
+and its job's command and provenance,
+[`RUN.txt`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/isotropic_1024/job_62240653/RUN.txt)),
+and in the dataset configurations:
+
+| Variable | Value | Where it is set |
+|---|---|---|
+| Simulated grid | $1024^2$, doubly periodic | `case.discretization.spatial.grid` of the solver configuration; `boundary_conditions.Periodic` |
+| Stored grid | $256^2$, the block mean over $4 \times 4$ cells, the state at every fourth step | kinet's coarse graining, `targets_spatial: [256, 256]`, `filter: box`, `time_method: last` (`kinet_runs/isotropic_1024/coarse_grain/job_<id>_<key>/resolved_config.yaml`) |
+| Lattice and collision | D2Q9, `entropic_BGK`, `entropic` stabiliser (`max_iterations: 50`), entropic equilibrium | `collision` and `simulate_equilibrium_closure` of the solver configuration |
+| Mach and Reynolds numbers | 0.1; $1.25 \times 10^4$, $2.5 \times 10^4$ or $5 \times 10^4$ | `physics.parameters` of the solver configuration; `complexity.params` of each dataset configuration |
+| Initial condition | The archive run's step-0 density and velocity (kinet's random modes, `k0: 4`, the run's own seed), Fourier-interpolated to $1024^2$, populations at equilibrium | `fourier_interpolate` and `initial_state` in `kinet_runs/isotropic_candidates/candidates_driver.py`; `initialization_policy: equilibrium` |
+| Precision | float64 | `precision.dtype` |
+| Record | 40 000 steps of $1024^2$, which are 10 000 steps of the $256^2$ clock, to $t = 2.2553$ | `case.discretization.temporal.grid` |
+| Stored frames | the initial condition and every 10th coarse step, 1001 frames | `io.save_every_n=4` on the command, then `thin_every10.py` and `fmeval.data.convert_kinet` |
+| Evaluated | frames 150 to 550, every 50th, of the first five realisations drawn at each Reynolds number, on a $128^2$ analysis grid | `time` and `analysis_resolution` in `configs/dataset/_decaying_isotropic_2d.yaml`; the sweep line in each option |
+| Candidates evaluated | frames 3 to 11 of 21 (the realisation's 150 to 550), read in cells and solver steps of the $256^2$ grid | `reader` and `time` in `configs/dataset/_isotropic_candidates.yaml` |
+| Fields | density, velocity, vorticity; pressure is not converted | `fields` in `configs/dataset/_decaying_isotropic_2d.yaml` |
+
 kinet writes these runs in a grouped layout that no reader here opens. Each coarse-grained tier is
 rewritten into the flat layout of `kinet_re5e4` by
 
@@ -49,16 +226,27 @@ and takes the clock from kinet's `time_convection`; it reads every converted fil
 delete the $1024^2$ output) is one job script,
 `docs/datasets/logs/kinet_runs/isotropic_candidates/run_realisations_job.sh`.
 
-## Variations of this problem in the repository
+### Variations of this problem in the repository
+
+The three realisation configurations share the fragment
+[`_decaying_isotropic_2d.yaml`](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/_decaying_isotropic_2d.yaml),
+and the three candidates configurations add
+[`_isotropic_candidates.yaml`](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/_isotropic_candidates.yaml).
+Every job's composed solver configuration, command and checks are in
+[`kinet_runs/isotropic_1024/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/isotropic_1024)
+(`job_<id>/Re-<Re>_<kind>_config.yaml` and `RUN.txt`), the scripts in
+[`kinet_runs/isotropic_candidates/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/isotropic_candidates),
+and the OpenFOAM cases in
+[`kinet_runs/openfoam_isotropic/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/openfoam_isotropic).
 
 | Configuration | What it is |
 |---|---|
-| `kinet_hit_re12p5k` | One realisation at $\mathrm{Re} = 1.25 \times 10^4$, by default the first drawn below |
-| `kinet_hit_re25k` | One realisation at $\mathrm{Re} = 2.5 \times 10^4$, by default the first drawn below |
-| `kinet_hit_re50k` | One realisation at $\mathrm{Re} = 5 \times 10^4$, by default the first drawn below |
-| `kinet_hit_re12p5k_candidates` | A kinet rerun of one realisation at $\mathrm{Re} = 1.25 \times 10^4$, degraded on purpose, scored against it (below) |
-| `kinet_hit_re25k_candidates` | The same at $\mathrm{Re} = 2.5 \times 10^4$ |
-| `kinet_hit_re50k_candidates` | The same at $\mathrm{Re} = 5 \times 10^4$ |
+| `kinet_hit_re12p5k` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re12p5k.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/isotropic_1024/job_62240650/Re-12p5k_grid1024_config.yaml)) | One realisation at $\mathrm{Re} = 1.25 \times 10^4$, by default the first drawn below |
+| `kinet_hit_re25k` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re25k.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/isotropic_1024/job_62240653/Re-25k_grid1024_config.yaml)) | One realisation at $\mathrm{Re} = 2.5 \times 10^4$, by default the first drawn below |
+| `kinet_hit_re50k` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re50k.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/isotropic_1024/job_62240655/Re-50k_grid1024_config.yaml)) | One realisation at $\mathrm{Re} = 5 \times 10^4$, by default the first drawn below |
+| `kinet_hit_re12p5k_candidates` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re12p5k_candidates.yaml); solver configurations in [`isotropic_1024/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/isotropic_1024), for example [`bgk`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/isotropic_1024/job_62195586/Re-50k_bgk_config.yaml)) | A kinet rerun of one realisation at $\mathrm{Re} = 1.25 \times 10^4$, degraded on purpose, scored against it (below) |
+| `kinet_hit_re25k_candidates` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re25k_candidates.yaml); solver configurations in [`isotropic_1024/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/isotropic_1024); OpenFOAM's [`case_template/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/openfoam_isotropic/case_template) and [runs](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/openfoam_isotropic/runs/grid512)) | The same at $\mathrm{Re} = 2.5 \times 10^4$ |
+| `kinet_hit_re50k_candidates` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re50k_candidates.yaml); solver configurations in [`isotropic_1024/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/isotropic_1024)) | The same at $\mathrm{Re} = 5 \times 10^4$ |
 
 Each realisation is one file of 1001 frames, 2.10 GB. Another realisation of the same Reynolds
 number that exists on $1024^2$ (the table below) is read by naming its identity key, for example
@@ -80,6 +268,64 @@ folder = fio.combine_runs(["results/comparison_<a>", ..., "results/comparison_<e
 ```
 
 The reasoning and costs are in its log, `docs/datasets/logs/decaying_isotropic_2d.md`.
+
+## The dynamics
+
+<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/kinet_hit_re12p5k_dynamics.webm"></video>
+
+*A realisation at the lowest Reynolds number: the vorticity of `kinet_hit_re12p5k`'s default
+realisation, `c5ccb2`, over its evaluated window, every 4th stored frame (a stride of 4) from frame
+150 to frame 550, $t = 0.338$ to $1.240$, 101 frames shown at 10 per second, on one colour range,
+$[-0.0202, 0.0164]$, shared by every frame, on the stored $256^2$ grid; made by
+`python -m fmeval.cards dynamics kinet_hit_re12p5k --video vorticity`, with the frames and the
+colour range in `docs/datasets/_generated/kinet_hit_re12p5k_dynamics.json`.* Consecutive frames
+are 40 steps of the $256^2$ clock, 0.009 time units, apart, against a turnover time of 170 to 300
+frames, so the motion is continuous. If the video does not play (Safari before version 16, or
+Safari on iOS before 17.4), [download it](_generated/kinet_hit_re12p5k_dynamics.webm).
+
+<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/kinet_hit_re50k_dynamics.webm"></video>
+
+*A realisation at the highest Reynolds number: the vorticity of `kinet_hit_re50k`'s default
+realisation, `cf7333`, over the same frames, every 4th stored frame from frame 150 to frame 550,
+$t = 0.338$ to $1.240$, 101 frames at 10 per second, on one colour range, $[-0.0175, 0.0239]$, on
+the stored $256^2$ grid; made by `python -m fmeval.cards dynamics kinet_hit_re50k --video
+vorticity`, with its JSON beside it.* Against the video above, the filaments are thinner and more
+numerous: the effect of a four times higher Reynolds number (what the two videos show, not a
+measurement). The two realisations start from
+unrelated fields, so their vortices are not the same vortices.
+[Download it](_generated/kinet_hit_re50k_dynamics.webm).
+
+<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/kinet_hit_re12p5k_candidates_dynamics.webm"></video>
+
+*A candidate, not a realisation: the vorticity of the `grid64` rerun of `c5ccb2`, the realisation
+of the first video, run on $64^2$ cells from that realisation's initial field; all 9 evaluated
+frames of the candidate file, frames 3 to 11 (a stride of 1; the realisation's frames 150 to 550,
+every 50th), solver steps 1500 to 5500 of the $256^2$ grid (the same times as the first video),
+shown at one frame per second, on one colour range, $[-0.0184, 0.0167]$, on the rerun's own
+$64^2$ grid; made by `python -m fmeval.cards dynamics kinet_hit_re12p5k_candidates --video
+vorticity --override 'dataset.path=<data>/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-12p5k_Ma-1en1_sim1024_candidates/c5ccb2/grid64.h5'
+--override dataset.reader.cell=4.0`, with `<data>` the configuration's data folder, `paths.data`, which reads the rerun's file in place of the configuration's
+`reference.h5` and puts it in the units and on the clock of the $256^2$ grid, with the overrides
+recorded in its JSON.* The candidate files hold every 50th frame of the realisation, about a
+sixth to a third of a turnover time apart, so this is a slideshow, not continuous motion. Read
+against the first video, it shows a candidate going wrong: at frame 150 it is the same flow with
+blurred filaments, and by frame 550 some of its vortices are no longer where the realisation's
+are. [Download it](_generated/kinet_hit_re12p5k_candidates_dynamics.webm).
+
+There are three videos. A video of `kinet_hit_re25k` would look like the first two, and the
+video command draws one configuration's fields only, so it cannot draw a candidate beside its
+realisation. The other kinds of rerun (`bgk`, the wrong viscosities, the finer grids, `openfoam`)
+are nearer their realisation than `grid64` at the first and last evaluated frames, in the median
+distances of the table below,
+so `grid64` shows most plainly what a candidate is, and a video of another would be the same kind
+of slideshow.
+
+![Vorticity at five times over the evaluated period, Re = 5e4](_generated/kinet_hit_re50k_vorticity.png)
+
+*Drawn by `python -m fmeval.cards dynamics kinet_hit_re50k` from five frames spread over the
+evaluated period of the default realisation, on the stored grid; density and the two velocity
+components, and the two other Reynolds numbers (`kinet_hit_re12p5k`, `kinet_hit_re25k`), are drawn
+the same way, and the numbers behind each are in `docs/datasets/_generated/kinet_hit_re*_*.json`.*
 
 ## The converted subset
 
@@ -132,6 +378,9 @@ and C of `dataset_specs/05_initial_conditions_and_degraded_solver_runs.md`, step
 | `grid512` | One grid coarser than the realisation, started from the same initial field carried to $512^2$ the way the realisation's was carried to $1024^2$ | $512^2$ |
 | `grid256`, `grid128`, `grid64` | A coarser grid, started from the realisation's stored step-0 fields averaged over $1 \times 1$, $2 \times 2$ or $4 \times 4$ blocks; `grid64` needs `dataset.analysis_resolution=64` | $256^2$, $128^2$, $64^2$ |
 | `openfoam` | Another solver: OpenFOAM's incompressible finite-volume `pisoFoam`, from the same $512^2$ velocity as `grid512`; **Re $2.5 \times 10^4$ only**, density exactly 1, scored on velocity and vorticity (below) | $512^2$, stored on $256^2$ |
+
+Every realisation and every kinet rerun but `bgk` uses the full entropic collision; `bgk` is
+plain BGK on purpose, as a worse solver for a metric to detect.
 
 The first five run on the realisation's own $1024^2$ grid, so each differs from it in one way only.
 They and `grid512` are stored on their own grids, and the harness block-averages them to the
@@ -230,11 +479,17 @@ python evaluate.py -m 'metrics=[mse]' dataset=kinet_hit_re25k_candidates \
 The five files are `sys_Re-25k_Ma-1en1_sim1024_candidates/<key>/openfoam.h5` (44 069 384 bytes each);
 the runs, scripts and checks are in `docs/datasets/logs/kinet_runs/openfoam_isotropic/`.
 
-## The dynamics
+## References
 
-![Vorticity at five times over the evaluated period, Re = 5e4](_generated/kinet_hit_re50k_vorticity.png)
-
-*Drawn by `python -m fmeval.cards dynamics kinet_hit_re50k` from five frames spread over the
-evaluated period of the default realisation, on the stored grid; density and the two velocity
-components, and the two other Reynolds numbers (`kinet_hit_re12p5k`, `kinet_hit_re25k`), are drawn
-the same way, and the numbers behind each are in `docs/datasets/_generated/kinet_hit_re*_*.json`.*
+- Kochkov, D., Smith, J. A., Alieva, A., Wang, Q., Brenner, M. P. and Hoyer, S. (2021). Machine
+  learning accelerated computational fluid dynamics. *Proc. Natl. Acad. Sci. USA* 118(21),
+  e2101784118. [arXiv:2102.01010](https://arxiv.org/abs/2102.01010). Read via ar5iv on 2026-11-30
+  (Sects. III.A.1 and III.A.3); the journal reference is as given on
+  [the forced-turbulence page](forced_turbulence_2d.md), not checked against the journal here.
+- McWilliams, J. C. (1984). The emergence of isolated coherent vortices in turbulent flow. *J.
+  Fluid Mech.* 146, 21–43. doi:[10.1017/S0022112084001750](https://doi.org/10.1017/S0022112084001750).
+  Only the abstract was opened, on the publisher's page, on 2026-11-30.
+- San, O. and Staples, A. E. (2012). High-order methods for decaying two-dimensional homogeneous
+  isotropic turbulence. *Comput. Fluids* 63, 105–127. doi:10.1016/j.compfluid.2012.04.006;
+  [arXiv:1212.0920](https://arxiv.org/abs/1212.0920). Read via ar5iv on 2026-11-30 (Sect. 6);
+  the volume and pages are as given in `dataset_specs/01_physical_ensemble.md`, Sect. 8.
