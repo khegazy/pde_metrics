@@ -105,3 +105,82 @@ override it. The frames are deterministic, so each is one known answer, not a sa
 
 - Spec 03, Sect. 3.8's displaced (not enlarged) circle, ASSD near $(2/\pi)s$, is not pinned;
   the candidate here enlarges the circle.
+
+### 2026-11-30: the page brought to the dataset-page standard, with a video (page agent)
+
+- **Reorganised** `docs/datasets/noh.md` into the five standard sections of step 6 of
+  `docs/recipes/add-a-dataset.md`, followed by the existing "Equations", "How it is sampled",
+  "Boundaries", "What the evaluation sees" and "References". "Variations of this problem in the
+  repository" and the reader overrides moved under "How it was generated", the configuration
+  linked on GitHub; the pressure figure moved under "The dynamics". A script compared the old and
+  new text: no number, backticked name or link was lost, and every old line survives verbatim
+  except the variations row (a configuration link appended) and two reference lines (their
+  reading status updated). The link to `sod_shock_tube.md#boundaries` is kept.
+- **Written new:** "What it tests" (from this log's "What the dataset is for" and "What part is
+  evaluated", spec 03, Sects. 1, 2, 3.4 and 3.8, and build-order step 7), with a paragraph on how
+  it differs from `sedov_taylor` as a test (constant speed and strength, a uniform state behind
+  the front and a converging, non-uniform inflow ahead, against Sedov–Taylor's decaying shock;
+  the Sedov–Taylor facts from its page); "Why this is the right test" with its limits (the same,
+  `CLAUDE.md` "Core problem framing", and the sources below); the key-variables table of "How it
+  was generated", each row checked against `Noh` in `fmeval/data/analytic.py` and
+  `configs/dataset/noh.yaml`; a paragraph under "The problem"; the video and its description; a
+  sentence under "Equations" that Liska and Wendroff print the same values.
+- **Gaps filled, with sources opened this session:**
+  - Sutherland (2010), arXiv:1003.0724, downloaded from arxiv.org to scratch and its text
+    extracted with Ghostscript. Read: Sect. 6.1.6 (the problem; pressure $10^{-6}$ "as an
+    approximation to zero pressure"; "the extreme tendency for the Odd-Even or striping
+    instability to set in in regions where the curved shock becomes aligned with the grid",
+    which "can extend up to 30 degrees from each axis"), Table 9 (the solution, as Equation (1)),
+    Table 10 (400² cells on $(0,1)^2$, left and bottom reflecting, right and top "special",
+    $P = 10^{-6}$, end time 2), Sect. 7.3 and Table 19 (spherical $\rho_2 = 64$; not cited on the
+    page). DOI 10.1007/s10509-010-0336-8 and issue 2 from the arXiv record and Crossref.
+  - Liska and Wendroff (2003), SIAM J. Sci. Comput. 25(3), 995–1017, the copy at
+    math.umd.edu/~tadmor/centpack, text extracted with Ghostscript. Read: the abstract (eight
+    schemes) and Sect. 4.5 (the same solution and values; initial pressure $10^{-6}$ in the
+    numerics, the minus sign lost in the text extraction and confirmed by spec 03's reading;
+    "an infinite strength circularly symmetric shock reflecting from the origin"; "This is a
+    difficult problem. The Lagrangian codes dealing with this problem suffer from a very large
+    error in the density at the center. For an analysis of this problem see [40]", their [40]
+    being Rider (2000), Revisiting wall heating; JT, CLAW, WAFT and WENO "failed to run" on
+    400 × 400).
+  - Timmes, Noh verification page, <https://cococubed.com/research_pages/noh.shtml>, read raw
+    (HTML): "Most hydrocode implementations produce anomalous "wall-heating" near the origin";
+    numerical dissipation generates entropy; "The density near the origin drops below the correct
+    value to compensate for the excess internal energy"; "the pressure profile remains at the
+    correct constant level in the post-shock region". The page names Timmes as the site's contact
+    and no other author; it is undated.
+  - Our arithmetic, marked on the page: the density just ahead of the front,
+    $\rho_0(1 + u_0/D) = \rho_0(\gamma + 1)/(\gamma - 1) = 4$; the edge reached at $t = 3$; the
+    front's 0.01 (0.64 cell) advance per video frame; $t = 0.033$, when the front reaches the
+    centres of the four cells beside the axis; $p_0/p_2 \approx 2 \times 10^{-7}$; the solution's
+    dependence on $r/t$ only.
+- **Not opened:** Noh (1987): `doi.org` resolves to ScienceDirect, which returned HTTP 403, and
+  no free copy was found; its volume, issue and pages were checked against Crossref. The page's
+  sentence that Noh "posed it to expose the errors that artificial viscosity makes at strong
+  shocks" rests on the title only. Rider (2000), J. Comput. Phys. 162(2), 395–410 (Crossref), is
+  not cited on the page because it was not opened; the wall-heating description rests on Timmes's
+  page and Liska and Wendroff.
+- **Existing citations.** Verified this session: Sutherland's Sect. 6.1.6, Table 9 (Equation (1)
+  exactly) and Table 10 (the quarter domain $(0,1)^2$ with reflecting walls on the axes, the
+  "special" boundaries, $10^{-6}$, end time 2), and Liska and Wendroff's Sect. 4.5 as the page
+  and spec 03 cite it. The page's "Sutherland's Table 10 sets $10^{-6}$ 'as an approximation to
+  zero pressure'" is close but not exact: the value is in Table 10, the quoted phrase in the text
+  of Sect. 6.1.6 above it. Left as it was (the evidence is outside the repository), reported to
+  the coordinator. Section and table numbers were checked in the arXiv version only, not in the
+  journal's typeset version. The reader's docstring cites the same Sect. 6.1.6 and Tables 9 and
+  10, which match; no equation number in it follows a code's numbering. Spec 03, Sect. 3.4, cites
+  "wall heating" to Liska and Wendroff, Sect. 4.5; that section does not use the phrase but
+  describes the density error at the centre and refers to Rider (2000), "Revisiting wall
+  heating". Not edited.
+- **The video.**
+  `python -m fmeval.cards dynamics noh --video density --override +dataset.reader.t_start=0 --override +dataset.reader.t_end=2.97 --override +dataset.reader.n_frames=100`
+  wrote `docs/datasets/_generated/noh_dynamics.webm` (56 614 bytes) and its JSON: the exact
+  solution (a computed configuration), density, 100 frames from $t = 0$ to 2.97, 0.03 apart, a
+  stride of 1, 10 per second, 10.0 s, VP9, yuv420p, 600 by 500, colour range $[1, 16]$. The
+  reader accepts `t_start = 0` and any window whose shock stays inside the domain (to $t = 3$), so
+  the window runs from before the shock forms to a front 63 cells in radius. Density was chosen
+  over pressure and the velocity components because it shows both the front and the converging,
+  non-uniform inflow ahead of it; the pressure takes only two values, and each velocity component
+  changes sign across the centre. Nothing evaluated changed, nothing was written to scratch or
+  CFS for the video, and it can be redrawn at any time. Three frames ($t = 0.03$, 1.5 and 2.97)
+  were extracted and looked at.
