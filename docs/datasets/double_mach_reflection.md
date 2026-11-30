@@ -1,7 +1,7 @@
 # Double Mach reflection
 
 !!! note "Simulated, with no exact answer"
-    `kinet_double_mach_reflection` is one run of kinet's finite-volume solver at a large
+    `kinet_double_mach_reflection` is one run of NeurDE's finite-volume solver at a large
     viscosity. It is a two-dimensional pattern of several interacting shocks from that solver,
     useful to the metrics that detect and compare shocks; it is not the inviscid benchmark
     picture, and no closed form exists to score it against. The degradation ladder is applied to
@@ -29,7 +29,7 @@ $$
 x_s(y, t) = \frac16 + \frac{y + 20t}{\sqrt3}, \tag{1}
 $$
 
-a shock moving at speed 10 along its normal (the spec's derivation, which kinet's top boundary
+a shock moving at speed 10 along its normal (the spec's derivation, which NeurDE's top boundary
 uses, `front0` $= 1/6 + 1/\sqrt3$). Kemm does not print this position; Vedral, Rupp and Kuzmin
 (2024, Sect. 7.3.3) print both of its standard uses, the initial front $x = 1/6 + y/\sqrt3$ and the
 top face's post-shock state for $x < 1/6 + (1 + 20t)/\sqrt3$, which "describe the exact motion of
@@ -121,12 +121,13 @@ brackets (the dataset's log, decision 8):
   (0.75 to 1.16; 1.4 to 2.2), about half as far with each halving of the cell. A metric that
   locates shocks against the exact front therefore reads up to two thirds of a cell of solver
   error.
-- **The incident shock at most 1.5 cells wide: fails only as the threshold is written.** Its
-  density rises from 10 % to 90 % over 1.4 to 1.6 cells (1.4 to 1.8; 1.7 to 2.8), which an exact
-  shock averaged onto these cells also reads (0.9 to 1.6 cells): the estimator cannot show a
-  thinner shock, so the threshold of 1.5 cells was set below what it can measure (decision 8).
-  The field's shock is as thin as this measure can show, so its width is not an error a metric
-  reads beyond what an exact shock on this grid would give (our reading).
+- **The incident shock at most 1.5 cells wide: fails, against a threshold set too low.** Its
+  density rises from 10 % to 90 % over 1.4 to 1.6 cells (1.4 to 1.8; 1.7 to 2.8), against 0.9 to
+  1.6 cells for an exact shock averaged onto these cells: the estimator cannot show a thinner
+  shock, so the threshold of 1.5 cells was set below what it can measure (decision 8). The
+  field's widest reading, 1.63 cells, is 0.03 cells above the widest an exact shock reads, 1.60,
+  so its width is close to, but not within, what an exact shock on this grid would give (our
+  reading).
 - **No feature absent from the exact solution above 1 %: fails.** Two bands of excess density lie
   in gas the exact solution holds uniform at the post-shock state: one left where the initial
   shock stood, whose top end is the thin feature above the reflected shock near $x = 1.3$,
@@ -145,7 +146,7 @@ under-resolved; smoothing the initial shock does not remove the second (Sect. 5)
 told from the secondary slip line, the weaker of the two (Sect. 2, Fig. 2). The
 bands here start at the initial discontinuity and at the imposed top shock (the log, from the
 native run's frames, and issue 151), so they are probably the same two artifacts; that is our
-reading, from a scheme other than kinet's, and was not checked.
+reading, from a scheme other than NeurDE's, and was not checked.
 
 The other limits:
 
@@ -162,15 +163,17 @@ The other limits:
 
 ## How it was generated
 
-kinet's case `double_mach_reflection/default`, run by its finite-volume PonD solver (16 discrete
-velocities, kinet's DUGKS transport with MP5 reconstruction, Courant number 0.2, an adaptive time
-step) to $t = 0.2$. Its boundaries are the set-up's: a fixed post-shock state on the left face,
-zero gradient on the right, on the bottom the fixed state for $x \le 1/6$ and a reflecting wall
+NeurDE's case `double_mach_reflection/default`, run by its finite-volume PonD solver (16 discrete
+velocities, NeurDE's DUGKS transport with MP5 reconstruction, Courant number 0.2, an adaptive time
+step) to $t = 0.2$, at commit `e67a1136e` of NeurDE's `origin/main`. NeurDE
+([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named kinet; the
+configuration names, the reader `kinet_raw` and the data paths keep the old name. Its boundaries
+are the set-up's: a fixed post-shock state on the left face, zero gradient on the right, on the bottom the fixed state for $x \le 1/6$ and a reflecting wall
 beyond, and on the top the moving shock blended over two cells. The case's viscosity is
 $\mu = 0.01$ (Prandtl number 0.71); the inviscid benchmark has none.
 
 **The stored field is a $1920 \times 480$ run reduced to $480 \times 120$** (since 2026-11-30, at
-Kareem's request). The run took 12 043 steps on cells of $1/480$; kinet's coarse graining reduced it
+Kareem's request). The run took 12 043 steps on cells of $1/480$; NeurDE's coarse graining reduced it
 to cells of $1/120$ by a mean over each block of $4 \times 4$ cells, with no averaging in time, and
 the frames saved nearest the three evaluated times were kept ($t = 0.0708$, 0.1367 and 0.2). The
 block mean is part of the dataset's definition. Two coarser runs of the same problem are kept
@@ -185,13 +188,14 @@ and its record with the exact command of each segment,
 
 | Variable | Value | Where it is set |
 |---|---|---|
+| Code | NeurDE, `origin/main` at commit `e67a1136e8a0312d21070b6ccd48c2de195afa1c`, with no uncommitted changes | `RUN.txt` of the run |
 | Domain and grid | $[0, 4] \times [0, 1]$ on $1920 \times 480$ cells of $1/480$ | `case.discretization.spatial` of the case; the grid by `case.discretization.spatial.grid=[1920,480]` on the command |
 | Solver | PonD, D2Q16, DUGKS transport, MP5 reconstruction, Courant number 0.2, adaptive time step | `case.solver` and `case.lattice` of the case |
 | Gas | $\gamma = 1.4$, dynamic viscosity $\mu = 0.01$, Prandtl number 0.71 | `case.physics.parameters` of the case |
 | States and the shock | pre-shock $(1.4, 0, 0, 1)$, post-shock $(8, 7.1447, -4.125, 116.5)$, a 60-degree shock at normal speed 10 | `case.boundary_conditions` of the case |
 | Boundaries of the run | left a fixed post-shock state; right zero gradient; bottom the post-shock state for $x \le 1/6$, a reflecting wall beyond; top the moving shock of Eq. (1), blended over two cells | `case.boundary_conditions` of the case |
 | Record | $t = 0$ to 0.2, 12 043 steps, every fourth saved (3022 frames) | `case.discretization.temporal` of the case; `io.save_every_n=4` on the command |
-| Reduction | a $4 \times 4$ block mean to $480 \times 120$, no averaging in time | kinet's `coarse_grain` app, `'++task.targets_spatial=[480,120]' task.temporal_factor=1` |
+| Reduction | a $4 \times 4$ block mean to $480 \times 120$, no averaging in time | NeurDE's `coarse_grain` app, `'++task.targets_spatial=[480,120]' task.temporal_factor=1` |
 | Stored frames | the initial condition and steps 4150, 8165, 12043 ($t = 0.070828$, 0.136748, 0.2) | `python -m fmeval.data.convert_kinet ... --times 0.07080358 0.13676752 0.2` |
 | Fields | density, velocity, absolute pressure | `fields` and `reader.include_redundant: true` in the configuration |
 | Window | cells $x$ 0 to 383 ($x < 3.2$), every $y$: $384 \times 120$ | `reader.window` in the configuration |
@@ -208,7 +212,9 @@ The file is `/global/cfs/cdirs/m4790/Data/kinet/double_mach_reflection/compressi
 the initial condition and steps 4150, 8165 and 12043, density, velocity and the absolute pressure
 the solver writes. Beside it, `N240_coarse-480-120.h5` holds the $960 \times 240$ run reduced the
 same way (steps 2050, 4054, 5992) and `N120.h5` the native run (steps 1000, 2000, 2967), at the
-same three times to within $3.2 \times 10^{-5}$; no configuration reads them. Their solver
+same three times to within $3.2 \times 10^{-5}$; no configuration reads them. The $960 \times 240$
+run was made on the stored run's commit, the native run on NeurDE's branch `perf/cleanup` at commit
+`d1cd353b8`, both with no uncommitted changes. Their solver
 configurations are archived beside the stored run's, in
 [`dmr_N240_t0p2/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/shocks_2d/dmr_N240_t0p2)
 and
@@ -281,7 +287,7 @@ declaration that adds the least that is false, face by face:
   the tangential velocity, and extends the normal velocity with the wrong sign (a reflecting
   wall makes it odd). A degradation reads that only within its kernel width of the wall; in the
   row of cells next to the wall the normal velocity is at most 0.73, about a sixth of its largest
-  value in the window (4.5). For $x < 1/6$, kinet holds the post-shock state there; the reflected shock meets the
+  value in the window (4.5). For $x < 1/6$, NeurDE holds the post-shock state there; the reflected shock meets the
   bottom near $x = 0.15$, so a few cells near that corner are not the uniform state the mirror
   copies.
 - *Top*, the imposed moving incident shock: the mirror reflects the straight shock about $y = 1$,

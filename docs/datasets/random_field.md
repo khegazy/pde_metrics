@@ -11,7 +11,7 @@
 ## The problem
 
 No flow in the repository has a known increment law (an increment is the difference of a field
-between two points a fixed separation apart): the kinet flows decay, or, in the forced run of
+between two points a fixed separation apart): the NeurDE flows decay, or, in the forced run of
 [forced stationary two-dimensional turbulence](forced_turbulence_2d.md), are known only through
 scaling laws, and the other closed forms are single features whose increments are degenerate.
 A periodic Gaussian random field drawn from a prescribed spectrum has Gaussian increments whose
@@ -211,10 +211,12 @@ independent realisation at 1.5 times the density amplitude, and with `tau` set,
 `'+dataset.reader.candidate={tau:inf}'` repeats the first frame (persistence).
 
 **What part is evaluated.** Each frame is an independent draw, so each is an independent sample.
-The configuration keeps 12 frames on $256^2$, the grid of every kinet analysis and of the
+The configuration keeps 12 frames on $256^2$, the grid of every NeurDE analysis and of the
 registered `tail_index` order; the intermittent and Pareto families need more frames, because
 their answers are frame averages of heavy-tailed statistics, and their override lines say how
-many. The measured costs and the reasons are in the configuration's comments.
+many. NeurDE ([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named
+kinet; the configuration names, the reader `kinet_raw` and the data paths keep the old name. The
+measured costs and the reasons are in the configuration's comments.
 
 ## The dynamics
 

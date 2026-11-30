@@ -309,3 +309,19 @@ frames matter. Nothing is stored, so the disk used is zero.
 5. `persistence_wasserstein` costs more than 30 min per 256² frame on the default ladder, so the
    full panel takes more than 6 h on 12 frames; whether to run it on a coarser analysis grid
    here is the team's call. Its exact per-frame cost was not measured to the end.
+
+### 2026-11-30: the solver named NeurDE in passing (rename agent)
+
+- **Why.** Kareem, 2026-11-30: "Make sure the simulated datasets say with what code they were generated from. For kinet, use NeurDE, I will be changing the repo name from kinet to NeurDE." The page's prose now calls the solver NeurDE. Identifiers keep `kinet`,
+  because renaming them would break configurations, commands, data paths and links: configuration
+  names, the readers, the converter, data paths, `kinet_runs/`, module paths such as
+  `kinet/reference/...`, and anything in backticks. The repository is linked as `khegazy/kinet`,
+  which GitHub redirects after a rename. `## How it was generated` says once, in the same sentence
+  as every other page, that NeurDE was previously named kinet and which names keep the old one.
+- **What changed.** The page is computed and names no generating code. It named the solver in
+  passing twice, "the kinet flows" and "every kinet analysis"; both now say NeurDE, and the
+  one-sentence note on the old name sits where it is first named in `## How it was generated`,
+  under "What part is evaluated".
+- **Verified:** a script compared the page before and after: every number, link and backticked
+  token survives; the default test suite, `python -m fmeval.cards check --all` and
+  `mkdocs build --strict` pass. No number changed.

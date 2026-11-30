@@ -7,7 +7,7 @@
     `helmholtz_mixture_2d`, the vortex plus an exact acoustic mode, is registered as evidence,
     as an analytic check. `kinet_taylor_green_diffusive` and `kinet_taylor_green_fixed_mach`
     are lattice-Boltzmann runs of the vortex on four grids, each scored against the exact
-    solution on its own cells (section "kinet's runs against the exact solution"); both are
+    solution on its own cells (section "NeurDE's runs against the exact solution"); both are
     registered as evidence of a solver's observed order.
 
 ## The problem
@@ -24,8 +24,8 @@ three-dimensional flow becomes turbulent and has no closed form.
 The page holds four configurations of this one flow. Two are computed from closed forms: the
 vortex alone, and the vortex with an exact sound wave added to it ([An acoustic
 part](#an-acoustic-part)). Two are runs of a lattice-Boltzmann solver on four grids each, scored
-against the closed form ([kinet's runs against the exact
-solution](#kinets-runs-against-the-exact-solution)).
+against the closed form ([NeurDE's runs against the exact
+solution](#neurdes-runs-against-the-exact-solution)).
 
 ## What it tests
 
@@ -44,7 +44,7 @@ not how a metric behaves on turbulence. Each configuration's label in `evidence_
 A grid sequence of this kind is how the solver-verification field evaluates an error norm:
 the error against the exact solution on grids refined by a factor of two, and the rate at which
 it falls, the *observed order of accuracy* $p$ of eq. (10) below (Roy 2005, Sect. 2.3.2, Eqs.
-5 to 8). For every other metric run on the two kinet sequences the observed order is recorded
+5 to 8). For every other metric run on the two NeurDE sequences the observed order is recorded
 with no expected value stated.
 
 ## Why this is the right test
@@ -65,7 +65,7 @@ with no expected value stated.
 - **A grid sequence against an exact answer is the strictest test of a solver's error.** Roy
   (2005, Sect. 2.3, p. 134) calls the order of accuracy test "the most rigorous code
   verification test", and with the exact solution known "only two solutions are required to
-  obtain the observed order of accuracy" (Sect. 2.3.2, p. 136). The kinet sequences give three
+  obtain the observed order of accuracy" (Sect. 2.3.2, p. 136). The NeurDE sequences give three
   pairs of grids at four times each.
 - **This case at this Reynolds number is the lattice-Boltzmann field's own convergence test.**
   dos Santos and Siebert (2026, Sects. 3.2 and 4.2) run the same two-dimensional vortex at
@@ -117,10 +117,10 @@ with no expected value stated.
 - **The solver's initial state was not checked.** Started from equilibrium populations, without
   the non-equilibrium part that carries the initial stress, a lattice-Boltzmann run of this
   vortex has errors "two to about four and a half times larger" (dos Santos and Siebert 2026,
-  Sect. 3.2). Whether kinet's `initialization_policy: analytic` seeds that part was not checked;
-  the measured order 2 is consistent with either (the log, 2026-11-27 entry of the kinet
+  Sect. 3.2). Whether NeurDE's `initialization_policy: analytic` seeds that part was not checked;
+  the measured order 2 is consistent with either (the log, 2026-11-27 entry of the NeurDE
   sequences).
-- **No degradation ladder on the kinet sequences.** Each run is a candidate, so the trend in
+- **No degradation ladder on the NeurDE sequences.** Each run is a candidate, so the trend in
   degradation and the impostor check of the other datasets do not apply to them.
 
 ## How it was generated
@@ -132,9 +132,10 @@ centres of the periodic box $[0, 2\pi)^2$ ([Taylor's solution](#taylors-solution
 sections after it; [How it is sampled](#how-it-is-sampled)). Nothing is stored. The viscosity, grid and window are reader
 options, for example `+dataset.reader.nu=0.05`.
 
-**The kinet runs.** The standard test of a numerical solver is its error against an exact solution on a sequence
-of refined grids, whose rate of fall is the solver's observed order of accuracy. kinet's
-lattice-Boltzmann solver (D2Q9, entropic BGK, weakly compressible and isothermal) ran the vortex
+**The NeurDE runs.** The standard test of a numerical solver is its error against an exact solution on a sequence
+of refined grids, whose rate of fall is the solver's observed order of accuracy. NeurDE's
+lattice-Boltzmann solver (D2Q9, entropic BGK, weakly compressible and isothermal), on its branch
+`perf/cleanup` at commit `d1cd353b8`, ran the vortex
 of eq. (3) at $\mathrm{Re} = 50$ on $64^2$, $128^2$, $256^2$ and $512^2$ cells, each run to the
 same time $1.0029\,t_d$, where $t_d = 1/(2\nu)$ is the time in which the velocity falls by $1/e$.
 There are two sequences:
@@ -144,17 +145,23 @@ There are two sequences:
 - **Fixed Mach number** (`kinet_taylor_green_fixed_mach`): $\mathrm{Ma} = 0.1$ on every grid, the
   solver step shrinking as $h$. Saved at 32 times.
 
+NeurDE ([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named
+kinet; the configuration names, the reader `kinet_raw` and the data paths keep the old name. The
+runs are NeurDE's; the exact solution each is scored against is computed in this repository, by
+the reader `taylor_green_kinet` in `fmeval/data/analytic.py` ([How a run is
+compared](#how-a-run-is-compared)).
+
 A lattice-Boltzmann solver evolves the distribution of particles over a few discrete
 velocities, nine in two dimensions for D2Q9, whose moments are the density and the momentum;
-the BGK collision relaxes that distribution toward a local equilibrium, and kinet's entropic
-stabiliser adjusts the relaxation cell by cell. Each run was converted from kinet's file by
+the BGK collision relaxes that distribution toward a local equilibrium, and NeurDE's entropic
+stabiliser adjusts the relaxation cell by cell. Each run was converted from NeurDE's file by
 `python -m fmeval.data.convert_kinet`, which keeps the initial condition as frame 0 and drops
 the gauge pressure, so a diffusive run holds 41 frames and a fixed-Mach run 33. The reader
 `taylor_green_kinet` maps the run's lattice units to those of eq. (3) by eq. (9)
 ([How a run is compared](#how-a-run-is-compared)).
 
 The key variables, where each is set. The eight runs are case `taylor_green_vortex/Re-50k_Ma-1en1`
-of kinet with the Reynolds number lowered to 50 and the grid, steps, Mach number and save cadence
+of NeurDE with the Reynolds number lowered to 50 and the grid, steps, Mach number and save cadence
 set on each command. Each run's saved configuration differs from the $64^2$ diffusive run's,
 [`tg_re50_diffusive_N64/config.yaml`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N64/config.yaml),
 only in the grid, the steps, the Mach number and the output folder named by the run's identity
@@ -165,9 +172,9 @@ key (the save cadence is on the command), and each run's command and job are in 
 | Variable | Value | Where it is set |
 |---|---|---|
 | Solution | Eq. (3) with the pressure of eq. (5) and the vorticity of eq. (6); in `helmholtz_mixture_2d` plus the acoustic part of eq. (8) | `TaylorGreen2D` in `fmeval/data/analytic.py` |
-| Domain and boundaries | $[0, 2\pi)^2$, periodic in x and y; a kinet run's box of $N$ lattice units, also periodic, is mapped onto it by eq. (9) | `TaylorGreen2D.BOX`; `case.boundary_conditions.Periodic` of the case and `KinetRawTrajectory(box=2 pi)` for a run |
+| Domain and boundaries | $[0, 2\pi)^2$, periodic in x and y; a NeurDE run's box of $N$ lattice units, also periodic, is mapped onto it by eq. (9) | `TaylorGreen2D.BOX`; `case.boundary_conditions.Periodic` of the case and `KinetRawTrajectory(box=2 pi)` for a run |
 | Viscosity | $\nu = 0.01$ (`taylor_green_2d`, `helmholtz_mixture_2d`); $\nu = 2\pi/\mathrm{Re}$ in the units of eq. (3) for the runs | reader option `nu` (default); for the runs, `case.physics.parameters.reynolds=50` on the command, with $\mathrm{Re} = u_l N/\nu_l$ on the box side |
-| Grid | $256^2$ (`taylor_green_2d`); $64^2$ (`helmholtz_mixture_2d`); $64^2$, $128^2$, $256^2$, $512^2$ for each kinet sequence, one per `dataset.trajectory` (`N64` to `N512`) | reader option `grid` (default) and `reader.grid` in `configs/dataset/helmholtz_mixture_2d.yaml`; `case.discretization.spatial.grid` on each run's command |
+| Grid | $256^2$ (`taylor_green_2d`); $64^2$ (`helmholtz_mixture_2d`); $64^2$, $128^2$, $256^2$, $512^2$ for each NeurDE sequence, one per `dataset.trajectory` (`N64` to `N512`) | reader option `grid` (default) and `reader.grid` in `configs/dataset/helmholtz_mixture_2d.yaml`; `case.discretization.spatial.grid` on each run's command |
 | Window | 10 frames, $t = 0$ to 50, one $t_d$ (`taylor_green_2d`); 9 frames, $t = 0$ to 1.1, half an acoustic period (`helmholtz_mixture_2d`); each run to $1.0029\,t_d$ | reader options `n_frames`, `t_start`, `t_end` (defaults) and `reader.n_frames`, `reader.t_end`; `case.discretization.temporal.grid` on each run's command (880 to 56320 steps diffusive, 704 to 5632 fixed-Mach) |
 | Acoustic part | sound speed $c = 2$, the mirror image of the vortex at amplitude 1 (`{kind: potential, mode: [1, 1], amplitude: 1.0}`), longitudinal viscosity $\nu_L = 2\nu$ | `reader.sound_speed` and `reader.acoustic` in `configs/dataset/helmholtz_mixture_2d.yaml`; `longitudinal_viscosity` left at its default |
 | Mach number | $0.08 \cdot 64/N$ (0.08, 0.04, 0.02, 0.01) diffusive; 0.1 fixed | `case.physics.parameters.mach` on the command |
@@ -177,7 +184,7 @@ key (the save cadence is on the command), and each run's command and job are in 
 | Precision | float64 | `precision.dtype` |
 | Evaluated frames | all 10 of `taylor_green_2d` (the ladder is run on 3, `dataset.time.reduction=4`); all 9 of `helmholtz_mixture_2d`; four per run, $t = 0.25$, $0.5$, $0.75$ and $1.0\,t_d$: frames 10, 20, 30, 40 diffusive and 8, 16, 24, 32 fixed-Mach | `time` in `configs/dataset/kinet_taylor_green_diffusive.yaml` and `configs/dataset/kinet_taylor_green_fixed_mach.yaml`; the ladder's override in the comment block of `configs/dataset/taylor_green_2d.yaml` |
 | Fields | velocity, pressure, vorticity (computed); velocity and vorticity (runs) | `fields` in each configuration and in the fragment `configs/dataset/_kinet_taylor_green.yaml` |
-| Software and jobs | kinet `perf/cleanup` at `d1cd353b8`, one A100 per job; jobs 62100815, 62101127, 62101400, 62101401 and 62101725, 133 to 552 s wall per run | each `RUN.txt` |
+| Software and jobs | NeurDE `perf/cleanup` at `d1cd353b8` (whether its tree had uncommitted changes is not recorded), one A100 per job; jobs 62100815, 62101127, 62101400, 62101401 and 62101725, 133 to 552 s wall per run | each `RUN.txt` |
 
 The runs, their identity keys and save cadences, and the conversion are listed in the log,
 `docs/datasets/logs/taylor_green_vortex.md`, section `kinet_taylor_green_diffusive` and
@@ -191,7 +198,7 @@ The runs, their identity keys and save cadences, and the conversion are listed i
 |---|---|---|
 | `taylor_green_2d` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/taylor_green_2d.yaml)) | The exact solution below, viscosity $\nu = 0.01$, on $256^2$ cells, 10 frames from $t = 0$ to $t = 50$, when the velocity has fallen to $1/e$ of its initial size | Yes, computed |
 | `helmholtz_mixture_2d` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/helmholtz_mixture_2d.yaml)) | The same vortex plus its curl-free mirror image, an exact acoustic mode at sound speed 2 (section "An acoustic part"), on $64^2$ cells, 9 frames over half an acoustic period, $t = 0$ to $1.1$ | Yes, computed |
-| `kinet_taylor_green_diffusive` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_taylor_green_diffusive.yaml), with the shared [fragment](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/_kinet_taylor_green.yaml); solver configurations of [$64^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N64/config.yaml), [$128^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N128/config.yaml), [$256^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N256/config.yaml), [$512^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N512/config.yaml)) | kinet's run of the vortex at $\mathrm{Re} = 50$ on $64^2$, $128^2$, $256^2$ and $512^2$ cells under diffusive scaling ($\mathrm{Ma} = 0.08 \cdot 64/N$), each scored against the exact solution on its own cells; chosen with `dataset.trajectory=N64` to `N512` | Yes, converted (436 MB) |
+| `kinet_taylor_green_diffusive` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_taylor_green_diffusive.yaml), with the shared [fragment](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/_kinet_taylor_green.yaml); solver configurations of [$64^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N64/config.yaml), [$128^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N128/config.yaml), [$256^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N256/config.yaml), [$512^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_diffusive_N512/config.yaml)) | NeurDE's run of the vortex at $\mathrm{Re} = 50$ on $64^2$, $128^2$, $256^2$ and $512^2$ cells under diffusive scaling ($\mathrm{Ma} = 0.08 \cdot 64/N$), each scored against the exact solution on its own cells; chosen with `dataset.trajectory=N64` to `N512` | Yes, converted (436 MB) |
 | `kinet_taylor_green_fixed_mach` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_taylor_green_fixed_mach.yaml), with the same fragment; solver configurations of [$64^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_fixedMa0p1_N64/config.yaml), [$128^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_fixedMa0p1_N128/config.yaml), [$256^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_fixedMa0p1_N256/config.yaml), [$512^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/taylor_green_re50/tg_re50_fixedMa0p1_N512/config.yaml)) | The same four grids at a fixed $\mathrm{Ma} = 0.1$, where the error stops falling | Yes, converted (351 MB) |
 
 ## The dynamics
@@ -238,7 +245,7 @@ derivation from eqs. (3) and (8), matched by the reader's frames: the $x$-veloci
 $t = 0$ and the $y$-velocity at $t = 1.1$), so its video would only brighten or fade, and the
 vorticity is the vortex's alone, which the first video shows.
 
-There is no third video. The two kinet sequences evaluate their runs against the exact
+There is no third video. The two NeurDE sequences evaluate their runs against the exact
 solution, and their reader, `taylor_green_kinet`, returns that solution, not the run; a video
 drawn from a run itself (with `dataset.format=kinet_raw`) would show the same four cells fading
 over the same span, $1.0029\,t_d$ against the first video's exactly one $t_d$, because the run
@@ -282,7 +289,7 @@ thirteen metrics whose cards report an error per step, on two non-square grids, 
 relative. The translated vortex solves eq. (1) only with the uniform flow $\mathbf{U}$ added,
 so `drift` is meant for the candidate and the reader's own frames keep its default of zero.
 
-## kinet's runs against the exact solution
+## NeurDE's runs against the exact solution
 
 The runs and their two sequences are described under [How it was
 generated](#how-it-was-generated), and why the two sequences should differ under [Why this is
@@ -294,11 +301,11 @@ The reader `taylor_green_kinet` (`fmeval/data/analytic.py`) takes one converted 
 the exact solution of eq. (3) at the run's own cell centres and saved times, and offers the run
 as its candidate, so `evaluate.py` scores the run against it at every frame, as it scores any
 candidate (section "Candidates with a known error"). Every row carries the run's resolution in
-`param_resolution`. kinet places node $i$ at $(i + \tfrac12)\,2\pi/N$, the cell centre the
+`param_resolution`. NeurDE places node $i$ at $(i + \tfrac12)\,2\pi/N$, the cell centre the
 reader samples: the two agree at the initial frame to $10^{-14}$, where half a cell's offset
 would leave an error of order $h$.
 
-kinet works in lattice units: a cell is 1 long, a solver step lasts 1, and the initial velocity
+NeurDE works in lattice units: a cell is 1 long, a solver step lasts 1, and the initial velocity
 amplitude is $u_l$. The reader expresses the run in the units of eq. (3), with the box $2\pi$ and
 $U_0 = 1$, from the run's own $u_l$, $\nu_l$ and box side $N$ (its `normalization_plan`):
 
@@ -308,8 +315,8 @@ h = \frac{2\pi}{N}, \qquad \mathbf{u} = \frac{\mathbf{u}_l}{u_l}, \qquad
 \nu = \frac{\nu_l h}{u_l} = \frac{2\pi}{\mathrm{Re}}, \tag{9}
 $$
 
-where $s$ counts solver steps, $t_c = s\,u_l/N$ is kinet's clock `time_convection` (the time
-the converted file stores) and $\mathrm{Re} = u_l N/\nu_l$ is kinet's Reynolds number on the box
+where $s$ counts solver steps, $t_c = s\,u_l/N$ is NeurDE's clock `time_convection` (the time
+the converted file stores) and $\mathrm{Re} = u_l N/\nu_l$ is NeurDE's Reynolds number on the box
 side. The mapping is this repository's derivation. Without it the diffusive sequence would be
 compared in lattice units, where $u_l$ halves at each refinement and every velocity error
 would gain a factor $1/2$, adding one to the observed order.
@@ -408,7 +415,7 @@ $$
 which is spec 10's Eq. (3) at $\rho_0 = 1$. The reader returns the velocity
 $U\,\mathbf{u}_{TG} + \nabla\phi$, the pressure of eq. (5) times $U^2$ plus $c^2\rho'$, and the
 vortex's own vorticity, which the acoustic part does not change. It stores no density. The
-default $\nu_L = 2\nu$ is the value of kinet's D2Q9 lattice-Boltzmann scheme (spec 10, Sect.
+default $\nu_L = 2\nu$ is the value of NeurDE's D2Q9 lattice-Boltzmann scheme (spec 10, Sect.
 3.1); a mode with $\nu_L k \ge 2c$ would be damped past oscillation, and the reader refuses a
 grid that holds one.
 

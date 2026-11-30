@@ -187,8 +187,8 @@ domain are not run on this dataset; in a smoke run `spectrum_l2` and `wasserstei
 for that reason and `mse` ran on every degradation of the default ladder.
 
 Fields are `density`, `velocity` and `pressure`. The pressure is the solver's own, so the
-configuration exposes it (`include_redundant: true`, whose default drops the isothermal kinet
-pressure). Vorticity is not listed: the spectral curl refuses a grid that is not periodic.
+configuration exposes it (`include_redundant: true`, whose default drops the pressure of the
+isothermal lattice-Boltzmann runs). Vorticity is not listed: the spectral curl refuses a grid that is not periodic.
 
 ## The proposed window
 

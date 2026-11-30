@@ -1,7 +1,7 @@
 # Isentropic vortex
 
 !!! note "Simulated, scored against the computed answer: a grid sequence"
-    `kinet_isentropic_vortex_mu1em5` and `kinet_isentropic_vortex_mu1em7` are runs of kinet's
+    `kinet_isentropic_vortex_mu1em5` and `kinet_isentropic_vortex_mu1em7` are runs of NeurDE's
     finite-volume solver on several grids, each scored against the exact solution on its own
     cells, so every number is that run's error. Both are registered as evidence of a solver's
     observed order of accuracy, and of nothing about turbulence.
@@ -78,11 +78,11 @@ shock metrics (our reading).
   sufficiently smooth, defective numerical algorithms, and numerical solutions which are not in
   the asymptotic grid convergence range", the *asymptotic range* being the cell sizes at which
   the lowest-order error term dominates. A smooth vortex removes the second cause, so a
-  refinement sequence has a known answer: the order of the scheme. kinet's transport step, `dugks`
+  refinement sequence has a known answer: the order of the scheme. NeurDE's transport step, `dugks`
   in its configuration, is a discrete unified gas-kinetic scheme (DUGKS), which its authors built
   to be "of second-order accuracy in smooth region" in both space and time (Guo, Wang & Xu 2015,
   abstract and Sect. IV).
-  That kinet's version, with its MP5 reconstruction, keeps that order is not established here
+  That NeurDE's version, with its MP5 reconstruction, keeps that order is not established here
   beyond the measured orders themselves, which are near 2 (our reading).
 - **Each run is compared on its own cells.** The exact solution is evaluated at each run's cell
   centres and time, so no remap onto a common grid adds an error of its own order (spec 02,
@@ -125,10 +125,14 @@ shock metrics (our reading).
 
 ## How it was generated
 
-kinet's case `isentropic_vortex/default`, run by its finite-volume PonD solver (16 discrete
-velocities, kinet's DUGKS transport with MP5 reconstruction, Courant number 0.2, an adaptive time step, Prandtl number 0.71), on $[0, 10]^2$, periodic in both
-directions, cell $i$ centred at $(i + \tfrac12) L/N$. A kinetic solver of this kind evolves the
-distribution of gas particles over a small set of discrete velocities, sixteen here, whose
+NeurDE's case `isentropic_vortex/default`, run by its finite-volume PonD solver (16 discrete
+velocities, NeurDE's DUGKS transport with MP5 reconstruction, Courant number 0.2, an adaptive time step, Prandtl number 0.71), on $[0, 10]^2$, periodic in both
+directions, cell $i$ centred at $(i + \tfrac12) L/N$, on NeurDE's branch `perf/cleanup` at commit
+`d1cd353b8`. NeurDE ([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was
+previously named kinet; the configuration names, the reader `kinet_raw` and the data paths keep
+the old name. The runs are NeurDE's; the exact solution they are scored against is computed in
+this repository, by the reader `isentropic_vortex_kinet` in `fmeval/data/analytic.py` ("How a run
+is compared" below). A kinetic solver of this kind evolves the distribution of gas particles over a small set of discrete velocities, sixteen here, whose
 moments are the density, momentum and energy; the Courant number is the fraction of a cell the
 fastest signal crosses in one step, and the adaptive step holds it at 0.2 as the flow changes
 (our reading of `cfl: 0.2` with `temporal.type: adaptive` in the configuration).
@@ -157,7 +161,7 @@ the `RUN.txt` beside its configuration (for example
 
 | Variable | Value | Where it is set |
 |---|---|---|
-| Solver | kinet's PonD finite-volume solver, lattice D2Q16 (`use_static_weights: true`), DUGKS transport, reconstruction `scheme: mp5` with `muscl: true` and `limiter: van_leer`, Courant number 0.2 | `case.solver` and `case.lattice` of the case |
+| Solver | NeurDE's PonD finite-volume solver, lattice D2Q16 (`use_static_weights: true`), DUGKS transport, reconstruction `scheme: mp5` with `muscl: true` and `limiter: van_leer`, Courant number 0.2 | `case.solver` and `case.lattice` of the case |
 | Time step | adaptive, ending exactly on the end time | `case.discretization.temporal.type: adaptive` of the case |
 | Domain and boundaries | $[0, 10]^2$, periodic in x and y | `case.discretization.spatial.length` and `case.boundary_conditions.Periodic` of the case |
 | Grids | $64^2$, $128^2$, $256^2$ at $\mu = 10^{-5}$; $256^2$, $512^2$ at $\mu = 10^{-7}$ | `case.discretization.spatial.grid` on the command |
@@ -170,13 +174,13 @@ the `RUN.txt` beside its configuration (for example
 | Stored frames | the initial condition and the last frame | `python -m fmeval.data.convert_kinet SRC DST --every N`, `--every 41` and `--every 11` |
 | Evaluated frames | the last frame of each run | `time: {start: 1}` in `configs/dataset/_kinet_isentropic_vortex.yaml` |
 | Fields | density, velocity, absolute pressure | `fields` in the same fragment |
-| Software and jobs | kinet `perf/cleanup` at `d1cd353b83e9`, one A100; jobs 62108080 ($\mu = 10^{-5}$) and 62115657 ($\mu = 10^{-7}$), 233 to 760 s wall per run | each `RUN.txt` |
+| Software and jobs | NeurDE `perf/cleanup` at `d1cd353b83e9`, with no uncommitted changes, one A100; jobs 62108080 ($\mu = 10^{-5}$) and 62115657 ($\mu = 10^{-7}$), 233 to 760 s wall per run | each `RUN.txt` |
 
 ### Configurations
 
 | Configuration | What it is | Readable here |
 |---|---|---|
-| `kinet_isentropic_vortex_mu1em5` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_isentropic_vortex_mu1em5.yaml), with the shared [fragment](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/_kinet_isentropic_vortex.yaml); solver configurations of [$64^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/vortex_N64_t10/config.yaml), [$128^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/vortex_N128_t10/config.yaml), [$256^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/vortex_N256_t10/config.yaml)) | kinet's case with its own viscosity $\mu = 10^{-5}$, on $64^2$, $128^2$ and $256^2$ cells, at $t = 10$, one period of the box; chosen with `dataset.trajectory=N64`, `N128`, `N256` | Yes, converted (5.6 MB) |
+| `kinet_isentropic_vortex_mu1em5` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_isentropic_vortex_mu1em5.yaml), with the shared [fragment](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/_kinet_isentropic_vortex.yaml); solver configurations of [$64^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/vortex_N64_t10/config.yaml), [$128^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/vortex_N128_t10/config.yaml), [$256^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/vortex_N256_t10/config.yaml)) | NeurDE's case with its own viscosity $\mu = 10^{-5}$, on $64^2$, $128^2$ and $256^2$ cells, at $t = 10$, one period of the box; chosen with `dataset.trajectory=N64`, `N128`, `N256` | Yes, converted (5.6 MB) |
 | `kinet_isentropic_vortex_mu1em7` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_isentropic_vortex_mu1em7.yaml), with the same fragment; solver configurations of [$256^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/vortex_N256_t2p5_mu1em7/config.yaml), [$512^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/vortex_N512_t2p5_mu1em7/config.yaml)) | The same case at $\mu = 10^{-7}$ on $256^2$ and $512^2$ cells at $t = 2.5$, a quarter period; `N256`, `N512` | Yes, converted (21.0 MB) |
 
 ### What is on disk
@@ -254,7 +258,7 @@ the free-stream sound speed $a_\infty = \sqrt{\gamma p_\infty/\rho_\infty}$ and 
 $R$ is a length scale, $\sigma$ the Gaussian's width and $\beta_S$ the strength, in units of
 $a_\infty$.
 
-kinet writes the same vortex with the strength $\beta$ in units of the isothermal sound speed
+NeurDE writes the same vortex with the strength $\beta$ in units of the isothermal sound speed
 $\sqrt{p_\infty/\rho_\infty}$, the convention of `kinet/reference/vortex.py`, which attributes it
 to Shu's ICASE Report 98-32 (Sect. 4.5; that report was not opened here). With $r$ the distance
 from the centre in units of $R$, $\rho_\infty = p_\infty = 1$, and $\boldsymbol U$ the carrying flow,
@@ -273,7 +277,7 @@ $\delta T$ equals $\theta - 1$ term by term). It is the convention the reader us
 **Shu's parameters.** Spiegel et al.'s Table 1 gives, for Shu's version, $\rho_\infty = p_\infty
 = T_\infty = 1$, $R = \sigma = 1$, the flow at $45°$ with Mach number $M_\infty = \sqrt{2/\gamma}$,
 $\beta_S = M_\infty\, 5\sqrt2\, e^{1/2}/(4\pi)$, and a box of half-side $L = 5$. In Eq. (3) these
-are $\beta = 5$, $\boldsymbol U = (1, 1)$ and a box of side 10, which is kinet's case
+are $\beta = 5$, $\boldsymbol U = (1, 1)$ and a box of side 10, which is NeurDE's case
 `isentropic_vortex/default` with the vortex at the centre, $(5, 5)$.
 
 ### The exact solution
@@ -345,7 +349,7 @@ run is a candidate.
 - Shu, C.-W. (1998). Essentially non-oscillatory and weighted essentially non-oscillatory
   schemes for hyperbolic conservation laws. In *Advanced Numerical Approximation of Nonlinear
   Hyperbolic Equations*, ed. A. Quarteroni, Lecture Notes in Mathematics 1697, Springer,
-  325–432: the source Spiegel et al. cite (their reference 20). kinet's `kinet/reference/vortex.py`
+  325–432: the source Spiegel et al. cite (their reference 20). NeurDE's `kinet/reference/vortex.py`
   cites the ICASE report version, Report 98-32, Sect. 4.5. Neither was opened here.
 - Roy, C. J. (2005). Review of code and solution verification procedures for computational
   simulation. *Journal of Computational Physics* 205(1), 131–156.

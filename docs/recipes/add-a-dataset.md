@@ -171,7 +171,10 @@ sections, with exactly these headings, in this order, before any other section:
    property is controlled, the feature of interest is isolated), and its limits.
 4. `## How it was generated`: the solver or the closed form, and a table of the key
    configuration variables, the ones a reader needs to understand or reproduce the data, with
-   their values and where each is set. Each configuration links to its config file, and a
+   their values and where each is set. A simulated dataset names the code that generated it,
+   with its repository and commit (or says that the commit is not recorded), in the text and in
+   a row of that table. The in-house solver is called NeurDE in prose, while identifiers keep
+   `kinet` (configuration names, the reader `kinet_raw`, data paths, `kinet_runs/`). Each configuration links to its config file, and a
    simulated one also to its solver configuration under `docs/datasets/logs/kinet_runs/`.
    Those files are not published, so link them on GitHub through the site's `repo_url`, as
    `https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/<name>.yaml`

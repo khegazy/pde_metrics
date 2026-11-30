@@ -451,3 +451,20 @@ configuration read it, and the orchestrator deleted it on 2026-11-28 on Kareem's
 - The video's $y$ axis counts the window's rows from 0 rather than from 6, as its caption says.
   The cause, the shared field drawing ignoring the grid's origin, and what fixing it requires are
   now issue 153; the drawing code and the video are unchanged.
+
+### 2026-11-30: the solver named NeurDE, with its commit (rename agent)
+
+- **Why.** Kareem, 2026-11-30: "Make sure the simulated datasets say with what code they were generated from. For kinet, use NeurDE, I will be changing the repo name from kinet to NeurDE." The page's prose now calls the solver NeurDE. Identifiers keep `kinet`,
+  because renaming them would break configurations, commands, data paths and links: configuration
+  names, the readers, the converter, data paths, `kinet_runs/`, module paths such as
+  `kinet/reference/...`, and anything in backticks. The repository is linked as `khegazy/kinet`,
+  which GitHub redirects after a rename. `## How it was generated` says once, in the same sentence
+  as every other page, that NeurDE was previously named kinet and which names keep the old one.
+- **Code now stated** in `## How it was generated`, with a new `Code` row: NeurDE `perf/cleanup` at
+  `d1cd353b8`; whether the tree had uncommitted changes is not recorded
+  (`kinet_runs/supersonic_cylinder_rerun/cyl_m1p8_re300_T2000/RUN.txt`; the run archive README,
+  "Runs of the second batch"). The unfinished first run `a92b16` is now described as made by an
+  older NeurDE whose commit is not recorded (README, "Supersonic cylinder").
+- **Verified:** a script compared the page before and after: every number, link and backticked
+  token survives; the default test suite, `python -m fmeval.cards check --all` and
+  `mkdocs build --strict` pass. No number changed.

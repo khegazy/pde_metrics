@@ -2,7 +2,7 @@
 
 !!! note "`sod_shock_tube` is computed, not simulated: an analytic check"
     This configuration is the exact solution of a textbook problem, computed on the fly
-    whenever a frame is read, and it is the only Sod reference here: the kinet configurations
+    whenever a frame is read, and it is the only Sod reference here: the NeurDE configurations
     below are simulations scored against it, never references of their own. It
     tests the evaluation harness, and the metrics that need a shock or pressure, against an
     answer known in advance. A metric's page may cite it as an
@@ -23,7 +23,7 @@ every one of its features has a closed form once the pressure between the waves,
 one scalar equation (eq. (3) below), is found.
 
 The page holds four configurations of this one problem. One is computed: `sod_shock_tube`, the
-exact solution itself, which is also the only Sod reference. Three are runs of kinet's solvers
+exact solution itself, which is also the only Sod reference. Three are runs of NeurDE's solvers
 scored against it as predictions: `kinet_sod_refinement`, the tube on three grids, and
 `kinet_oblique_riemann_30deg` and `kinet_oblique_riemann_45deg`, the tube rotated in a square
 ([How it was generated](#how-it-was-generated)).
@@ -56,7 +56,7 @@ scored against it as predictions: `kinet_sod_refinement`, the tube on three grid
 - **The shock is well above the detector's threshold.** The shock's Mach number relative to the
   gas ahead of it is 1.65563 (Marzouk 2020, Table 2), above the detector's fixed $M_{\min} = 1.3$;
   its pressure ratio, $p_*/p_R = 3.03$, is above the detector's ratio 1.805 (our arithmetic from
-  [Values](#values) and the card's eq. (1)). The kinet runs' states are Sod's with both pressures
+  [Values](#values) and the card's eq. (1)). The NeurDE runs' states are Sod's with both pressures
   scaled, which leaves every ratio and Mach number unchanged ([The tube rotated in a
   square](#the-tube-rotated-in-a-square)).
 - **No degradation can merge two waves.** In the evaluated window the narrowest region is more
@@ -73,8 +73,8 @@ scored against it as predictions: `kinet_sod_refinement`, the tube on three grid
   rate", while linearly degenerate discontinuities, the contact here, converge more slowly, at a
   rate $p/(p+1)$ for a scheme of order $p$, rates "which eventually dominate the global rate of
   convergence". So an order below one is expected, and it is what `kinet_sod_refinement` and the
-  rotated tube measure ([The kinet grid sequence against the exact
-  solution](#the-kinet-grid-sequence-against-the-exact-solution)).
+  rotated tube measure ([The NeurDE grid sequence against the exact
+  solution](#the-neurde-grid-sequence-against-the-exact-solution)).
 - **Each run is compared on its own cells**, the exact solution evaluated at the run's own nodes
   and clock, so no remap adds an error of its own (spec 02, Sect. 5.2). The runs' own error
   tables are reproduced by the reader to $2 \times 10^{-13}$ (the tube) and to four printed digits
@@ -113,7 +113,7 @@ scored against it as predictions: `kinet_sod_refinement`, the tube on three grid
   log, open points).
 - **The rotated tube is evaluated at one time on two grids** (issue 149), so it gives one order
   per metric and field, and inside a window: outside it the zero-gradient faces disturb the run.
-- **No degradation ladder on the kinet configurations.** Each run is a candidate, so the trend in
+- **No degradation ladder on the NeurDE configurations.** Each run is a candidate, so the trend in
   degradation and the impostor check of the other datasets do not apply to them.
 
 ## How it was generated
@@ -122,30 +122,35 @@ scored against it as predictions: `kinet_sod_refinement`, the tube on three grid
 `SodShockTube` (format `sod_shock_tube`, `fmeval/data/analytic.py`) from eqs. (3) to (7) below,
 at the cell centres of $[0, 1)$ ([How it is sampled](#how-it-is-sampled)). Nothing is stored.
 The exact solution takes other states and another $\gamma$ through the reader's options, for
-example the states of kinet's $\gamma = 2$ runs, whose denser gas is on the right:
+example the states of NeurDE's $\gamma = 2$ runs, whose denser gas is on the right:
 `+dataset.reader.gamma=2 '+dataset.reader.left=[0.5,0.1]' '+dataset.reader.right=[2,0.05]'`.
 It covers any pair of states at rest with the higher pressure on the left. A simulated tube
 enters only as a prediction scored against it: `kinet_sod_refinement` frame by frame on the same
-nodes (below, "The kinet grid sequence against the exact solution"), and the rotated tube along
-its normal. Two kinet runs once registered as references for the degradation ladder,
-`kinet_sod_gamma1p4` and `kinet_sod_gamma2`, were withdrawn on 2026-11-28, because a problem with
+nodes (below, "The NeurDE grid sequence against the exact solution"), and the rotated tube along
+its normal. Two NeurDE runs once registered as references for the degradation ladder,
+`kinet_sod_gamma1p4` and `kinet_sod_gamma2`, made by an earlier NeurDE whose commit is not
+recorded, were withdrawn on 2026-11-28, because a problem with
 an analytic solution takes that solution as its reference (Kareem); their files stay on CFS,
 unread, and their run configurations in `docs/datasets/logs/kinet_runs/`.
 
-**The tube on three grids.** `kinet_sod_refinement` holds three kinet runs of the $\gamma = 1.4$ tube, on 751, 1501 and 3001
+**The tube on three grids.** `kinet_sod_refinement` holds three NeurDE runs of the $\gamma = 1.4$ tube, on 751, 1501 and 3001
 nodes by 5, made for this purpose on 2026-11-27 (`dataset_specs/02_grid_refinement_known_solution.md`,
-Sect. 5.2). Each was run to 250, 500 and 1000 steps and saved every 1, 2 and 4 steps, so each has
-251 frames. The viscosity was set to $2.5 \times 10^{-5}$, $5 \times 10^{-5}$ and $10^{-4}$ in
+Sect. 5.2) on NeurDE's branch `perf/cleanup` at commit `d1cd353b8`. NeurDE
+([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named kinet; the
+configuration names, the reader `kinet_raw` and the data paths keep the old name. The runs are
+NeurDE's; the exact solution they are scored against is computed in this repository, by
+`SodShockTube` and `SodKinet` in `fmeval/data/analytic.py`. Each was run to 250, 500 and 1000
+steps and saved every 1, 2 and 4 steps, so each has 251 frames. The viscosity was set to $2.5 \times 10^{-5}$, $5 \times 10^{-5}$ and $10^{-4}$ in
 lattice units, which is one value in the tube's units below. The reader `sod_kinet` evaluates the
 exact solution on each run's own nodes and clock and scores the run against it as a candidate, so
-each row is that run's error. kinet's compressible lattice-Boltzmann solver evolves
+each row is that run's error. NeurDE's compressible lattice-Boltzmann solver evolves
 distributions of particles over nine discrete velocities (D2Q9; two populations, `F` and `G` in
 the run's configuration), whose moments carry the density, momentum and energy, and relaxes them
 toward a local equilibrium (entropic BGK collision).
 
-**The tube rotated in a square.** `kinet_oblique_riemann_30deg` and `kinet_oblique_riemann_45deg` hold kinet's case
-`oblique_riemann/default`, run on 2026-11-27 by its finite-volume PonD solver (16 discrete
-velocities, kinet's DUGKS transport with MP5 reconstruction, Courant number 0.2, an
+**The tube rotated in a square.** `kinet_oblique_riemann_30deg` and `kinet_oblique_riemann_45deg` hold NeurDE's case
+`oblique_riemann/default`, run on 2026-11-27 on the same commit by its finite-volume PonD solver (16 discrete
+velocities, NeurDE's DUGKS transport with MP5 reconstruction, Courant number 0.2, an
 adaptive time step, viscosity $10^{-5}$, Prandtl number 0.71) on the unit square, every face
 zero-gradient. Two states at rest, left $(\rho, p) = (1, 0.15)$ and right $(0.125, 0.015)$,
 $\gamma = 1.4$, sit on either side of the line through $(\tfrac12, \tfrac12)$ with unit normal
@@ -165,17 +170,17 @@ and [`obl30_N200/RUN.txt`](https://github.com/khegazy/pde_metrics/blob/main/docs
 | Variable | Value | Where it is set |
 |---|---|---|
 | Solution | Eqs. (3) to (7) (Toro 2009, Ch. 4), sampled at cell centres; for the runs, at each run's nodes and saved times, along the normal for the rotated tube | `SodShockTube` and `SodKinet` (format `sod_kinet`) in `fmeval/data/analytic.py` |
-| Initial states, at rest | `sod_shock_tube`: $(\rho, p) = (1, 1)$ left, $(0.125, 0.1)$ right, $\gamma = 1.4$. `kinet_sod_refinement`: $(\rho, T) = (1, 0.2)$ left, $(0.125, 0.16)$ right, so $(\rho, p) = (1, 0.2)$ and $(0.125, 0.02)$ with kinet's $p = \rho T$, $\gamma = 1.4$: Sod's states with both pressures times 0.2 (our arithmetic). Rotated tube: $(1, 0.15)$ and $(0.125, 0.015)$, $\gamma = 1.4$ | reader options `left`, `right`, `gamma` (defaults); `case.initial_conditions` and `case.physics.parameters.specific_heat_ratio` of kinet's cases `sod/transonic` and `oblique_riemann/default`; `SodKinet` reads them from the run's initial frame |
+| Initial states, at rest | `sod_shock_tube`: $(\rho, p) = (1, 1)$ left, $(0.125, 0.1)$ right, $\gamma = 1.4$. `kinet_sod_refinement`: $(\rho, T) = (1, 0.2)$ left, $(0.125, 0.16)$ right, so $(\rho, p) = (1, 0.2)$ and $(0.125, 0.02)$ with NeurDE's $p = \rho T$, $\gamma = 1.4$: Sod's states with both pressures times 0.2 (our arithmetic). Rotated tube: $(1, 0.15)$ and $(0.125, 0.015)$, $\gamma = 1.4$ | reader options `left`, `right`, `gamma` (defaults); `case.initial_conditions` and `case.physics.parameters.specific_heat_ratio` of NeurDE's cases `sod/transonic` and `oblique_riemann/default`; `SodKinet` reads them from the run's initial frame |
 | Diaphragm | $x = 0.5$; in the tube runs the face $(N - 1)/2$, which the reader puts at 0.5; in the square, the line through $(\tfrac12, \tfrac12)$ with normal $(\cos 30°, \sin 30°)$ or $(1, 1)/\sqrt2$ | `SodShockTube.DIAPHRAGM`; `case.initial_conditions.interface: 0.5` and `normal`; `reader.normal` in `configs/dataset/kinet_oblique_riemann_30deg.yaml` and `_45deg.yaml` |
-| Domain and boundaries | $[0, 1)$, Neumann at both ends; tube runs $N \times 5$ nodes, Neumann along the tube (kinet's `neuman` faces) and periodic across it; the unit square, zero-gradient on every face, read in a window whose faces are declared `neumann` | `SodShockTube`; `case.boundary_conditions` of each run; `SodKinet.BOUNDARY` and the window the reader computes |
+| Domain and boundaries | $[0, 1)$, Neumann at both ends; tube runs $N \times 5$ nodes, Neumann along the tube (NeurDE's `neuman` faces) and periodic across it; the unit square, zero-gradient on every face, read in a window whose faces are declared `neumann` | `SodShockTube`; `case.boundary_conditions` of each run; `SodKinet.BOUNDARY` and the window the reader computes |
 | Grid | 2048 cells; 751, 1501 and 3001 nodes by 5 (`dataset.trajectory` `N751`, `N1501`, `N3001`); $200^2$ and $400^2$ cells (`N200`, `N400`) | reader option `grid` (default); `case.discretization.spatial.grid` on each run's command |
-| Solver | None. Tube runs: kinet's lattice-Boltzmann solver, D2Q9 with lattice shift $(0.4, 0)$, `entropic_BGK` with its `piecewise` stabiliser. Rotated tube: kinet's finite-volume PonD solver, D2Q16, `dugks` transport, `mp5` reconstruction (with `muscl: true` and the `van_leer` limiter), Courant number 0.2, adaptive step | `case.lattice`, `case.collision` and `case.solver` of each run's configuration |
+| Solver | None. Tube runs: NeurDE's lattice-Boltzmann solver, D2Q9 with lattice shift $(0.4, 0)$, `entropic_BGK` with its `piecewise` stabiliser. Rotated tube: NeurDE's finite-volume PonD solver, D2Q16, `dugks` transport, `mp5` reconstruction (with `muscl: true` and the `van_leer` limiter), Courant number 0.2, adaptive step | `case.lattice`, `case.collision` and `case.solver` of each run's configuration |
 | Viscosity and Prandtl number | Inviscid. Tube runs: dynamic viscosity $2.5 \times 10^{-5}$, $5 \times 10^{-5}$, $10^{-4}$ in lattice units, one value in the tube's units; Prandtl number 0.71. Rotated tube: $10^{-5}$, Prandtl number 0.71 | `case.physics.parameters.dynamic_viscosity` (on the command for the tube runs) and `prandtl` |
 | Steps and saved frames | Tube runs: 250, 500, 1000 steps saved every 1, 2, 4 steps, 251 frames each, frame $k$ at $t = k/750$ on every grid. Rotated tube: to $t = 0.2$ in 247 to 544 adaptive steps, saved every 13 ($200^2$) or 26 ($400^2$) steps, 20 to 22 frames, converted to the initial condition and $t = 0.2$ | `case.discretization.temporal.grid` and `io.save_every_n` on each run's command; `python -m fmeval.data.convert_kinet ... --every N` |
 | Evaluated frames | All 10 of `sod_shock_tube`, $t = 0.1$ to 0.2; frames 175, 200, 225, 250 of each tube run, $t = 0.233$ to 0.333; $t = 0.2$ of each rotated run | reader options `n_frames`, `t_start`, `t_end` (defaults); `time` in `configs/dataset/kinet_sod_refinement.yaml` and in the fragment `configs/dataset/_kinet_oblique_riemann.yaml` |
 | Fields | density, velocity, pressure (the runs' absolute pressure) | `fields` in each configuration and the fragment |
 | Precision | float64 | `precision.dtype` |
-| Software and jobs | kinet `perf/cleanup` at `d1cd353b8`, one A100 per job; job 62102238 (tube runs, 112 to 268 s wall each), jobs 62108197 and 62114361 (rotated tube, 180 to 487 s wall each) | each `RUN.txt` |
+| Software and jobs | NeurDE `perf/cleanup` at `d1cd353b8` (with no uncommitted changes for the rotated tube; not recorded for the tube runs), one A100 per job; job 62102238 (tube runs, 112 to 268 s wall each), jobs 62108197 and 62114361 (rotated tube, 180 to 487 s wall each) | each `RUN.txt` |
 
 ### Variations of this problem in the repository
 
@@ -183,7 +188,7 @@ and [`obl30_N200/RUN.txt`](https://github.com/khegazy/pde_metrics/blob/main/docs
 |---|---|---|
 | `sod_shock_tube` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/sod_shock_tube.yaml)) | The exact solution below, with Sod's data: $\gamma = 1.4$, left $(\rho, p) = (1, 1)$, right $(0.125, 0.1)$, on 2048 cells, 10 frames from $t = 0.1$ to $t = 0.2$ | Yes, computed |
 | `kinet_sod_refinement` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_sod_refinement.yaml); solver configurations of [751](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/kinet_sod_refinement/sod_g1p4_N751/config.yaml), [1501](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/kinet_sod_refinement/sod_g1p4_N1501/config.yaml), [3001](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/kinet_sod_refinement/sod_g1p4_N3001/config.yaml) nodes) | The $\gamma = 1.4$ case rerun on 751, 1501 and 3001 × 5 nodes (`kinet/sod/compressible_fluids/Pr-71en2_vuy-1.4_refinement/`), each run scored against the exact solution on its own nodes: a grid sequence, the grid chosen by `dataset.trajectory` (`N751`, `N1501`, `N3001`) | Yes, simulated against computed |
-| `kinet_oblique_riemann_30deg` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_oblique_riemann_30deg.yaml); solver configurations of [$200^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/obl30_N200/config.yaml), [$400^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/obl30_N400/config.yaml)), `kinet_oblique_riemann_45deg` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_oblique_riemann_45deg.yaml); solver configurations of [$200^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/obl45_N200/config.yaml), [$400^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/obl45_N400/config.yaml)); both with the shared [fragment](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/_kinet_oblique_riemann.yaml) | The tube rotated in the unit square, its interface's normal at 30 or 45 degrees to $x$, with both pressures multiplied by 0.15: kinet's finite-volume (PonD) solver on $200^2$ and $400^2$ cells (`kinet/oblique_riemann/compressible_fluids/`), each run scored against the exact solution along the normal at $t = 0.2$, in a window clear of the faces; the grid chosen by `dataset.trajectory` (`N200`, `N400`) | Yes, simulated against computed |
+| `kinet_oblique_riemann_30deg` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_oblique_riemann_30deg.yaml); solver configurations of [$200^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/obl30_N200/config.yaml), [$400^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/obl30_N400/config.yaml)), `kinet_oblique_riemann_45deg` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_oblique_riemann_45deg.yaml); solver configurations of [$200^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/obl45_N200/config.yaml), [$400^2$](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shocks_2d/obl45_N400/config.yaml)); both with the shared [fragment](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/_kinet_oblique_riemann.yaml) | The tube rotated in the unit square, its interface's normal at 30 or 45 degrees to $x$, with both pressures multiplied by 0.15: NeurDE's finite-volume (PonD) solver on $200^2$ and $400^2$ cells (`kinet/oblique_riemann/compressible_fluids/`), each run scored against the exact solution along the normal at $t = 0.2$, in a window clear of the faces; the grid chosen by `dataset.trajectory` (`N200`, `N400`) | Yes, simulated against computed |
 
 The runs, their conversion and the jobs' own comparisons with the exact solution are listed in
 the log, `docs/datasets/logs/sod_shock_tube.md`, and in the README of
@@ -216,7 +221,7 @@ head at $x = 0.204$ (our arithmetic from [Values](#values)).
 
 <video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/kinet_oblique_riemann_30deg_dynamics.webm"></video>
 
-*The density of kinet's own run of `kinet_oblique_riemann_30deg` on $400^2$ cells, the whole
+*The density of NeurDE's own run of `kinet_oblique_riemann_30deg` on $400^2$ cells, the whole
 square, not the exact solution the configuration scores it against: all 22 frames the run saved,
 $t = 0$ to 0.2, about 0.01 apart (the solver's step is adaptive), every one drawn (a stride of
 1), shown at 2 per second on one colour range shared by every frame, $[0.12293, 1.00213]$ (the
@@ -278,12 +283,12 @@ one cell of $S_R\,\delta t$; and that `max_error` is the shock's own jump, $p_* 
 and $u_*$ in velocity, at every offset: a pointwise error saturates at the jump size however far
 the shock moves, which is the double penalty.
 
-## The kinet grid sequence against the exact solution
+## The NeurDE grid sequence against the exact solution
 
 The runs are described under [How it was generated](#how-it-was-generated), and the order to
 expect under [Why this is the right test](#why-this-is-the-right-test).
 
-- **Units.** kinet fills node $i$ (centre $i + \tfrac12$ cells) with the left state where
+- **Units.** NeurDE fills node $i$ (centre $i + \tfrac12$ cells) with the left state where
   $i + \tfrac12 < N/2$. For odd $N$ the diaphragm is the face $x_0 = (N-1)/2$, half a cell left of
   the tube's middle. The reader reads the run in units where $N - 1$ cells and $N - 1$ solver
   steps are one (the reader option `cell` of `kinet_raw`, $1/(N-1)$): the diaphragm is then at
@@ -310,7 +315,7 @@ expect under [Why this is the right test](#why-this-is-the-right-test).
   their abstract, read on 2026-11-30, not the body of the paper).
 - **Read as two-dimensional.** Each run keeps its 5 transverse nodes, across which every field is
   uniform; that axis is declared periodic (the run names no face on it) and the tube's ends
-  Neumann, as kinet ran them. No degradation is applied to these runs: the candidate replaces
+  Neumann, as NeurDE ran them. No degradation is applied to these runs: the candidate replaces
   the ladder but for its clean entry and the `mean_field` anchor, so each row is the solver's
   error alone.
 - **Evaluated part.** Every grid at its native resolution, at frames 175, 200, 225 and 250
@@ -333,7 +338,7 @@ The runs are described under [How it was generated](#how-it-was-generated).
   0.04547$, $u^* = 0.3592$, $\rho^*_L = 0.42632$, $\rho^*_R = 0.26557$, is Toro's Table 4.3 scaled
   so). And the equations are invariant under rotation, so until a wave reaches a face the field is
   the tube's along the normal: the solution of Eqs. (3) to (7) below at $\xi = s/t$,
-  $s = \boldsymbol n \cdot (\boldsymbol x - (\tfrac12, \tfrac12))$, with the velocity $u(s, t)\,\boldsymbol n$ (kinet's
+  $s = \boldsymbol n \cdot (\boldsymbol x - (\tfrac12, \tfrac12))$, with the velocity $u(s, t)\,\boldsymbol n$ (NeurDE's
   `kinet/reference/riemann/euler_nd.py` states the same). So the reader is `sod_kinet` with the
   option `normal`; no second Riemann solver is written.
 - **The window.** Where a tilted front meets a zero-gradient face, the face is not consistent with

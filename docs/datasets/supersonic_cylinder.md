@@ -1,7 +1,7 @@
 # Supersonic flow past a cylinder
 
 !!! note "Simulated: the bow shock, in a window upstream of the body"
-    `kinet_supersonic_cylinder` reads a complete kinet run of this flow in a window that holds the
+    `kinet_supersonic_cylinder` reads a complete NeurDE run of this flow in a window that holds the
     bow shock and leaves out the cylinder and its wake. The wake is not evaluated.
 
 ## The problem
@@ -131,10 +131,13 @@ page.
 
 ## How it was generated
 
-It was simulated with kinet's compressible lattice-Boltzmann solver: D2Q9 with two populations,
-entropic BGK collision with the `piecewise` stabiliser, and a lattice shifted by 0.4 along x,
-kinet's moving frame for the lattice (the log; the configuration's header). The 2000-step run
-took 183 s on one A100 GPU (job 62103249). The owner decided the grid and the solver for this
+It was simulated with NeurDE's compressible lattice-Boltzmann solver, on its branch
+`perf/cleanup` at commit `d1cd353b8`: D2Q9 with two populations, entropic BGK collision with the
+`piecewise` stabiliser, and a lattice shifted by 0.4 along x, NeurDE's moving frame for the
+lattice (the log; the configuration's header). NeurDE
+([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named kinet; the
+configuration names, the reader `kinet_raw` and the data paths keep the old name. The 2000-step
+run took 183 s on one A100 GPU (job 62103249). The owner decided the grid and the solver for this
 case, in his words: "For the supersonic cylinder, use the config that
 currently exists. You can use the piecewise stabiliser here." and "For the supersonic cylinder,
 the 500×300 grid is sufficient" (the log). The full entropic stabiliser does not run this case,
@@ -147,6 +150,7 @@ and its record with the exact command,
 
 | Variable | Value | Where it is set |
 |---|---|---|
+| Code | NeurDE, branch `perf/cleanup` at commit `d1cd353b83e994376d2c4476c968e82bca823f5f`; whether its tree had uncommitted changes is not recorded | `RUN.txt` of the run |
 | Grid | 500 × 300 nodes, one cell per unit length | `case.discretization.spatial` of the case `flow_around_objects/cylinder` |
 | Lattice and collision | D2Q9, entropic BGK, `piecewise` stabiliser (scales 2.0, 1.905, 1.481; tolerances 0.01, 0.1, 1.0), lattice shift 0.4 along x | `case.lattice.shifts` and `case.collision.stabilizer.*` on the command |
 | Gas and flow | $\gamma = 1.4$, Prandtl number 0.71, Mach number 1.8, Reynolds number 300 on the diameter | `case.physics.parameters` of the case |
@@ -176,12 +180,12 @@ lattice shift, none of them converted; the configuration of the first, unfinishe
 
 | Run | What it is | Readable here |
 |---|---|---|
-| `kinet/flow_around_objects/compressible_fluids/Pr-71en2_vuy-1.4_Re-3e2/D2Q9_shape-500-300_T-2000_H-33f78849.h5` | kinet's compressible lattice-Boltzmann solver (D2Q9, entropic BGK), $\gamma = 1.4$, Prandtl number 0.71, Reynolds number 300, on 500 × 300 nodes; a cylinder of radius 20 nodes centred at (166.5, 150.5) (1257 solid nodes, centre node (166, 150)); inlet on the low-x face, Neumann on the other three; 2000 steps from the uniform stream $\rho = 1$, $T = 0.2$, saved every 10th step: 201 frames, 965 MB | Yes: `kinet_supersonic_cylinder`, the window below |
-| `.../D2Q9_shape-500-300_T-1000_H-a92b16.h5` | The first run of the same flow, by an older kinet | No: stopped at step 155 of 1000 |
+| `kinet/flow_around_objects/compressible_fluids/Pr-71en2_vuy-1.4_Re-3e2/D2Q9_shape-500-300_T-2000_H-33f78849.h5` | NeurDE's compressible lattice-Boltzmann solver (D2Q9, entropic BGK), $\gamma = 1.4$, Prandtl number 0.71, Reynolds number 300, on 500 × 300 nodes; a cylinder of radius 20 nodes centred at (166.5, 150.5) (1257 solid nodes, centre node (166, 150)); inlet on the low-x face, Neumann on the other three; 2000 steps from the uniform stream $\rho = 1$, $T = 0.2$, saved every 10th step: 201 frames, 965 MB | Yes: `kinet_supersonic_cylinder`, the window below |
+| `.../D2Q9_shape-500-300_T-1000_H-a92b16.h5` | The first run of the same flow, by an older NeurDE whose commit is not recorded | No: stopped at step 155 of 1000 |
 
 The complete run was made on 2026-11-27 (`docs/datasets/logs/kinet_runs/supersonic_cylinder_rerun/cyl_m1p8_re300_T2000/`)
 and converted by `python -m fmeval.data.convert_kinet`: density, velocity and the absolute
-pressure, with the initial condition as frame 0; the clock is kinet's convective time,
+pressure, with the initial condition as frame 0; the clock is NeurDE's convective time,
 0.0019 per step. The bow shock's stand-off on the centre line is 37 cells and steady from about
 step 1200, so frames 120 to 200 (81 frames) are the settled flow.
 
@@ -229,7 +233,7 @@ $146 \times 300$ window those four levels were dropped.
 
 - *low x*, the inlet: uniform over its first 60 columns to $2 \times 10^{-13}$, so the mirror is
   the stream itself;
-- *both y faces*: six cells inside kinet's own Neumann faces, where the flow equals the inflow to
+- *both y faces*: six cells inside NeurDE's own Neumann faces, where the flow equals the inflow to
   $3 \times 10^{-5}$, so the mirror is the flow there too;
 - *high x*, a cut: two nodes ahead of the body's front face for y 130 to 170, and through the
   shock layer elsewhere. **It is not a boundary of the flow.** A smoothing or shifting degradation

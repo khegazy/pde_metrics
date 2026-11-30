@@ -1814,3 +1814,23 @@ Added by the page agent. Nothing about the data, the configurations or the runs 
 - The `notes:` string of `configs/dataset/_isotropic_candidates.yaml` now names the OpenFOAM
   candidate (at Re 2.5e4) beside the kinet ones. No committed file quotes that string, so nothing
   was regenerated.
+
+## 14. The solver named NeurDE, with its commit (2026-11-30, rename agent)
+
+- **Why.** Kareem, 2026-11-30: "Make sure the simulated datasets say with what code they were generated from. For kinet, use NeurDE, I will be changing the repo name from kinet to NeurDE." The page's prose now calls the solver NeurDE. Identifiers keep `kinet`,
+  because renaming them would break configurations, commands, data paths and links: configuration
+  names, the readers, the converter, data paths, `kinet_runs/`, module paths such as
+  `kinet/reference/...`, and anything in backticks. The repository is linked as `khegazy/kinet`,
+  which GitHub redirects after a rename. `## How it was generated` says once, in the same sentence
+  as every other page, that NeurDE was previously named kinet and which names keep the old one.
+- **Code now stated** in `## How it was generated`, with a new `Code` row: NeurDE `origin/main` at
+  `e67a1136e` with no uncommitted changes for the 18 realisations and every NeurDE rerun (all 68
+  driver lines and 52 job lines of `kinet_runs/isotropic_1024/job_*/RUN.txt` give that commit); the
+  archive runs whose step-0 fields start them, NeurDE `main` at `6ccfafc73` with case files
+  committed later on `changes_while_running_hit` (tip `37861b9fc`); the `openfoam` candidate,
+  OpenFOAM v2406 (`pisoFoam`, image `docker:opencfd/openfoam-default:2406`), reduced by NeurDE's
+  coarse graining at `e67a1136e`. Sources: the run archive README, sections "Decaying isotropic
+  turbulence", "The 1024² isotropic realisations" and "OpenFOAM reruns of isotropic realisations".
+- **Verified:** a script compared the page before and after: every number, link and backticked
+  token survives; the default test suite, `python -m fmeval.cards check --all` and
+  `mkdocs build --strict` pass. No number changed.

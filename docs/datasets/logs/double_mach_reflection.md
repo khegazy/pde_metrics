@@ -466,3 +466,29 @@ has no exact solution, so it is a reference for the degradation ladder, like
   still says the finer grids "were not run" and gives the dataset as "480 x 120 cells".
 - Not verified: that the bands are Kemm's two artifacts; whether the viscosity changes the
   pattern's shape at small scales; Woodward and Colella's own text.
+
+### 2026-11-30, rename agent (the solver named NeurDE; the shock-width wording corrected)
+
+- **Why.** Kareem, 2026-11-30: "Make sure the simulated datasets say with what code they were generated from. For kinet, use NeurDE, I will be changing the repo name from kinet to NeurDE." The page's prose now calls the solver NeurDE. Identifiers keep `kinet`,
+  because renaming them would break configurations, commands, data paths and links: configuration
+  names, the readers, the converter, data paths, `kinet_runs/`, module paths such as
+  `kinet/reference/...`, and anything in backticks. The repository is linked as `khegazy/kinet`,
+  which GitHub redirects after a rename. `## How it was generated` says once, in the same sentence
+  as every other page, that NeurDE was previously named kinet and which names keep the old one.
+- **Code now stated** in `## How it was generated`, with a new `Code` row: NeurDE `origin/main` at
+  `e67a1136e` with no uncommitted changes for the stored $1920 \times 480$ run
+  (`shocks_2d/dmr_N480_t0p2/RUN.txt`) and the $960 \times 240$ run (`dmr_N240_t0p2/RUN.txt`);
+  the native run on `perf/cleanup` at `d1cd353b8` (`dmr_N120_t0p2/RUN.txt`).
+- **The shock-width wording corrected.** The page's third test said the field's width is one
+  "an exact shock averaged onto these cells also reads" and that "the field's shock is as thin as
+  this measure can show"; issue 151 said the width is "within what an exact sharp shock averaged
+  onto these cells reads"; judgement 021 said "the field meets the latter". Decision 8's numbers
+  are 1.40 to 1.63 stored cells for the run against 0.93 to 1.60 for an exact shock, so the
+  widest reading is 0.03 cells above the exact shock's widest: close to, not within. All three
+  now say so, quoting 1.63, 1.60 and the 0.03 difference from decision 8; no number changed. The
+  same overstatement in decision 8 ("as thin as this measure can show") and in the entry of
+  2026-11-30 ("within an exact shock's reading") stays as written, the log being append-only;
+  this entry supersedes both.
+- **Verified:** a script compared the page before and after: every number, link and backticked
+  token survives; the default test suite, `python -m fmeval.cards check --all` and
+  `mkdocs build --strict` pass. No number changed.

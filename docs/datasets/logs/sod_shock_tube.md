@@ -775,3 +775,25 @@ step 18). Two grids give an observed order.
 - **Verified:** the default test suite, `python -m fmeval.cards check --all`, and
   `mkdocs build --strict`, with both videos' `src` resolving in the built page and the generated
   "Metrics tested on it" section present. **Not verified:** playback in a browser.
+
+## 2026-11-30: the solver named NeurDE, with its commit (rename agent)
+
+- **Why.** Kareem, 2026-11-30: "Make sure the simulated datasets say with what code they were generated from. For kinet, use NeurDE, I will be changing the repo name from kinet to NeurDE." The page's prose now calls the solver NeurDE. Identifiers keep `kinet`,
+  because renaming them would break configurations, commands, data paths and links: configuration
+  names, the readers, the converter, data paths, `kinet_runs/`, module paths such as
+  `kinet/reference/...`, and anything in backticks. The repository is linked as `khegazy/kinet`,
+  which GitHub redirects after a rename. `## How it was generated` says once, in the same sentence
+  as every other page, that NeurDE was previously named kinet and which names keep the old one.
+- **Code now stated** in `## How it was generated`: NeurDE `perf/cleanup` at `d1cd353b8` for the tube
+  runs (uncommitted changes not recorded; `kinet_runs/kinet_sod_refinement/*/RUN.txt`) and the
+  rotated tube (no uncommitted changes; `kinet_runs/shocks_2d/obl*/RUN.txt`), in the "Software and
+  jobs" row too; the withdrawn `kinet_sod_gamma1p4` and `kinet_sod_gamma2` by an earlier NeurDE
+  whose commit is not recorded (the run archive README); and which part is which: the exact
+  solution is computed in this repository by `SodShockTube` and `SodKinet`.
+- **A section renamed.** "The kinet grid sequence against the exact solution" is now "The NeurDE
+  grid sequence against the exact solution"; its anchor is
+  `#the-neurde-grid-sequence-against-the-exact-solution`, and the page's one link to it was updated
+  (no other file linked it). Earlier entries of this log name the section by its old title.
+- **Verified:** a script compared the page before and after: every number, link and backticked
+  token survives, apart from that anchor; the default test suite, `python -m fmeval.cards check --all` and
+  `mkdocs build --strict` pass. No number changed.

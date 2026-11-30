@@ -712,3 +712,25 @@ norm (Roy 2005, Eqs. 7 and 8).
 - **Verified:** the default test suite, `python -m fmeval.cards check --all`, and
   `mkdocs build --strict`, with both videos' `src` resolving in the built page and the generated
   "Metrics tested on it" section present. **Not verified:** playback in a browser.
+
+## 2026-11-30: the solver named NeurDE, with its commit (rename agent)
+
+- **Why.** Kareem, 2026-11-30: "Make sure the simulated datasets say with what code they were generated from. For kinet, use NeurDE, I will be changing the repo name from kinet to NeurDE." The page's prose now calls the solver NeurDE. Identifiers keep `kinet`,
+  because renaming them would break configurations, commands, data paths and links: configuration
+  names, the readers, the converter, data paths, `kinet_runs/`, module paths such as
+  `kinet/reference/...`, and anything in backticks. The repository is linked as `khegazy/kinet`,
+  which GitHub redirects after a rename. `## How it was generated` says once, in the same sentence
+  as every other page, that NeurDE was previously named kinet and which names keep the old one.
+- **Code now stated** in `## How it was generated`: NeurDE `perf/cleanup` at `d1cd353b8` for the
+  eight runs; whether the tree had uncommitted changes is not recorded
+  (`kinet_runs/taylor_green_re50/*/RUN.txt`; the run archive README, "Runs made for the plan"),
+  now said in the "Software and jobs" row; and which part is which: the runs are NeurDE's, the
+  exact solution they are scored against is computed here by `taylor_green_kinet`, and
+  `taylor_green_2d` and `helmholtz_mixture_2d` by `TaylorGreen2D`.
+- **A section renamed.** "kinet's runs against the exact solution" is now "NeurDE's runs against
+  the exact solution"; its anchor is `#neurdes-runs-against-the-exact-solution`, and the page's one
+  link to it was updated (no other file linked it). Earlier entries of this log name the section
+  by its old title.
+- **Verified:** a script compared the page before and after: every number, link and backticked
+  token survives, apart from that anchor; the default test suite, `python -m fmeval.cards check --all` and
+  `mkdocs build --strict` pass. No number changed.

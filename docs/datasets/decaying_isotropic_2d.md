@@ -2,14 +2,14 @@
 
 !!! note "Simulated; registered as evidence, not yet cited by any metric's page"
     Eighteen realisations are readable, at three Reynolds numbers, each simulated on $1024^2$
-    cells and stored on $256^2$, and kinet reruns of fifteen of them, degraded on purpose, are
+    cells and stored on $256^2$, and NeurDE reruns of fifteen of them, degraded on purpose, are
     scored against them. The six configurations are registered as evidence (`evidence_datasets`
     in `configs/cards/default.yaml`); no metric has been run on them for its page yet.
 
 ## The problem
 
 A two-dimensional, weakly compressible, isothermal flow on a doubly periodic square, started
-from kinet's random-mode initial condition (`k0: 4`) and left to decay. *Weakly compressible*
+from NeurDE's random-mode initial condition (`k0: 4`) and left to decay. *Weakly compressible*
 means that the solver does not impose incompressibility; at Mach number 0.1 the density departs
 only slightly from its mean (the [shear-layer page](reynolds_ladder_2d.md#the-problem) explains
 this for the same solver). *Isotropic* means that the flow's statistics are the same in every
@@ -36,7 +36,7 @@ concentrated in a small fraction of the spatial domain" and lifetimes long compa
 turnover time.
 
 The flow is run at Mach number 0.1 and Reynolds numbers $1.25 \times 10^4$, $2.5 \times 10^4$
-and $5 \times 10^4$, and each realisation is the rerun, on a fine grid, of a run of kinet's
+and $5 \times 10^4$, and each realisation is the rerun, on a fine grid, of a run of NeurDE's
 archive, from that run's initial field ([How it was generated](#how-it-was-generated)).
 
 ## What it tests
@@ -55,7 +55,7 @@ vorticity, in every direction alike, in a flow that decays.
 | `kinet_hit_re12p5k` | The degradation ladder's reference at $\mathrm{Re} = 1.25 \times 10^4$: whether each metric's score rises with the strength of each damage, where it first departs from the clean field, and how it scores the Gaussian impostor, on five independent realisations, each an independent sample |
 | `kinet_hit_re25k` | The same at $\mathrm{Re} = 2.5 \times 10^4$ |
 | `kinet_hit_re50k` | The same at $\mathrm{Re} = 5 \times 10^4$, where the flow holds the most small-scale structure of the three |
-| `kinet_hit_re12p5k_candidates` | Real solver errors in place of the ladder's operators: a kinet rerun of each realisation with one stated change, a wrong viscosity (`re0.9`, `re0.75`, `re0.5`), a coarser grid (`grid512` to `grid64`) or a different collision model (`bgk`), scored against the realisation it started from, at $\mathrm{Re} = 1.25 \times 10^4$. Whether a metric puts the reruns in their known order, and how it reads an error that grows along the prediction (spec 05, Sect. 1) |
+| `kinet_hit_re12p5k_candidates` | Real solver errors in place of the ladder's operators: a NeurDE rerun of each realisation with one stated change, a wrong viscosity (`re0.9`, `re0.75`, `re0.5`), a coarser grid (`grid512` to `grid64`) or a different collision model (`bgk`), scored against the realisation it started from, at $\mathrm{Re} = 1.25 \times 10^4$. Whether a metric puts the reruns in their known order, and how it reads an error that grows along the prediction (spec 05, Sect. 1) |
 | `kinet_hit_re25k_candidates` | The same at $\mathrm{Re} = 2.5 \times 10^4$, and also a different solver, `openfoam` (OpenFOAM's incompressible finite-volume `pisoFoam`): a solver-to-solver discrepancy that no degradation operator imitates |
 | `kinet_hit_re50k_candidates` | The same as at $\mathrm{Re} = 1.25 \times 10^4$, at $\mathrm{Re} = 5 \times 10^4$ |
 
@@ -162,15 +162,21 @@ The candidates are solver runs degraded on purpose; no machine-learning model is
 
 ## How it was generated
 
-It is simulated with the kinet lattice-Boltzmann solver: D2Q9 lattice, entropic BGK collision
-with kinet's entropic stabiliser (the Newton solve for the entropic step) and entropic
-equilibrium, in dimensionless units, at Mach number 0.1 and Reynolds numbers
-$1.25 \times 10^4$, $2.5 \times 10^4$ and $5 \times 10^4$. A lattice-Boltzmann solver evolves the
-distribution of particles over a few discrete velocities, nine in two dimensions for D2Q9, whose
+It is simulated with the NeurDE lattice-Boltzmann solver, at commit `e67a1136e` of its
+`origin/main`: D2Q9 lattice, entropic BGK collision with NeurDE's entropic stabiliser (the
+Newton solve for the entropic step) and entropic equilibrium, in dimensionless units, at Mach
+number 0.1 and Reynolds numbers $1.25 \times 10^4$, $2.5 \times 10^4$ and $5 \times 10^4$.
+NeurDE ([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named
+kinet; the configuration names, the reader `kinet_raw` and the data paths keep the old name. The
+degraded reruns below were made on the same commit; the `openfoam` candidate at
+$\mathrm{Re} = 2.5 \times 10^4$ is not a NeurDE run but OpenFOAM v2406 (`pisoFoam`, from the
+image `docker:opencfd/openfoam-default:2406`), reduced to $256^2$ by NeurDE's coarse graining on
+that commit ([below](#an-independent-solver-openfoam-re-25-times-104-only)). A lattice-Boltzmann
+solver evolves the distribution of particles over a few discrete velocities, nine in two dimensions for D2Q9, whose
 moments are the density and the momentum; the BGK collision relaxes that distribution toward a
 local equilibrium, and the stabiliser adjusts the relaxation cell by cell. Every run is 40 000
 steps on $1024^2$ cells, stored coarse-grained by four in space
-and in time by kinet's coarse graining (a block mean over $4 \times 4$ cells, the state at every
+and in time by NeurDE's coarse graining (a block mean over $4 \times 4$ cells, the state at every
 fourth step), so it is read on $256^2$ cells, as 1001 frames, one every 10 coarse steps, ending at
 dimensionless time 2.2553. $1024^2$ is Kareem's choice ("run at 1024", 2026-11-28), after $512^2$
 had passed this family's own test but not the stricter one used for the shear layer. Against
@@ -184,13 +190,16 @@ that $1024^2$ is the finest grid these sets are simulated on.
 The pressure is not used: this solver stores it as the gauge $(\rho - 1) c_s^2$, which carries no
 information beyond the density.
 
-Each realisation is the rerun, on $1024^2$, of a realisation of kinet's archive
+Each realisation is the rerun, on $1024^2$, of a realisation of NeurDE's archive
 (`dataset_specs/05_initial_conditions_and_degraded_solver_runs.md`, Sect. 4.1: 100 runs per
 Reynolds number, each from its own seed, plus one run ten times longer), started from that run's
 stored step-0 density and velocity, put on $1024^2$ by Fourier interpolation, which adds nothing
 above the stored grid's highest wavenumber. So a realisation keeps its archive key and its initial
 field. The archived runs themselves (simulated on $256^2$ at the two lower Reynolds numbers), as
 converted on 2026-11-26 into `sys_Re-<Re>_Ma-1en1/`, stay on CFS but no configuration reads them.
+They were made by NeurDE `main` at commit `6ccfafc73` with case files not yet committed, which were
+committed afterwards on its branch `changes_while_running_hit` (tip `37861b9fc`), the code that
+reproduces them (`docs/datasets/logs/kinet_runs/README.md`, "Decaying isotropic turbulence").
 
 The key variables of the realisations, as set in the composed solver configurations of the jobs
 that made them (for example
@@ -201,11 +210,12 @@ and in the dataset configurations:
 
 | Variable | Value | Where it is set |
 |---|---|---|
+| Code | NeurDE, `origin/main` at commit `e67a1136e8a0312d21070b6ccd48c2de195afa1c`, with no uncommitted changes, for the realisations and every NeurDE rerun | `RUN.txt` of each job in `kinet_runs/isotropic_1024/` |
 | Simulated grid | $1024^2$, doubly periodic | `case.discretization.spatial.grid` of the solver configuration; `boundary_conditions.Periodic` |
-| Stored grid | $256^2$, the block mean over $4 \times 4$ cells, the state at every fourth step | kinet's coarse graining, `targets_spatial: [256, 256]`, `filter: box`, `time_method: last` (`kinet_runs/isotropic_1024/coarse_grain/job_<id>_<key>/resolved_config.yaml`) |
+| Stored grid | $256^2$, the block mean over $4 \times 4$ cells, the state at every fourth step | NeurDE's coarse graining, `targets_spatial: [256, 256]`, `filter: box`, `time_method: last` (`kinet_runs/isotropic_1024/coarse_grain/job_<id>_<key>/resolved_config.yaml`) |
 | Lattice and collision | D2Q9, `entropic_BGK`, `entropic` stabiliser (`max_iterations: 50`), entropic equilibrium | `collision` and `simulate_equilibrium_closure` of the solver configuration |
 | Mach and Reynolds numbers | 0.1; $1.25 \times 10^4$, $2.5 \times 10^4$ or $5 \times 10^4$ | `physics.parameters` of the solver configuration; `complexity.params` of each dataset configuration |
-| Initial condition | The archive run's step-0 density and velocity (kinet's random modes, `k0: 4`, the run's own seed), Fourier-interpolated to $1024^2$, populations at equilibrium | `fourier_interpolate` and `initial_state` in `kinet_runs/isotropic_candidates/candidates_driver.py`; `initialization_policy: equilibrium` |
+| Initial condition | The archive run's step-0 density and velocity (NeurDE's random modes, `k0: 4`, the run's own seed), Fourier-interpolated to $1024^2$, populations at equilibrium | `fourier_interpolate` and `initial_state` in `kinet_runs/isotropic_candidates/candidates_driver.py`; `initialization_policy: equilibrium` |
 | Precision | float64 | `precision.dtype` |
 | Record | 40 000 steps of $1024^2$, which are 10 000 steps of the $256^2$ clock, to $t = 2.2553$ | `case.discretization.temporal.grid` |
 | Stored frames | the initial condition and every 10th coarse step, 1001 frames | `io.save_every_n=4` on the command, then `thin_every10.py` and `fmeval.data.convert_kinet` |
@@ -213,7 +223,7 @@ and in the dataset configurations:
 | Candidates evaluated | frames 3 to 11 of 21 (the realisation's 150 to 550), read in cells and solver steps of the $256^2$ grid | `reader` and `time` in `configs/dataset/_isotropic_candidates.yaml` |
 | Fields | density, velocity, vorticity; pressure is not converted | `fields` in `configs/dataset/_decaying_isotropic_2d.yaml` |
 
-kinet writes these runs in a grouped layout that no reader here opens. Each coarse-grained tier is
+NeurDE writes these runs in a grouped layout that no reader here opens. Each coarse-grained tier is
 rewritten into the flat layout of `kinet_re5e4` by
 
 ```bash
@@ -221,7 +231,7 @@ python -m fmeval.data.convert_kinet <tier>/rollout_coarse-256-256.h5 <data>/<key
 ```
 
 which restores the initial condition as frame 0, keeps the saved coarse steps 10, 20, ..., 10000
-and takes the clock from kinet's `time_convection`; it reads every converted file back with the
+and takes the clock from NeurDE's `time_convection`; it reads every converted file back with the
 `kinet_raw` reader before keeping it. The whole chain (simulate, coarse-grain, thin, convert, check,
 delete the $1024^2$ output) is one job script,
 `docs/datasets/logs/kinet_runs/isotropic_candidates/run_realisations_job.sh`.
@@ -244,7 +254,7 @@ and the OpenFOAM cases in
 | `kinet_hit_re12p5k` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re12p5k.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/isotropic_1024/job_62240650/Re-12p5k_grid1024_config.yaml)) | One realisation at $\mathrm{Re} = 1.25 \times 10^4$, by default the first drawn below |
 | `kinet_hit_re25k` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re25k.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/isotropic_1024/job_62240653/Re-25k_grid1024_config.yaml)) | One realisation at $\mathrm{Re} = 2.5 \times 10^4$, by default the first drawn below |
 | `kinet_hit_re50k` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re50k.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/isotropic_1024/job_62240655/Re-50k_grid1024_config.yaml)) | One realisation at $\mathrm{Re} = 5 \times 10^4$, by default the first drawn below |
-| `kinet_hit_re12p5k_candidates` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re12p5k_candidates.yaml); solver configurations in [`isotropic_1024/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/isotropic_1024), for example [`bgk`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/isotropic_1024/job_62195586/Re-50k_bgk_config.yaml)) | A kinet rerun of one realisation at $\mathrm{Re} = 1.25 \times 10^4$, degraded on purpose, scored against it (below) |
+| `kinet_hit_re12p5k_candidates` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re12p5k_candidates.yaml); solver configurations in [`isotropic_1024/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/isotropic_1024), for example [`bgk`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/isotropic_1024/job_62195586/Re-50k_bgk_config.yaml)) | A NeurDE rerun of one realisation at $\mathrm{Re} = 1.25 \times 10^4$, degraded on purpose, scored against it (below) |
 | `kinet_hit_re25k_candidates` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re25k_candidates.yaml); solver configurations in [`isotropic_1024/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/isotropic_1024); OpenFOAM's [`case_template/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/openfoam_isotropic/case_template) and [runs](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/openfoam_isotropic/runs/grid512)) | The same at $\mathrm{Re} = 2.5 \times 10^4$ |
 | `kinet_hit_re50k_candidates` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_hit_re50k_candidates.yaml); solver configurations in [`isotropic_1024/`](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/isotropic_1024)) | The same at $\mathrm{Re} = 5 \times 10^4$ |
 
@@ -363,7 +373,7 @@ from it.
 
 ## Degraded solver runs scored against their realisations
 
-Each of the five evaluated realisations of each Reynolds number was rerun by kinet from its own
+Each of the five evaluated realisations of each Reynolds number was rerun by NeurDE from its own
 initial field, changed in one stated way, and the rerun is scored against the realisation as its
 prediction. These are solver runs degraded on purpose, the project's own protocol (`CLAUDE.md`,
 "Evaluation protocol", steps 1 and 2); no machine-learning model is involved. They are Options B
@@ -379,12 +389,12 @@ and C of `dataset_specs/05_initial_conditions_and_degraded_solver_runs.md`, step
 | `grid256`, `grid128`, `grid64` | A coarser grid, started from the realisation's stored step-0 fields averaged over $1 \times 1$, $2 \times 2$ or $4 \times 4$ blocks; `grid64` needs `dataset.analysis_resolution=64` | $256^2$, $128^2$, $64^2$ |
 | `openfoam` | Another solver: OpenFOAM's incompressible finite-volume `pisoFoam`, from the same $512^2$ velocity as `grid512`; **Re $2.5 \times 10^4$ only**, density exactly 1, scored on velocity and vorticity (below) | $512^2$, stored on $256^2$ |
 
-Every realisation and every kinet rerun but `bgk` uses the full entropic collision; `bgk` is
+Every realisation and every NeurDE rerun but `bgk` uses the full entropic collision; `bgk` is
 plain BGK on purpose, as a worse solver for a metric to detect.
 
 The first five run on the realisation's own $1024^2$ grid, so each differs from it in one way only.
 They and `grid512` are stored on their own grids, and the harness block-averages them to the
-analysis grid, as kinet's coarse graining reduced the realisation. kinet keeps the lattice velocity
+analysis grid, as NeurDE's coarse graining reduced the realisation. NeurDE keeps the lattice velocity
 of a run fixed on every grid (acoustic scaling), so a $64^2$ run takes 2500 steps where the
 $1024^2$ run takes 40 000, and the same Reynolds number is the same physical viscosity. The runs are
 read in cells and solver steps of the $256^2$ grid (`cell: 1` on the `kinet_raw` reader, which gives
@@ -447,12 +457,12 @@ the reasoning and costs in the log, sections 7, 8 and 10.
 
 The five evaluated realisations at Re $2.5 \times 10^4$ were also run by a different code,
 OpenFOAM v2406 `pisoFoam` (laminar, incompressible, second-order finite volume, `cyclic` patches),
-on $512^2$ cells from the same $512^2$ step-0 velocity as `grid512`, at kinet's viscosity in the same
+on $512^2$ cells from the same $512^2$ step-0 velocity as `grid512`, at NeurDE's viscosity in the same
 units and on the same clock (build-order step 25). Its error is a solver-to-solver discrepancy that no
 degradation operator imitates: an incompressible solution against a weakly compressible one, from a
 different discretisation. Kareem chose to use the $512^2$ runs (2026-11-29); they are not converged
 by the criterion the realisations met, and that is part of what they measure (log, sections 9 and
-11). Each run was written in kinet's layout, reduced to $256^2$ by kinet's coarse graining (block
+11). Each run was written in NeurDE's layout, reduced to $256^2$ by NeurDE's coarse graining (block
 mean) and converted like the reruns, so `openfoam.h5` is read with `cell: 1` on the realisation's
 clock and frames.
 

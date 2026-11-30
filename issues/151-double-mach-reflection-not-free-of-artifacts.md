@@ -18,8 +18,9 @@ the $960 \times 240$ and the native $480 \times 120$ runs reduced to the same gr
 - the incident shock trails its exact position by 0.28 to 0.65 cells (0.75 to 1.16; 1.39 to 2.21),
   a fixed 1.3 to 2.4 cells of each run's own grid, so a first-order error that halves with the
   cell;
-- its 10 %-to-90 % width is 1.40 to 1.63 cells (1.40 to 1.78; 1.66 to 2.83), within what an exact
-  sharp shock averaged onto these cells reads, 0.93 to 1.60;
+- its 10 %-to-90 % width is 1.40 to 1.63 cells (1.40 to 1.78; 1.66 to 2.83), against 0.93 to 1.60
+  for an exact sharp shock averaged onto these cells, so its widest reading is 0.03 cells above the
+  exact shock's widest;
 - a band of excess density left where the initial shock stood (the thin feature above the
   reflected shock) peaks 1.8 % above the post-shock density at $t = 0.2$ (3.3 %; 5.6 %), and a band
   trailing the incident shock 2.3 % (4.8 %; 8.5 %);

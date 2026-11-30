@@ -1,7 +1,7 @@
 # Forced stationary two-dimensional turbulence
 
 !!! note "Simulated; registered as evidence, not yet cited by any metric's page"
-    One kinet run on $2048^2$ stored on $1024^2$, readable as `kinet_forced_re40k` and registered as evidence
+    One NeurDE run on $2048^2$ stored on $1024^2$, readable as `kinet_forced_re40k` and registered as evidence
     (`evidence_datasets` in `configs/cards/default.yaml`). No metric has been run on it for its
     page yet. It is the repository's first statistically stationary flow: every other flow
     here decays.
@@ -117,19 +117,21 @@ section 3; issue 144).
 
 ## How it was generated
 
-It was simulated with the kinet lattice-Boltzmann solver on a $2048^2$ grid and stored
-**block-averaged to $1024^2$** by kinet's coarse graining (each stored cell the mean of $2 \times 2$
-cells of the run), so that the stored grid carries no numerical artifact of its own (see "How
-fine the grid is" below). The collision is entropic BGK with kinet's entropic stabiliser and
-entropic equilibrium. Every number on this page is in the units of the stored grid: a stored
+It was simulated with the NeurDE lattice-Boltzmann solver, on its branch `datasets/forced-drag`
+at commit `6126d8d4b` (below), on a $2048^2$ grid and stored **block-averaged to $1024^2$** by
+NeurDE's coarse graining (each stored cell the mean of $2 \times 2$ cells of the run), so that the
+stored grid carries no numerical artifact of its own (see "How fine the grid is" below). NeurDE
+([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named kinet; the
+configuration names, the reader `kinet_raw` and the data paths keep the old name. The collision
+is entropic BGK with NeurDE's entropic stabiliser and entropic equilibrium. Every number on this page is in the units of the stored grid: a stored
 cell and a stored step, which is two of the run's steps (the run keeps the Mach number, so its
 time step halves with its cell). In those units the flow is at Mach number 0.1 and Reynolds
-number 40 000 (kinematic viscosity $\nu = 1.478 \times 10^{-3}$ cells² per step), from kinet's
-random-mode initial condition (`k0: 4`, seed 42). The force is kinet's `random_modes` law: an
+number 40 000 (kinematic viscosity $\nu = 1.478 \times 10^{-3}$ cells² per step), from NeurDE's
+random-mode initial condition (`k0: 4`, seed 42). The force is NeurDE's `random_modes` law: an
 Ornstein–Uhlenbeck process (a random signal that forgets its past over a correlation time) for
 each Fourier mode with $31 \le |\mathbf n| \le 33$, $\mathbf n$ the integer wavenumber,
 correlation time 10 steps, seed 1729, projected onto its divergence-free part. The drag is
-kinet's `linear` law with the constant rate $-5 \times 10^{-5}$ per step. The record is 220 000
+NeurDE's `linear` law with the constant rate $-5 \times 10^{-5}$ per step. The record is 220 000
 steps. On the run's own grid the same physics reads: correlation time 20 steps, variance
 $6.375 \times 10^{-12}$, drag $-2.5 \times 10^{-5}$ per step, 440 000 steps saved every 2000th
 (the log, section 2, gives the scaling).
@@ -141,7 +143,8 @@ and its command,
 
 | Variable | Value, stored grid | Value, run's grid | Where it is set |
 |---|---|---|---|
-| Grid | $1024^2$, the $2 \times 2$ block mean | $2048^2$, doubly periodic | `case.discretization.spatial.grid` on the command; kinet's `coarse_grain` with `targets_spatial=[1024,1024]` |
+| Code | NeurDE, branch `datasets/forced-drag` at commit `6126d8d4b0ae274b16b1b0ad4c1bd98d7b020265`, with no uncommitted changes | same | the job header and `RUN.txt` of the run |
+| Grid | $1024^2$, the $2 \times 2$ block mean | $2048^2$, doubly periodic | `case.discretization.spatial.grid` on the command; NeurDE's `coarse_grain` with `targets_spatial=[1024,1024]` |
 | Lattice and collision | D2Q9, entropic BGK, entropic stabiliser, entropic equilibrium | same | the case file; `collision`, `stabilizer` and `equilibrium_closure` on the command |
 | Mach and Reynolds numbers | 0.1 and 40 000 | same | `physics.parameters` of the case file |
 | Force | `random_modes`, shell $31 \le \lvert\mathbf n\rvert \le 33$, seed 1729, correlation time 10 steps | correlation time 20 steps, variance $6.375 \times 10^{-12}$ | `forcing_term.terms.0` of the case file, the time and variance on the command |
@@ -153,12 +156,12 @@ and its command,
 | Analysis grid | $256^2$ | | `analysis_resolution: 256` in the configuration |
 | Fields | density, velocity, vorticity; the pressure is not carried | | `fields` in the configuration |
 
-**Two additions to kinet were needed**, a negative rate on the `linear` law (a drag) and the
+**Two additions to NeurDE were needed**, a negative rate on the `linear` law (a drag) and the
 `minimum_mode` key that turns the ball of forced modes into a shell. They are open as pull
 request 289 of `khegazy/kinet` (branch `datasets/forced-drag`), whose case file
 `homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d` is this run as committed: run with
 no override but the output settings, it resolves to this run's identity key, `d1528bc2`. Until
-the pull request is merged, kinet's `main` cannot reproduce the dataset. Every configuration,
+the pull request is merged, NeurDE's `main` cannot reproduce the dataset. Every configuration,
 command and check is in `docs/datasets/logs/kinet_runs/forced_turbulence_2d/`
 ([on GitHub](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/forced_turbulence_2d)).
 
@@ -175,7 +178,7 @@ pilots, on $1024^2$ with plain BGK, raised the Reynolds number and lowered the d
 | `kinet_forced_re40k` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_forced_re40k.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/forced_turbulence_2d/entropic_eq_2048_440000/config.yaml)) | The $2048^2$ run (identity key `d1528bc2`) block-averaged to $1024^2$, steps 140 000 to 220 000 evaluated on a $256^2$ analysis grid |
 
 The stored file keeps the initial condition and steps 4 000, 8 000, ..., 220 000 (56 frames,
-1.88 GB), written from kinet's coarse-grained file, whose clock counts the run's steps, by
+1.88 GB), written from NeurDE's coarse-grained file, whose clock counts the run's steps, by
 
 ```bash
 python onto_coarse_clock.py <rollout_coarse-1024-1024.h5> <on the stored clock.h5>
@@ -226,8 +229,8 @@ it, and the numbers behind each are in `docs/datasets/_generated/kinet_forced_re
 
 ## Governing equations
 
-kinet's weakly compressible physics on D2Q9 recovers the isothermal compressible Navier–Stokes
-equations with a body force (kinet's guide, Sect. 1, as recorded in spec 04, Eq. 7):
+NeurDE's weakly compressible physics on D2Q9 recovers the isothermal compressible Navier–Stokes
+equations with a body force (NeurDE's guide, Sect. 1, as recorded in spec 04, Eq. 7):
 
 $$\partial_t\rho + \nabla\cdot(\rho\mathbf u) = 0, \qquad
 \partial_t(\rho\mathbf u) + \nabla\cdot(\rho\mathbf u\mathbf u) = -\nabla p + \nabla\cdot\boldsymbol\tau
@@ -237,7 +240,7 @@ with $\rho$ the density, $\mathbf u$ the velocity, $p = c_s^2\rho$ the pressure 
 $c_s^2 = 1/3$, $\boldsymbol\tau$ the viscous stress of viscosity $\nu$, $\mathbf a$ the
 `random_modes` acceleration, $\alpha = 5 \times 10^{-5}$ per step the drag rate and
 $\langle\cdot\rangle$ the average over the domain. The drag term is the `linear` law's
-`carrier * rate * (u - mean)` with the density as carrier and a negative rate (kinet
+`carrier * rate * (u - mean)` with the density as carrier and a negative rate (NeurDE
 `kinet/forcing/laws/linear.py` on the branch). In the incompressible limit Eq. (1) becomes the
 vorticity equation of forced two-dimensional turbulence with linear friction (Boffetta and
 Musacchio 2010, *Phys. Rev. E* 82, 016307, Eq. 1, as read in spec 04, Sect. 3.1):

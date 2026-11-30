@@ -22,7 +22,7 @@ and is lowest in the vortex cores. The pressure is not used, because for this is
 solver it is exactly the density divided by 3 and so carries no further information.
 
 On the unit square $0 \le x, y < 1$, with $U$ the speed of each stream, the initial velocity is
-(kinet's `kinet/initialization/shear_layer.py`, which takes the profile from Brown and Minion
+(NeurDE's `kinet/initialization/shear_layer.py`, which takes the profile from Brown and Minion
 1995; the same equations are Eq. 49 of Dellar 2001 and Eqs. 12–13 of Asinari et al. 2012)
 
 $$u_x = \begin{cases} U \tanh\!\big(\lambda (y - \tfrac14)\big), & y \le \tfrac12, \\ U \tanh\!\big(\lambda (\tfrac34 - y)\big), & y > \tfrac12, \end{cases} \qquad u_y = \epsilon\, U \sin\!\big(2\pi (x + \tfrac14)\big), \tag{1}$$
@@ -110,9 +110,12 @@ It has one member today, so it tests nothing of that kind yet ([The Reynolds lad
 
 ## How it was generated
 
-It was simulated with the kinet lattice-Boltzmann solver: D2Q9 lattice, entropic BGK collision
-with kinet's entropic stabiliser and entropic equilibrium, on $2048^2$ cells, and stored as the
-mean over blocks of $8 \times 8$ cells, on $256^2$ cells, in dimensionless units. A
+It was simulated with the NeurDE lattice-Boltzmann solver, at commit `e67a1136e` of its
+`origin/main`: D2Q9 lattice, entropic BGK collision with NeurDE's entropic stabiliser and
+entropic equilibrium, on $2048^2$ cells, and stored as the mean over blocks of $8 \times 8$
+cells, on $256^2$ cells, in dimensionless units. NeurDE
+([`khegazy/kinet`](https://github.com/khegazy/kinet) on GitHub) was previously named kinet; the
+configuration names, the reader `kinet_raw` and the data paths keep the old name. A
 lattice-Boltzmann solver evolves the distribution of particles over a few discrete velocities,
 nine in two dimensions for D2Q9, whose moments are the density and the momentum; the BGK
 collision relaxes that distribution toward a local equilibrium, and the stabiliser adjusts the
@@ -120,17 +123,18 @@ relaxation cell by cell. Its relaxation factor, 2 for plain BGK, stayed in $[1.9
 over this run (the log, "The reference rebuilt on a fine grid", section 4).
 
 The key variables of the run that `kinet_re5e4`, `well_re5e4` and `kinet_re5e4_512` read
-(`kinet_re5e4_dev` reads its own 800-step run of the same configuration, whose 101 frames equal
-the first 101 of this one), identity key `3534c871`, kinet `origin/main` at commit
-`e67a1136e`, job 62138338 on one A100 (its configuration,
+(`kinet_re5e4_dev` reads its own 800-step run of the same configuration on the same commit,
+whose 101 frames equal the first 101 of this one), identity key `3534c871`, NeurDE `origin/main`
+at commit `e67a1136e`, job 62138338 on one A100 (its configuration,
 [`config.yaml`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/runs/ref_N2048/config.yaml),
 and its command and provenance,
 [`RUN.txt`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/runs/ref_N2048/RUN.txt)):
 
 | Variable | Value | Where it is set |
 |---|---|---|
+| Code | NeurDE, `origin/main` at commit `e67a1136e8a0312d21070b6ccd48c2de195afa1c`, with no uncommitted changes | `RUN.txt` of the run |
 | Simulated grid | $2048^2$, doubly periodic | `case.discretization.spatial.grid` on the command; `boundary_conditions.Periodic` of the case |
-| Stored grids | $256^2$ (`kinet_re5e4`, `kinet_re5e4_dev`, `well_re5e4`) and $512^2$ (`kinet_re5e4_512`), each the block mean of the run | kinet's `coarse_grain`, `task.targets_spatial` (`docs/datasets/logs/kinet_runs/shear_layer_fine/runs_ref.txt`) |
+| Stored grids | $256^2$ (`kinet_re5e4`, `kinet_re5e4_dev`, `well_re5e4`) and $512^2$ (`kinet_re5e4_512`), each the block mean of the run | NeurDE's `coarse_grain`, `task.targets_spatial` (`docs/datasets/logs/kinet_runs/shear_layer_fine/runs_ref.txt`) |
 | Lattice and collision | D2Q9, `entropic_BGK`, `entropic` stabiliser (`max_iterations: 50`), entropic equilibrium | `collision` and `simulate_equilibrium_closure` of the case |
 | Mach and Reynolds numbers | 0.1 and $5 \times 10^4$ | `physics.parameters` of the case; `reynolds` on the command |
 | Initial condition | Eq. (1), $\lambda = 80$, $\epsilon = 0.05$, density 1 | `initial_conditions` and `physics.parameters.reference.density` of the case |
@@ -156,11 +160,11 @@ without the project's file system could not read `kinet_re5e4` or `kinet_re5e4_d
 |---|---|
 | `kinet_re5e4` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_re5e4.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/runs/ref_N2048/config.yaml)) | The production trajectory: a $2048^2$ simulation stored on $256^2$ cells, every step of the $256^2$ clock, 10001 frames, 21 GB. Evaluated by default on every 50th frame. A run that a metric's page cites starts at frame 2000, where the flow is developed |
 | `kinet_re5e4_dev` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_re5e4_dev.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/runs/dev_N2048/config.yaml)) | The first 101 frames of the same run, 0.2 GB, for checking that code runs. **Not physically representative**: the shear layers have not yet rolled up (figure below) |
-| `well_re5e4` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/well_re5e4.yaml); [writer](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/write_well_copy.py)) | The same simulation in the PolymathicAI Well format, in float32, density, velocity and vorticity only. A data-marked test reads it beside `kinet_re5e4` and requires identical values, so it is not drawn separately |
-| `forecast_re5e4` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/forecast_re5e4.yaml); no solver configuration is recorded, [README](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/README.md), "`forecast_re5e4`: predictions with no solver configuration"; the targets' archived run, [`dc804f.yaml`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/kinet_re5e4/dc804f/dc804f.yaml)) | Real predictions of this flow paired with their targets, at ten prediction steps from two starting times, in three runs at $256^2$, $128^2$ and $64^2$. The targets are frames of the archived $256^2$ run, not of the current `kinet_re5e4`, so a score says how well a prediction reproduces that run. Who produced the predictions is not recorded. Described under [Forecast pairs](#forecast-pairs) below |
+| `well_re5e4` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/well_re5e4.yaml); [writer](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/write_well_copy.py)) | The same NeurDE simulation in the PolymathicAI Well format, written by this repository's writer, in float32, density, velocity and vorticity only. A data-marked test reads it beside `kinet_re5e4` and requires identical values, so it is not drawn separately |
+| `forecast_re5e4` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/forecast_re5e4.yaml); no solver configuration is recorded, [README](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/README.md), "`forecast_re5e4`: predictions with no solver configuration"; the targets' archived run, [`dc804f.yaml`](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/kinet_re5e4/dc804f/dc804f.yaml)) | Real predictions of this flow paired with their targets, at ten prediction steps from two starting times, in three runs at $256^2$, $128^2$ and $64^2$. The targets are frames of the archived $256^2$ run, made by an earlier NeurDE whose commit is not recorded, not of the current `kinet_re5e4`, so a score says how well a prediction reproduces that run. Who produced the predictions is not recorded. Described under [Forecast pairs](#forecast-pairs) below |
 | `kinet_re5e4_512` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_re5e4_512.yaml); [solver configuration](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/runs/ref_N2048/config.yaml)) | The same $2048^2$ simulation as `kinet_re5e4`, stored on $512^2$ cells: 10001 frames on the same clock, 84 GB, so `kinet_re5e4` is exactly its block mean by two. Evaluated on 21 frames, every 400th of frames 2000 to 10000, on the $256^2$ analysis grid its configuration states (`docs/datasets/logs/reynolds_ladder_2d.md`) |
-| `kinet_shear_layer_refinement` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_shear_layer_refinement.yaml); [solver configurations](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/shear_layer_refinement)) | The same shear layer rerun on $128^2$, $256^2$ and $512^2$ cells to $t = 0.451$ with nested cells; the $128^2$ or $256^2$ run (`dataset.trajectory=128` or `256`) scored against the $512^2$ run block-averaged onto its cells, on 10 frames. Described [below](#the-shear-layer-on-three-nested-grids) |
-| `kinet_shear_layer_ensemble` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_shear_layer_ensemble.yaml); [driver](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/ensemble_driver.py) and its [arguments for start 2000](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/args_start02000.txt)) | A physical ensemble: from each of three start states of `kinet_re5e4` (solver steps 2000, 5000, 8000, by `dataset.trajectory`), 17 runs of 5000 steps from independent small velocity perturbations, one fixed as the truth and 16 as the members, evaluated at 10 lead times per start. Described [below](#a-physical-ensemble-from-three-start-states) |
+| `kinet_shear_layer_refinement` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_shear_layer_refinement.yaml); [solver configurations](https://github.com/khegazy/pde_metrics/tree/main/docs/datasets/logs/kinet_runs/shear_layer_refinement)) | The same shear layer rerun on $128^2$, $256^2$ and $512^2$ cells to $t = 0.451$ with nested cells; the $128^2$ or $256^2$ run (`dataset.trajectory=128` or `256`) scored against the $512^2$ run block-averaged onto its cells, on 10 frames. Made by NeurDE `perf/cleanup` at commit `d1cd353b8`. Described [below](#the-shear-layer-on-three-nested-grids) |
+| `kinet_shear_layer_ensemble` ([configuration](https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/kinet_shear_layer_ensemble.yaml); [driver](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/ensemble_driver.py) and its [arguments for start 2000](https://github.com/khegazy/pde_metrics/blob/main/docs/datasets/logs/kinet_runs/shear_layer_fine/args_start02000.txt)) | A physical ensemble: from each of three start states of `kinet_re5e4` (solver steps 2000, 5000, 8000, by `dataset.trajectory`), 17 runs of 5000 steps from independent small velocity perturbations, one fixed as the truth and 16 as the members, evaluated at 10 lead times per start. Made by NeurDE `origin/main` at commit `e67a1136e`, the reference's commit. Described [below](#a-physical-ensemble-from-three-start-states) |
 
 ## The dynamics
 
@@ -271,7 +275,7 @@ scripts are in `docs/datasets/logs/kinet_runs/shear_layer_fine/`).
   every frame, with vorticity at 0.44 to 0.78 of the 1% gain, and on density at 94% of the
   frames.
 - **What the archived run was.** The $256^2$ run that `kinet_re5e4` read until 2026-11-28 was made
-  by an older kinet with nodes at $i/(N-1)$. It is the same vortex pair, its cores within 0.3 to
+  by an older NeurDE with nodes at $i/(N-1)$. It is the same vortex pair, its cores within 0.3 to
   2.7 cells of the new run's and its circulation within 6%, but its filaments differ by as much
   as its own grid error: up to 6% of the rms velocity and half the rms vorticity. A $256^2$ run's
   spectral tail is clean, with no pile-up at the grid scale, yet the current solver's $256^2$ run
@@ -285,11 +289,11 @@ scripts are in `docs/datasets/logs/kinet_runs/shear_layer_fine/`).
 
 ## The shear layer on three nested grids
 
-`kinet_shear_layer_refinement` reads three kinet runs of this flow made on 2026-11-27
+`kinet_shear_layer_refinement` reads three NeurDE runs of this flow made on 2026-11-27
 (`dataset_specs/02_grid_refinement_known_solution.md`, Sect. 5.1): the case of `kinet_re5e4`
 ($\mathrm{Re} = 5 \times 10^4$, Ma 0.1, $\lambda = 80$, $\epsilon = 0.05$) on $128^2$, $256^2$
 and $512^2$ cells for 1000, 2000 and 4000 steps, to $t = 0.451$, saved so that each has 101
-frames at the same times (the clocks are bitwise equal). The current kinet puts cell centres at
+frames at the same times (the clocks are bitwise equal). The current NeurDE puts cell centres at
 $(i + \tfrac12)/N$, so a cell of a coarser grid is exactly the union of $2 \times 2$ or
 $4 \times 4$ cells of the finer.
 
@@ -320,7 +324,7 @@ $C h^p$ is $\log_2(2^p + 1)$, not $p$ (the job's algebra,
 
 **The older pair was not nested.** The archived files of `kinet_re5e4` ($256^2$, `dc804f`) and
 `kinet_re5e4_512` (`56d32e`), which the configurations read until 2026-11-28, were initialised
-by an earlier kinet with nodes at $i/(N-1)$: their initial velocities match that placement to
+by an earlier NeurDE with nodes at $i/(N-1)$: their initial velocities match that placement to
 $10^{-14}$ of the stream speed and miss the cell-centre one by 8% and 4% at the sharpest
 point. Block-averaged, the $512^2$ initial field differs from the $256^2$ one by
 $2.9 \times 10^{-4}$ rms in velocity, $7 \times 10^{-3}$ of the rms velocity, fourteen times the
@@ -331,7 +335,7 @@ conditions, not a refinement; the new runs are the refinement.
 
 `kinet_shear_layer_ensemble` is the first ensemble of real flow in the repository
 (`dataset_specs/01_physical_ensemble.md`, Option B; build-order step 21). From each of three
-states of `kinet_re5e4`, steps 2000, 5000 and 8000, kinet continued 17 runs for 5000 steps on the
+states of `kinet_re5e4`, steps 2000, 5000 and 8000, NeurDE continued 17 runs for 5000 steps on the
 reference's own $2048^2$ grid, each from the reference's populations plus its own solenoidal
 velocity perturbation of rms $10^{-3} u_\mathrm{rms}$ on the modes $1 \le |k| \le 16$, entered as
 $F + F^\mathrm{eq}(\rho, u + \delta u) - F^\mathrm{eq}(\rho, u)$, and stored coarse-grained to
@@ -512,7 +516,7 @@ records the numbers and what would settle it; the order is not computed here.
   incompressible flow simulations. *J. Comput. Phys.* 122(1), 165–183.
   doi:10.1006/jcph.1995.1205. Only the abstract was opened, through the OSTI record
   ([osti.gov/biblio/377011](https://www.osti.gov/biblio/377011)), on 2026-11-30; the profile of
-  Eq. (1) is attributed to it by kinet's initialiser, not checked against its text.
+  Eq. (1) is attributed to it by NeurDE's initialiser, not checked against its text.
 - Dellar, P. J. (2001). Bulk and shear viscosities in lattice Boltzmann equations. *Phys. Rev. E*
   64, 031203. doi:10.1103/PhysRevE.64.031203. Read in the author's copy
   ([people.maths.ox.ac.uk/dellar/bulk.html](https://people.maths.ox.ac.uk/dellar/bulk.html)) on

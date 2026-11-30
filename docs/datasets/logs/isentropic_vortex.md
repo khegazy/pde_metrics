@@ -254,3 +254,19 @@ error is carried by a moving vortex rather than a decaying standing pattern.
   cannot be redrawn without rerunning the run from
   `docs/datasets/logs/kinet_runs/shocks_2d/vortex_N256_t10/RUN.txt` (same kinet commit, one A100,
   598 s wall) and converting it again with the command above.
+
+### 2026-11-30, rename agent (the solver named NeurDE, with its commit)
+
+- **Why.** Kareem, 2026-11-30: "Make sure the simulated datasets say with what code they were generated from. For kinet, use NeurDE, I will be changing the repo name from kinet to NeurDE." The page's prose now calls the solver NeurDE. Identifiers keep `kinet`,
+  because renaming them would break configurations, commands, data paths and links: configuration
+  names, the readers, the converter, data paths, `kinet_runs/`, module paths such as
+  `kinet/reference/...`, and anything in backticks. The repository is linked as `khegazy/kinet`,
+  which GitHub redirects after a rename. `## How it was generated` says once, in the same sentence
+  as every other page, that NeurDE was previously named kinet and which names keep the old one.
+- **Code now stated** in `## How it was generated`: NeurDE `perf/cleanup` at `d1cd353b8`, with no
+  uncommitted changes (`kinet_runs/shocks_2d/vortex_*/RUN.txt`), added to the existing
+  "Software and jobs" row; and which part is which: the runs are NeurDE's, the exact solution is
+  computed in this repository by the reader `isentropic_vortex_kinet` (`fmeval/data/analytic.py`).
+- **Verified:** a script compared the page before and after: every number, link and backticked
+  token survives; the default test suite, `python -m fmeval.cards check --all` and
+  `mkdocs build --strict` pass. No number changed.

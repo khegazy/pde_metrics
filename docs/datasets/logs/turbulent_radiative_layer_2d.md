@@ -359,3 +359,16 @@ session on 2026-11-26. The tests are in `tests/test_loader_contract.py`.
   $(0.5, 1)$, as its caption says. The cause, the shared field drawing ignoring the grid's
   origin, and what fixing it requires are now issue 153; the drawing code and the video are
   unchanged.
+
+### 2026-11-30: the generating code checked; a passing mention of the solver reworded (rename agent)
+
+- **Why.** Kareem, 2026-11-30: "Make sure the simulated datasets say with what code they were generated from. For kinet, use NeurDE, I will be changing the repo name from kinet to NeurDE."
+- **What was checked.** `## How it was generated` already names the code: Athena++, run by The
+  Well's authors. NeurDE did not generate this data, so the page does not name it.
+- **What changed.** One sentence named the solver in passing: the reader option
+  `include_redundant: true`, "whose default drops the isothermal kinet pressure". It now says
+  "the pressure of the isothermal lattice-Boltzmann runs", which keeps its meaning and names no
+  solver, so the page needs no note on the old name.
+- **Verified:** a script compared the page before and after: every number, link and backticked
+  token survives; the default test suite, `python -m fmeval.cards check --all` and
+  `mkdocs build --strict` pass. No number changed.

@@ -526,3 +526,20 @@ in `docs/datasets/logs/kinet_runs/forced_turbulence_2d/` (the README section lis
   was run again so the video's JSON records its (empty) `overrides`, which the video command did
   not record when it was first drawn. The new video is byte-identical to the old (263 114 bytes),
   and the JSON differs only by `"overrides": []`.
+
+## 2026-11-30: the solver named NeurDE, with its commit (rename agent)
+
+- **Why.** Kareem, 2026-11-30: "Make sure the simulated datasets say with what code they were generated from. For kinet, use NeurDE, I will be changing the repo name from kinet to NeurDE." The page's prose now calls the solver NeurDE. Identifiers keep `kinet`,
+  because renaming them would break configurations, commands, data paths and links: configuration
+  names, the readers, the converter, data paths, `kinet_runs/`, module paths such as
+  `kinet/reference/...`, and anything in backticks. The repository is linked as `khegazy/kinet`,
+  which GitHub redirects after a rename. `## How it was generated` says once, in the same sentence
+  as every other page, that NeurDE was previously named kinet and which names keep the old one.
+- **Code now stated** in `## How it was generated`, with a new `Code` row: NeurDE, branch
+  `datasets/forced-drag` at `6126d8d4b` with no uncommitted changes (the job header
+  `kinet_runs/forced_turbulence_2d/entropic_eq_2048_440000/job_62135614_header.txt`; the run
+  archive README, "The rerun on 2048² with the entropic solver"). "Pull request 289 of
+  `khegazy/kinet`" is kept as written.
+- **Verified:** a script compared the page before and after: every number, link and backticked
+  token survives; the default test suite, `python -m fmeval.cards check --all` and
+  `mkdocs build --strict` pass. No number changed.

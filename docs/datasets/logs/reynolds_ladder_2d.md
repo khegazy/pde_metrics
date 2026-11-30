@@ -889,3 +889,25 @@ forecast dataset with a label". Earlier the same day, on the cost of a compliant
   again so the video's JSON records its (empty) `overrides`, which the video command did not
   record when it was first drawn. The new video is byte-identical to the old (115 075 bytes), and
   the JSON differs only by `"overrides": []`.
+
+## 2026-11-30: the solver named NeurDE, with its commit per configuration (rename agent)
+
+- **Why.** Kareem, 2026-11-30: "Make sure the simulated datasets say with what code they were generated from. For kinet, use NeurDE, I will be changing the repo name from kinet to NeurDE." The page's prose now calls the solver NeurDE. Identifiers keep `kinet`,
+  because renaming them would break configurations, commands, data paths and links: configuration
+  names, the readers, the converter, data paths, `kinet_runs/`, module paths such as
+  `kinet/reference/...`, and anything in backticks. The repository is linked as `khegazy/kinet`,
+  which GitHub redirects after a rename. `## How it was generated` says once, in the same sentence
+  as every other page, that NeurDE was previously named kinet and which names keep the old one.
+- **Code now stated** in `## How it was generated`, with a new `Code` row in the key-variables
+  table: NeurDE `origin/main` at `e67a1136e` (full hash in the row, no uncommitted changes) for
+  `kinet_re5e4`, `kinet_re5e4_512`, `well_re5e4` (the same data, written in The Well's format by
+  this repository's `write_well_copy.py`), `kinet_re5e4_dev` (its own 800-step run, same commit) and
+  `kinet_shear_layer_ensemble`; `perf/cleanup` at `d1cd353b8` for `kinet_shear_layer_refinement`;
+  the archived run whose frames are `forecast_re5e4`'s targets (`dc804f`) by an earlier NeurDE whose
+  commit is not recorded. Who produced the forecasts stays "not recorded". Sources:
+  `kinet_runs/shear_layer_fine/runs/ref_N2048/RUN.txt` and `dev_N2048/RUN.txt`,
+  `shear_layer_fine/ensemble/job_*/header.txt`, `shear_layer_refinement/*/RUN.txt`, and the run
+  archive README, sections "`kinet_re5e4`: `dc804f`" and "`forecast_re5e4`".
+- **Verified:** a script compared the page before and after: every number, link and backticked
+  token survives; the default test suite, `python -m fmeval.cards check --all` and
+  `mkdocs build --strict` pass. No number changed.
