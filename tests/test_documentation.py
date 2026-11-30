@@ -474,11 +474,6 @@ def test_every_dataset_is_on_the_page_of_its_problem(config):
 PAGE_STANDARD_HEADINGS = ("## The problem", "## What it tests", "## Why this is the right test",
                           "## How it was generated", "## The dynamics")
 
-#: Pages not yet converted to the page standard. Remove a page from this set when it is
-#: converted; the set is empty once every page meets the standard.
-#: double_mach_reflection.md waits for its data to be rebuilt (issue 151).
-PAGES_NOT_YET_ON_THE_STANDARD = {"double_mach_reflection.md"}
-
 
 @pytest.mark.parametrize("page", sorted(p.name for p in DATASETS.glob("*.md")
                                         if p.name != "README.md"))
@@ -495,8 +490,6 @@ def test_a_dataset_page_follows_the_page_standard(page):
         "docs/recipes/add-a-dataset.md no longer names every heading of PAGE_STANDARD_HEADINGS; "
         "update the constant with the recipe"
     )
-    if page in PAGES_NOT_YET_ON_THE_STANDARD:
-        pytest.skip(f"docs/datasets/{page} is not yet converted to the page standard")
     text = (DATASETS / page).read_text()
     headings = tuple(re.findall(r"^## .*?\s*$", text, re.M))
     first = tuple(h.rstrip() for h in headings[:len(PAGE_STANDARD_HEADINGS)])

@@ -376,3 +376,93 @@ has no exact solution, so it is a reference for the degradation ladder, like
   native raw run is on scratch until about eight weeks after 2026-11-27.
 - `persistence_wasserstein` does not finish a frame (issue 144).
 - The non-square window makes the spectral degradations' cutoffs anisotropic (issue 046).
+
+### 2026-11-30, page agent (the page brought to the dataset-page standard, with a video of the native run)
+
+- **Built on** commit `7ba83d1` (decision 8: the $1920 \times 480$ run is the stored field). The
+  page's facts are that commit's; they were moved, not re-derived, and a script compared the old
+  and new text: every number, every name in backticks and every link of the old page survives.
+- **Reorganised** into the five standard sections. "The run" was split: the solver and the
+  reduction went to "How it was generated", with a table of the key variables and where each is
+  set and links on GitHub to the configuration and to `kinet_runs/shocks_2d/dmr_N480_t0p2/`
+  (`config.yaml`, `RUN.txt`); its list of what remains in the field went to "Why this is the
+  right test" as the limits, now ordered by the five parts of decision 6's test and saying which
+  it passes and fails and what each means for a metric, in the words of decision 8; the stills,
+  their caption and the Mach stem's foot positions went to "The dynamics". The variations table
+  became a subsection of "How it was generated", with links to the configuration, the solver
+  configuration and the two coarser runs' archive folders. "The window, and what the faces are",
+  "What the evaluation sees" and "References" follow unchanged.
+- **Owner's decisions stated, not reopened:** the grid is his choice, no finer run will be made
+  (issue 151, decision 8), and nothing is simulated above Reynolds number 5e4 (judgement 021,
+  where he gave it for the turbulence runs).
+- **Gaps filled, each source opened on 2026-11-30:**
+  - Kemm (2014), arXiv:1404.6510 v2, read in full (downloaded to
+    `/pscratch/sd/k/khegazy/tmp_dataset_pages/dmr_work/kemm/`): the slip lines from both triple
+    points (Sect. 1, Fig. 1); the problem as "a famous test for the quality of a Riemann solver",
+    suggested by Woodward and Colella "as a benchmark for Euler codes" (Sect. 1); the self-similar
+    structure (Sect. 1); the set-up's states, $x_0 = 1/6$, domain and $t = 0.2$ (Sect. 2) and the
+    default $\Delta x = 1/480$ (Sect. 3). It also bears on the bands' cause, which this log had
+    left unchecked against a source: Kemm finds in the standard set-up two numerical artifacts, one
+    from the shock imposed on the top face and one from the under-resolved initial shock, the
+    second not removed by smoothing the initial shock (Sect. 5) and "essentially impossible to get
+    rid of" (Sect. 6), and at $\Delta x = 1/120$ not distinguishable from the secondary slip line
+    (Sect. 2, Fig. 2). The page says the bands here are probably the same two artifacts, as our
+    reading from a different scheme, not checked. Kemm does **not** print the top face's shock
+    position, which the page had attributed only to spec 03's derivation.
+  - Vedral, Rupp and Kuzmin (2024), arXiv:2407.04646 v1, Sect. 7.3.3, read from arXiv's HTML: the
+    top face's post-shock condition for $x < 1/6 + (1 + 20t)/\sqrt3$, "the exact motion of the
+    initial Mach 10 shock", and the initial front $x < 1/6 + y/\sqrt3$, which are Eq. (1) of the
+    page at $y = 1$ and $t = 0$; the post-shock velocity $8.25$ at 30 degrees, which agrees with the
+    page's $(7.1447, -4.125)$; the problem still used, as "the double Mach reflection problem of
+    Woodward and Colella", to compare schemes.
+  - Woodward and Colella (1984): **not opened.** The DOI resolves to Elsevier, which returned
+    HTTP 403; Semantic Scholar marks the paper closed with its abstract elided. Its abstract was
+    read on the University of Minnesota's record (experts.umn.edu): a comparison of numerical
+    methods for flows with strong shocks, "illustrated by computed results for three test
+    problems", which the abstract does not name. That the double Mach reflection is one of them is
+    cited from Kemm and from Vedral et al.
+- **The video.** The stored file holds three frames, so the configuration's own video would be
+  three frames at one per second, the stills in turn; it was drawn to
+  `/pscratch/sd/k/khegazy/tmp_dataset_pages/dmr_work/three_frame/` (3 frames, 3.0 s, 10 570
+  bytes), confirmed so, and not committed. The $1920 \times 480$ run's 3022 saved frames and the
+  $960 \times 240$ run's were deleted (entries of 2026-11-28 and 2026-11-30). What is left on
+  scratch under `/pscratch/sd/k/khegazy/kinet_datasets/`: the native run's rollout,
+  `shocks_2d/double_mach_reflection/double_mach_reflection/default/a90f3f06/tiers/full/rollout.h5`
+  (131 265 936 bytes, 31 saved frames), and the throughput runs under `shocks_2d/_throughput/`,
+  which stop by $t = 0.0156$ with at most 9 saved frames (their `RUN.txt` under
+  `kinet_runs/shocks_2d/tput_dmr_*`); the `2d3f49f5` and `3de3ca96` tiers and the debug runs'
+  folders are empty. So the video is of the native run:
+
+  ```bash
+  python -m fmeval.data.convert_kinet \
+      /pscratch/sd/k/khegazy/kinet_datasets/shocks_2d/double_mach_reflection/double_mach_reflection/default/a90f3f06/tiers/full/rollout.h5 \
+      /pscratch/sd/k/khegazy/tmp_dataset_pages/dmr_work/native/N120_every1.h5 --every 1
+  python -m fmeval.cards dynamics kinet_double_mach_reflection --video density \
+      --override dataset.path=/pscratch/sd/k/khegazy/tmp_dataset_pages/dmr_work/native/N120_every1.h5 \
+      --override dataset.time.start=0
+  ```
+
+  The converted file (57 168 392 bytes, steps 0 to 2900 every 100 and 2967, $t = 0$ to 0.2)
+  equals `N120.h5` at its three shared steps to 0.0 in every field. The configuration's reader is
+  `kinet_raw`, so the video shows the run, read through the configuration's own window and fields.
+  `docs/datasets/_generated/kinet_double_mach_reflection_dynamics.webm` and its JSON: frames 0 to
+  30 at a stride of 1, 31 frames at 3 per second, 10.33 s, 22 265 bytes, VP9 yuv420p, 600 × 500,
+  colour range 0.45480 to 22.191. ffprobe read 31 frames; frames 10 ($t = 0.0708$) and 30
+  ($t = 0.2$) were extracted and looked at: the pattern, the jet and the faint band behind the
+  incident shock show. The colour range's bottom is a one-cell dip of the native run at
+  $t = 0.130$; each of its five dips below the unshocked state lies within 1.4 cells of Eq. (1)
+  (measured for this page). The caption says it is the native run, how it differs from the stored
+  field, and the overrides; the frame titles name the configuration.
+- **Cannot be regenerated after the purge.** The native rollout and the converted file are on
+  scratch, purged about eight weeks after 2026-11-27. After that the video needs the native run
+  made again from `docs/datasets/logs/kinet_runs/shocks_2d/dmr_N120_t0p2/` (one A100, kinet
+  `perf/cleanup` at `d1cd353b83e9`, 2967 steps at the 0.30 s per step of `BUILD_ORDER.md` step 18)
+  and the commands above. A video of the stored field needs the $1920 \times 480$ run made again
+  (about 20 node-hours, the entry of 2026-11-30), saved densely and reduced the same way.
+- **Test.** `PAGES_NOT_YET_ON_THE_STANDARD` and its skip removed from `tests/test_documentation.py`:
+  this was its last page, so every dataset page is now held to the standard.
+- **Found out of date, not changed** (outside this page): the row of `docs/datasets/README.md`
+  still says "a 960 × 240 run block-averaged to 480 × 120"; `proposals/EXP-shock_set_distance-2d-shock-dataset.md`
+  still says the finer grids "were not run" and gives the dataset as "480 x 120 cells".
+- Not verified: that the bands are Kemm's two artifacts; whether the viscosity changes the
+  pattern's shape at small scales; Woodward and Colella's own text.
