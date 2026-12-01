@@ -1,10 +1,16 @@
 {
+  "analysis_resolution": null,
   "channels": [
     "pressure"
   ],
+  "coarsening_factor": 1,
   "codec": "libvpx-vp9",
   "crf": 34,
   "dataset": "kinet_supersonic_cylinder",
+  "drawn_grid": [
+    144,
+    288
+  ],
   "first_frame": 120,
   "fps": 8,
   "frame_index": [
@@ -93,8 +99,8 @@
   "last_frame": 200,
   "limits": {
     "pressure": [
-      0.19999985760685116,
-      0.9162146753438689
+      0.19999885915602672,
+      0.9238957561517283
     ]
   },
   "n_frames": 81,
@@ -102,6 +108,11 @@
   "pixels": [
     600,
     500
+  ],
+  "remap": "block_mean",
+  "stored_grid": [
+    144,
+    288
   ],
   "stride": 1,
   "time": [

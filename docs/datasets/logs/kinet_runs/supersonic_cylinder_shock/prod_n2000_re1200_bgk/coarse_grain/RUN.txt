@@ -1,0 +1,2 @@
+job_62348087 prod_n2000_re1200_bgk_cg500 coarse_grain lane=0 rc=0 wall_s=151.69 start=1796116202.820000753 end=1796116354.512725740
+kinet a3b672ba81911700f7b37c390cbc1e1cd66e392c dirty=0 (run_lanes.sh line in slurm_62348087.out); A100-SXM4-40GB, torch 2.15.0+cu132

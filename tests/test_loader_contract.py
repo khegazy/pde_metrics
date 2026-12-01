@@ -599,10 +599,11 @@ CYLINDER_CENTRE, CYLINDER_RADIUS = (166.5, 150.5), 20.0
 @pytest.mark.data
 def test_the_cylinder_window_holds_the_bow_shock_and_none_of_the_body():
     """On the evaluated frames of ``kinet_supersonic_cylinder`` (the window x < 144, 6 <= y < 294
-    upstream of the body), the shock detector of ``shock_set_distance`` flags 40 to 60 cells, all on the bow
-    shock's normal part (x 105 to 112, symmetric about the centre line within two cells) and every
-    one at least 30 nodes from the cylinder's outline, so none on the body (on the whole domain
-    178 of about 230 flagged nodes lie within two nodes of it)."""
+    upstream of the body), the shock detector of ``shock_set_distance`` flags the whole bow shock
+    the window holds: 424 to 428 cells, measured on 2026-12-01, from x 109 on the centre line to the
+    cut at x 143, where the front leaves the window 108 rows off the axis (rows 42 to 258,
+    symmetric about the centre line), every one at least 36 nodes from the cylinder's outline, so
+    none on the body."""
     job = build_job(compose_config("dataset=kinet_supersonic_cylinder", "paths.data_url=null"))
     with open_trajectory(job.dataset, job.paths) as cylinder:
         assert cylinder.grid.shape == (144, 288) and cylinder.grid.origin == (0.0, 6.0)
@@ -610,7 +611,8 @@ def test_the_cylinder_window_holds_the_bow_shock_and_none_of_the_body():
             flagged = shock_mask(cylinder.frame(int(t), ["pressure"])["pressure"][0])
             x, y = np.nonzero(flagged)
             y = y + 6  # the run's node index
-            assert 40 <= len(x) <= 60 and x.min() >= 105 and x.max() <= 112
+            assert 410 <= len(x) <= 440 and x.min() >= 105 and x.max() == 143
+            assert y.min() <= 45 and y.max() >= 255
             assert abs((y.min() + y.max()) / 2 - CYLINDER_CENTRE[1]) <= 2
             outline = np.hypot(x - CYLINDER_CENTRE[0], y - CYLINDER_CENTRE[1]) - CYLINDER_RADIUS
             assert outline.min() >= 30

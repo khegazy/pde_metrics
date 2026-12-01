@@ -1478,6 +1478,49 @@ for the shock detector and what thins it. No dataset reads them yet. The finding
 - **Raw output deleted** on 2026-11-30, about 21 GB, every rollout except the two sources above;
   the sizes are listed in the log entry. The runs files regenerate them.
 
+### The production run of `kinet_supersonic_cylinder`: `prod_n2000_re1200_bgk/` (2026-12-01)
+
+The run `kinet_supersonic_cylinder` reads since 2026-12-01 (Kareem's decision of that day). It
+uses the case of the exploration above, committed to NeurDE.
+
+- **Code and environment.** NeurDE (kinet) in a fresh clone,
+  `/pscratch/sd/k/khegazy/kinet_worktrees/cylinder_from_frame`, branch `datasets/cylinder-from-frame`,
+  commit `a3b672ba81911700f7b37c390cbc1e1cd66e392c` on `origin/main` `e67a1136e`, with no
+  uncommitted changes (the `kinet ... dirty=0` line `_scripts/run_lanes.sh` prints into each job's
+  Slurm output; `run_provenance.yaml` records no commit). The commit adds the case
+  `flow_around_objects/cylinder_from_frame` and its test; it is the reviewed form of
+  `_scripts/kinet_cylinder_from_frame.patch`. The Python environment is the `.venv` of
+  `/global/u2/k/khegazy/projects/pde/kinet_clean_attempt`, used read only, because the `.venv` the
+  exploration used no longer exists; it has the same torch (`2.15.0+cu132`), triton (3.9.0) and h5py
+  (3.16.0). `_scripts/env.sh` now states this environment. One A100-SXM4-40GB.
+- **Commands.** From `/pscratch/sd/k/khegazy/kinet_datasets/cylinder_shock/_work`, with `env.sh`
+  there a copy of `_scripts/env.sh`:
+  `sbatch --account=m4790 --constraint=gpu --qos=debug --nodes=1 --ntasks=1 --cpus-per-task=128
+  --gpus-per-node=4 --time=00:30:00 run_lanes.sh runs_production.txt`. `_scripts/runs_production.txt`
+  holds two lines run in order on one GPU: the `simulate` run (8000 steps saved every 40th, started
+  from step 4000 of `n1000_re300_bgk`, identity key `eb9af790`) and its `coarse_grain` (blocks of
+  4 × 4 to 500 × 300, `task.temporal_factor=40`, `time_method` the default `last`, on the CPU).
+  Then, with this repository's `.venv`:
+  `python -m fmeval.data.convert_kinet <data root>/flow_around_objects/cylinder_from_frame/eb9af790/tiers/500-300/rollout.h5
+  /global/cfs/cdirs/m4790/Data/kinet/flow_around_objects/compressible_fluids/Pr-71en2_vuy-1.4_Re-12e2/D2Q9_shape-2000-1200_T-8000_H-eb9af790_cg-500-300.h5`.
+- **Jobs.** 62346952, a 300-step start of the same configuration (`_scripts/runs_production_debug.txt`,
+  record in `prod_debug_n2000_re1200_bgk/`), 4 min 57 s; 62347215, the same job as 62348087 on
+  the regular queue, cancelled while pending; 62348087, the production job, 13 min 0 s.
+- **Records.** `prod_n2000_re1200_bgk/` holds the `simulate` run's `command.txt`, `config.yaml`,
+  `resolved_config.yaml`, `run_provenance.yaml` and `RUN.txt`, and the `coarse_grain` step's own
+  four files in `prod_n2000_re1200_bgk/coarse_grain/`.
+- **Checks.** `_scripts/bow_shock_check.py`, `_scripts/production_checks.py` (stability of the fine
+  rollout, the window's drift, the reproduction of the exploration's run) and
+  `_scripts/cylinder_refinement_check.py` (a copy of the 2026-11-27 script under
+  `/pscratch/sd/k/khegazy/kinet_datasets/supersonic_cylinder_fine/_work/`: the density jump, and the
+  difference from the earlier file in the window), with outputs `checks/prod_*`. The rows
+  `prod_n2000_re1200_bgk` of `checks/summary_table.md` are frames of the converted file, one per
+  40 fine steps, so frame 100 is the exploration's stored step 1000 (fine step 4000).
+- **Raw output deleted** on 2026-12-01 once the converted file was checked: the fine rollout
+  (50 305 349 901 bytes, with its `.vtkhdf` a hard link to it), its coarse-grained rollout
+  (3 130 325 756 bytes) and the 300-step start's rollout (1 132 955 629 bytes, a hard link alike).
+  The source `n1000_re300_bgk` is kept.
+
 ## Other kinet data on CFS that no dataset here reads
 
 Not copied, because no configuration of this repository reads them; listed so that nothing

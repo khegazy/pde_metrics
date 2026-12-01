@@ -31,8 +31,11 @@ comparison:
 
 **Left out of the rule:** runs scored as predictions against an exact solution (Taylor–Green, the
 isentropic vortex, the Sod and oblique Riemann sequences) and the deliberately degraded reruns,
-whose numerical error is the thing being measured; and the supersonic cylinder, which Kareem
-decided stays on 500 × 300 with the `piecewise` stabiliser (`docs/datasets/logs/supersonic_cylinder.md`).
+whose numerical error is the thing being measured; and the supersonic cylinder, whose grid is set
+by what the shock detector must see rather than by this rule: Kareem first kept it on 500 × 300
+with the `piecewise` stabiliser, then on 2026-12-01 chose a 2000 × 1200 run at Re 1200 with no
+stabiliser, started from a settled 1000 × 600 run and stored on 500 × 300, so that the bow shock is
+thin enough to be flagged (`docs/datasets/logs/supersonic_cylinder.md`).
 
 ## Evidence and sources
 

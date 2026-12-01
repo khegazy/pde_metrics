@@ -1,0 +1,60 @@
+# python -B .../cylinder_refinement_check.py diff <33f78849 file (reference)> <new file (candidate)> --frames 120 160 200
+{
+ "120": {
+  "time": 2.285929132759806,
+  "shock_band_cells": 1506,
+  "density": {
+   "rel_l2": 0.04207429494869223,
+   "rel_l2_departure": 0.11760532089319674,
+   "share_in_shock_band": 0.9900989275595502
+  },
+  "velocity": {
+   "rel_l2": 0.029002326694852643,
+   "rel_l2_departure": 0.13809633430074741,
+   "share_in_shock_band": 0.9766768022656307
+  },
+  "pressure": {
+   "rel_l2": 0.062478305386782854,
+   "rel_l2_departure": 0.11338256134852047,
+   "share_in_shock_band": 0.9889126462075629
+  }
+ },
+ "160": {
+  "time": 3.047905510346408,
+  "shock_band_cells": 1521,
+  "density": {
+   "rel_l2": 0.05922281873967441,
+   "rel_l2_departure": 0.1638577736434666,
+   "share_in_shock_band": 0.9947665580745512
+  },
+  "velocity": {
+   "rel_l2": 0.040065740041361445,
+   "rel_l2_departure": 0.1875338960685196,
+   "share_in_shock_band": 0.9886592203011959
+  },
+  "pressure": {
+   "rel_l2": 0.08837500937981005,
+   "rel_l2_departure": 0.15942604796005314,
+   "share_in_shock_band": 0.9942546862391065
+  }
+ },
+ "200": {
+  "time": 3.80988188793301,
+  "shock_band_cells": 1547,
+  "density": {
+   "rel_l2": 0.06703028120709928,
+   "rel_l2_departure": 0.18477581543862276,
+   "share_in_shock_band": 0.9958169905955259
+  },
+  "velocity": {
+   "rel_l2": 0.04451317667331635,
+   "rel_l2_departure": 0.20702257877635669,
+   "share_in_shock_band": 0.9908772312822225
+  },
+  "pressure": {
+   "rel_l2": 0.09999027148184732,
+   "rel_l2_departure": 0.18000042016292592,
+   "share_in_shock_band": 0.9953820058101699
+  }
+ }
+}

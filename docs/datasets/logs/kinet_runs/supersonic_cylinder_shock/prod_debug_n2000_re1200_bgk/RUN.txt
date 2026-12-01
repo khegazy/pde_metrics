@@ -1,0 +1,4 @@
+job_62346952 prod_debug_n2000_re1200_bgk simulate lane=0 rc=0 wall_s=252.46 start=1796114250.845519755 end=1796114503.309405529
+[2026-12-01 00:41:40] Rollout finished in 190.1 s (stop_reason=completed, accepted=300, rejects=0)
+[2026-12-01 00:41:39]                 elapsed=3m 9s recent 100 steps=4.8s (47.82 ms/step) eta=0.0s
+kinet a3b672ba81911700f7b37c390cbc1e1cd66e392c dirty=0 (run_lanes.sh line in slurm_62346952.out); A100-SXM4-40GB, torch 2.15.0+cu132
