@@ -486,7 +486,8 @@ are the archive's `256_simulation` folder was not checked.
 - **Withdrawn as a dataset on 2026-11-28**, for the reason and under the rule given for
   `d17baf` above.
 - **Data:** `/global/cfs/cdirs/m4790/Data/kinet/sod/compressible_fluids/Pr-71en2_vuy-2_visc-25en3/D2Q9_shape-3001-5_T-1000_H-{c76b17,15aa6b}.h5`
-  (dated 2026-05-29 and 2026-05-21) and their `_flat.h5` conversions.
+  (dated 2026-05-29 and 2026-05-21) and their `_flat.h5` conversions, deleted on 2026-12-01 as
+  unused; `python -m fmeval.data.convert_kinet` remakes them from the grouped files, which stay.
 - **Copied:** `kinet_sod_gamma2/c76b17/c76b17.yaml` and `kinet_sod_gamma2/15aa6b/15aa6b.yaml`.
   They differ only in schema (`scheme:` and `solver: {type: lbm}` against `solver:`, and two
   `unit` lines), not in physics: the same run made by two kinet versions. `c76b17` was resumed
@@ -575,13 +576,16 @@ Every conversion is `python -m fmeval.data.convert_kinet <rollout> <destination>
 `KinetRawTrajectory` and found equal to its rollout at every frame and on its clock. The datasets
 that read them are `kinet_shear_layer_refinement` (`docs/datasets/logs/reynolds_ladder_2d.md`) and
 `kinet_sod_refinement` (`docs/datasets/logs/sod_shock_tube.md`); the cylinder run is converted but
-read by no configuration (`docs/datasets/logs/supersonic_cylinder.md`).
+read by no configuration (`docs/datasets/logs/supersonic_cylinder.md`). The cylinder rollouts under
+`supersonic_cylinder/` and `supersonic_cylinder_test/` and the converted `33f78849` file were
+deleted on 2026-12-01 (section "Deleted on 2026-12-01" below).
 
 ## The shear-layer ensemble: `shear_layer_ensemble/` (2026-11-27)
 
 **Superseded on 2026-11-28.** `kinet_shear_layer_ensemble` now reads the ensemble rerun on 2048^2
 from the new reference (the section "The shear layer rebuilt on a fine grid" below). This section
-stays as the record of the first ensemble, whose files remain on CFS.
+stays as the record of the first ensemble, whose converted files were deleted from CFS on
+2026-11-28 and whose rollouts, with the validation runs, were deleted from scratch on 2026-12-01.
 
 The perturbed-initial-condition ensemble of build-order step 21, archived by the job agent in
 commit `88af352`: the driver (`ensemble_driver.py`, which continues every member of one start in
@@ -609,8 +613,8 @@ run on 2026-11-27 from the repository's `.venv` on a login node (51 files, 1.051
 frames); density, velocity and vorticity (the gauge pressure is not carried). Each converted file
 was checked equal to its rollout at frames 0, 1, 250 and 500 in every field, on its step index and
 at both ends of its clock. The dataset that reads them is `kinet_shear_layer_ensemble`
-(`docs/datasets/logs/reynolds_ladder_2d.md`). The amplitude-check run and the validation runs stay
-on scratch only and will be purged with it; what they showed is in the archived tables.
+(`docs/datasets/logs/reynolds_ladder_2d.md`). The amplitude-check run and the validation runs were
+on scratch only and were deleted with it; what they showed is in the archived tables.
 
 ## Degraded reruns of the isotropic realisations: `isotropic_candidates/` (2026-11-27)
 
@@ -685,8 +689,9 @@ The datasets that read them are `kinet_hit_re12p5k_candidates`, `kinet_hit_re25k
 Superseded the same day by the 1024² rebuild of the next section; this section records the 512²
 intermediate. Its rerun files, and the realisation files of the 18 keys rebuilt on 1024², were
 deleted from CFS once their 1024² replacements were checked; the 512² files of the other 13
-realisations and all 31 step-0 fields on 512² stay. Its scratch output was deleted on 2026-11-30
-(`isotropic_1024/deleted.txt`).
+realisations and their step-0 fields on 512² were deleted on 2026-12-01 as unused (section
+"Deleted on 2026-12-01" below), and the step-0 fields on 512² of the 18 rebuilt keys stay. Its
+scratch output was deleted on 2026-11-30 (`isotropic_1024/deleted.txt`).
 
 The realisations of `kinet_hit_re12p5k`, `kinet_hit_re25k` and `kinet_hit_re50k` and the degraded
 reruns of the three `_candidates` datasets, all simulated again on 2026-11-28 after Kareem's rule
@@ -698,7 +703,8 @@ from `/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/` and com
 with their sources.
 
 - **Code.** kinet `origin/main` at `e67a1136e8a0312d21070b6ccd48c2de195afa1c`, run from a detached
-  worktree `/pscratch/sd/k/khegazy/kinet_worktrees/hit_fine` with no uncommitted changes, through
+  worktree `/pscratch/sd/k/khegazy/kinet_worktrees/hit_fine` (removed on 2026-12-01; see the section
+  "Deleted on 2026-12-01" for how to recreate it) with no uncommitted changes, through
   kinet's own `.venv` with `PYTHONPATH` and `KINET_PROJECT` pointing at the worktree (`env.sh`); torch
   `2.15.0+cu132`; every run on one NVIDIA A100-SXM4-40GB. The scripts are the step-20 ones in
   `isotropic_candidates/`, extended rather than copied: `candidates_driver.py` gained the kinds
@@ -809,9 +815,10 @@ reruns of the three `_candidates` datasets, rebuilt on 2026-11-28 and 2026-11-29
 simulations after Kareem's decision "run at 1024" (`docs/datasets/logs/decaying_isotropic_2d.md`,
 section 10). Eighteen of the 31 realisations were rebuilt: the five evaluated at each Reynolds number
 and three more at 1.25e4. On 2026-11-29 Kareem judged 1024² too expensive to go further, so the other
-13 were not rebuilt and stay as the 512² files of the section above, which no configuration reads.
-The records of the 512² runs stay; the 512² step-0 fields stay too (an OpenFOAM candidate starts
-from them). The files below were copied with `shutil.copyfile` from
+13 were not rebuilt; their 512² files and 512² step-0 fields, and the converted archive copies of
+twelve of them (all but `004ae2`), were deleted on 2026-12-01 as unused (section "Deleted on
+2026-12-01" below). The records of the 512² runs stay; the 512² step-0 fields of the 18 rebuilt
+keys stay too (an OpenFOAM candidate starts from them). The files below were copied with `shutil.copyfile` from
 `/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/` and compared byte for byte with
 their sources.
 
@@ -951,7 +958,8 @@ The dataset agent reran the double Mach reflection on a grid twice as fine, unde
 `docs/datasets/logs/double_mach_reflection.md` (decision 6 and the entry of 2026-11-28).
 
 - **Code and environment.** kinet `origin/main` at `e67a1136e8a0`, the squash merge of
-  `perf/cleanup`, in a detached worktree `/pscratch/sd/k/khegazy/kinet_worktrees/dmr_fine` with no
+  `perf/cleanup`, in a detached worktree `/pscratch/sd/k/khegazy/kinet_worktrees/dmr_fine` (removed on
+  2026-12-01; see the section "Deleted on 2026-12-01" for how to recreate it) with no
   uncommitted changes, run from kinet's own `.venv` with the worktree first on `PYTHONPATH`
   (`_scripts/env_dmr_fine.sh`); torch `2.15.0+cu132`, one NVIDIA A100-SXM4-40GB. On this commit the
   case's corrector key is `face_pc.max_iterations` and `io.record_distributions` is
@@ -1281,7 +1289,8 @@ agent ran every job and copied the files here from
 `/pscratch/sd/k/khegazy/kinet_datasets/_provenance/shear_fine/`.
 
 **Code, device, environment.** Every run used a detached worktree of kinet `origin/main` at
-`e67a1136e8a0312d21070b6ccd48c2de195afa1c` (`/pscratch/sd/k/khegazy/kinet_worktrees/shear_fine`),
+`e67a1136e8a0312d21070b6ccd48c2de195afa1c` (`/pscratch/sd/k/khegazy/kinet_worktrees/shear_fine`,
+removed on 2026-12-01; see the section "Deleted on 2026-12-01" for how to recreate it),
 with no uncommitted changes, through kinet's own `.venv` with the worktree first on `PYTHONPATH`
 (`env.sh`); torch `2.15.0+cu132`, h5py 3.16.0, NumPy 2.5.4; one NVIDIA A100-SXM4-40GB per job.
 The archived runs of this flow used older kinet commits. On `main` the populations switch is
@@ -1393,7 +1402,8 @@ reduced by kinet's coarse graining.
   `foam_case.py`; there is no OpenFOAM module), MPI by the image's own Open MPI 4.1.6 on one GPU node's
   64 CPU cores (the GPU unused), with hwloc's GL and GPU plugins off, without which `mpirun` hangs at
   start-up inside the image (`env.sh`). Python steps in kinet's `.venv` with kinet `e67a1136e` from the
-  worktree `/pscratch/sd/k/khegazy/kinet_worktrees/hit_fine` (`env.sh`), because the scripts borrow
+  worktree `/pscratch/sd/k/khegazy/kinet_worktrees/hit_fine` (`env.sh`; the worktree was removed on
+  2026-12-01, see the section "Deleted on 2026-12-01"), because the scripts borrow
   `fourier_interpolate` and `block_average` from `isotropic_candidates/candidates_driver.py`.
 - **What is here.** `case_template/` (the OpenFOAM dictionaries, placeholders filled per case);
   `foam_case.py` (case setup on any mesh in the units of the stored $256^2$ grid, the initial velocity,
@@ -1520,6 +1530,39 @@ uses the case of the exploration above, committed to NeurDE.
   (50 305 349 901 bytes, with its `.vtkhdf` a hard link to it), its coarse-grained rollout
   (3 130 325 756 bytes) and the 300-step start's rollout (1 132 955 629 bytes, a hard link alike).
   The source `n1000_re300_bgk` is kept.
+
+## Deleted on 2026-12-01
+
+Kareem, 2026-12-01: "removed old stuff if it is not being used and if it will not be used in the
+future". An audit listed the project's own files that nothing reads and nothing will, and the
+coordinating session deleted them on 2026-12-01. Each page's log, entry of that date, lists the
+deleted data files with their sizes: `kinet_sod_gamma2`'s two `_flat.h5` files
+(`sod_shock_tube.md`), the 500 × 300 Re 300 cylinder file `33f78849` (`supersonic_cylinder.md`),
+the 512² files, 512² step-0 fields and converted archive copies of the 13 isotropic realisations
+that were not rebuilt (`decaying_isotropic_2d.md`), and the public copy of the old development file
+`04a8a1` (`reynolds_ladder_2d.md`). From scratch, every size in bytes (a folder's size counts a
+hard-linked `rollout.h5` and `rollout.vtkhdf` pair twice):
+
+| Deleted, under `/pscratch/sd/k/khegazy/` | Bytes | What it was | Record kept here |
+|---|---|---|---|
+| `kinet_datasets/shear_layer_ensemble` | 199 700 487 143 | the first shear-layer ensemble's rollouts, with its amplitude check and validation runs | `shear_layer_ensemble/` |
+| `kinet_datasets/shear_layer_re5e4` | 3 685 505 641 | the timing run of build-order step 15 | `kinet_re5e4_timing/` |
+| `kinet_datasets/supersonic_cylinder` | 9 457 607 220 | the 2026-11-27 cylinder reruns' rollouts (`33f78849`, `0c3cc349`) | `supersonic_cylinder_rerun/` |
+| `kinet_datasets/supersonic_cylinder_test` | 1 344 454 705 | the two 200-step tests of the lattice shift | `supersonic_cylinder_rerun/` |
+| `kinet_datasets/cylinder_shock/_work/cftest` | 691 372 783 | a test rollout of the bow-shock exploration | none needed |
+| `kinet_datasets/shocks_2d/_throughput` | 399 892 444 | the throughput runs `tput_*` | `shocks_2d/tput_*/` |
+| `kinet_datasets/_cache` | 3 200 885 712 | compile caches, which a run rebuilds | none needed |
+| `kinet_datasets/cylinder_shock/_cache` | 486 224 088 | the exploration's compile cache | none needed |
+| `kinet_worktrees/hit_fine` | 28 001 232 | NeurDE worktree of `isotropic_fine/`, `isotropic_1024/`, `openfoam_isotropic/` | `env.sh` there |
+| `kinet_worktrees/shear_fine` | 28 001 234 | NeurDE worktree of `shear_layer_fine/` | `env.sh` there |
+| `kinet_worktrees/dmr_fine` | 28 001 232 | NeurDE worktree of the double Mach reflection reruns | `shocks_2d/_scripts/env_dmr_fine.sh` |
+| `kinet_worktrees/cylinder_fine` | 28 001 237 | NeurDE worktree of the 1000 × 600 cylinder runs of 2026-11-27 | none here (scripts under `kinet_datasets/supersonic_cylinder_fine/_work/`) |
+
+The four worktrees were detached checkouts of NeurDE commit `e67a1136e`, which is on NeurDE's
+`main`, so `git worktree add <path> e67a1136e` in a NeurDE checkout recreates each one at its old
+path. The archived `env.sh` files, `RUN.txt` files and scripts still name the old paths and the old
+cache folders; they are kept unchanged as the record of how the runs were made, and a rerun first
+recreates the worktree (the caches are rebuilt on use).
 
 ## Other kinet data on CFS that no dataset here reads
 

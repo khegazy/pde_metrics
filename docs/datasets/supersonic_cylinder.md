@@ -204,7 +204,7 @@ unfinished run is in
 | Run | What it is | Readable here |
 |---|---|---|
 | `kinet/flow_around_objects/compressible_fluids/Pr-71en2_vuy-1.4_Re-12e2/D2Q9_shape-2000-1200_T-8000_H-eb9af790_cg-500-300.h5` | The run above: NeurDE's compressible lattice-Boltzmann solver (D2Q9, plain BGK), $\gamma = 1.4$, Prandtl number 0.71, Reynolds number 1200, on 2000 × 1200 nodes started from a settled 1000 × 600 run, block-averaged to 500 × 300 (1201 cells wholly inside the cylinder, x 147 to 185, y 131 to 169); the painted start and one frame per 40 steps to step 8000: 201 frames, 965 MB | Yes: `kinet_supersonic_cylinder`, the window below |
-| `kinet/.../Pr-71en2_vuy-1.4_Re-3e2/D2Q9_shape-500-300_T-2000_H-33f78849.h5` | The earlier run, 500 × 300 at Reynolds number 300 with the `piecewise` stabiliser, by NeurDE `perf/cleanup` at `d1cd353b8`: 2000 steps from the uniform stream, saved every 10th, 201 frames, 965 MB | No: read until 2026-12-01 |
+| `kinet/.../Pr-71en2_vuy-1.4_Re-3e2/D2Q9_shape-500-300_T-2000_H-33f78849.h5` | The earlier run, 500 × 300 at Reynolds number 300 with the `piecewise` stabiliser, by NeurDE `perf/cleanup` at `d1cd353b8`: 2000 steps from the uniform stream, saved every 10th, 201 frames, 965 MB | No: read until 2026-12-01, then deleted that day as unused; its record regenerates it |
 | `.../Pr-71en2_vuy-1.4_Re-3e2/D2Q9_shape-500-300_T-1000_H-a92b16.h5` | The first run of the same flow, by an older NeurDE whose commit is not recorded | No: stopped at step 155 of 1000 |
 
 The run was made on 2026-12-01 and converted by `python -m fmeval.data.convert_kinet`: density,

@@ -851,3 +851,20 @@ step 18). Two grids give an observed order.
   lines against the block-averaged fields of `sod_shock_tube` with a candidate, and, with `-m data`,
   of this tube; the default suite, `python -m fmeval.cards check --all` and `mkdocs build --strict`
   pass (details in the commit message).
+
+## 2026-12-01: the withdrawn γ = 2 runs' converted files deleted (cleanup agent)
+
+- **Why.** Kareem, 2026-12-01: "removed old stuff if it is not being used and if it will not be
+  used in the future". An audit listed the project's own files that nothing reads and nothing
+  will, and the coordinating session deleted them on 2026-12-01. The audit's table is not
+  committed, so this entry is the deletion record for this page.
+- **Deleted from CFS:** the flat conversions of the withdrawn `kinet_sod_gamma2`,
+  `/global/cfs/cdirs/m4790/Data/kinet/sod/compressible_fluids/Pr-71en2_vuy-2_visc-25en3/D2Q9_shape-3001-5_T-1000_H-c76b17_flat.h5`
+  (480 902 400 bytes) and `.../D2Q9_shape-3001-5_T-1000_H-15aa6b_flat.h5` (480 902 400 bytes).
+  This supersedes, for these two files, the "Kept" point of the entry of 2026-11-28. Their grouped
+  sources `..._H-c76b17.h5` and `..._H-15aa6b.h5` stay, so `python -m fmeval.data.convert_kinet`
+  remakes them. `d17baf` and its `_flat.h5` stay, because the `data` test in
+  `tests/test_loader_contract.py` reads them.
+- **Text changed with it:** the run archive README's `kinet_sod_gamma2` section and step 4 of
+  `dataset_specs/BUILD_ORDER.md`. No configuration read either file, and no number of any
+  measurement changed.

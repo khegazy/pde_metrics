@@ -771,3 +771,40 @@ process) run; that frame 200 is the run's steady state (the drift is still decay
 the 11% stand-off excess; any metric on the new file (no `evaluate.py` was run, so the cost of the
 panel on it is the earlier file's, not measured); what each degradation does near the cut where the
 flagged set now meets it.
+
+### 2026-12-01: the superseded Re 300 file and old scratch output deleted (cleanup agent)
+
+- **Why.** Kareem, 2026-12-01: "removed old stuff if it is not being used and if it will not be
+  used in the future". An audit listed the project's own files that nothing reads and nothing
+  will, and the coordinating session deleted them on 2026-12-01. The audit's table is not
+  committed, so this entry is the deletion record for this page: every path below with its size
+  in bytes.
+- **Deleted from CFS:**
+  `/global/cfs/cdirs/m4790/Data/kinet/flow_around_objects/compressible_fluids/Pr-71en2_vuy-1.4_Re-3e2/D2Q9_shape-500-300_T-2000_H-33f78849.h5`
+  (964 880 472 bytes), the 500 × 300 Re 300 file the dataset read until the production run
+  superseded it earlier that day. This supersedes the previous entry's "The earlier file is
+  unchanged and no configuration reads it". Its record, `kinet_runs/supersonic_cylinder_rerun/cyl_m1p8_re300_T2000/`,
+  and the conversion command of the entry of 2026-11-27 regenerate it. The folder's older,
+  unfinished `D2Q9_shape-500-300_T-1000_H-a92b16.h5` and `latest.h5` stay. The cards' results
+  computed on the deleted file, and the `stored_33f78849` rows of
+  `kinet_runs/supersonic_cylinder_shock/checks/summary_table.md`, stay as measured.
+- **Deleted from scratch** (a folder's size counts a hard-linked `rollout.h5` and
+  `rollout.vtkhdf` pair twice):
+  - `/pscratch/sd/k/khegazy/kinet_datasets/supersonic_cylinder` (9 457 607 220 bytes): the
+    rollouts of the 2026-11-27 reruns, `33f78849` (2000 steps) and `0c3cc349` (1000 steps);
+  - `/pscratch/sd/k/khegazy/kinet_datasets/supersonic_cylinder_test` (1 344 454 705 bytes): the
+    two 200-step tests of the lattice shift;
+  - `/pscratch/sd/k/khegazy/kinet_datasets/cylinder_shock/_work/cftest` (691 372 783 bytes): a
+    test rollout of the bow-shock exploration;
+  - `/pscratch/sd/k/khegazy/kinet_datasets/cylinder_shock/_cache` (486 224 088 bytes): the
+    exploration's compile cache, which a run rebuilds;
+  - `/pscratch/sd/k/khegazy/kinet_worktrees/cylinder_fine` (28 001 237 bytes): the NeurDE
+    worktree of the 1000 × 600 refinement runs of 2026-11-27, which the scripts under
+    `/pscratch/sd/k/khegazy/kinet_datasets/supersonic_cylinder_fine/_work/` name. Its commit
+    `e67a1136e` is on NeurDE's `main`, so `git worktree add <path> e67a1136e` in a NeurDE
+    checkout recreates it.
+- **Kept:** the two source rollouts of the exploration under `cylinder_shock/runs/`, its
+  `kept_stored_grid/` frames, and `supersonic_cylinder_fine/`.
+- **Text changed with it:** the page's "What is on disk", the run archive README and step 28 of
+  `dataset_specs/BUILD_ORDER.md`. No configuration read any deleted file, and no number of any
+  measurement changed.

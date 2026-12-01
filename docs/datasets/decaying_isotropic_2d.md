@@ -157,8 +157,8 @@ The candidates are solver runs degraded on purpose; no machine-learning model is
   ([below](#an-independent-solver-openfoam-re-25-times-104-only)).
 - **The flow decays**, so the frames of the window are samples of a changing flow, not of one
   statistically steady state; the condensate after frame 600 is not evaluated.
-- **Not every realisation is readable.** 18 of 31 exist on $1024^2$; the other 13 remain as unread
-  $512^2$ files ([The converted subset](#the-converted-subset)).
+- **Not every realisation is readable.** 18 of 31 exist on $1024^2$; the other 13 were not rebuilt,
+  and their files were deleted ([The converted subset](#the-converted-subset)).
 
 ## How it was generated
 
@@ -196,7 +196,8 @@ Reynolds number, each from its own seed, plus one run ten times longer), started
 stored step-0 density and velocity, put on $1024^2$ by Fourier interpolation, which adds nothing
 above the stored grid's highest wavenumber. So a realisation keeps its archive key and its initial
 field. The archived runs themselves (simulated on $256^2$ at the two lower Reynolds numbers), as
-converted on 2026-11-26 into `sys_Re-<Re>_Ma-1en1/`, stay on CFS but no configuration reads them.
+converted on 2026-11-26 into `sys_Re-<Re>_Ma-1en1/`, stay on CFS for the 18 rebuilt keys and
+`004ae2` (the other twelve were deleted on 2026-12-01), but no configuration reads them.
 They were made by NeurDE `main` at commit `6ccfafc73` with case files not yet committed, which were
 committed afterwards on its branch `changes_while_running_hit` (tip `37861b9fc`), the code that
 reproduces them (`docs/datasets/logs/kinet_runs/README.md`, "Decaying isotropic turbulence").
@@ -406,12 +407,13 @@ nothing.
 
 **Which keys exist on $1024^2$.** The five evaluated realisations of every Reynolds number, and
 three more at $1.25 \times 10^4$, 18 of the 31, were rerun on $1024^2$ and are the only ones the
-configurations read. The other 13 (the twelve in the last column and `004ae2`) exist only as the
-$512^2$ files in `sys_Re-<Re>_Ma-1en1_sim512/`, which no configuration reads. Kareem decided on
-2026-11-29 that they are not rerun on $1024^2$, which he judged too expensive (log, section 10).
-In drawn order:
+configurations read. The other 13 (the twelve in the last column and `004ae2`) were not rebuilt:
+Kareem decided on 2026-11-29 that they are not rerun on $1024^2$, which he judged too expensive
+(log, section 10). Their $512^2$ files and $512^2$ step-0 fields, and the converted copies of the
+twelve, were deleted on 2026-12-01 as unused (log, entry of that date); the original runs remain in
+NeurDE's archive `Data/neurde/hit_scaling/`. In drawn order:
 
-| Re | Folder under `kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/` | On $1024^2$ (readable) | Only on $512^2$ |
+| Re | Folder under `kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/` | On $1024^2$ (readable) | Not rebuilt (files deleted) |
 |---|---|---|---|
 | $1.25 \times 10^4$ | `sys_Re-12p5k_Ma-1en1_sim1024` | `c5ccb2`, `6f3450`, `3c2c65`, `10383c`, `f151b4`, `3519ce`, `f3e96c`, `8a91f8` | `ad4dde`, `e81d9c` |
 | $2.5 \times 10^4$ | `sys_Re-25k_Ma-1en1_sim1024` | `c95586`, `49a8ad`, `2bf18d`, `0789a4`, `e72a16` | `264498`, `eec89d`, `6dd7f2`, `a9446b`, `d89acb` |
@@ -419,11 +421,12 @@ In drawn order:
 
 The realisation `004ae2` at $2.5 \times 10^4$ was converted first, to test the converter, and
 was not drawn. It was rerun on $512^2$ with the others but not on $1024^2$, so it is one of the 13
-that exist only in the $512^2$ folders; it is not part of the subset. Each realisation's step-0 density and velocity on $1024^2$, the field its run
+not rebuilt; its converted copy in `sys_Re-25k_Ma-1en1/` stays, because a data test reads it; it is
+not part of the subset. Each realisation's step-0 density and velocity on $1024^2$, the field its run
 started from, is kept in `<folder>_step0/<key>.h5` (the rollout's `initial_conditions` group and
 root attributes, 25 180 184 bytes each), for the reruns below and for an independent solver started from the
 same field (build-order step 25); the same field on $512^2$, from the superseded $512^2$ runs, stays
-in `sys_Re-<Re>_Ma-1en1_sim512_step0/`; at Re $2.5 \times 10^4$ the OpenFOAM candidate below started
+for the 18 rebuilt keys in `sys_Re-<Re>_Ma-1en1_sim512_step0/`; at Re $2.5 \times 10^4$ the OpenFOAM candidate below started
 from it.
 
 ## Degraded solver runs scored against their realisations

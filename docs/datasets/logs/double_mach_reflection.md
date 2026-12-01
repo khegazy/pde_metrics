@@ -605,3 +605,29 @@ has no exact solution, so it is a reference for the degradation ladder, like
   mean to equal the mean over offsets (37 rows at steps of $1/\sqrt3$ of a cell); the mildest
   ladder levels on the stored file rather than the native one; that the shock detector flags the
   same cells for a shock 0.6 cells wide as for the exact one.
+
+### 2026-12-01: old scratch output deleted (cleanup agent)
+
+- **Why.** Kareem, 2026-12-01: "removed old stuff if it is not being used and if it will not be
+  used in the future". An audit listed the project's own files that nothing reads and nothing
+  will, and the coordinating session deleted them on 2026-12-01. The audit's table is not
+  committed, so this entry is the deletion record for this page.
+- **Deleted from scratch** (a folder's size counts a hard-linked `rollout.h5` and
+  `rollout.vtkhdf` pair twice):
+  - `/pscratch/sd/k/khegazy/kinet_datasets/shocks_2d/_throughput` (399 892 444 bytes): the
+    throughput runs of 2026-11-27 (`tput_*`, the double Mach reflection's and those of the vortex
+    and oblique cases), not datasets. This supersedes the page agent's entry of 2026-11-30, which
+    lists them among what is left on scratch; their records stay in
+    `kinet_runs/shocks_2d/tput_*/`.
+  - `/pscratch/sd/k/khegazy/kinet_worktrees/dmr_fine` (28 001 232 bytes): the NeurDE worktree of
+    the $960 \times 240$ and $1920 \times 480$ runs. Its commit `e67a1136e` is on NeurDE's `main`,
+    so `git worktree add <path> e67a1136e` in a NeurDE checkout recreates it;
+    `kinet_runs/shocks_2d/_scripts/env_dmr_fine.sh` and the runs' `RUN.txt` still name the old path.
+  - `/pscratch/sd/k/khegazy/fm_worktrees/site_dmr_1920` (116 843 470 bytes): a test build of the
+    documentation site.
+- **Already gone.** The converted native run cited by the page agent's entry of 2026-11-30,
+  `/pscratch/sd/k/khegazy/tmp_dataset_pages/dmr_work/native/N120_every1.h5`, was deleted on
+  2026-11-30 (its size was not recorded); the first command of that entry remakes it from the
+  native rollout `a90f3f06`, which stays on scratch. The video drawn from it was replaced by the
+  three stills on 2026-11-30 (the pictures agent's entry).
+- No configuration read any deleted file, and no number of any measurement changed.

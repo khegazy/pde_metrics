@@ -939,3 +939,35 @@ forecast dataset with a label". Earlier the same day, on the cost of a compliant
 - **Verified.** Each copy is byte-identical to its original (`cmp`), and
   `pytest -m web tests/test_web_data.py`, which reads the published files over HTTP, passed
   (5 passed).
+
+### 2026-12-01: unused files deleted (cleanup agent)
+
+- **Why.** Kareem, 2026-12-01: "removed old stuff if it is not being used and if it will not be
+  used in the future". An audit listed the project's own files that nothing reads and nothing
+  will, and the coordinating session deleted them on 2026-12-01. The audit's table is not
+  committed, so this entry is the deletion record for this page: every path below with its size
+  in bytes.
+- **Deleted from the public folder:**
+  `/global/cfs/cdirs/m4790/www/Data/kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1/D2Q9_shape-256-256_T-100_H-04a8a1.h5`
+  (1 794 662 470 bytes), the public copy of the old development file. This supersedes the "Kept
+  there" point of the previous entry: the public folder now holds `3534c871_cg-2048`,
+  `7e761ca2_cg-2048` and `dc804f`. The CFS original of `04a8a1`, made before this project, stays,
+  and `latest.h5` still points at it.
+- **Deleted from scratch** (a folder's size counts a hard-linked `rollout.h5` and
+  `rollout.vtkhdf` pair twice):
+  - `/pscratch/sd/k/khegazy/kinet_datasets/shear_layer_ensemble` (199 700 487 143 bytes): the
+    rollouts of the first ensemble (build-order step 21), with its amplitude-check run and its
+    `_validation/` runs. Its converted files were deleted from CFS on 2026-11-28 (section 5);
+    `kinet_runs/shear_layer_ensemble/` holds the record that regenerates it.
+  - `/pscratch/sd/k/khegazy/kinet_datasets/shear_layer_re5e4` (3 685 505 641 bytes): the timing
+    run of build-order step 15, not a dataset; its record is `kinet_runs/kinet_re5e4_timing/`.
+  - `/pscratch/sd/k/khegazy/kinet_worktrees/shear_fine` (28 001 234 bytes): the NeurDE worktree
+    that ran the fine reference, the dev run and the ensemble rerun. Its commit `e67a1136e` is on
+    NeurDE's `main`, so `git worktree add <path> e67a1136e` in a NeurDE checkout recreates it;
+    `kinet_runs/shear_layer_fine/env.sh` and the runs' `RUN.txt` still name the old path, as the
+    record of where the runs were made.
+- **Text changed with it:** issue 034 (it named the old Well copy `dc804f_well-format` as the
+  unpublished file; `well_re5e4` reads `D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048_well-format.h5`,
+  still unpublished), the sentence on what is published in `README.md` ("No CFS mount?"), and the
+  run archive README. No configuration read any deleted file, and no number of any measurement
+  changed.

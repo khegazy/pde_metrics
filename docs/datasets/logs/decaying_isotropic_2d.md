@@ -1851,3 +1851,40 @@ Added by the page agent. Nothing about the data, the configurations or the runs 
 
 - **What changed.** `fmeval/cards/dataset_figures.py` titled the second panel of each `--scored` still "prediction", although on this page what is scored is a solver run, a degraded rerun or a computed field, not the output of a model; it now says "candidate". This page's side-by-side stills were redrawn with the commands and overrides their JSON records, and any caption that quoted the old title now quotes the new one.
 - **Verified.** The redrawn JSON differs from the committed one only in the panel title; every number is unchanged.
+
+### 2026-12-01: the 13 realisations that were not rebuilt, deleted (cleanup agent)
+
+- **Why.** Kareem, 2026-12-01: "removed old stuff if it is not being used and if it will not be
+  used in the future". An audit listed the project's own files that nothing reads and nothing
+  will, and the coordinating session deleted them on 2026-12-01. Kareem had decided on 2026-11-29
+  not to rebuild these 13 on $1024^2$ (section 10), so no configuration reads them and none will.
+  The audit's table is not committed, so this entry is the deletion record for this page.
+- **Deleted from CFS**, under
+  `/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/`,
+  for the keys `ad4dde`, `e81d9c` (Re $1.25 \times 10^4$, folder tag `12p5k`); `004ae2`, `264498`,
+  `6dd7f2`, `a9446b`, `d89acb`, `eec89d` (Re $2.5 \times 10^4$, `25k`); `32651c`, `85bd60`, `b73884`,
+  `e47e04`, `f2f9a7` (Re $5 \times 10^4$, `50k`):
+  - their $512^2$ realisations `sys_Re-<tag>_Ma-1en1_sim512/<key>.h5`, 13 files of 2 099 517 536
+    bytes, 27 293 727 968 bytes in all; the three `_sim512/` folders are now empty;
+  - their $512^2$ step-0 fields `sys_Re-<tag>_Ma-1en1_sim512_step0/<key>.h5`, 13 files of 8 402 968
+    bytes, 109 238 584 bytes;
+  - the converted archive copies of the same keys except `004ae2`, `sys_Re-<tag>_Ma-1en1/<key>.h5`,
+    12 files of 2 099 513 720 bytes, 25 194 164 640 bytes.
+
+  In all 38 files, 52 597 131 192 bytes. This supersedes section 10's "Files" (the 13 "stay in
+  `sys_Re-<Re>_Ma-1en1_sim512/`, unread, and all 31 step-0 fields on $512^2$ stay") and its first
+  open point. What stays: the $1024^2$ sets the configurations read; the $512^2$ step-0 fields of
+  the 18 rebuilt keys (the OpenFOAM candidate of section 11 starts from those at Re
+  $2.5 \times 10^4$); the converted copies of the 18 rebuilt keys; and `004ae2`'s converted copy,
+  which `test_a_converted_rollout_matches_its_grouped_source` in `tests/test_loader_contract.py`
+  reads. The original runs of all 13 remain in NeurDE's archive
+  `/global/cfs/cdirs/m4790/Data/neurde/hit_scaling/`, which is not this project's (checked present
+  on 2026-12-01).
+- **Deleted from scratch:** `/pscratch/sd/k/khegazy/kinet_worktrees/hit_fine` (28 001 232 bytes),
+  the NeurDE worktree that the runs of sections 8 and 10 and the OpenFOAM candidate's Python steps
+  used. Its commit `e67a1136e` is on NeurDE's `main`, so `git worktree add <path> e67a1136e` in a
+  NeurDE checkout recreates it; the archived `env.sh` files of `kinet_runs/isotropic_fine/`,
+  `isotropic_1024/` and `openfoam_isotropic/` still name the old path.
+- **Text changed with it:** the three configurations' comments, the page ("Its limits" under "Why
+  this is the right test", "How it was generated" and "The converted subset"), the run archive
+  README and step 2 of `dataset_specs/BUILD_ORDER.md`. No number of any measurement changed.
