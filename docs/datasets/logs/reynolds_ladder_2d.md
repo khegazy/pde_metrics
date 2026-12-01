@@ -922,3 +922,20 @@ forecast dataset with a label". Earlier the same day, on the cost of a compliant
 
 - **What changed.** `fmeval/cards/dataset_figures.py` titled the second panel of each `--scored` still "prediction", although on this page what is scored is a solver run, a degraded rerun or a computed field, not the output of a model; it now says "candidate". This page's side-by-side stills were redrawn with the commands and overrides their JSON records, and any caption that quoted the old title now quotes the new one.
 - **Verified.** The redrawn JSON differs from the committed one only in the panel title; every number is unchanged.
+
+### 2026-12-01: the rebuilt files published
+
+- **What.** Kareem, 2026-11-30: "When everything is done, you can copy the data to the public
+  folder". `D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048.h5` (20 976 046 824 bytes, read by
+  `kinet_re5e4`) and `D2Q9_shape-256-256_T-100_H-7e761ca2_cg-2048.h5` (211 866 600 bytes, read
+  by `kinet_re5e4_dev`) were copied from
+  `/global/cfs/cdirs/m4790/Data/kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1/`
+  to the same path under `/global/cfs/cdirs/m4790/www/Data/`, served at `paths.data_url`, each
+  written under a temporary name and renamed when complete. This supersedes the "Not published"
+  point of the 2026-11-28 entry.
+- **Kept there.** `D2Q9_shape-256-256_T-10000_H-dc804f.h5`, the archived run whose frames are
+  `forecast_re5e4`'s targets, and `D2Q9_shape-256-256_T-100_H-04a8a1.h5`, the old development
+  file, which no configuration reads now; nothing in the public folder was deleted.
+- **Verified.** Each copy is byte-identical to its original (`cmp`), and
+  `pytest -m web tests/test_web_data.py`, which reads the published files over HTTP, passed
+  (5 passed).
