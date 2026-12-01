@@ -12,7 +12,8 @@ edited by hand.
 ``python -m fmeval.cards dynamics <dataset> --video <channel>`` writes a video of the
 configuration's evaluated window instead (:func:`video`), with its frames, times and limits in
 a JSON beside it. ``--scored <channel>`` draws, at one evaluated frame, the reference beside what
-the metrics score against it, a prediction or ensemble members (:func:`scored`).
+the metrics score against it, a prediction or ensemble members (:func:`scored`): as images in 2D,
+as lines along x for a one-dimensional configuration or one uniform across every other axis.
 
 Every picture shows the fields the metrics receive (:func:`_tested_frame`): derived fields
 recomputed when the configuration sets ``recompute_derived``, as ``evaluate.py`` reads them, and
@@ -55,6 +56,12 @@ N_SNAPSHOTS = 5
 #: Ensemble members drawn beside the reference by :func:`scored`: enough to show their spread,
 #: few enough to read side by side.
 N_MEMBERS_SHOWN = 4
+
+#: :func:`scored` draws a configuration as lines along x when every field departs from its mean
+#: across the other axes by no more than this fraction of its largest magnitude: round-off, as on
+#: kinet's Sod tube of 751 x 5 cells (1e-16), which the metrics read whole but which holds one
+#: profile. A field that varies across is drawn as an image, so no variation is averaged away.
+UNIFORM_ACROSS_RTOL = 1e-12
 
 #: Most frames in a video, short enough to keep the committed file small. The frames are a
 #: uniform stride of the window, never unevenly spaced indices.
@@ -110,6 +117,11 @@ def _tested_frame(trajectory: Trajectory, job: Config, index: int) -> Frame:
                               job.analysis_grid.resolution, method=job.analysis_grid.method)
 
 
+def _along_x(grid: GridSpec) -> np.ndarray:
+    """The cell centres along x, where every line plot draws a field."""
+    return grid.origin[0] + (np.arange(grid.shape[0]) + 0.5) * grid.spacing[0]
+
+
 def _cells(grid: GridSpec) -> str:
     """A grid's cells as a title or caption names them, ``256 x 256``."""
     return " x ".join(map(str, grid.shape))
@@ -161,7 +173,7 @@ def generate(name: str, *, out: Path = FIGURES) -> list[Path]:
         with rc_context(styling.rc):
             fig, axes = plt.subplots(len(names), 1, sharex=True, squeeze=False,
                                      figsize=(2 * styling.panel_w, styling.panel_h * len(names)))
-            x = grid.origin[0] + (np.arange(grid.shape[0]) + 0.5) * grid.spacing[0]
+            x = _along_x(grid)
             for ax, field in zip(axes[:, 0], names):
                 panels[field] = {}
                 for frame, colour in zip(frames, colours):
@@ -274,7 +286,7 @@ def video(name: str, channel: str | None = None, *, overrides: Sequence[str] = (
     # Every frame must have the same pixel size, which a tight bounding box would not keep.
     with rc_context({**styling.rc, "savefig.bbox": "standard"}):
         fig, axes = plt.subplots(len(chosen), 1, squeeze=False, figsize=VIDEO_INCHES)
-        x = grid.origin[0] + (np.arange(grid.shape[0]) + 0.5) * grid.spacing[0]
+        x = _along_x(grid)
         with writer.saving(fig, str(path), dpi):
             for frame in frames:
                 for ax, (label, (field, c)) in zip(axes[:, 0], chosen.items()):
@@ -307,7 +319,7 @@ def video(name: str, channel: str | None = None, *, overrides: Sequence[str] = (
     return path
 
 
-def scored(name: str, channel: str, *, overrides: Sequence[str] = (),
+def scored(name: str, channel: str | None, *, overrides: Sequence[str] = (),
            out: Path = FIGURES) -> Path:
     """Draw the reference beside what the metrics score against it and return the figure.
 
@@ -315,18 +327,27 @@ def scored(name: str, channel: str, *, overrides: Sequence[str] = (),
     ``predictions()`` pairs with every frame (a forecast, or a candidate run), or else the
     ensemble members every frame carries, of which the first :data:`N_MEMBERS_SHOWN` are drawn.
     The frame is the last one the configuration evaluates, where the scored field has had the
-    longest to depart from the reference. Every panel is on the analysis grid, a prediction
-    coarsened by its own factor. The fields share one colour range taken from all of them, and
-    a second row draws each one's difference from the reference on one signed range, since a
-    departure much smaller than the field is invisible beside it. Written to
-    ``<out>/<name>_scored.png``, with ``<name>_scored.json`` beside it recording the frame, the
-    reader's columns for it (a forecast's run and step), the overrides, each field's grids, the
-    panels' titles in order and every panel's numbers.
+    longest to depart from the reference. Every field is on the analysis grid, a prediction
+    coarsened by its own factor. Written to ``<out>/<name>_scored.png``, with
+    ``<name>_scored.json`` beside it recording the frame, the reader's columns for it (a
+    forecast's run and step), the overrides, each field's grids, the titles of what is drawn in
+    order (``columns``) and the numbers of every panel (``panels``).
+
+    A two-dimensional field is drawn as images, one column each on one colour range taken from
+    all of them, with a second row of each one's difference from the reference on one signed
+    range, since a departure much smaller than the field is invisible beside it. A configuration
+    on a one-dimensional grid, or on one whose every field is uniform across every axis but x
+    to :data:`UNIFORM_ACROSS_RTOL` (a tube a few cells across), is drawn as lines along x, of
+    the mean across those axes, which in 1D is the field itself: per channel, the reference and
+    what is scored overlaid on one axes, so they share its limits, and their differences from
+    the reference on a second axes below on limits symmetric about zero. An image a few cells
+    tall would show nothing. Its JSON keys ``panels`` by channel, lists the ``channels``, and
+    records the largest relative departure across (``departure_across``, 0 in 1D).
 
     Args:
         name: A ``configs/dataset/`` option.
         channel: The channel to draw, labelled as the still figures are (``vorticity``,
-            ``velocity_x``).
+            ``velocity_x``). None draws every channel, on a configuration drawn as lines only.
         overrides: Config overrides applied after ``dataset=<name>``, as in :func:`video`: the
             common analysis grid a reader of runs on several grids is evaluated on, or a
             selection ending at another evaluated frame. Recorded in the JSON.
@@ -335,7 +356,8 @@ def scored(name: str, channel: str, *, overrides: Sequence[str] = (),
     Raises:
         FileNotFoundError: If a file-backed dataset has no local copy.
         ValueError: If the time selection holds no frame, ``channel`` names no channel of the
-            dataset, or the reader scores nothing against its frames.
+            dataset or is None on a configuration drawn as images, or the reader scores
+            nothing against its frames.
     """
     job = build_job(compose_config(f"dataset={name}", *overrides))
     with open_trajectory(job.dataset, job.paths, allow_url=False) as opened:
@@ -344,9 +366,8 @@ def scored(name: str, channel: str, *, overrides: Sequence[str] = (),
         if len(indices) == 0:
             raise ValueError(f"{name}: its time selection holds no frame to draw")
         available = _channels(list(job.dataset.fields), trajectory.grid)
-        if channel not in available:
+        if channel is not None and channel not in available:
             raise ValueError(f"{name} has no channel {channel!r}; it has {sorted(available)}")
-        field, c = available[channel]
         index = int(indices[-1])
         reference = _tested_frame(trajectory, job, index)
         record = {"dataset": name, "overrides": list(overrides), "channel": channel,
@@ -354,8 +375,8 @@ def scored(name: str, channel: str, *, overrides: Sequence[str] = (),
                   **trajectory.frame_columns(index),
                   "reference": _grids(job, trajectory.grid_at(index), reference.grid)}
         stored = _cells(trajectory.grid_at(index))
-        columns = [Column(title=f"reference, stored {stored}",
-                          data=reference.fields[field][c:c + 1])]
+        # Every field of each side drawn, by its title, the reference first.
+        sides = {f"reference, stored {stored}": reference.fields}
         predictions = trajectory.predictions() if hasattr(trajectory, "predictions") else None
         if predictions is not None:
             with predictions:
@@ -364,23 +385,76 @@ def scored(name: str, channel: str, *, overrides: Sequence[str] = (),
                 stored = _cells(predictions.grid_at(index))
             # "candidate", not "prediction": what is scored here is usually a solver run, a
             # degraded rerun or an exact solution, which a reader should not take for a model.
-            columns.append(Column(title=f"candidate, stored {stored}",
-                                  data=predicted.fields[field][c:c + 1]))
+            sides[f"candidate, stored {stored}"] = predicted.fields
         elif reference.has_members:
-            members = reference.members[field]
-            record["n_members"] = len(members)
-            columns += [Column(title=f"member {k + 1} of {len(members)}",
-                               data=members[k][c:c + 1])
-                        for k in range(min(N_MEMBERS_SHOWN, len(members)))]
+            members = reference.members
+            record["n_members"] = n_members = len(members[job.dataset.fields[0]])
+            sides.update({f"member {k + 1} of {n_members}": {f: m[k] for f, m in members.items()}
+                          for k in range(min(N_MEMBERS_SHOWN, n_members))})
         else:
             raise ValueError(f"{name}: its reader pairs no prediction with its frames and "
                              "carries no ensemble members, so nothing is scored against them")
-    path = out / f"{name}_scored.png"
-    panel = exemplar_panel(columns, ["field", "difference"], path=path,
-                           title=f"{name}: {channel} at frame {index}, t = {reference.time:.4g}, "
-                                 f"on {_cells(reference.grid)} cells",
-                           grid=reference.grid, dpi=load_cards_config().figures.dpi,
-                           limits_from_every_column=True)
+    grid, path, dpi = reference.grid, out / f"{name}_scored.png", load_cards_config().figures.dpi
+    title = (f"{name}: {channel or 'every field'} at frame {index}, t = {reference.time:.4g}, "
+             f"on {_cells(grid)} cells")
+    across = tuple(range(2, grid.n_spatial + 1))  # the axes of a (C, X, ...) field after x
+    departure = max(float(np.abs(v - v.mean(axis=across, keepdims=True)).max()
+                          / (np.abs(v).max() or 1.0))
+                    for fields in sides.values() for v in fields.values())
+    if departure > UNIFORM_ACROSS_RTOL:
+        if channel is None:
+            raise ValueError(f"{name} varies across y: name the one channel to draw as images, "
+                             f"one of {sorted(available)}")
+        field, c = available[channel]
+        columns = [Column(title=t, data=fields[field][c:c + 1]) for t, fields in sides.items()]
+        panel = exemplar_panel(columns, ["field", "difference"], path=path, title=title,
+                               grid=grid, dpi=dpi, limits_from_every_column=True)
+        write_strict_json(path.with_suffix(".json"), {
+            **record, "columns": list(sides), "panels": panel.statistics})
+        return path
+
+    chosen = available if channel is None else {channel: available[channel]}
+    styling = style.Style.build(style.DEFAULT_THEME)
+    # The reference wide and grey behind, as the lineout row draws it, so what is scored shows
+    # on top of it where the two agree.
+    colours = ["0.6", *styling.level_colours(style.okabe("blue"), len(sides) - 1)]
+    x, first = _along_x(grid), next(iter(sides))
+    out.mkdir(parents=True, exist_ok=True)
+    panels: dict[str, dict[str, dict[str, dict[str, float]]]] = {}
+    with rc_context(styling.rc):
+        fig, axes = plt.subplots(2, len(chosen), sharex=True, squeeze=False,
+                                 figsize=(styling.panel_w * max(2, len(chosen)),
+                                          2 * styling.panel_h))
+        for (label, (field, c)), (top, bottom) in zip(chosen.items(), axes.T):
+            lines = {t: fields[field][c].mean(axis=tuple(range(1, grid.n_spatial)))
+                     for t, fields in sides.items()}
+            panels[label] = {"field": {}, "difference": {}}
+            for (t, values), colour in zip(lines.items(), colours):
+                top.plot(x, values, color=colour, lw=2.4 if t == first else 1.2, label=t)
+                panels[label]["field"][t] = {
+                    "min": float(values.min()), "max": float(values.max()),
+                    "mean": float(values.mean()), "rms": float(np.sqrt((values**2).mean()))}
+                if t != first:
+                    delta = values - lines[first]
+                    bottom.plot(x, delta, color=colour, lw=1.2)
+                    panels[label]["difference"][t] = {
+                        "max_abs": float(np.abs(delta).max()),
+                        "rms": float(np.sqrt((delta**2).mean())), "mean": float(delta.mean())}
+            worst = max(v["max_abs"] for v in panels[label]["difference"].values()) or 1.0
+            bottom.axhline(0.0, color="0.8", lw=0.6)
+            bottom.set_ylim(-1.05 * worst, 1.05 * worst)
+            top.set_title(label, fontsize="small")
+            bottom.set_xlabel(grid.dims[0])
+        axes[0, 0].set_ylabel("field")
+        axes[1, 0].set_ylabel("difference from reference")
+        axes[0, 0].legend(fontsize="x-small", loc="best")
+        across_note = (f", mean over the {' x '.join(map(str, grid.shape[1:]))} cells across"
+                       if grid.n_spatial > 1 else "")
+        fig.suptitle(title + across_note, fontsize="medium")
+        fig.set_layout_engine("tight")
+        fig.savefig(path, dpi=dpi, metadata={"Software": None})
+        plt.close(fig)
     write_strict_json(path.with_suffix(".json"), {
-        **record, "columns": [column.title for column in columns], "panels": panel.statistics})
+        **record, "channels": list(chosen), "departure_across": departure,
+        "columns": list(sides), "panels": panels})
     return path

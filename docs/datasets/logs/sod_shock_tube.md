@@ -814,3 +814,40 @@ step 18). Two grids give an observed order.
 
 - **What changed.** `fmeval/cards/dataset_figures.py` titled the second panel of each `--scored` still "prediction", although on this page what is scored is a solver run, a degraded rerun or a computed field, not the output of a model; it now says "candidate". This page's side-by-side stills were redrawn with the commands and overrides their JSON records, and any caption that quoted the old title now quotes the new one.
 - **Verified.** The redrawn JSON differs from the committed one only in the panel title; every number is unchanged.
+
+## 2026-12-01: the grid sequence's side-by-side still, drawn as lines (scored-lines agent)
+
+- **Why.** Kareem, 2026-12-01, asked whether the one-dimensional configurations should get a
+  line-plot version of the side-by-side still: "ok". His standing rule is that a page's pictures
+  show how the dataset is used, on the grid the metrics are tested on.
+- **Code.** `scored` in `fmeval/cards/dataset_figures.py` now draws a configuration as lines along
+  x when it is one-dimensional, or when every field of the reference and of what is scored departs
+  from its mean across the other axes by no more than `UNIFORM_ACROSS_RTOL` (1e-12) of its largest
+  magnitude; otherwise it draws images as before (the committed 2D stills redraw byte-identical).
+  Per channel, the reference and the candidate share one axes and the difference sits on a second
+  below; `--scored` with no channel draws every channel. The JSON keys `panels` by channel and adds
+  `channels` and `departure_across`.
+- **How the $751 \times 5$ tube is drawn, and why.** The reader `sod_kinet` declares a
+  two-dimensional grid, `(neumann, periodic)`, and the metrics read all five rows; its docstring
+  states that every field is uniform across the tube. Measured: no cell of the run or of the exact
+  solution departs from the mean of its five by more than $1.4 \times 10^{-16}$ of the field's
+  largest magnitude, on all three grids, and the transverse velocity is exactly zero in both. So
+  the line is the mean across the five cells, which equals every row to round-off; the mean was
+  chosen over one row so that no row is privileged, and the departure is recorded with the figure.
+- **What changed.** `kinet_sod_refinement_scored.png` (77 kB) and its JSON: frame 250, $t = 1/3$,
+  the default `N751` run beside the exact solution, density, `velocity_x`, `velocity_y` and
+  pressure; largest differences 0.0875 (density, at the contact, $x = 0.638$), 0.185 and 0.0126
+  (velocity and pressure, at the shock, $x = 0.762$). Embedded at the end of "The dynamics", whose
+  sentence saying this configuration had no such still was removed. The finer grids were drawn to
+  `/pscratch/sd/k/khegazy/tmp_dataset_pages/scored_1d_try/` (not committed): `N1501` 0.0824,
+  0.170, 0.0139 and `N3001` 0.0848, 0.142, 0.0175, each within a cell of the exact solution's
+  step, quoted in the text.
+- **Not committed.** `sod_shock_tube` scores a candidate only under
+  `'+dataset.reader.candidate={time_offset:0.01}'`; its still was drawn to
+  `/pscratch/sd/k/khegazy/tmp_dataset_pages/scored_override_candidates/` beside the other
+  override-only stills, pending Kareem's answer about that kind.
+- **Verified.** The still looked at; the numbers quoted read from the JSON; a new test
+  (`test_a_scored_still_of_a_tube_draws_lines_of_the_fields_the_metrics_receive`) checks the drawn
+  lines against the block-averaged fields of `sod_shock_tube` with a candidate, and, with `-m data`,
+  of this tube; the default suite, `python -m fmeval.cards check --all` and `mkdocs build --strict`
+  pass (details in the commit message).

@@ -278,7 +278,8 @@ def cmd_dynamics(args: argparse.Namespace) -> int:
     if args.stride is not None and args.video is None:
         raise SystemExit("--stride applies to --video only")
     if args.scored is not None:
-        written = [dataset_figures.scored(args.dataset, args.scored, overrides=args.override)]
+        written = [dataset_figures.scored(args.dataset, args.scored or None,
+                                          overrides=args.override)]
     elif args.video is not None:
         written = [dataset_figures.video(args.dataset, args.video or None,
                                          overrides=args.override, stride=args.stride)]
@@ -370,9 +371,11 @@ def build_parser() -> argparse.ArgumentParser:
              "dataset name the channel (vorticity, velocity_x, ...), on a 1D dataset name one "
              "field or nothing for every field")
     picture.add_argument(
-        "--scored", default=None, metavar="CHANNEL",
+        "--scored", nargs="?", const="", default=None, metavar="CHANNEL",
         help="draw the reference beside the prediction or ensemble members scored against it, "
-             "at the last evaluated frame, instead of the still figures")
+             "at the last evaluated frame, instead of the still figures; name the channel, or "
+             "nothing on a configuration drawn as lines (1D, or uniform across y) for every "
+             "channel")
     dynamics.add_argument(
         "--override", action="append", default=[], metavar="KEY=VALUE",
         help="with --video or --scored, a config override applied after dataset=<name>, "

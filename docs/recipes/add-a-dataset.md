@@ -207,6 +207,7 @@ python -m fmeval.cards dynamics <name>                    # stills: up to five f
 python -m fmeval.cards dynamics <name> --video <channel>  # 2D: one channel, e.g. vorticity, velocity_x
 python -m fmeval.cards dynamics <name> --video            # 1D: every field, as line plots
 python -m fmeval.cards dynamics <name> --scored <channel> # the reference beside what is scored against it
+python -m fmeval.cards dynamics <name> --scored           # 1D, or uniform across y: every channel, as lines
 ```
 
 which write to `docs/datasets/_generated/`, each with the numbers behind it in a JSON beside it.
@@ -245,7 +246,11 @@ reference, a prediction or a candidate run (`predictions()`) or ensemble members
 still from `--scored <channel>`: at the last frame it evaluates, the reference beside the
 prediction or the first four members (`N_MEMBERS_SHOWN`), on one colour range, each panel titled
 with what it is, and below each its difference from the reference on one signed range; `--override` applies as to a video, for example the common analysis grid a run
-pooling several grids uses. Embed it in `## The dynamics` with a one-sentence caption.
+pooling several grids uses. A one-dimensional configuration, or one whose every field is uniform
+across y to round-off (a tube a few cells across, such as `kinet_sod_refinement`), is drawn as
+lines along x instead, every channel when `--scored` names none: per channel, the reference and
+what is scored on one axes and the differences on a second axes below, each line the mean across
+y, which there equals every row. Embed it in `## The dynamics` with a one-sentence caption.
 
 ## 7. Keep the dataset's log
 

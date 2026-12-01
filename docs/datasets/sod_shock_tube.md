@@ -273,8 +273,6 @@ drawn on its configuration's default grid, `N200`; on `N400`
 0.0911 at 30 degrees and 0.0746 at 45 degrees (measured for this page with the same command),
 nearly as large, because it sits at the contact and the shock, steps in the exact solution that
 a run smears over a few cells on any grid.
-`kinet_sod_refinement` has no such still: its runs are 751 to 3001 nodes by 5, which the tool
-draws as an image 5 cells tall that shows nothing, and it has no line-plot form of this picture.
 
 ![The exact solution beside the 200 x 200 run, tube at 30 degrees](_generated/kinet_oblique_riemann_30deg_scored.png)
 
@@ -295,6 +293,30 @@ the `N200` run: the exact density beside the run's, both on $[0.121, 1.004]$, th
 reaching 0.0790, on the same three bands turned by 15 degrees; drawn by
 `python -m fmeval.cards dynamics kinet_oblique_riemann_45deg --scored density`, with the numbers
 in `docs/datasets/_generated/kinet_oblique_riemann_45deg_scored.json`.*
+
+The last still shows what `kinet_sod_refinement` scores, drawn as lines rather than images: its
+runs are 751 to 3001 nodes along the tube but only 5 across, so an image would be 5 cells tall.
+The metrics read all 5 rows, but every field of the run and of the exact solution is uniform
+across the tube to round-off (no cell departs from the mean of its 5 by more than $1.4 \times
+10^{-16}$ of the field's largest value, recorded in the JSON), so each line is that mean, which
+equals every row. Per field, the exact solution (grey, the "reference") and the run (blue, the
+"candidate") are drawn on one axes, and the run's difference from the exact solution on a second
+axes below. It is drawn on the configuration's default grid, `N751`. On the finer grids
+(`--override dataset.trajectory=N1501`, `N3001`) the largest differences are 0.0824 and 0.0848
+in density, 0.170 and 0.142 in velocity, and 0.0139 and 0.0175 in pressure (measured for this page
+with the same command at the same frame): they do not fall with the cell size, because each sits
+within a cell of a step of the exact solution, the contact in density and the shock in velocity
+and pressure, which a run smears over a few cells on any grid.
+
+![The exact solution beside the 751 x 5 run, as lines along the tube](_generated/kinet_sod_refinement_scored.png)
+
+*`kinet_sod_refinement` at frame 250, $t = 1/3$, its last tested frame, on the $751 \times 5$
+cells of the `N751` run, the grid it is tested on, each line the mean across the 5 cells: the
+exact density, velocity and pressure (grey) beside the run's (blue), with the run's differences
+below, largest 0.0875 at the contact ($x = 0.638$) in density, 0.185 and 0.0126 at the shock
+($x = 0.762$) in velocity and pressure, and the transverse velocity zero in both; drawn by
+`python -m fmeval.cards dynamics kinet_sod_refinement --scored`, with the numbers in
+`docs/datasets/_generated/kinet_sod_refinement_scored.json`.*
 
 ## The exact solution at a shifted time
 

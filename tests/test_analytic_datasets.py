@@ -1571,11 +1571,57 @@ def test_the_scored_still_draws_the_reference_beside_what_is_scored(name, overri
             np.abs(coarse - reference).max(), rel=1e-12, abs=0)
 
 
+@pytest.mark.parametrize("name, overrides, factor", [
+    ("sod_shock_tube",
+     ["+dataset.reader.candidate={time_offset:0.01}", "analysis_grid.resolution=1024"], 2),
+    pytest.param("kinet_sod_refinement", [], 1, marks=pytest.mark.data),
+])
+def test_a_scored_still_of_a_tube_draws_lines_of_the_fields_the_metrics_receive(
+        name, overrides, factor, tmp_path, monkeypatch):
+    """On a one-dimensional configuration, or a tube a few cells across that is uniform across
+    them, ``--scored`` draws every channel as lines along x: the reference and the candidate on
+    one axes and the candidate's difference below, each line the field the metrics receive,
+    block-averaged onto the analysis grid, and in 2D equal to every row across the tube to
+    round-off. The JSON records the same lines' numbers."""
+    close, figures = dataset_figures.plt.close, []
+    monkeypatch.setattr(dataset_figures.plt, "close", figures.append)
+    path = dataset_figures.scored(name, None, overrides=overrides, out=tmp_path)
+    (figure,) = figures
+    record = json.loads(path.with_suffix(".json").read_text())
+    job = build_job(compose_config(f"dataset={name}", *overrides))
+    with open_trajectory(job.dataset, job.paths) as trajectory:
+        index = int(job.dataset.time.resolve(len(trajectory))[-1])
+        with trajectory.predictions() as predictions:
+            reference, candidate = (t.frame(index, job.dataset.fields).fields
+                                    for t in (trajectory, predictions))
+        grid = trajectory.grid.coarsened(factor)
+    x = grid.origin[0] + (np.arange(grid.shape[0]) + 0.5) * grid.spacing[0]
+    channels = dataset_figures._channels(list(job.dataset.fields), grid)
+    assert record["channels"] == list(channels) and record["frame_index"] == index
+    assert record["departure_across"] <= dataset_figures.UNIFORM_ACROSS_RTOL
+    top, bottom = np.array(figure.axes).reshape(2, len(channels))
+    for (label, (field, c)), above, below in zip(channels.items(), top, bottom, strict=True):
+        truth, scored = (block_average(side[field], factor)[c].reshape(grid.shape[0], -1)
+                         for side in (reference, candidate))
+        assert np.abs(truth - truth.mean(axis=1, keepdims=True)).max() <= 1e-12
+        drawn = [line.get_ydata() for line in above.lines]
+        assert len(drawn) == 2 and np.array_equal(above.lines[0].get_xdata(), x)
+        assert drawn[0] == pytest.approx(truth.mean(axis=1), rel=1e-12, abs=1e-15)
+        assert drawn[1] == pytest.approx(scored.mean(axis=1), rel=1e-12, abs=1e-15)
+        assert below.lines[0].get_ydata() == pytest.approx(drawn[1] - drawn[0], abs=1e-15)
+        assert record["panels"][label]["difference"][record["columns"][1]]["max_abs"] == (
+            pytest.approx(np.abs(drawn[1] - drawn[0]).max(), rel=1e-12, abs=0))
+    close(figure)
+
+
 def test_a_scored_still_needs_something_scored_against_the_reference(tmp_path):
     """A configuration whose reader pairs no prediction and carries no members has nothing to
-    draw beside its reference, and says so rather than drawing the reference alone."""
+    draw beside its reference, and says so rather than drawing the reference alone; one that
+    varies across y is drawn as images, one channel at a time, and refuses to draw every one."""
     with pytest.raises(ValueError, match="nothing is scored"):
         dataset_figures.scored("advecting_blobs", "density", out=tmp_path)
+    with pytest.raises(ValueError, match="varies across y"):
+        dataset_figures.scored("synthetic_ensemble", None, out=tmp_path)
 
 
 def test_every_committed_dataset_video_is_under_the_size_ceiling():
