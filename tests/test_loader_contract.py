@@ -548,14 +548,16 @@ def test_the_isotropic_candidates_reproduce_the_jobs_distances(reynolds, kind, c
         assert np.sqrt(scored["mse", "velocity", t] * 2 * cells**2 / norm) == pytest.approx(
             want["d_u"], rel=1e-4)
         assert scored["nrmse", "vorticity", t] == pytest.approx(want["d_w"], rel=1e-4)
-    # Rows carry the candidate's own resolution: its grid, 1024 for a rerun on the realisation's grid.
+    # Rows carry the candidate's own resolution: its grid, 1024 for a rerun on the realisation's
+    # grid.
     candidate_cells = reference.predictions().grid.shape[0]
     assert candidate_cells == {"re0.5": 1024, "bgk": 1024, "grid512": 512}.get(kind, cells)
     assert (rows.loc[rows["lead_step"].notna(), "param_resolution"] == candidate_cells).all()
 
 
 #: The job's check of the forced run's coarse-grained file, one row per 1000 steps of the stored
-#: grid (``check_forced.py``); its rows are labelled with the 2048^2 run's steps, two per stored step.
+#: grid (``check_forced.py``); its rows are labelled with the 2048^2 run's steps, two per stored
+#: step.
 FORCED_CHECK = (REPO / "docs/datasets/logs/kinet_runs/forced_turbulence_2d/checks/"
                 "entropic_eq_2048_440000_coarse1024.txt")
 
@@ -627,13 +629,13 @@ DMR_FRONT = {2: {72: 2.0914, 84: 2.1490, 96: 2.2056, 108: 2.2633},
 
 @pytest.mark.data
 def test_the_double_mach_window_reproduces_the_incident_shock_and_leaves_out_still_gas():
-    """``kinet_double_mach_reflection`` reads the window x < 3.2 of the 1920 x 480 run block-averaged
-    to 480 x 120, in the case's units (cells 1/120, the clock the physical time), at the saved
-    frames nearest 0.0708 and 0.1368. On each checked row the right-most crossing of the density
-    level 4.7, between the pre-shock 1.4 and the post-shock 8, interpolated between cell centres as
-    ``check_dmr.py`` does, is its measured foot of the incident shock (given to four decimals). The
-    96 columns left out hold the undisturbed pre-shock state (1.4, 0, 0, 1) at every kept frame
-    (measured within 2.3e-16)."""
+    """``kinet_double_mach_reflection`` reads the window x < 3.2 of the 1920 x 480 run
+    block-averaged to 480 x 120, in the case's units (cells 1/120, the clock the physical time), at
+    the saved frames nearest 0.0708 and 0.1368. On each checked row the right-most crossing of the
+    density level 4.7, between the pre-shock 1.4 and the post-shock 8, interpolated between cell
+    centres as ``check_dmr.py`` does, is its measured foot of the incident shock (given to four
+    decimals). The 96 columns left out hold the undisturbed pre-shock state (1.4, 0, 0, 1) at every
+    kept frame (measured within 2.3e-16)."""
     job = build_job(compose_config("dataset=kinet_double_mach_reflection", "paths.data_url=null"))
     with open_trajectory(job.dataset, job.paths) as run, \
             KinetRawTrajectory(job.dataset.path, include_redundant=True) as whole:
@@ -856,7 +858,8 @@ def test_an_adaptive_rollout_keeps_its_physical_clock_and_its_last_step(tmp_path
     though 2 does not divide the four frames. ``times`` keeps the frame nearest each time, a
     frame two times select only once, and is refused on a fixed-step run."""
     grouped = write_kinet_grouped(tmp_path / "grouped.h5", save_every=3, adaptive=True)
-    for every, frames, steps in ((1, [0, 1, 2, 3, 4], [0, 3, 6, 9, 11]), (2, [0, 2, 4], [0, 6, 11])):
+    for every, frames, steps in ((1, [0, 1, 2, 3, 4], [0, 3, 6, 9, 11]),
+                                 (2, [0, 2, 4], [0, 6, 11])):
         converted = convert_kinet_grouped(grouped, tmp_path / f"every{every}.h5", every=every)
         with KinetRawTrajectory(tmp_path / "grouped_flat.h5") as want, \
                 KinetRawTrajectory(converted) as got:
@@ -948,7 +951,8 @@ def test_raw_and_well_readers_agree_on_the_same_simulation():
 
 
 WELL_DATA = "datasets/well/datasets"
-RADIATIVE = f"{WELL_DATA}/turbulent_radiative_layer_2D/data/test/turbulent_radiative_layer_tcool_0.32.hdf5"
+RADIATIVE = (f"{WELL_DATA}/turbulent_radiative_layer_2D/data/test/"
+             "turbulent_radiative_layer_tcool_0.32.hdf5")
 CONVECTION = f"{WELL_DATA}/rayleigh_benard/data/test/rayleigh_benard_Rayleigh_1e6_Prandtl_1.hdf5"
 
 
@@ -996,7 +1000,8 @@ def test_well_rayleigh_benard_rows_are_not_on_its_uniform_y_coordinate():
 HIT_GROUPED = ("datasets/neurde/hit_scaling/Re-25k_Ma-1en1_2d/004ae2/tiers/full/rollout.h5")
 HIT_RAW = ("datasets/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/"
            "sys_Re-25k_Ma-1en1/004ae2.h5")
-SOD = "datasets/kinet/sod/compressible_fluids/Pr-71en2_vuy-1.4_visc-1en4/D2Q9_shape-3001-5_T-1000_H-d17baf"
+SOD = ("datasets/kinet/sod/compressible_fluids/Pr-71en2_vuy-1.4_visc-1en4/"
+       "D2Q9_shape-3001-5_T-1000_H-d17baf")
 
 
 @pytest.mark.data

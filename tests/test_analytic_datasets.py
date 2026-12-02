@@ -549,7 +549,7 @@ def test_noh_has_sutherlands_exact_solution_and_its_jump_and_inflow_obey_the_eul
         t = (r[12000] - 1e-9) / line.shock_speed
         _, rho, u, p = radial_profile(line, t)
 
-        def flux_minus_shock(i):
+        def flux_minus_shock(i, p=p, rho=rho, u=u, gamma=gamma, line=line):
             energy = p[i] / (gamma - 1) + 0.5 * rho[i] * u[i] ** 2
             return np.array([rho[i] * u[i], rho[i] * u[i] ** 2 + p[i], (energy + p[i]) * u[i]]
                             ) - line.shock_speed * np.array([rho[i], rho[i] * u[i], energy])
@@ -1189,7 +1189,8 @@ def test_the_isentropic_vortex_solves_the_euler_equations(tmp_path):
         rho, (u, v), p = now["density"][0], now["velocity"], now["pressure"][0]
         assert p == pytest.approx(rho**1.4, rel=1e-12)
         d_dt = {name: (after[name] - before[name]) / (2 * dt) for name in now}
-        dx, dy = (lambda f: np.gradient(f, hx, axis=0)), (lambda f: np.gradient(f, hy, axis=1))
+        dx, dy = ((lambda f, hx=hx: np.gradient(f, hx, axis=0)),
+                  (lambda f, hy=hy: np.gradient(f, hy, axis=1)))
         x, y = truth.centres
         inner = np.hypot(x - 5 - t, y - 10 * shape[1] / shape[0] / 2 - t) < 2
         terms = [d_dt["density"][0] + dx(rho * u) + dy(rho * v),
@@ -2043,7 +2044,8 @@ def test_a_product_pair_is_at_the_sum_of_its_two_circle_distances():
     the lower bound that sum gives, so W_2^2(p q, p' q') = W_2^2(p, p') + W_2^2(q, q') (spec 07,
     Eq. 8, its author's derivation), each from ``circle_w2``. Measured 8e-8 and 5e-7 on 64 x 48,
     the two ways round; tolerance 1e-5."""
-    reference, candidate = [[1, 0, 0.5, 0.0], [0, 2, 0.3, 1.0]], [[1, 0, 0.2, 2.0], [0, 1, 0.4, 0.0]]
+    reference = [[1, 0, 0.5, 0.0], [0, 2, 0.3, 1.0]]
+    candidate = [[1, 0, 0.2, 2.0], [0, 1, 0.4, 0.0]]
     pair = AdvectingBlobs(**UNIFORM, potential=reference, candidate={"potential": candidate})
     x, y = pair.centres
     assert pair.frame(0, ["density"])["density"][0] == pytest.approx(

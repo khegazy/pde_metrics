@@ -1113,13 +1113,14 @@ class IsentropicVortexKinet(ClosedFormTrajectory):
         u = U + beta / (2 pi) exp((1 - r^2) / 2) (-(y - y_c), x - x_c) / R
 
     This is Spiegel's Eqs. (20) to (23) with ``sigma = 1``, in which the strength ``beta_S`` is in
-    units of the sound speed ``a_inf = sqrt(gamma p_inf / rho_inf)`` and multiplies ``exp(-r^2 / 2)``,
-    so ``beta_S = beta e^(1/2) / (2 pi sqrt(gamma))`` (our conversion); ``theta`` is their
-    ``1 + delta T``. Their Table 1 gives Shu's ``beta_S = M_inf 5 sqrt(2) e^(1/2) / (4 pi)`` with
-    ``M_inf = sqrt(2 / gamma)`` at 45 degrees, which is ``beta = 5`` and ``U = (1, 1)``, on the box
-    of half-side ``L = 5``. The exact solution at time ``t`` "is just the translation of the initial
-    conditions based on propagation speed and simulation time" (Spiegel et al. 2015, Sect.
-    IV.B.1): the centre moves to ``x_c + U t``, the displacement to the nearest periodic image.
+    units of the sound speed ``a_inf = sqrt(gamma p_inf / rho_inf)`` and multiplies
+    ``exp(-r^2 / 2)``, so ``beta_S = beta e^(1/2) / (2 pi sqrt(gamma))`` (our conversion);
+    ``theta`` is their ``1 + delta T``. Their Table 1 gives Shu's
+    ``beta_S = M_inf 5 sqrt(2) e^(1/2) / (4 pi)`` with ``M_inf = sqrt(2 / gamma)`` at 45 degrees,
+    which is ``beta = 5`` and ``U = (1, 1)``, on the box of half-side ``L = 5``. The exact solution
+    at time ``t`` "is just the translation of the initial conditions based on propagation speed and
+    simulation time" (Spiegel et al. 2015, Sect. IV.B.1): the centre moves to ``x_c + U t``, the
+    displacement to the nearest periodic image.
 
     kinet's case ``isentropic_vortex/default`` holds exactly these parameters (:attr:`VORTEX`) on
     ``[0, 10]^2``, doubly periodic, the centre in the middle; its finite-volume PonD solver writes
@@ -1171,7 +1172,8 @@ class IsentropicVortexKinet(ClosedFormTrajectory):
         worst = max(float(np.abs(exact[name] - start[name]).max()) for name in self.FIELDS)
         if worst > 1e-12:
             raise ValueError(f"{path}: the stored initial condition differs from the vortex "
-                             f"{self.VORTEX} by {worst:.3g}; this reader holds kinet's default case")
+                             f"{self.VORTEX} by {worst:.3g}; this reader holds kinet's default "
+                             "case")
 
     def solution(self, time: float) -> dict[str, np.ndarray]:
         """Density, velocity and pressure at ``time`` on the cell centres (class docstring)."""
