@@ -1,17 +1,20 @@
-# 1.7 GB, T=101 sibling of dc804f with an identical schema. The inner-loop config:
-# a full run over it takes seconds.
+# 0.2 GB, T=101: the first 100 steps of kinet_re5e4's clock, from its own 800-step run of the
+# same 2048^2 configuration, coarse-grained the same way; its frames equal kinet_re5e4's first
+# 101 to 5e-16 (docs/datasets/logs/reynolds_ladder_2d.md). The inner-loop config: a full run
+# over it takes seconds.
 #
 # NOT PHYSICALLY REPRESENTATIVE. These are the first 100 solver steps, before the flow has
 # developed: structures still span the domain, so a 16-cell translation scores an mse
-# damage of about 2e-4 on vorticity, against 1.4 at t=5000 on the full trajectory. Use this
-# config to exercise the code path quickly; use kinet_re5e4 for any physical conclusion.
+# damage of about 2e-4 on vorticity, against 1.4 at t=5000 on the full trajectory (measured on
+# the archived 256^2 run). Use this config to exercise the code path quickly; use kinet_re5e4
+# for any physical conclusion.
 defaults:
   - _re5e4_simulation
   - _self_
 
 name: kinet_re5e4_dev
 format: kinet_raw
-trajectory: D2Q9_shape-256-256_T-100_H-04a8a1
+trajectory: D2Q9_shape-256-256_T-100_H-7e761ca2_cg-2048
 
 time:
   reduction: 1    # all 100 frames

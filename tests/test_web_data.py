@@ -61,7 +61,7 @@ def test_the_fallback_fires_when_there_is_no_local_copy(web_cfg):
     )
     assert location.source == "url"
     assert location.url.startswith("https://portal.nersc.gov/")
-    assert location.url.endswith("D2Q9_shape-256-256_T-10000_H-dc804f.h5")
+    assert location.url.endswith("D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048.h5")
 
 
 def test_mse_evaluates_against_the_published_trajectory(web_cfg):
@@ -116,7 +116,7 @@ def test_the_dev_trajectory_is_published_too(tmp_path):
     trajectory = open_trajectory(job.dataset, job.paths)
     try:
         assert trajectory.is_remote
-        assert trajectory.source.endswith("D2Q9_shape-256-256_T-100_H-04a8a1.h5")
+        assert trajectory.source.endswith("D2Q9_shape-256-256_T-100_H-7e761ca2_cg-2048.h5")
         assert len(trajectory) == 101
         frame = trajectory.frame(1, ["density", "velocity", "vorticity"])
         assert np.isfinite(frame["density"]).all()

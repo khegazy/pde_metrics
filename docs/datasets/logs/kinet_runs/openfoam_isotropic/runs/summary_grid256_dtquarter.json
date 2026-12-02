@@ -1,0 +1,17 @@
+{
+ "runs": {
+  "c95586": {
+   "reference": "/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-25k_Ma-1en1_sim512_step0/c95586.h5",
+   "kind": "grid256_dtquarter",
+   "grid": 256,
+   "reached_last_step": true,
+   "last_saved_step": 5500,
+   "path": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid256_dtquarter/c95586/rollout.h5",
+   "case": "/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid256_dtquarter/cases/c95586",
+   "bytes": 88242400
+  }
+ },
+ "grid": 256,
+ "kind": "grid256_dtquarter",
+ "save_every_n": 100
+}

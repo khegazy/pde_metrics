@@ -1,0 +1,39 @@
+# The Re = 5e4 shear layer of kinet_re5e4 stored on 512^2 cells: the same 2048^2 simulation,
+# block-averaged onto 512^2 instead of 256^2, so kinet_re5e4 is exactly this file block-averaged
+# by two (to 1e-16; docs/datasets/logs/reynolds_ladder_2d.md, "The reference rebuilt on a fine
+# grid"). It holds every step of kinet_re5e4's clock, 10001 frames and 84 GB, so frame i is the
+# same physical time as frame i of kinet_re5e4 without a stride. Its estimated solver error on
+# 512^2 is the 2048^2 run's: 2e-4 of the fluctuation in density, 4e-4 in velocity and 5e-3 in
+# vorticity at the median frame of the window (the same log).
+defaults:
+  - _re5e4_simulation
+  - _self_
+
+name: kinet_re5e4_512
+format: kinet_raw
+trajectory: D2Q9_shape-512-512_T-10000_H-3534c871_cg-2048
+
+# What is evaluated (docs/recipes/add-a-dataset.md, step 3): the developed-flow window of
+# kinet_re5e4, frames 2000 to 10000, at every 400th frame: 21 frames, on the 256 analysis grid
+# shared with kinet_re5e4. Cut on 2026-11-27 from every 50th (161 frames; decision 17 of
+# dataset_specs/BUILD_ORDER.md): the 161 frames held only 7 to 12 independent samples
+# (METRIC_EVALUATION_CRITIQUE.md, finding 2), and matching kinet_re5e4 frame for frame had no
+# statistical reason. The native 512 grid is read with analysis_grid.resolution=null.
+# Measured on a shared login node, 2026-11-26, on the archived 512^2 run, per frame at 256 with
+# every severity level: degradations 5.5 to 5.9 s; metrics mse 0.04 s, wasserstein 5.6 s,
+# increment_w1_by_separation 16.4 s, energy_distance 27.4 s, spectral_energy_flux 32.1 s,
+# persistence_distance 34.0 s; persistence_wasserstein did not finish one frame in 900 s and, as
+# on kinet_re5e4, is not run on this ladder (its card). Full panel without it: about 122 s per
+# frame, so about 43 minutes for the 21 frames in one process. At the native 512 the
+# degradations alone take 76.5 s per frame. Read from disk: 8.4 MB per frame.
+analysis_resolution: 256
+
+time:
+  start: 2000
+  reduction: 400
+
+complexity:
+  params: {resolution: 512}
+
+notes: "Re=5e4, Ma=0.1, D2Q9 entropic BGK simulated on 2048^2 and stored block-averaged onto 512^2,
+  dimensionless units."

@@ -1,0 +1,8 @@
+version: 1
+case_path: doubly_periodic/shear_layer
+simulation_subdir: doubly_periodic/shear_layer/9688aa48
+identity_key: 9688aa48
+active:
+  full: tiers/full/rollout.h5
+  tiers: {}
+updated_at: '2026-11-28T08:14:15.081648+00:00'

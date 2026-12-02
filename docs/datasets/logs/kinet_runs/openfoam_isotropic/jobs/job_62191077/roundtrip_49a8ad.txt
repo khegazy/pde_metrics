@@ -1,0 +1,22 @@
+step       0: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.10e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.462
+step     500: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.43e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.476
+step    1000: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.21e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.474
+step    1500: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.02e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.496
+step    2000: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 5.98e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.472
+step    2500: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 5.91e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.450
+step    3000: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 5.31e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.437
+step    3500: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 5.84e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.506
+step    4000: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.48e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.490
+step    4500: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 5.96e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.376
+step    5000: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.67e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.326
+step    5500: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 7.06e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.447
+step    6000: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 7.11e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.528
+step    6500: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 8.31e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.571
+step    7000: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.38e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.616
+step    7500: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.50e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.635
+step    8000: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 7.04e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.620
+step    8500: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.24e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.497
+step    9000: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.58e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.464
+step    9500: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.46e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.448
+step   10000: max|u - block mean| / max|u| 0.00e+00; vorticity vs curl 6.14e-15; density - 1 0.0e+00; clock 0.0e+00; x-y swapped distance 1.351
+/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/staged/sys_Re-25k_Ma-1en1_sim512_candidates/49a8ad/openfoam.h5: 21 frames, worst {"u": 0.0, "w": 8.305424111861032e-15, "rho": 0.0, "clock": 0.0}, smallest swapped distance 1.326, ok True

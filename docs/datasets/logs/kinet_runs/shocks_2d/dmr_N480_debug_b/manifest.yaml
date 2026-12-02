@@ -1,0 +1,8 @@
+version: 1
+case_path: double_mach_reflection/default
+simulation_subdir: double_mach_reflection/default/3de3ca96
+identity_key: 3de3ca96
+active:
+  full: tiers/full/rollout.h5
+  tiers: {}
+updated_at: '2026-11-29T02:10:03.708573+00:00'

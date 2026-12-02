@@ -1,0 +1,10 @@
+job 62135180 on nid003776 start 2026-11-28T02:19:15-08:00
+name, memory.total [MiB], driver_version
+NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+kinet worktree /pscratch/sd/k/khegazy/kinet_worktrees/forced_drag commit 6126d8d4b0ae274b16b1b0ad4c1bd98d7b020265 branch datasets/forced-drag
+kinet worktree status (empty means clean):
+kinet.__file__ /pscratch/sd/k/khegazy/kinet_worktrees/forced_drag/kinet/__init__.py
+torch 2.15.0+cu132 cuda 13.2 h5py 3.16.0 numpy 2.5.4

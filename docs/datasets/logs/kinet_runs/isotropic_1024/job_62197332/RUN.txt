@@ -1,0 +1,30 @@
+# Isotropic candidates job 62197332
+slurm_job_id: 62197332
+sacct: 62197332|iso1024-real-c1|gpu_ss11|gpu_regular|m4790_g|2026-11-28T19:58:02|2026-11-28T20:58:29|2026-11-28T23:43:29|02:45:00|TIMEOUT|0:0|nid001325
+sbatch_exact (from /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_1024): sbatch --account=m4790 --constraint=gpu --qos=regular --nodes=1 --ntasks=1 --cpus-per-task=32 --gpus-per-node=1 --time=02:45:00 --job-name=iso1024-real-c1 --export=ALL,P=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024,ENV_SH=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/env.sh,FM_ROOT=/pscratch/sd/k/khegazy/fm_worktrees/isotropic_1024,MAXPOST=2 --output=/pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_1024/slurm_%j.out /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/run_realisations_job.sh 50k 1024 /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/c1 /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim1024 /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim1024_step0 cf7333 6729a8 3cf779
+args_file: /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/args_real_c1.txt (copied here)
+kinet: e67a1136e8a0312d21070b6ccd48c2de195afa1c branch ; uncommitted changes: none
+torch: 2.15.0+cu132
+environment: source /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/env.sh   # kinet .venv unchanged, KINET_PROJECT, caches on scratch
+working_directory: /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_1024/job_62197332
+steps (rc and wall time from the Slurm output of run_realisations_job.sh):
+  job 62197332 on nid001325 start 2026-11-28T21:03:11-08:00 Re 50k (50000.0) grid 1024
+  name, memory.total [MiB], driver_version
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  kinet e67a1136e8a0312d21070b6ccd48c2de195afa1c dirty=0
+  cf7333 simulate rc=0 wall_s=1204
+  6729a8 simulate rc=0 wall_s=1674
+  3cf779: /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim1024/3cf779.h5 exists, skipped
+  [2026-11-29T07:43:29.083] error: *** JOB 62197332 ON nid001325 CANCELLED AT 2026-11-29T07:43:29 DUE TO TIME LIMIT ***
+invocation 1:
+  command: --re 50k --kinds grid1024 --keys cf7333,6729a8,3cf779 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/c1
+  kind grid1024: grid 1024^2, Re 50000 (reference 50000 x 1.0), collision entropic, steps 40000, io.save_every_n 4; device NVIDIA A100-SXM4-40GB; kinet commit recorded by the driver e67a1136e8a0312d21070b6ccd48c2de195afa1c; simulator build 54.98 s
+    composed config: job_62197332/Re-50k_grid1024.json; overrides: case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1 ++case.discretization.spatial.grid=[1024,1024] ++case.discretization.temporal.grid=40000 ++case.physics.parameters.reynolds=50000.0 ++case.physics.parameters.initialization_policy=equilibrium ++case.lattice.use_static_weights=true ++io.save_every_n=4 ++io.record_populations=false ++io.record_equilibria=false ++launch.device=cuda ++launch.compile=true task=simulate ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/c1/Re-50k/grid1024/_kinet_data_root
+    runs (reference key | stop_reason | status | last saved step | saved frames | reached | IC max diff rho, u | rollout wall s | bytes | path | error):
+      cf7333 | completed | complete | 40000 | 10001 | True | 5.551115123125783e-16, 1.8041124150158794e-16 | 799.02 | 251715215461 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/c1/Re-50k/grid1024/cf7333/rollout.h5 | None
+      6729a8 | completed | complete | 40000 | 10001 | True | 5.551115123125783e-16, 1.8041124150158794e-16 | 1219.17 | 251715215461 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/c1/Re-50k/grid1024/6729a8/rollout.h5 | None
+every run reached its last step: True
+checkpoints: the driver deletes <run>/sim_checkpoints after each run; remaining: none

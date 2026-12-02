@@ -1,0 +1,63 @@
+# Shared by every realisation of decaying two-dimensional isotropic turbulence: Ma = 0.1, D2Q9
+# entropic BGK with kinet's entropic stabiliser and entropic equilibrium, doubly periodic. Each
+# realisation is simulated on 1024^2 cells for 40000 steps, started from the stored step-0 field of
+# the archive run of the same key (kinet's random-mode initial condition, k0 = 4, from that run's
+# seed), and stored by kinet's coarse graining (block mean over 4 x 4 cells, every fourth step;
+# root attribute `time_stride: 4`) on 256^2 cells as 1001 frames, every 10th coarse step with the
+# initial condition as frame 0, ending at dimensionless time 2.2553; converted by
+# `python -m fmeval.data.convert_kinet`. 1024^2 was Kareem's choice of 2026-11-28 ("run at 1024"),
+# checked against 2048^2 (docs/datasets/logs/decaying_isotropic_2d.md, section 10).
+# One option per Reynolds number states its folder and a default realisation; another realisation
+# that exists on 1024^2 is chosen with `dataset.trajectory=<key>` (each option lists those keys; 18 of
+# the 31, docs/datasets/decaying_isotropic_2d.md).
+#
+# A file whose name starts with `_` is a fragment inherited through a `defaults:` list, not a
+# dataset you can select.
+format: kinet_raw
+
+# pressure is the weakly compressible gauge (rho - 1) c_s^2 and is not converted.
+fields: [density, velocity, vorticity]
+
+complexity:
+  family: decaying_isotropic_2d
+  params: {mach: 0.1, dim: 2, resolution: 256}
+
+# What is evaluated (docs/recipes/add-a-dataset.md step 3; measured 2026-11-26, details and
+# numbers in docs/datasets/logs/decaying_isotropic_2d.md, section 3). The same window at every
+# Reynolds number, so frame i is the same physical time on all three.
+#
+# - Window, frames 150 to 599 (t = 0.34 to 1.35): developed decaying turbulence. Frames 0 to
+#   149 are dropped: frame 0 is a random-phase field with no content above |k| = 32, the
+#   small scales and kinet's start-up transient take about one initial turnover time (115 to
+#   127 frames) to form, and on a random-phase field the Gaussian impostor is nearly the truth.
+#   Frames 600 to 1000 are dropped: the energy peak sits at the box scale (|k| = 1) and the
+#   turnover time grows to 270 to 400 frames, a slowly evolving condensate that adds few
+#   independent states. It is still readable with dataset.time.start=600 dataset.time.stop=null.
+# - Stride 50 frames (500 solver steps), 9 frames per trajectory (cut from 25 on 2026-11-27,
+#   decision 17 of dataset_specs/BUILD_ORDER.md). The integrated autocorrelation time of mse's
+#   paired step inside the window is 57 to 70 frames (Bartlett window of 100 frames;
+#   Politis-White block length 41), so each trajectory holds about 6 to 11 independent samples
+#   and a stride of 50 keeps about one frame per autocorrelation time. Nine frames are too few
+#   for one trajectory's statistics; the five trajectories are analysed together.
+# - Trajectories: the first five drawn at each Reynolds number, swept with
+#   `-m dataset.trajectory=<k1>,...,<k5>` (the keys are listed in each option) and gathered with
+#   `fmeval.io.combine_runs(<folders>, stamp, across="trajectory")`, which the analysis reads as
+#   one sample of 45 frames: independent realisations are independent samples, frames within one
+#   are not (TEST_DESCRIPTION.md, "Several trajectories of one dataset").
+# - Analysis grid 128. It loses at most 2% of the enstrophy, and 3 to 8% of the palinstrophy at
+#   Re 1.25e4 and 2.5e4 but about 30% at Re 5e4, and the full panel costs a third of the native
+#   grid's.
+# - Cost on the login node at 128: about 34 s of metric time per frame for the panel without
+#   persistence_wasserstein (persistence_distance 11 s, energy_distance 9 s, wasserstein 2 s,
+#   mse 0.01 s), so the 135 frames of the five trajectories at three Reynolds numbers take about
+#   1.3 h in one process. persistence_wasserstein would add 33 to 530 s per frame at 128
+#   (issues/144); `dataset.slow_metrics` can give it a coarser grid or fewer frames, which no
+#   one has chosen here yet.
+analysis_resolution: 128
+
+time:
+  start: 150
+  stop: 600
+  reduction: 50
+
+notes: "Decaying 2D isotropic turbulence, Ma=0.1, D2Q9 entropic BGK, simulated on 1024^2 and stored on 256^2, one initial field per trajectory, dimensionless units."

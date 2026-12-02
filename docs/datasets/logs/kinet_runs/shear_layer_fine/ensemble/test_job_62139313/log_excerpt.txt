@@ -1,0 +1,5 @@
+ isothermal_consistency            0.33333  gamma*R*theta == lat_ref_temperature        PASS
+[2026-11-28 02:35:40] start-state consistency: {'start_state': '/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble_test/_start_states/start_state_N2048_step00050.npz', 'spinup_steps': 400, 'spinup_wall_s': 28.07, 'max_abs_u': 0.05775949241076603, 'max_abs_u_minus_moment_of_F': 2.7755575615628914e-17, 'max_abs_block_rho_minus_reference': 0.0, 'max_abs_block_u_minus_reference': 0.0}
+Traceback (most recent call last):
+    raise AttributeError(
+AttributeError: 'LBMSolver' object has no attribute 'compute_equilibrium_distributions'. Did you mean: 'compute_equilibrium_populations'?

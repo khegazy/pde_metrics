@@ -82,14 +82,38 @@ that does nothing at all, is flagged `severity_degenerate`. If a whole degradati
 collapses on the new data, its list of strengths needs a range suited to that dataset —
 and that is a finding worth recording rather than routing around.
 
-## 3. Decide the developed-flow window
+## 3. Decide what part of the dataset is evaluated
 
-A metric's page may only cite physically meaningful data. Decide from the physics where
-along the trajectory the flow has become properly developed — for the kinet run that was
-`start=2000` — and how densely to sample that window (`reduction`). Record both the
-decision and the reasoning as comments in the dataset's YAML file. This is a person's
-decision to make; if you are an agent, propose a window with your reasoning and stop
-there.
+Every metric runs on every dataset, so the part of a dataset that is evaluated sets the cost
+of the whole panel. Choose it to balance three things (Kareem, 2026-11-26):
+
+1. **Enough evaluations for a good measurement.** The rank statistics are computed per frame
+   and never pooled across frames, so their precision comes from independent frames. Frames
+   closer together than the integrated autocorrelation time add cost, not information: on
+   `kinet_re5e4` the 161 frames of the default window hold 7 to 12 independent samples, at an
+   autocorrelation time of 13 to 23 frames (`METRIC_EVALUATION_CRITIQUE.md`, finding 2).
+   Independent trajectories or seeds are independent samples outright.
+2. **The most distinguishing parts.** Keep the windows, trajectories and features where the
+   dataset does what it exists for, the developed flow, the shock while it is present, the
+   regime a test targets, and drop transients, near-duplicates and degenerate stretches. A
+   dataset that serves several purposes may keep a few named windows rather than everything.
+3. **Evaluation time and disk.** Measure the cost of one frame with a cheap metric and with
+   the most expensive one that runs on the dataset (for example `persistence_wasserstein`,
+   `variogram_score`, `wasserstein`), project the full panel, and keep stored data to what is
+   evaluated. An analytic reader stores nothing, but its grid and frame count still set the
+   time.
+
+Use the existing selectors rather than new ones: `dataset.time.start`, `stop`, `reduction`
+and `max_frames`; `frame_stride` on the reader; the dataset's own analysis grid,
+`analysis_resolution` (the command line's `analysis_grid.resolution` still overrides it);
+`exclude_degradations`, a ladder entry undefined or pathological on the dataset with the reason,
+which every run records; `slow_metrics`, a coarser grid or every Nth frame for a named slow
+metric; and, for a dataset of many trajectories, the list of trajectories kept, whose runs
+`fmeval.io.combine_runs(..., across="trajectory")` gathers for an analysis that pools them
+(their schema is `DatasetConfig` in `fmeval/config.py`). A small dataset may be kept whole. Write
+the choice and the reasoning, with the measured costs, as comments in the dataset's YAML file
+and in its log (step 7). The agent that adds the dataset makes this decision and records it;
+a person may override it.
 
 ## 4. Register it as citable evidence
 
@@ -131,20 +155,133 @@ anything.
 ## 6. Write its page and draw its dynamics
 
 Every dataset config appears on the page of its physical problem, `docs/datasets/<family>.md`,
-named by the config's `complexity.family`; a test enforces it. A new variation of an existing
-problem joins that page's table. A new problem gets a page of its own, linked from
-`docs/datasets/README.md`. Say what the problem is and what the evaluation measurably sees on
-it. A computed dataset also gives its equations, each cited to its source with the equation
-number. Draw its fields over time with
+named by the config's `complexity.family` (`fmeval.config.dataset_family`); a test enforces it.
+A new variation of an existing problem joins that page. A new problem gets a page of its own,
+linked from `docs/datasets/README.md`. The readers are researchers who know fluid dynamics or
+machine learning but not this repository: write plain, complete sentences and define each
+technical term where it is first used.
+
+**The page standard.** After the title and any opening note, a page has these second-level
+sections, with exactly these headings, in this order, before any other section:
+
+1. `## The problem`: what the flow or field is.
+2. `## What it tests`: which dynamics or behaviours metrics are tested on with it; on a page
+   with several configurations, per configuration (a table is fine).
+3. `## Why this is the right test`: why it is a sound test of them (an exact answer is known, a
+   property is controlled, the feature of interest is isolated), and its limits.
+4. `## How it was generated`: the solver or the closed form, and a table of the key
+   configuration variables, the ones a reader needs to understand or reproduce the data, with
+   their values and where each is set. A simulated dataset names the code that generated it,
+   with its repository and commit (or says that the commit is not recorded), in the text and in
+   a row of that table. The in-house solver is called NeurDE in prose, while identifiers keep
+   `kinet` (configuration names, the reader `kinet_raw`, data paths, `kinet_runs/`). Each configuration links to its config file, and a
+   simulated one also to its solver configuration under `docs/datasets/logs/kinet_runs/`.
+   Those files are not published, so link them on GitHub through the site's `repo_url`, as
+   `https://github.com/khegazy/pde_metrics/blob/main/configs/dataset/<name>.yaml`
+   (`docs/ideas/README.md` links issues the same way).
+5. `## The dynamics`: one video, or, where the configurations are visibly different setups,
+   one per setup, each captioned with its configuration; then the still figures; then, for each
+   configuration that scores a second field against its reference, the still of the two side by
+   side.
+
+Every other section (equations, boundaries, what the evaluation sees, references) follows these
+five. The site appends a sixth, `## Metrics tested on it`, when it is built (`docs/gen_pages.py`,
+from the `experiments` records in `docs/catalog.json`), so never list metrics on a page by hand.
+
+**Writing it.** Take what it tests and why it is the right test first from the dataset's log,
+its specification under `dataset_specs/` and `dataset_specs/BUILD_ORDER.md`. Move and
+reorganise text that exists rather than rewriting it: lose no information, change no number,
+keep every configuration named in backticks and every link working. Where the notes leave a
+gap, research it and fill it, citing every fact that is not common graduate-level knowledge,
+with author, year, venue, a link, and the equation, section or figure number of a key result,
+in the page's `## References`. Open and read every source in the session in which you cite it;
+never cite from memory, and a source you could not open is not cited. Mark your own reasoning
+as reasoning. Equations use only the dollar forms, and never write the word "rung"
+(`tests/test_documentation.py`). Record in the log (step 7) what you changed and which gaps you
+filled from which sources.
+
+**The figures and the video.** Draw them with
 
 ```bash
-python -m fmeval.cards dynamics <name>
+python -m fmeval.cards dynamics <name>                    # stills: up to five frames of the time selection
+python -m fmeval.cards dynamics <name> --video <channel>  # 2D: one channel, e.g. vorticity, velocity_x
+python -m fmeval.cards dynamics <name> --video            # 1D: every field, as line plots
+python -m fmeval.cards dynamics <name> --scored <channel> # the reference beside what is scored against it
+python -m fmeval.cards dynamics <name> --scored           # 1D, or uniform across y: every channel, as lines
 ```
 
-which writes the figures, and the numbers behind them, to `docs/datasets/_generated/`. Commit
-both. Never draw or edit them by hand.
+which write to `docs/datasets/_generated/`, each with the numbers behind it in a JSON beside it.
+Every picture shows the fields the metrics receive: each frame goes through
+`fmeval.remap.onto_analysis_grid` with the configuration's analysis grid, as in the evaluation,
+with derived fields recomputed, so a configuration with an analysis grid coarser than its stored
+grid is drawn on the analysis grid. Each JSON records the stored grid, the analysis grid and the
+factor between them, and every caption names the grid drawn.
+Where a configuration evaluates too few frames to show motion but its run saved more, add
+`--override KEY=VALUE` (repeatable) to the video command to draw those frames, for example
+`--override dataset.time.start=0` or `--override dataset.path=<the densely saved frames>`; the
+JSON records the overrides, and the caption states them.
+The video takes every Nth stored frame from the first to the last evaluated frame, N the
+smallest stride that keeps at most `N_VIDEO_FRAMES` (120), or the N of `--stride N` for a
+slideshow of fewer frames; `time.reduction` is not used. A video may show more frames than are
+tested, and its caption then says which frames testing uses. Every
+frame shares one colour range (2D) or one pair of axis limits (1D). It is VP9 in WebM, yuv420p,
+600 by 500 pixels, about ten seconds at up to 12 frames a second, and needs ffmpeg with the
+`libvpx-vp9` encoder on the path. A committed video may not pass `VIDEO_MAX_BYTES` (2 MB; a test
+checks it); aim well under 1 MB. For a dataset with visibly different setups, make one video per
+setup. Commit the figures, the videos and their JSON; never draw or edit them by hand. Embed a
+video with plain HTML, give a plain link to the file as the fallback for browsers that cannot
+play WebM (Safari before 16, Safari on iOS before 17.4), and caption it in one sentence naming
+the configuration, the field, the frames with their stride, and the command that made it:
 
-## 7. Finish
+```html
+<video controls muted loop playsinline preload="metadata" width="600" style="max-width: 100%; height: auto" src="../_generated/<name>_dynamics.webm"></video>
+```
+
+The `src` starts with `../` because the site serves each page as a directory
+(`datasets/<family>/`) and does not rewrite a path inside HTML, as it does a Markdown link; the
+fallback link is Markdown, `[download it](_generated/<name>_dynamics.webm)`.
+
+**What is scored, side by side.** A configuration whose reader scores a second field against its
+reference, a prediction or a candidate run (`predictions()`) or ensemble members, gets one more
+still from `--scored <channel>`: at the last frame it evaluates, the reference beside the
+prediction or the first four members (`N_MEMBERS_SHOWN`), on one colour range, each panel titled
+with what it is, and below each its difference from the reference on one signed range; `--override` applies as to a video, for example the common analysis grid a run
+pooling several grids uses. A one-dimensional configuration, or one whose every field is uniform
+across y to round-off (a tube a few cells across, such as `kinet_sod_refinement`), is drawn as
+lines along x instead, every channel when `--scored` names none: per channel, the reference and
+what is scored on one axes and the differences on a second axes below, each line the mean across
+y, which there equals every row. Embed it in `## The dynamics` with a one-sentence caption.
+
+## 7. Keep the dataset's log
+
+Every dataset has a log beside its page, `docs/datasets/logs/<page>.md`, one per page and so
+one per physical problem, with a section per configuration. Its reader is the next agent who
+updates the dataset: it records why the dataset is in its current form, so that agent does
+not undo a deliberate choice or repeat a dead end. The log is not published on the site
+(`exclude_docs` in `mkdocs.yml`), but the documentation tests check it like any page.
+
+Write it in the same change that adds or alters the dataset, and append to it on every later
+change; never rewrite an old entry, add a new one that supersedes it. It holds:
+
+1. **What the dataset is for**: which tests, metrics or experiments need it, with the
+   specification or issue that asked for it.
+2. **How it is treated**: the source (path, provenance, solver and its configuration, or the
+   closed form and its citation), the reader and options, fields kept and dropped, grid,
+   boundary per axis, and any conversion. A kinet run's configuration, provenance and command
+   go in `docs/datasets/logs/kinet_runs/<dataset>/`, by the rule in that folder's README, and
+   the log points there.
+3. **What part is evaluated** (step 3): the windows, stride, trajectories and analysis grid
+   kept, the number of independent samples they give, the measured cost per frame with a cheap
+   and an expensive metric, the projected time of the full panel, the disk used, and why this
+   balance was chosen over keeping more or less.
+4. **Decisions and why**: every choice a later agent might question, with the alternatives
+   considered, the reason the one taken won, who made it (the user, or the agent), and how to
+   reverse it.
+5. **Log entries**, newest last, each dated: what was done (files, commands, data written),
+   how it was verified, and what was not verified.
+6. **Open points**: what is known to be missing or doubtful.
+
+## 8. Finish
 
 ```bash
 pytest                      # includes the reader contract and card checks

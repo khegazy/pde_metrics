@@ -1,0 +1,767 @@
+{
+ "grid": 2048,
+ "start_step_256": 8000,
+ "reference": null,
+ "u_rms": 0.055905120771231845,
+ "kmax": 16.0,
+ "save_every_256": 10,
+ "kinet_commit": "e67a1136e8a0312d21070b6ccd48c2de195afa1c",
+ "consistency": {
+  "start_state": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/_start_states/start_state_N2048_step08000.npz",
+  "spinup_steps": 64000,
+  "spinup_wall_s": 867.02,
+  "max_abs_u": 0.09089277082005584,
+  "max_abs_u_minus_moment_of_F": 4.163336342344337e-17
+ },
+ "device": "NVIDIA A100-SXM4-40GB",
+ "runs": [
+  {
+   "name": "member_00_amp1e-03",
+   "member": 0,
+   "seed": [
+    20261127,
+    8000,
+    0
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 664.11,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_00_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123185e-05,
+    "spectral_divergence_over_vorticity": 2.1528620408061903e-14,
+    "energy_fraction_outside_band": 1.3461589257239128e-31
+   },
+   "momentum_err": 3.191891195797325e-16,
+   "density_err": 8.881784197001252e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_00_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.999992933857774,
+    2.0000069798614573
+   ],
+   "coarse_grain_wall_s": 115.43,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_01_amp1e-03",
+   "member": 1,
+   "seed": [
+    20261127,
+    8000,
+    1
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 710.35,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_01_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123184e-05,
+    "spectral_divergence_over_vorticity": 2.2787030686590152e-14,
+    "energy_fraction_outside_band": 1.3555492218191756e-31
+   },
+   "momentum_err": 3.3306690738754696e-16,
+   "density_err": 1.1102230246251565e-15,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_01_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929439558937,
+    2.0000069907386604
+   ],
+   "coarse_grain_wall_s": 92.63,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_02_amp1e-03",
+   "member": 2,
+   "seed": [
+    20261127,
+    8000,
+    2
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 699.93,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_02_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123185e-05,
+    "spectral_divergence_over_vorticity": 2.8236840787005674e-14,
+    "energy_fraction_outside_band": 1.355821207543429e-31
+   },
+   "momentum_err": 3.2959746043559335e-16,
+   "density_err": 8.881784197001252e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_02_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929417499203,
+    2.0000069628305828
+   ],
+   "coarse_grain_wall_s": 90.58,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_03_amp1e-03",
+   "member": 3,
+   "seed": [
+    20261127,
+    8000,
+    3
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 699.86,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_03_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.5905120771231856e-05,
+    "spectral_divergence_over_vorticity": 2.2108565439692057e-14,
+    "energy_fraction_outside_band": 1.3409466066126479e-31
+   },
+   "momentum_err": 2.983724378680108e-16,
+   "density_err": 8.881784197001252e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_03_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.999992935042192,
+    2.0000069638002955
+   ],
+   "coarse_grain_wall_s": 91.42,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_04_amp1e-03",
+   "member": 4,
+   "seed": [
+    20261127,
+    8000,
+    4
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 700.52,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_04_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123184e-05,
+    "spectral_divergence_over_vorticity": 2.119523759718582e-14,
+    "energy_fraction_outside_band": 1.3571933160859074e-31
+   },
+   "momentum_err": 3.122502256758253e-16,
+   "density_err": 1.1102230246251565e-15,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_04_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929333091562,
+    2.000006986994525
+   ],
+   "coarse_grain_wall_s": 97.63,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_05_amp1e-03",
+   "member": 5,
+   "seed": [
+    20261127,
+    8000,
+    5
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 704.67,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_05_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123185e-05,
+    "spectral_divergence_over_vorticity": 2.4415663789344638e-14,
+    "energy_fraction_outside_band": 1.364993790134714e-31
+   },
+   "momentum_err": 3.0878077872387166e-16,
+   "density_err": 8.881784197001252e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_05_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929454946284,
+    2.0000070121698927
+   ],
+   "coarse_grain_wall_s": 91.35,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_06_amp1e-03",
+   "member": 6,
+   "seed": [
+    20261127,
+    8000,
+    6
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 701.07,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_06_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.5905120771231856e-05,
+    "spectral_divergence_over_vorticity": 2.2716913566218607e-14,
+    "energy_fraction_outside_band": 1.3642108984710684e-31
+   },
+   "momentum_err": 3.2612801348363973e-16,
+   "density_err": 8.881784197001252e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_06_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929333861184,
+    2.0000070117239153
+   ],
+   "coarse_grain_wall_s": 90.83,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_07_amp1e-03",
+   "member": 7,
+   "seed": [
+    20261127,
+    8000,
+    7
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 702.43,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_07_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123185e-05,
+    "spectral_divergence_over_vorticity": 2.2873213434369524e-14,
+    "energy_fraction_outside_band": 1.3534960083317634e-31
+   },
+   "momentum_err": 3.3306690738754696e-16,
+   "density_err": 8.881784197001252e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_07_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929405118593,
+    2.0000069921202326
+   ],
+   "coarse_grain_wall_s": 90.27,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_08_amp1e-03",
+   "member": 8,
+   "seed": [
+    20261127,
+    8000,
+    8
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 700.07,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_08_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123184e-05,
+    "spectral_divergence_over_vorticity": 1.894773990008723e-14,
+    "energy_fraction_outside_band": 1.3390580900748975e-31
+   },
+   "momentum_err": 3.191891195797325e-16,
+   "density_err": 1.1102230246251565e-15,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_08_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929332166317,
+    2.000006985520709
+   ],
+   "coarse_grain_wall_s": 90.5,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_09_amp1e-03",
+   "member": 9,
+   "seed": [
+    20261127,
+    8000,
+    9
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 701.84,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_09_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123184e-05,
+    "spectral_divergence_over_vorticity": 2.2105070716634922e-14,
+    "energy_fraction_outside_band": 1.3481094407881582e-31
+   },
+   "momentum_err": 3.2612801348363973e-16,
+   "density_err": 9.992007221626409e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_09_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929342043319,
+    2.000007006676702
+   ],
+   "coarse_grain_wall_s": 90.48,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_10_amp1e-03",
+   "member": 10,
+   "seed": [
+    20261127,
+    8000,
+    10
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 699.55,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_10_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.5905120771231856e-05,
+    "spectral_divergence_over_vorticity": 2.2418935092239473e-14,
+    "energy_fraction_outside_band": 1.349158076827178e-31
+   },
+   "momentum_err": 3.2612801348363973e-16,
+   "density_err": 8.881784197001252e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_10_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929176268456,
+    2.0000069942298304
+   ],
+   "coarse_grain_wall_s": 91.41,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_11_amp1e-03",
+   "member": 11,
+   "seed": [
+    20261127,
+    8000,
+    11
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 700.61,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_11_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123185e-05,
+    "spectral_divergence_over_vorticity": 1.8736623586575168e-14,
+    "energy_fraction_outside_band": 1.3545613825389194e-31
+   },
+   "momentum_err": 3.0531133177191805e-16,
+   "density_err": 8.881784197001252e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_11_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.99999293204575,
+    2.000006997648632
+   ],
+   "coarse_grain_wall_s": 91.95,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_12_amp1e-03",
+   "member": 12,
+   "seed": [
+    20261127,
+    8000,
+    12
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 701.91,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_12_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.5905120771231856e-05,
+    "spectral_divergence_over_vorticity": 2.519757964557504e-14,
+    "energy_fraction_outside_band": 1.3339722745181783e-31
+   },
+   "momentum_err": 3.0487765090292385e-16,
+   "density_err": 1.1102230246251565e-15,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_12_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929230910456,
+    2.0000070004451227
+   ],
+   "coarse_grain_wall_s": 90.42,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_13_amp1e-03",
+   "member": 13,
+   "seed": [
+    20261127,
+    8000,
+    13
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 701.93,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_13_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123185e-05,
+    "spectral_divergence_over_vorticity": 2.0700552305591274e-14,
+    "energy_fraction_outside_band": 1.3351027576692585e-31
+   },
+   "momentum_err": 2.983724378680108e-16,
+   "density_err": 9.992007221626409e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_13_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929266829743,
+    2.0000069864128482
+   ],
+   "coarse_grain_wall_s": 91.88,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_14_amp1e-03",
+   "member": 14,
+   "seed": [
+    20261127,
+    8000,
+    14
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 702.0,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_14_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123185e-05,
+    "spectral_divergence_over_vorticity": 1.9396391600767058e-14,
+    "energy_fraction_outside_band": 1.3659127444704961e-31
+   },
+   "momentum_err": 3.0531133177191805e-16,
+   "density_err": 8.881784197001252e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_14_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929392979272,
+    2.0000069721396674
+   ],
+   "coarse_grain_wall_s": 90.88,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_15_amp1e-03",
+   "member": 15,
+   "seed": [
+    20261127,
+    8000,
+    15
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 702.37,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_15_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123185e-05,
+    "spectral_divergence_over_vorticity": 2.1461530083684422e-14,
+    "energy_fraction_outside_band": 1.3489818848639517e-31
+   },
+   "momentum_err": 3.191891195797325e-16,
+   "density_err": 8.881784197001252e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_15_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929294186112,
+    2.0000070038735895
+   ],
+   "coarse_grain_wall_s": 89.91,
+   "fine_deleted": true
+  },
+  {
+   "name": "member_16_amp1e-03",
+   "member": 16,
+   "seed": [
+    20261127,
+    8000,
+    16
+   ],
+   "amplitude": 0.001,
+   "steps_256": 5000,
+   "stop_reason": "completed",
+   "accepted_steps": 40000,
+   "kinet_rollout_status": "complete",
+   "last_saved_step": 40000,
+   "reached_last_step": true,
+   "rollout_wall_s": 700.12,
+   "fine_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_16_amp1e-03/rollout.h5",
+   "fine_bytes": 117846760668,
+   "perturbation_checks": {
+    "rms": 5.590512077123185e-05,
+    "spectral_divergence_over_vorticity": 2.2913578314554455e-14,
+    "energy_fraction_outside_band": 1.329784851668059e-31
+   },
+   "momentum_err": 3.139849491518021e-16,
+   "density_err": 8.881784197001252e-16,
+   "coarse_path": "/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/ensemble/start_08000/member_16_amp1e-03/rollout_coarse-256-256.h5",
+   "coarse_bytes": 1051096690,
+   "coarse_frames": 500,
+   "coarse_shape": [
+    1,
+    2,
+    500,
+    256,
+    256
+   ],
+   "coarse_last_time_minus_fine": 0.0,
+   "coarse_last_frame_block_mean_departure": 0.0,
+   "alpha_range_every_10th_saved_frame": [
+    1.9999929372151326,
+    2.0000069887588996
+   ],
+   "coarse_grain_wall_s": 37.93,
+   "fine_deleted": true
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+Re 1e6, 1024^2 against 2048^2, frames 2000-10000 every 50 that both runs recorded (140 of 161; the 2048 run was resumed at step 71214 of its own clock, after which its frames are off the common clock until its last)
+ grid 128: d(1024,2048) median / largest: density 8.9e-04 / 6.8e-03; velocity 2.3e-03 / 1.2e-02; vorticity 3.3e-02 / 1.6e-01
+   energy 1.6e-05 / 2.8e-05; enstrophy 5.5e-04 / 6.6e-03; octave shells (median/largest): 1.3e-05/1.4e-04  1.3e-04/5.2e-04  3.2e-04/2.9e-03  2.0e-03/1.4e-02  3.8e-03/1.3e-01  7.9e-03/2.0e-01  1.3e-02/3.2e-01
+ grid 256: d(1024,2048) median / largest: density 9.3e-04 / 6.9e-03; velocity 2.8e-03 / 1.2e-02; vorticity 7.7e-02 / 2.6e-01
+   energy 1.6e-05 / 2.3e-05; enstrophy 1.5e-03 / 7.2e-03; octave shells (median/largest): 1.3e-05/1.4e-04  1.3e-04/5.2e-04  3.3e-04/2.9e-03  2.0e-03/1.4e-02  3.4e-03/1.3e-01  7.3e-03/2.1e-01  1.1e-02/3.6e-01  5.1e-02/5.1e-01
+ grid 1024: d(1024,2048) median / largest: density 1.1e-03 / 6.9e-03; velocity 3.4e-03 / 1.3e-02; vorticity 1.8e-01 / 3.9e-01
+   energy 1.5e-05 / 2.3e-05; enstrophy 2.4e-03 / 5.1e-03; octave shells (median/largest): 1.3e-05/1.4e-04  1.3e-04/5.2e-04  3.3e-04/2.9e-03  2.0e-03/1.4e-02  3.3e-03/1.3e-01  7.1e-03/2.2e-01  1.0e-02/3.6e-01  4.6e-02/5.5e-01

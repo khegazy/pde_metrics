@@ -1,0 +1,17 @@
+
+=== stored grid 256^2: relative L2 difference, rms(a - b) / rms(b')
+
+-- statistics against the finest (1024): relative difference of energy, enstrophy, octave-shell energy k=1,2,4,8,16,32,64,128; vortex-core separation (256 cells) and relative circulation, + and -
+
+-- old file against run old-1024 at 256 (density, velocity, vorticity)
+       0  0.0000  1.238e+00  3.648e-03  1.736e-02
+    1000  0.2255  2.323e-03  3.642e-03  1.737e-02
+    2000  0.4511  6.465e-03  3.925e-03  2.064e-02
+    3000  0.6766  9.773e-03  1.038e-02  1.051e-01
+    4000  0.9021  7.457e-03  1.480e-02  2.236e-01
+    5000  1.1276  7.458e-03  1.399e-02  2.647e-01
+    6000  1.3532  1.240e-02  1.427e-02  2.788e-01
+    7000  1.5787  2.489e-02  2.344e-02  3.942e-01
+    8000  1.8042  2.027e-02  2.435e-02  4.394e-01
+    9000  2.0297  1.897e-02  2.589e-02  4.764e-01
+   10000  2.2553  1.889e-02  3.080e-02  5.009e-01

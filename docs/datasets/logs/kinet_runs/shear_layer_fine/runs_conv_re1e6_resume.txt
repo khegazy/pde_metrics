@@ -1,0 +1,2 @@
+# Resume of re1e6_N2048 (stopped by the walltime guard at step 71214 in job 62136447).
+re1e6_N2048 simulate case=doubly_periodic/shear_layer ++case.discretization.spatial.grid=[2048,2048] ++case.discretization.temporal.grid=80000 ++case.physics.parameters.reynolds=1000000 ++case.lattice.use_static_weights=false ++io.save_every_n=400 ++io.record_populations=false ++io.record_equilibria=false ++io.viz.vtkhdf_sidecar=false paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/conv_re1e6

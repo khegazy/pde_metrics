@@ -21,7 +21,10 @@ import yaml
 from degradations import registry as deg_registry
 from fmeval import REPO
 from fmeval import analysis as an
+from fmeval.cards.catalog import metrics_tested_markdown
+from fmeval.cards.dataset_figures import FIGURES
 from fmeval.cards.prose import check_math
+from fmeval.config import dataset_family
 from fmeval.io import RunFolder, copy_documentation
 from fmeval.pipeline import RESULT_DTYPES
 from fmeval.report import driver  # noqa: F401  (imports the renderer modules)
@@ -447,15 +450,11 @@ def test_an_idea_or_dataset_page_follows_the_site_conventions(page):
 def test_every_dataset_is_on_the_page_of_its_problem(config):
     """One page per physical problem, holding every configuration of it.
 
-    The page is named by the config's ``complexity.family``, which a fragment may supply, so
-    the family is read through the defaults chain. Both the page and the index link must
+    The page is named by the config's ``complexity.family`` (``dataset_family``, which the
+    site also uses to put each page's metrics on it). Both the page and the index link must
     exist, and the page must name the configuration.
     """
-    chain, family = [config], None
-    while family is None and chain:
-        data = yaml.safe_load((REPO / "configs" / "dataset" / chain.pop()).read_text())
-        family = (data.get("complexity") or {}).get("family")
-        chain += [f"{d}.yaml" for d in data.get("defaults", []) if d != "_self_"]
+    family = dataset_family(config.removesuffix(".yaml"))
     assert family, f"configs/dataset/{config} has no complexity.family"
     page = DATASETS / f"{family}.md"
     assert page.is_file(), (
@@ -467,6 +466,69 @@ def test_every_dataset_is_on_the_page_of_its_problem(config):
     assert f"({family}.md)" in (DATASETS / "README.md").read_text(), (
         f"docs/datasets/README.md does not link {family}.md"
     )
+
+
+#: The five sections of the dataset-page standard, in order, with the recipe's exact headings
+#: (docs/recipes/add-a-dataset.md, step 6, "The page standard"). The recipe states them in
+#: prose, so they are written here once and the test checks the recipe still names each.
+PAGE_STANDARD_HEADINGS = ("## The problem", "## What it tests", "## Why this is the right test",
+                          "## How it was generated", "## The dynamics")
+
+
+@pytest.mark.parametrize("page", sorted(p.name for p in DATASETS.glob("*.md")
+                                        if p.name != "README.md"))
+def test_a_dataset_page_follows_the_page_standard(page):
+    """A dataset page opens with the standard's five second-level sections, exactly as the
+    recipe words them and in its order, before any other; and every video it embeds names a
+    file under ``docs/datasets/_generated/`` with the JSON of its numbers beside it.
+
+    A page without a video (its frames are independent draws, or it is one static frame) is
+    held only to the headings.
+    """
+    recipe = (REPO / "docs" / "recipes" / "add-a-dataset.md").read_text()
+    assert all(f"`{heading}`" in recipe for heading in PAGE_STANDARD_HEADINGS), (
+        "docs/recipes/add-a-dataset.md no longer names every heading of PAGE_STANDARD_HEADINGS; "
+        "update the constant with the recipe"
+    )
+    text = (DATASETS / page).read_text()
+    headings = tuple(re.findall(r"^## .*?\s*$", text, re.M))
+    first = tuple(h.rstrip() for h in headings[:len(PAGE_STANDARD_HEADINGS)])
+    assert first == PAGE_STANDARD_HEADINGS, (
+        f"docs/datasets/{page} opens with the sections {first}, not the standard's "
+        f"{PAGE_STANDARD_HEADINGS}; see docs/recipes/add-a-dataset.md step 6"
+    )
+    for tag in re.findall(r"<video\b[^>]*>", text):
+        source = re.search(r'\ssrc="\.\./_generated/([^"/]+\.webm)"', tag)
+        assert source, (f"docs/datasets/{page} embeds a video whose src is not "
+                        f'"../_generated/<name>.webm": {tag}')
+        video = FIGURES / source.group(1)
+        assert video.is_file() and video.with_suffix(".json").is_file(), (
+            f"docs/datasets/{page} embeds {video.name}, but docs/datasets/_generated/ lacks it "
+            f"or its {video.with_suffix('.json').name}; draw it with "
+            "`python -m fmeval.cards dynamics <name> --video <channel>` and commit both"
+        )
+
+
+def test_a_dataset_page_lists_every_metric_once_from_the_records():
+    """The generated ``## Metrics tested on it`` names, for a registered configuration, every
+    metric of the catalog exactly once, linked to its page, under the state its record gives;
+    for an unregistered one it says so, pointing to the index where the index gives the reason.
+    """
+    catalog = json.loads((REPO / "docs" / "catalog.json").read_text())
+    text = metrics_tested_markdown(["kinet_forced_re40k", "taylor_green_2d"], catalog)
+    registered, unregistered = text.split("### `taylor_green_2d`")
+    metrics = {e["name"]: next(r for r in e["experiments"] if r["dataset"] == "kinet_forced_re40k")
+               for e in catalog["entries"] if e["kind"] == "metric"}
+    linked = re.findall(r"\[(\w+)\]\(\.\./metrics/(\w+)\.md\)", registered)
+    assert sorted(name for name, _ in linked) == sorted(metrics), "a metric is missing or repeated"
+    assert all(name == page and (REPO / "metrics" / name / "card.md").is_file()
+               for name, page in linked)
+    for state in ("measured", "not yet run", "not applicable"):
+        block = re.search(rf"\*\*{state.capitalize()} \(\d+\):\*\*(.*?)(?=\n\*\*|\Z)",
+                          registered, re.S)
+        assert set(re.findall(r"\[(\w+)\]\(\.\./metrics/", block.group(1) if block else "")) == {
+            name for name, record in metrics.items() if record["state"] == state}, state
+    assert "is not a registered experiment" in unregistered and "(README.md)" in unregistered
 
 
 def test_an_idea_is_removed_once_it_is_built():

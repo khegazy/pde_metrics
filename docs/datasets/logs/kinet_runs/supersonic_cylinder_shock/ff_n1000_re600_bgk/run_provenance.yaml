@@ -1,0 +1,35 @@
+launches:
+- started_at: '2026-11-30T20:08:51.416520+00:00'
+  run_dir: /pscratch/sd/k/khegazy/kinet_datasets/cylinder_shock/_work/ff_n1000_re600_bgk/outputs/flow_around_objects/cylinder_from_frame/simulate/job_261130_120848_524611
+  case_path: flow_around_objects/cylinder_from_frame
+  case_id: cylinder_from_frame
+  task: simulate
+  hostname: nid002436
+  pid: 104759
+  stamp: null
+  resume_from: null
+  slurm_job_id: '62317018'
+  slurm_job_name: cyl-shock-b4
+  slurm_submit_dir: /pscratch/sd/k/khegazy/kinet_datasets/cylinder_shock/_work
+  slurm_stdout: /pscratch/sd/k/khegazy/kinet_datasets/cylinder_shock/_work/ff_n1000_re600_bgk/outputs/flow_around_objects/cylinder_from_frame/simulate/job_261130_120848_524611/logs/62317018/slurm.out
+  slurm_stderr: /pscratch/sd/k/khegazy/kinet_datasets/cylinder_shock/_work/ff_n1000_re600_bgk/outputs/flow_around_objects/cylinder_from_frame/simulate/job_261130_120848_524611/logs/62317018/slurm.err
+  hydra_overrides:
+  - task=simulate
+  - case=flow_around_objects/cylinder_from_frame
+  - ++case.lattice.shifts=[0.4,0.0]
+  - ++case.initial_conditions.source=/pscratch/sd/k/khegazy/kinet_datasets/cylinder_shock/runs/n500_re300_bgk/flow_around_objects/cylinder/793f1031/tiers/full/rollout.h5
+  - ++case.initial_conditions.step=2000
+  - ++case.collision.stabilizer.scales=[2.0,2.0,2.0]
+  - ++case.collision.stabilizer.tolerances=[0.01,0.1,1.0e30]
+  - ++case.io.record_populations=false
+  - ++case.io.record_equilibria=false
+  - ++case.discretization.spatial.grid=[1000,600]
+  - ~case.obstacles.0.center
+  - ++case.obstacles.0.center=[333.0,301.0]
+  - ++case.obstacles.0.radius=40
+  - ++case.physics.parameters.reynolds=600
+  - ++case.discretization.temporal.grid=3000
+  - ++case.io.save_every_n=200
+  - ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/cylinder_shock/runs/ff_n1000_re600_bgk
+  - ++distributed.is_distributed=false
+  - ++distributed.is_slurm=true

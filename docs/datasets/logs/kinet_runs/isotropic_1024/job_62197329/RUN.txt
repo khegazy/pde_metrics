@@ -1,0 +1,29 @@
+# Isotropic candidates job 62197329
+slurm_job_id: 62197329
+sacct: 62197329|iso1024-real-a1|gpu_ss11|gpu_regular|m4790_g|2026-11-28T19:58:01|2026-11-28T20:30:24|2026-11-28T23:15:45|02:45:21|TIMEOUT|0:0|nid008469
+sbatch_exact (from /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_1024): sbatch --account=m4790 --constraint=gpu --qos=regular --nodes=1 --ntasks=1 --cpus-per-task=32 --gpus-per-node=1 --time=02:45:00 --job-name=iso1024-real-a1 --export=ALL,P=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024,ENV_SH=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/env.sh,FM_ROOT=/pscratch/sd/k/khegazy/fm_worktrees/isotropic_1024,MAXPOST=2 --output=/pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_1024/slurm_%j.out /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/run_realisations_job.sh 12p5k 1024 /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/a1 /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-12p5k_Ma-1en1_sim1024 /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-12p5k_Ma-1en1_sim1024_step0 c5ccb2 6f3450 3c2c65
+args_file: /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/args_real_a1.txt (copied here)
+kinet: e67a1136e8a0312d21070b6ccd48c2de195afa1c branch ; uncommitted changes: none
+torch: 2.15.0+cu132
+environment: source /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_1024/env.sh   # kinet .venv unchanged, KINET_PROJECT, caches on scratch
+working_directory: /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_1024/job_62197329
+steps (rc and wall time from the Slurm output of run_realisations_job.sh):
+  job 62197329 on nid008469 start 2026-11-28T20:34:50-08:00 Re 12p5k (12500.0) grid 1024
+  name, memory.total [MiB], driver_version
+  NVIDIA A100-SXM4-80GB, 81920 MiB, 580.196.07
+  NVIDIA A100-SXM4-80GB, 81920 MiB, 580.196.07
+  NVIDIA A100-SXM4-80GB, 81920 MiB, 580.196.07
+  NVIDIA A100-SXM4-80GB, 81920 MiB, 580.196.07
+  kinet e67a1136e8a0312d21070b6ccd48c2de195afa1c dirty=0
+  c5ccb2 simulate rc=0 wall_s=1167
+  6f3450 simulate rc=0 wall_s=1534
+  [2026-11-29T07:15:45.321] error: *** JOB 62197329 ON nid008469 CANCELLED AT 2026-11-29T07:15:45 DUE TO TIME LIMIT ***
+invocation 1:
+  command: --re 12p5k --kinds grid1024 --keys c5ccb2,6f3450,3c2c65 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/a1
+  kind grid1024: grid 1024^2, Re 12500 (reference 12500 x 1.0), collision entropic, steps 40000, io.save_every_n 4; device NVIDIA A100-SXM4-80GB; kinet commit recorded by the driver e67a1136e8a0312d21070b6ccd48c2de195afa1c; simulator build 55.15 s
+    composed config: job_62197329/Re-12p5k_grid1024.json; overrides: case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1 ++case.discretization.spatial.grid=[1024,1024] ++case.discretization.temporal.grid=40000 ++case.physics.parameters.reynolds=12500.0 ++case.physics.parameters.initialization_policy=equilibrium ++case.lattice.use_static_weights=true ++io.save_every_n=4 ++io.record_populations=false ++io.record_equilibria=false ++launch.device=cuda ++launch.compile=true task=simulate ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/a1/Re-12p5k/grid1024/_kinet_data_root
+    runs (reference key | stop_reason | status | last saved step | saved frames | reached | IC max diff rho, u | rollout wall s | bytes | path | error):
+      c5ccb2 | completed | complete | 40000 | 10001 | True | 5.551115123125783e-16, 1.8214596497756474e-16 | 788.58 | 251715215461 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/a1/Re-12p5k/grid1024/c5ccb2/rollout.h5 | None
+      6f3450 | completed | complete | 40000 | 10001 | True | 5.551115123125783e-16, 1.8041124150158794e-16 | 1135.61 | 251715215461 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/a1/Re-12p5k/grid1024/6f3450/rollout.h5 | None
+every run reached its last step: True
+checkpoints: the driver deletes <run>/sim_checkpoints after each run; remaining: none

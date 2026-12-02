@@ -1,0 +1,33 @@
+# Isotropic candidates job 62134509
+slurm_job_id: 62134509
+sacct: 62134509|isofine-debug|gpu_ss11|gpu_debug|m4790_g|2026-11-27T22:32:40|2026-11-27T22:39:58|2026-11-27T22:47:35|00:07:37|COMPLETED|0:0|nid001157
+sbatch_exact (from /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine): sbatch --account=m4790 --constraint=gpu --qos=debug --nodes=1 --ntasks=1 --cpus-per-task=32 --gpus-per-node=1 --time=00:30:00 --job-name=isofine-debug --export=ALL,P=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine,ENV_SH=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/env.sh --output=/pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine/slurm_%j.out /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/run_candidates_job.sh /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/args_debug.txt
+args_file: /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/args_debug.txt (copied here)
+kinet: e67a1136e8a0312d21070b6ccd48c2de195afa1c branch ; uncommitted changes: none
+torch: 2.15.0+cu132
+environment: source /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/env.sh   # kinet .venv unchanged, KINET_PROJECT, caches on scratch
+working_directory: /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine/job_62134509
+invocations (rc and wall time from run_candidates_job.sh):
+  invocation 1 rc=0 wall_s=149.36 args: --re 25k --kinds control --keys c95586 --save-every 50 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/convergence
+  invocation 2 rc=0 wall_s=173.34 args: --re 25k --kinds grid512 --keys c95586 --save-every 100 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/convergence
+  invocation 3 rc=0 wall_s=126.86 args: --re 25k --kinds grid1024 --keys c95586 --save-every 200 --steps-cap 4000 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/test_debug
+invocation 1:
+  command: python -u -B /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/candidates_driver.py --re 25k --kinds control --keys c95586 --save-every 50 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/convergence
+  kind control: grid 256^2, Re 25000 (reference 25000 x 1.0), collision entropic, steps 10000, io.save_every_n 50; device NVIDIA A100-SXM4-40GB; kinet commit recorded by the driver e67a1136e8a0312d21070b6ccd48c2de195afa1c; simulator build 8.41 s
+    composed config: job_62134509/Re-25k_control.json; overrides: case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1 ++case.discretization.spatial.grid=[256,256] ++case.discretization.temporal.grid=10000 ++case.physics.parameters.reynolds=25000.0 ++case.physics.parameters.initialization_policy=equilibrium ++case.lattice.use_static_weights=true ++io.save_every_n=50 ++io.record_populations=false ++io.record_equilibria=false ++launch.device=cuda ++launch.compile=true task=simulate ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/convergence/Re-25k/control/_kinet_data_root
+    runs (reference key | stop_reason | status | last saved step | saved frames | reached | IC max diff rho, u | rollout wall s | bytes | path | error):
+      c95586 | completed | complete | 10000 | 201 | True | 4.440892098500626e-16, 1.734723475976807e-16 | 82.69 | 424338215 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/convergence/Re-25k/control/c95586/rollout.h5 | None
+invocation 2:
+  command: python -u -B /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/candidates_driver.py --re 25k --kinds grid512 --keys c95586 --save-every 100 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/convergence
+  kind grid512: grid 512^2, Re 25000 (reference 25000 x 1.0), collision entropic, steps 20000, io.save_every_n 100; device NVIDIA A100-SXM4-40GB; kinet commit recorded by the driver e67a1136e8a0312d21070b6ccd48c2de195afa1c; simulator build 7.62 s
+    composed config: job_62134509/Re-25k_grid512.json; overrides: case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1 ++case.discretization.spatial.grid=[512,512] ++case.discretization.temporal.grid=20000 ++case.physics.parameters.reynolds=25000.0 ++case.physics.parameters.initialization_policy=equilibrium ++case.lattice.use_static_weights=true ++io.save_every_n=100 ++io.record_populations=false ++io.record_equilibria=false ++launch.device=cuda ++launch.compile=true task=simulate ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/convergence/Re-25k/grid512/_kinet_data_root
+    runs (reference key | stop_reason | status | last saved step | saved frames | reached | IC max diff rho, u | rollout wall s | bytes | path | error):
+      c95586 | completed | complete | 20000 | 201 | True | 6.661338147750939e-16, 1.8041124150158794e-16 | 114.0 | 1695776980 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/convergence/Re-25k/grid512/c95586/rollout.h5 | None
+invocation 3:
+  command: python -u -B /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/candidates_driver.py --re 25k --kinds grid1024 --keys c95586 --save-every 200 --steps-cap 4000 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/test_debug
+  kind grid1024: grid 1024^2, Re 25000 (reference 25000 x 1.0), collision entropic, steps 4000, io.save_every_n 200; device NVIDIA A100-SXM4-40GB; kinet commit recorded by the driver e67a1136e8a0312d21070b6ccd48c2de195afa1c; simulator build 7.79 s
+    composed config: job_62134509/Re-25k_grid1024.json; overrides: case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1 ++case.discretization.spatial.grid=[1024,1024] ++case.discretization.temporal.grid=4000 ++case.physics.parameters.reynolds=25000.0 ++case.physics.parameters.initialization_policy=equilibrium ++case.lattice.use_static_weights=true ++io.save_every_n=200 ++io.record_populations=false ++io.record_equilibria=false ++launch.device=cuda ++launch.compile=true task=simulate ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/test_debug/Re-25k/grid1024/_kinet_data_root
+    runs (reference key | stop_reason | status | last saved step | saved frames | reached | IC max diff rho, u | rollout wall s | bytes | path | error):
+      c95586 | completed | complete | 4000 | 21 | True | 5.551115123125783e-16, 1.8041124150158794e-16 | 70.65 | 738483568 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/test_debug/Re-25k/grid1024/c95586/rollout.h5 | None
+every run reached its last step: True
+checkpoints: the driver deletes <run>/sim_checkpoints after each run; remaining: none

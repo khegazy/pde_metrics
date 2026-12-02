@@ -1,0 +1,3 @@
+job 62164918 on nid003493 start 2026-11-28T11:03:18-08:00 Re 25k (25000.0) kind grid512 cells 512 deltaT 0.625 np 64 convert 0 opts ''
+c95586 run+rollout rc=0 wall_s=158 pisoFoam np 64 wall_s 103.3 2026-11-28T11:05:01-08:00
+job end 2026-11-28T11:05:56-08:00

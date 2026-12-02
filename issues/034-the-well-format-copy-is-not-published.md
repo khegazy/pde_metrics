@@ -2,29 +2,33 @@
 
 **Priority:** low — one reader's remote path is covered only by a synthetic fixture.
 
-## State as of 2026-08-28
+## State as of 2026-12-01
 
-Both kinet trajectories are now published, so the documented inner loop works without a
-CFS mount:
+The public folder (`/global/cfs/cdirs/m4790/www/Data/kinet/doubly_periodic/weakly_compressible_isoT_fluids/sys_Re-5e4_Ma-1en1/`,
+served at `paths.data_url`) holds the files `kinet_re5e4` and `kinet_re5e4_dev` read,
+`D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048.h5` and `D2Q9_shape-256-256_T-100_H-7e761ca2_cg-2048.h5`
+(published 2026-12-01), and the archived run `D2Q9_shape-256-256_T-10000_H-dc804f.h5`, so the
+documented inner loop works without a CFS mount. The old development file
+`D2Q9_shape-256-256_T-100_H-04a8a1.h5`, published by 2026-08-28, was deleted from the public
+folder on 2026-12-01 because nothing reads it (its CFS original stays;
+`docs/datasets/logs/reynolds_ladder_2d.md`, entry of that date).
 
-```
-HEAD .../D2Q9_shape-256-256_T-10000_H-dc804f.h5              200, 178271350284 bytes
-HEAD .../D2Q9_shape-256-256_T-100_H-04a8a1.h5                200,   1794662470 bytes
-HEAD .../D2Q9_shape-256-256_T-10000_H-dc804f_well-format.h5  404
-```
-
+On 2026-08-28, when `kinet_re5e4_dev` read `04a8a1`,
 `python evaluate.py metrics=[mse] dataset=kinet_re5e4_dev degradation=quick` on a machine
-with no `datasets` symlink completes in 19 s over 323 range requests and 262 MiB.
+with no `datasets` symlink completed in 19 s over 323 range requests and 262 MiB.
 
 ## What is still open
 
-`well_re5e4` (14.6 GiB) is not published, so `WellTrajectory`'s remote path is exercised
-only against the loopback server in `tests/test_remote_data.py` and never against a real
-Well file served over HTTP. The two formats differ in exactly the way that matters here:
-kinet stores its clock chunked one element per chunk, the Well layout stores it
-contiguously, so they take opposite branches in `fmeval/data/_timeaxis.py`. The synthetic
-fixture reproduces that difference deliberately, but a fixture agreeing with itself is
-weaker evidence than the real file.
+The file `well_re5e4` reads, `D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048_well-format.h5`
+(10 486 912 744 bytes on CFS, measured 2026-12-01), is not published, so `WellTrajectory`'s
+remote path is exercised only against the loopback server in `tests/test_remote_data.py` and
+never against a real Well file served over HTTP. The two formats can differ in exactly the way
+that matters here: the archived kinet run `dc804f` stores its clock chunked one element per
+chunk, the Well layout stores it contiguously, so they take opposite branches in
+`fmeval/data/_timeaxis.py`. (The rebuilt raw files `3534c871_cg-2048` and `7e761ca2_cg-2048`
+store their clock contiguously too, `chunks=None`, checked with h5py on 2026-12-01.) The
+synthetic fixture reproduces that difference deliberately, but a fixture agreeing with itself
+is weaker evidence than the real file.
 
 Publishing it needs no code change — the URL is derived from the path, so the existing
 dataset config already points at the right place. The copy goes to

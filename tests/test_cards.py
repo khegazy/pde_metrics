@@ -961,7 +961,7 @@ def test_the_site_builds_without_the_dataset(tmp_path):
     assert "not applicable (needs an ensemble, and this dataset has one realisation" in coverage
     assert "measured (<code>crps_" in coverage and "not yet run" in coverage
     assert ("https://github.com/khegazy/pde_metrics/blob/main/proposals/"
-            "EXP-crps-gneiting-forecaster-suite.md") in coverage
+            "EXP-spread_skill-perturbed-initial-condition-ensemble.md") in coverage
     assert 'href="coverage/"' in (tmp_path / "index.html").read_text(), "not in the navigation"
 
 
@@ -1003,6 +1003,20 @@ def test_load_run_goes_through_the_one_analysis_entry_point(tmp_path):
     assert "damage" in run.scored.columns
     assert "selectivity" in run.card.columns
     assert run.anchor_label == "uncorrelated"
+
+
+def test_a_card_counts_the_frames_of_every_pooled_trajectory(tmp_path):
+    """A folder gathering several trajectories of one dataset is one sample of all their frames,
+    and the run summary says how many frames over how many trajectories; one trajectory reads as
+    before."""
+    one = make_frame(metric="mse", axes={"a": [1.0, 2.0], "mean_field": [4.0]}, n_frames=6)
+    single = evidence.load_run(_run_folder(tmp_path / "comparison_1", one, "kinet_hit_re25k"))
+    assert "(6 frames of " in evidence._provenance(single)
+    three = pd.concat([one.assign(trajectory=t) for t in ("a", "b", "c")], ignore_index=True)
+    pooled = evidence.load_run(_run_folder(tmp_path / "kinet_hit_re25k_2", three,
+                                           "kinet_hit_re25k"))
+    assert "frames 0 to 5 (18 frames over 3 trajectories of " in evidence._provenance(pooled)
+    assert (pooled.axes["n_frames"] == 18).all()
 
 
 def test_the_cross_metric_table_has_one_column_per_field(tmp_path):

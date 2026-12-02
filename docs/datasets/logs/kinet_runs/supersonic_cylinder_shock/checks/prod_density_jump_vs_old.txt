@@ -1,0 +1,141 @@
+# python -B /pscratch/sd/k/khegazy/kinet_datasets/supersonic_cylinder_fine/_work/cylinder_refinement_check.py runs new=<new file> old=<33f78849 file> --frames 120 160 200
+{
+ "new": {
+  "path": "/global/cfs/cdirs/m4790/Data/kinet/flow_around_objects/compressible_fluids/Pr-71en2_vuy-1.4_Re-12e2/D2Q9_shape-2000-1200_T-8000_H-eb9af790_cg-500-300.h5",
+  "scale": 1.0,
+  "nonfinite": {
+   "density": 0,
+   "pressure": 0,
+   "velocity": 0
+  },
+  "frames": {
+   "120": {
+    "centre_row": 150,
+    "nose": 146,
+    "x_shock": 109.75295498095377,
+    "rho1": 1.000000000147412,
+    "rho2": 2.3508459110725735,
+    "rho2_over_rho1": 2.35084591072603,
+    "rh_ratio": 2.359223300970874,
+    "jump_error": -0.0035509102683906058,
+    "max_slope_width": 1.688451440983652,
+    "width_10_90": 1.5857826625749567,
+    "post_shock_slope": 0.013065102809673348,
+    "overshoot": 0.00030568430845412815,
+    "ahead_departure": 1.7615528606971385e-06,
+    "ripple_layer_x": 4.467956248634234e-05,
+    "ripple_layer_y": 0.0001060426383754924,
+    "ripple_upstream_x": 1.9398717689236388e-07,
+    "ripple_upstream_y": 2.1809233172510983e-07
+   },
+   "160": {
+    "centre_row": 150,
+    "nose": 146,
+    "x_shock": 109.78509021601187,
+    "rho1": 1.0000000000252127,
+    "rho2": 2.3511501594197823,
+    "rho2_over_rho1": 2.3511501593605035,
+    "rh_ratio": 2.359223300970874,
+    "jump_error": -0.003421948913037709,
+    "max_slope_width": 1.740413008332791,
+    "width_10_90": 1.5924583653042532,
+    "post_shock_slope": 0.013071571710764965,
+    "overshoot": 0.00030498576076766313,
+    "ahead_departure": 1.5261264135176624e-06,
+    "ripple_layer_x": 4.630613608171534e-05,
+    "ripple_layer_y": 0.00010607682995431195,
+    "ripple_upstream_x": 1.951672226227518e-07,
+    "ripple_upstream_y": 2.1575884049340598e-07
+   },
+   "200": {
+    "centre_row": 150,
+    "nose": 146,
+    "x_shock": 109.79878725411787,
+    "rho1": 0.9999999999562972,
+    "rho2": 2.350643257643261,
+    "rho2_over_rho1": 2.350643257745991,
+    "rh_ratio": 2.359223300970874,
+    "jump_error": -0.0036368084451150473,
+    "max_slope_width": 1.7606787852986245,
+    "width_10_90": 1.5938206787661358,
+    "post_shock_slope": 0.01313988877732114,
+    "overshoot": 0.0006278199357436793,
+    "ahead_departure": 1.3287599143852134e-06,
+    "ripple_layer_x": 3.869322597827455e-05,
+    "ripple_layer_y": 0.0001079514977945562,
+    "ripple_upstream_x": 1.9581661649813983e-07,
+    "ripple_upstream_y": 2.1739163975881767e-07
+   }
+  }
+ }
+}
+{
+ "old": {
+  "path": "/global/cfs/cdirs/m4790/Data/kinet/flow_around_objects/compressible_fluids/Pr-71en2_vuy-1.4_Re-3e2/D2Q9_shape-500-300_T-2000_H-33f78849.h5",
+  "scale": 1.0,
+  "nonfinite": {
+   "density": 0,
+   "pressure": 0,
+   "velocity": 0
+  },
+  "frames": {
+   "120": {
+    "centre_row": 150,
+    "nose": 146,
+    "x_shock": 108.75993076326675,
+    "rho1": 1.0000000000000009,
+    "rho2": 2.3337238840288363,
+    "rho2_over_rho1": 2.333723884028834,
+    "rh_ratio": 2.359223300970874,
+    "jump_error": -0.010808394835514878,
+    "max_slope_width": 3.906928671302588,
+    "width_10_90": 3.227827759582908,
+    "post_shock_slope": 0.013805431214996543,
+    "overshoot": 0.002457589944373734,
+    "ahead_departure": 6.031289324954938e-07,
+    "ripple_layer_x": 5.932323824379757e-05,
+    "ripple_layer_y": 0.00013273220487613425,
+    "ripple_upstream_x": 5.463150593375038e-11,
+    "ripple_upstream_y": 6.410718091747119e-12
+   },
+   "160": {
+    "centre_row": 150,
+    "nose": 146,
+    "x_shock": 108.18241669751164,
+    "rho1": 1.0,
+    "rho2": 2.3315005973946277,
+    "rho2_over_rho1": 2.3315005973946277,
+    "rh_ratio": 2.359223300970874,
+    "jump_error": -0.01175077558993165,
+    "max_slope_width": 3.878594416173498,
+    "width_10_90": 3.6887118106346435,
+    "post_shock_slope": 0.013536285731774922,
+    "overshoot": 0.0021065454293239137,
+    "ahead_departure": 3.4826082503158506e-07,
+    "ripple_layer_x": 5.840666151618517e-05,
+    "ripple_layer_y": 0.00013145184290486593,
+    "ripple_upstream_x": 3.7239341803825265e-11,
+    "ripple_upstream_y": 6.491385650622555e-12
+   },
+   "200": {
+    "centre_row": 150,
+    "nose": 146,
+    "x_shock": 107.84931931441079,
+    "rho1": 1.000000000000002,
+    "rho2": 2.328084668297694,
+    "rho2_over_rho1": 2.3280846682976897,
+    "rh_ratio": 2.359223300970874,
+    "jump_error": -0.013198679692748905,
+    "max_slope_width": 3.8208537287024527,
+    "width_10_90": 2.8791971052607153,
+    "post_shock_slope": 0.013479366416805307,
+    "overshoot": 0.0023845191781500332,
+    "ahead_departure": 4.6887641305432653e-07,
+    "ripple_layer_x": 5.6933242473812274e-05,
+    "ripple_layer_y": 0.00013062822176352558,
+    "ripple_upstream_x": 4.510438849989915e-11,
+    "ripple_upstream_y": 7.36512338177945e-12
+   }
+  }
+ }
+}

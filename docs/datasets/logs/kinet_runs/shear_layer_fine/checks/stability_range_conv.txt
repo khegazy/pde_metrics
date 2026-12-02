@@ -1,0 +1,6 @@
+conv/doubly_periodic/shear_layer/bbb3b35e/tiers/full/rollout.h5: alpha in [1.997773, 2.001411] over 201 saved frames; fraction of cells outside [1, 2.1]: 0.00e+00
+conv/doubly_periodic/shear_layer/33f3c6e2/tiers/full/rollout.h5: alpha in [1.999559, 2.000175] over 201 saved frames; fraction of cells outside [1, 2.1]: 0.00e+00
+conv/doubly_periodic/shear_layer/9688aa48/tiers/full/rollout.h5: alpha in [1.999971, 2.000029] over 201 saved frames; fraction of cells outside [1, 2.1]: 0.00e+00
+conv/doubly_periodic/shear_layer/6336a2b6/tiers/full/rollout.h5: alpha in [1.999990, 2.000011] over 201 saved frames; fraction of cells outside [1, 2.1]: 0.00e+00
+conv_re1e6/doubly_periodic/shear_layer/13ba1a02/tiers/full/rollout.h5: alpha in [1.999247, 2.000631] over 201 saved frames; fraction of cells outside [1, 2.1]: 0.00e+00
+conv_re1e6/doubly_periodic/shear_layer/bc14162b/tiers/full/rollout.h5: alpha in [1.999849, 2.000116] over 203 saved frames; fraction of cells outside [1, 2.1]: 0.00e+00

@@ -1,0 +1,32 @@
+# Isotropic candidates job 62141383
+slurm_job_id: 62141383
+sacct: 62141383|isofine-real-dbg-c5ccb2|gpu_ss11|gpu_debug|m4790_g|2026-11-28T02:58:56|2026-11-28T03:18:55|2026-11-28T03:39:43|00:20:48|COMPLETED|0:0|nid001725
+sbatch_exact (from /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine): sbatch --account=m4790 --constraint=gpu --qos=debug --nodes=1 --ntasks=1 --cpus-per-task=32 --gpus-per-node=1 --time=00:30:00 --job-name=isofine-real-dbg-c5ccb2 --export=ALL,P=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine,ENV_SH=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/env.sh --output=/pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine/slurm_%j.out /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/run_realisations_job.sh 12p5k 512 /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_c5ccb2 /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-12p5k_Ma-1en1_sim512 /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-12p5k_Ma-1en1_sim512_step0 c5ccb2
+args_file: /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/args_real_dbg_c5ccb2.txt (copied here)
+kinet: e67a1136e8a0312d21070b6ccd48c2de195afa1c branch ; uncommitted changes: none
+torch: 2.15.0+cu132
+environment: source /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/env.sh   # kinet .venv unchanged, KINET_PROJECT, caches on scratch
+working_directory: /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine/job_62141383
+steps (rc and wall time from the Slurm output of run_realisations_job.sh):
+  job 62141383 on nid001725 start 2026-11-28T03:19:36-08:00 Re 12p5k (12500.0) grid 512
+  name, memory.total [MiB], driver_version
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  kinet e67a1136e8a0312d21070b6ccd48c2de195afa1c dirty=0
+  c5ccb2 simulate rc=0 wall_s=302
+  c5ccb2 coarse_grain rc=0 wall_s=792
+  c5ccb2 thin rc=0 wall_s=77
+  c5ccb2 step0 rc=0 bytes=8402968
+  c5ccb2 convert+check rc=0 wall_s=17 frames 1001 nonfinite [] steps_ok True ok True
+  c5ccb2 deleted /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_c5ccb2/Re-12p5k/grid512/c5ccb2/rollout.h5 (and its hard link rollout.vtkhdf) bytes=83910136668; kept /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_c5ccb2/Re-12p5k/grid512/c5ccb2/tier256/rollout_coarse-256-256.h5
+  job end 2026-11-28T03:39:43-08:00
+invocation 1:
+  command: --re 12p5k --kinds grid512 --keys c5ccb2 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_c5ccb2
+  kind grid512: grid 512^2, Re 12500 (reference 12500 x 1.0), collision entropic, steps 20000, io.save_every_n 2; device NVIDIA A100-SXM4-40GB; kinet commit recorded by the driver e67a1136e8a0312d21070b6ccd48c2de195afa1c; simulator build 8.4 s
+    composed config: job_62141383/Re-12p5k_grid512.json; overrides: case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1 ++case.discretization.spatial.grid=[512,512] ++case.discretization.temporal.grid=20000 ++case.physics.parameters.reynolds=12500.0 ++case.physics.parameters.initialization_policy=equilibrium ++case.lattice.use_static_weights=true ++io.save_every_n=2 ++io.record_populations=false ++io.record_equilibria=false ++launch.device=cuda ++launch.compile=true task=simulate ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_c5ccb2/Re-12p5k/grid512/_kinet_data_root
+    runs (reference key | stop_reason | status | last saved step | saved frames | reached | IC max diff rho, u | rollout wall s | bytes | path | error):
+      c5ccb2 | completed | complete | 20000 | 10001 | True | 5.551115123125783e-16, 1.942890293094024e-16 | 249.79 | 83910136668 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_c5ccb2/Re-12p5k/grid512/c5ccb2/rollout.h5 | None
+every run reached its last step: True
+checkpoints: the driver deletes <run>/sim_checkpoints after each run; remaining: none

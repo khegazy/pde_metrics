@@ -1,0 +1,121 @@
+grid1024 1024^2 Re 50000 cf7333: alpha in [1.999918, 2.000090] over 21 frames
+control 512^2 Re 12500 c5ccb2: alpha in [1.999802, 2.000138] over 101 frames
+control 512^2 Re 12500 6f3450: alpha in [1.999718, 2.000211] over 101 frames
+control 512^2 Re 12500 3c2c65: alpha in [1.999789, 2.000217] over 101 frames
+control 512^2 Re 12500 10383c: alpha in [1.999853, 2.000133] over 101 frames
+control 512^2 Re 12500 f151b4: alpha in [1.999772, 2.000172] over 101 frames
+re0.9 512^2 Re 11250 c5ccb2: alpha in [1.999822, 2.000120] over 101 frames
+re0.9 512^2 Re 11250 6f3450: alpha in [1.999754, 2.000185] over 101 frames
+re0.9 512^2 Re 11250 3c2c65: alpha in [1.999820, 2.000195] over 101 frames
+re0.9 512^2 Re 11250 10383c: alpha in [1.999868, 2.000127] over 101 frames
+re0.9 512^2 Re 11250 f151b4: alpha in [1.999805, 2.000148] over 101 frames
+re0.75 512^2 Re 9375 c5ccb2: alpha in [1.999855, 2.000102] over 101 frames
+re0.75 512^2 Re 9375 6f3450: alpha in [1.999807, 2.000150] over 101 frames
+re0.75 512^2 Re 9375 3c2c65: alpha in [1.999850, 2.000160] over 101 frames
+re0.75 512^2 Re 9375 10383c: alpha in [1.999881, 2.000122] over 101 frames
+re0.75 512^2 Re 9375 f151b4: alpha in [1.999853, 2.000124] over 101 frames
+re0.5 512^2 Re 6250 c5ccb2: alpha in [1.999897, 2.000079] over 101 frames
+re0.5 512^2 Re 6250 6f3450: alpha in [1.999877, 2.000108] over 101 frames
+re0.5 512^2 Re 6250 3c2c65: alpha in [1.999890, 2.000097] over 101 frames
+re0.5 512^2 Re 6250 10383c: alpha in [1.999887, 2.000111] over 101 frames
+re0.5 512^2 Re 6250 f151b4: alpha in [1.999909, 2.000087] over 101 frames
+bgk 512^2 Re 12500 c5ccb2: no stability_scale (collision bgk)
+bgk 512^2 Re 12500 6f3450: no stability_scale (collision bgk)
+bgk 512^2 Re 12500 3c2c65: no stability_scale (collision bgk)
+bgk 512^2 Re 12500 10383c: no stability_scale (collision bgk)
+bgk 512^2 Re 12500 f151b4: no stability_scale (collision bgk)
+grid256 256^2 Re 12500 c5ccb2: alpha in [1.992447, 2.006216] over 1001 frames
+grid256 256^2 Re 12500 6f3450: alpha in [1.990151, 2.005316] over 1001 frames
+grid256 256^2 Re 12500 3c2c65: alpha in [1.990349, 2.005916] over 1001 frames
+grid256 256^2 Re 12500 10383c: alpha in [1.992646, 2.004836] over 1001 frames
+grid256 256^2 Re 12500 f151b4: alpha in [1.990872, 2.005535] over 1001 frames
+grid128 128^2 Re 12500 c5ccb2: alpha in [1.982263, 2.017247] over 1001 frames
+grid128 128^2 Re 12500 6f3450: alpha in [1.976707, 2.019092] over 1001 frames
+grid128 128^2 Re 12500 3c2c65: alpha in [1.977227, 2.017798] over 1001 frames
+grid128 128^2 Re 12500 10383c: alpha in [1.982546, 2.017481] over 1001 frames
+grid128 128^2 Re 12500 f151b4: alpha in [1.978960, 2.017842] over 1001 frames
+grid64 64^2 Re 12500 c5ccb2: alpha in [1.957752, 2.042408] over 501 frames
+grid64 64^2 Re 12500 6f3450: alpha in [1.958997, 2.070671] over 501 frames
+grid64 64^2 Re 12500 3c2c65: alpha in [1.956280, 2.037975] over 501 frames
+grid64 64^2 Re 12500 10383c: alpha in [1.962198, 2.039417] over 501 frames
+grid64 64^2 Re 12500 f151b4: alpha in [1.961854, 2.036828] over 501 frames
+control 512^2 Re 25000 c95586: alpha in [1.999390, 2.000375] over 101 frames
+control 512^2 Re 25000 49a8ad: alpha in [1.999542, 2.000318] over 101 frames
+control 512^2 Re 25000 2bf18d: alpha in [1.999382, 2.000375] over 101 frames
+control 512^2 Re 25000 0789a4: alpha in [1.999592, 2.000312] over 101 frames
+control 512^2 Re 25000 e72a16: alpha in [1.999435, 2.000293] over 101 frames
+re0.9 512^2 Re 22500 c95586: alpha in [1.999469, 2.000346] over 101 frames
+re0.9 512^2 Re 22500 49a8ad: alpha in [1.999595, 2.000282] over 101 frames
+re0.9 512^2 Re 22500 2bf18d: alpha in [1.999432, 2.000340] over 101 frames
+re0.9 512^2 Re 22500 0789a4: alpha in [1.999631, 2.000291] over 101 frames
+re0.9 512^2 Re 22500 e72a16: alpha in [1.999531, 2.000255] over 101 frames
+re0.75 512^2 Re 18750 c95586: alpha in [1.999588, 2.000292] over 101 frames
+re0.75 512^2 Re 18750 49a8ad: alpha in [1.999690, 2.000220] over 101 frames
+re0.75 512^2 Re 18750 2bf18d: alpha in [1.999517, 2.000278] over 101 frames
+re0.75 512^2 Re 18750 0789a4: alpha in [1.999701, 2.000253] over 101 frames
+re0.75 512^2 Re 18750 e72a16: alpha in [1.999616, 2.000199] over 101 frames
+re0.5 512^2 Re 12500 c95586: alpha in [1.999771, 2.000186] over 101 frames
+re0.5 512^2 Re 12500 49a8ad: alpha in [1.999817, 2.000136] over 101 frames
+re0.5 512^2 Re 12500 2bf18d: alpha in [1.999689, 2.000159] over 101 frames
+re0.5 512^2 Re 12500 0789a4: alpha in [1.999805, 2.000170] over 101 frames
+re0.5 512^2 Re 12500 e72a16: alpha in [1.999767, 2.000143] over 101 frames
+bgk 512^2 Re 25000 c95586: no stability_scale (collision bgk)
+bgk 512^2 Re 25000 49a8ad: no stability_scale (collision bgk)
+bgk 512^2 Re 25000 2bf18d: no stability_scale (collision bgk)
+bgk 512^2 Re 25000 0789a4: no stability_scale (collision bgk)
+bgk 512^2 Re 25000 e72a16: no stability_scale (collision bgk)
+grid256 256^2 Re 25000 c95586: alpha in [1.989930, 2.006290] over 1001 frames
+grid256 256^2 Re 25000 49a8ad: alpha in [1.992010, 2.006719] over 1001 frames
+grid256 256^2 Re 25000 2bf18d: alpha in [1.989091, 2.006381] over 1001 frames
+grid256 256^2 Re 25000 0789a4: alpha in [1.992132, 2.006917] over 1001 frames
+grid256 256^2 Re 25000 e72a16: alpha in [1.990563, 2.006418] over 1001 frames
+grid128 128^2 Re 25000 c95586: alpha in [1.978637, 2.020884] over 1001 frames
+grid128 128^2 Re 25000 49a8ad: alpha in [1.982105, 2.016629] over 1001 frames
+grid128 128^2 Re 25000 2bf18d: alpha in [1.981108, 2.019147] over 1001 frames
+grid128 128^2 Re 25000 0789a4: alpha in [1.981861, 2.017178] over 1001 frames
+grid128 128^2 Re 25000 e72a16: alpha in [1.978894, 2.021699] over 1001 frames
+grid64 64^2 Re 25000 c95586: alpha in [1.942087, 2.050628] over 501 frames
+grid64 64^2 Re 25000 49a8ad: alpha in [1.955816, 2.045364] over 501 frames
+grid64 64^2 Re 25000 2bf18d: alpha in [1.950480, 2.043434] over 501 frames
+grid64 64^2 Re 25000 0789a4: alpha in [1.954076, 2.045136] over 501 frames
+grid64 64^2 Re 25000 e72a16: alpha in [1.952439, 2.053359] over 501 frames
+control 512^2 Re 50000 cf7333: alpha in [1.998799, 2.000962] over 101 frames
+control 512^2 Re 50000 6729a8: alpha in [1.998424, 2.000883] over 101 frames
+control 512^2 Re 50000 3cf779: alpha in [1.998920, 2.000934] over 101 frames
+control 512^2 Re 50000 137164: alpha in [1.998632, 2.000950] over 101 frames
+control 512^2 Re 50000 f19e41: alpha in [1.998561, 2.000855] over 101 frames
+re0.9 512^2 Re 45000 cf7333: alpha in [1.998953, 2.000803] over 101 frames
+re0.9 512^2 Re 45000 6729a8: alpha in [1.998599, 2.000751] over 101 frames
+re0.9 512^2 Re 45000 3cf779: alpha in [1.999062, 2.000794] over 101 frames
+re0.9 512^2 Re 45000 137164: alpha in [1.998823, 2.000821] over 101 frames
+re0.9 512^2 Re 45000 f19e41: alpha in [1.998770, 2.000731] over 101 frames
+re0.75 512^2 Re 37500 cf7333: alpha in [1.999224, 2.000558] over 101 frames
+re0.75 512^2 Re 37500 6729a8: alpha in [1.998898, 2.000533] over 101 frames
+re0.75 512^2 Re 37500 3cf779: alpha in [1.999287, 2.000573] over 101 frames
+re0.75 512^2 Re 37500 137164: alpha in [1.999093, 2.000614] over 101 frames
+re0.75 512^2 Re 37500 f19e41: alpha in [1.999103, 2.000535] over 101 frames
+re0.5 512^2 Re 25000 cf7333: alpha in [1.999565, 2.000300] over 101 frames
+re0.5 512^2 Re 25000 6729a8: alpha in [1.999416, 2.000269] over 101 frames
+re0.5 512^2 Re 25000 3cf779: alpha in [1.999595, 2.000281] over 101 frames
+re0.5 512^2 Re 25000 137164: alpha in [1.999464, 2.000327] over 101 frames
+re0.5 512^2 Re 25000 f19e41: alpha in [1.999548, 2.000239] over 101 frames
+bgk 512^2 Re 50000 cf7333: no stability_scale (collision bgk)
+bgk 512^2 Re 50000 6729a8: no stability_scale (collision bgk)
+bgk 512^2 Re 50000 3cf779: no stability_scale (collision bgk)
+bgk 512^2 Re 50000 137164: no stability_scale (collision bgk)
+bgk 512^2 Re 50000 f19e41: no stability_scale (collision bgk)
+grid256 256^2 Re 50000 cf7333: alpha in [1.992097, 2.007926] over 1001 frames
+grid256 256^2 Re 50000 6729a8: alpha in [1.990155, 2.006432] over 1001 frames
+grid256 256^2 Re 50000 3cf779: alpha in [1.991895, 2.006904] over 1001 frames
+grid256 256^2 Re 50000 137164: alpha in [1.989413, 2.006779] over 1001 frames
+grid256 256^2 Re 50000 f19e41: alpha in [1.991622, 2.006873] over 1001 frames
+grid128 128^2 Re 50000 cf7333: alpha in [1.981189, 2.018845] over 1001 frames
+grid128 128^2 Re 50000 6729a8: alpha in [1.973967, 2.022863] over 1001 frames
+grid128 128^2 Re 50000 3cf779: alpha in [1.979819, 2.021082] over 1001 frames
+grid128 128^2 Re 50000 137164: alpha in [1.977647, 2.020603] over 1001 frames
+grid128 128^2 Re 50000 f19e41: alpha in [1.977486, 2.018695] over 1001 frames
+grid64 64^2 Re 50000 cf7333: alpha in [1.948594, 2.056947] over 501 frames
+grid64 64^2 Re 50000 6729a8: alpha in [1.943270, 2.057423] over 501 frames
+grid64 64^2 Re 50000 3cf779: alpha in [1.942695, 2.050448] over 501 frames
+grid64 64^2 Re 50000 137164: alpha in [1.935969, 2.057412] over 501 frames
+grid64 64^2 Re 50000 f19e41: alpha in [1.913389, 2.064961] over 501 frames

@@ -1,0 +1,72 @@
+mse_1795753773: kinet_hit_re12p5k
+field                 velocity  vorticity  nominal severity
+degradation                                                
+additive_noise        0.000999      0.001             0.001
+band_attenuate          0.0107     0.0689               0.8
+bias                      0.01       0.01              0.01
+box_blur                0.0266      0.181              0.06
+coarsen                 0.0812      0.253                 2
+coarsen_bandlimited     0.0137      0.161                 2
+disk_blur               0.0827      0.128              0.06
+epanechnikov_blur       0.0557     0.0992              0.06
+gain                      0.01       0.01              0.01
+gaussian_blur            0.039     0.0376              0.02
+highpass_butterworth     0.346      0.576              0.45
+highpass_ideal           0.273      0.613              0.45
+lowpass_butterworth      0.219      0.262              0.05
+lowpass_ideal            0.239      0.295              0.05
+median_blur             0.0199      0.125              0.06
+multiplicative_noise  9.97e-05     0.0001            0.0001
+subsample                0.114      0.357                 2
+translate_subpixel      0.0134     0.0486             0.125
+translate_x              0.106      0.362                 1
+translate_y              0.124      0.388                 1
+
+mse_1795753771: kinet_hit_re25k
+field                 velocity  vorticity  nominal severity
+degradation                                                
+additive_noise        0.000999      0.001             0.001
+band_attenuate          0.0122     0.0786               0.8
+bias                      0.01       0.01              0.01
+box_blur                0.0301      0.228              0.06
+coarsen                 0.0822      0.286                 2
+coarsen_bandlimited     0.0178      0.217                 2
+disk_blur               0.0878      0.163              0.06
+epanechnikov_blur       0.0571     0.0974              0.06
+gain                      0.01       0.01              0.01
+gaussian_blur           0.0412     0.0235              0.02
+highpass_butterworth     0.528      0.566              0.45
+highpass_ideal           0.558      0.622              0.45
+lowpass_butterworth      0.203      0.272              0.05
+lowpass_ideal            0.228      0.299              0.05
+median_blur             0.0227      0.178              0.06
+multiplicative_noise  9.98e-05   9.88e-05            0.0001
+subsample                0.109      0.404                 2
+translate_subpixel      0.0156     0.0595             0.125
+translate_x              0.124      0.433                 1
+translate_y               0.11      0.406                 1
+
+mse_1795753772: kinet_hit_re50k
+field                 velocity  vorticity  nominal severity
+degradation                                                
+additive_noise        0.000999      0.001             0.001
+band_attenuate           0.012     0.0747               0.8
+bias                      0.01       0.01              0.01
+box_blur                  0.03      0.238              0.06
+coarsen                 0.0857      0.286                 2
+coarsen_bandlimited     0.0194      0.228                 2
+disk_blur               0.0648      0.176              0.06
+epanechnikov_blur       0.0492     0.0747              0.06
+gain                      0.01       0.01              0.01
+gaussian_blur           0.0355     0.0166              0.02
+highpass_butterworth     0.466      0.598              0.45
+highpass_ideal           0.417      0.636              0.45
+lowpass_butterworth      0.195      0.247              0.05
+lowpass_ideal            0.211      0.273              0.05
+median_blur              0.024      0.197              0.06
+multiplicative_noise    0.0001     0.0001            0.0001
+subsample                0.116      0.395                 2
+translate_subpixel      0.0161     0.0604             0.125
+translate_x              0.127      0.432                 1
+translate_y              0.116      0.421                 1
+

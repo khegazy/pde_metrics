@@ -1,0 +1,7 @@
+job 62160210 on nid002440 2026-11-28T09:03:56-08:00; nproc 128
+r01_np64_512 cells 512 deltaT 0.625 end 50 np 64 rc=0 wall_s=171
+r0_np64_512 cells 512 deltaT 0.625 end 50 np 64 rc=0 wall_s=164
+r0_np16_512 cells 512 deltaT 0.625 end 50 np 16 rc=0 wall_s=162
+r01_np64_1024 cells 1024 deltaT 0.3125 end 10 np 64 rc=0 wall_s=208
+r0_np64_1024 cells 1024 deltaT 0.3125 end 10 np 64 rc=0 wall_s=218
+done 2026-11-28T09:19:19-08:00

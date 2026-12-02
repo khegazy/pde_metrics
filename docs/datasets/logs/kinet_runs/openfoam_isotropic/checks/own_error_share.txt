@@ -1,0 +1,10 @@
+Share of the OpenFOAM candidate's distance from its 1024^2-based kinet realisation that is OpenFOAM's
+own discretisation error, at frame 150 (the first evaluated frame), on the stored 256^2 grid and the
+128^2 analysis grid. Own error: the production 512^2 run (dt 0.625) against the 1024^2 OpenFOAM run
+(dt 0.3125) of c95586 (checks/grid_512_1024.txt, measured before the 1024^2 case was deleted); that
+run has an error of its own, so this is a lower estimate of the 512^2 run's error. Distance: openfoam.h5
+against reference.h5 in sys_Re-25k_Ma-1en1_sim1024_candidates/<key>/ (relative L2, curl per 256^2 cell).
+256^2 grid: distance from kinet, c95586 d_u 0.0653 d_w 0.2131; median of five d_u 0.0653 d_w 0.2131
+   own error (c95586) d_u 0.0167 d_w 0.1056 -> share of c95586's distance: velocity 26%, vorticity 50%; of the median: 26%, 50%
+128^2 grid: distance from kinet, c95586 d_u 0.0646 d_w 0.1870; median of five d_u 0.0646 d_w 0.1870
+   own error (c95586) d_u 0.0161 d_w 0.0760 -> share of c95586's distance: velocity 25%, vorticity 41%; of the median: 25%, 41%

@@ -1,13 +1,18 @@
-# Four members of the Reynolds ladder cannot be read
+# The Reynolds ladder has one member: four cannot be read and one was withdrawn
 
 **Category:** data generation required
 **Priority:** medium
-**Status:** open in part. The Re = 6.25e4, 7.5e4, 8.75e4 and 1e5 runs cannot be opened, so the
-ladder has two members, Re = 5e4 and Re = 1e6, rather than the five planned. The comparison
-itself is built: `python evaluate.py -m dataset_family=reynolds_ladder_2d ...` runs every member
-and gathers them into one folder, whose report section 12 (`complexity_response`) draws each
-member's rank correlation, Gaussian-impostor damage and sensitivity level against its
-complexity rank (`judgements/009`).
+**Status:** open. The ladder has one member, `kinet_re5e4`, so it compares nothing. The
+Re = 6.25e4, 7.5e4, 8.75e4 and 1e5 runs cannot be opened, and the Re = 1e6 run `kinet_re1e6`,
+its second member from 2026-11-04, was withdrawn on 2026-11-28 because its 1024^2 grid does not
+resolve that Reynolds number (`docs/datasets/logs/reynolds_ladder_2d.md`, "The reference rebuilt
+on a fine grid", sections 3 and 7). The comparison itself is built:
+`python evaluate.py -m dataset_family=<name> ...` runs every member of a family and gathers
+them into one folder (`fmeval.io.FamilyComparison`), whose report section 12
+(`complexity_response`) draws each member's rank correlation, Gaussian-impostor damage and
+sensitivity level against its complexity rank. The sweep's option,
+`configs/dataset_family/reynolds_ladder_2d.yaml`, was removed with `kinet_re1e6`, because a
+sweep needs two members (`tests/test_configs.py`).
 
 ## Context
 
@@ -42,24 +47,30 @@ it.
 
 ## What is needed
 
-Readable copies of the four files: from the data owner, or a recovery of the headers. Then, for
-each, a config like `configs/dataset/kinet_re1e6.yaml` with `reader: {frame_stride: 2}`, the run's
-rank (1 to 4) and parameters; its name in the family's sweep; and its severity calibration
-checked at the 128^2 grid (`AGENTS.md` §5). The files use the old dataset names (`rho`, `u`,
-`t`), which `kinet_raw` does not read, so the reader needs those names too.
+A second member and more, each a run of the same shear layers (lambda 80, epsilon 0.05,
+density 1, Mach 0.1, end time 2.2553) at a Reynolds number **below 5e4**. Kareem, 2026-11-29:
+"Because this is a chaotic system there will be a divergence unless the resolution becomes very fine. Simulating at 1024 is too expensive. Do not simulate above Re=50000, if you want other Reynolds numbers the pick smaller ones". So no simulation is run above Re = 5e4, and a new member is at a lower Reynolds number
+(`dataset_specs/BUILD_ORDER.md`, decision 20). Earlier, on Re = 1e6 (2026-11-28): "That is very
+high".
 
-## Also open: the 128^2 grid is coarse for vorticity at Re = 1e6
+- **Simulate it** with the current kinet on a grid fine enough for its Reynolds number, stored
+  by coarse graining, as `kinet_re5e4` was rebuilt (`judgements/021`; the configuration is under
+  `docs/datasets/logs/kinet_runs/shear_layer_fine/`). Re = 5e4 needed 2048^2; a lower Reynolds
+  number needs less.
+- **The four files above are not members** under that rule: they are at Re = 6.25e4 to 1e5.
+  They are also 512^2 runs of the older kinet, so by the measurement that withdrew `kinet_re1e6`
+  they would carry more solver error than `kinet_re5e4` does now (an inference: at Re = 5e4 a
+  512^2 run's vorticity error on the stored grid is 7% at the median frame), and they use the old
+  dataset names (`rho`, `u`, `t`), which `kinet_raw` does not read.
 
-On the family's 128^2 grid, vorticity's characteristic scale is 18 cells at Re = 5e4 and 11 at
-Re = 1e6 (run `reynolds_ladder_2d_1793783563`, frames 2000 to 10000 every 50th). The windowed
-kernels' strengths round to whole cells, so at Re = 1e6 the median blur keeps one usable level
-of its three on vorticity and has no rank correlation there; the box, disk and Epanechnikov
-kernels keep two. The fix `AGENTS.md` §5 prescribes is a wider list of fractions, which would
-move every number of the pinned `kinet_re5e4` evidence. The alternative is a 256^2 family grid,
-which divides both current members' grids and the planned 512^2 ones; it would make the family
-cost more per frame, and it was not measured. Neither is decided here.
+Either way each member needs a config that inherits `_reynolds_ladder_2d`, with
+`reader: {frame_stride: N}` if it stores N frames per frame of the 256^2 clock, its rank and
+parameters under `complexity`; the sweep option restored with the members' names; and its
+severity calibration checked at the family's analysis grid (`AGENTS.md` §5).
+`configs/dataset/kinet_re1e6.yaml` and `configs/dataset_family/reynolds_ladder_2d.yaml` in the
+git history (both removed 2026-11-28) are the patterns.
 
 ## Related
 
-`configs/dataset_family/reynolds_ladder_2d.yaml`; `judgements/009`;
+`configs/dataset/_reynolds_ladder_2d.yaml`; `judgements/021`;
 `docs/datasets/reynolds_ladder_2d.md`.

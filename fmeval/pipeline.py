@@ -29,6 +29,7 @@ import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from dataclasses import field as dc_field
+from functools import partial
 from typing import Any
 
 import numpy as np
@@ -46,7 +47,7 @@ from .ladder import (
     apply_prediction,
     apply_severity_level,
 )
-from .remap import DEFAULT_METHOD, RemapMethod, coarsen_factor, remap_frame
+from .remap import DEFAULT_METHOD, RemapMethod, coarsen_factor, onto_analysis_grid
 
 log = logging.getLogger(__name__)
 
@@ -65,7 +66,8 @@ RESULT_DTYPES: dict[str, str] = {
     "frame_index": "int32",
     "time": "float64",
     "lead_step": "Int32",            # a forecast's prediction step: solver steps since its start;
-    "lead_time": "float64",          # and the physical time since its start. Null off a forecast
+    "lead_time": "float64",          # and the physical time since its start. Null off a forecast;
+                                     # an ensemble from one start sets it alone (kinet_raw members)
     # what was measured, on what
     "field": "category",
     "analysis_grid": "int32",
@@ -251,6 +253,7 @@ def run(
     maps: MapRequest | None = None,
     calibration_frames: int = 5,
     prediction: Trajectory | None = None,
+    every: Mapping[str, int] | None = None,
 ) -> PipelineResult:
     """Evaluate every metric against every severity level, over the selected frames.
 
@@ -270,6 +273,9 @@ def run(
         prediction: The prediction paired with every frame of ``trajectory``, on the same frame
             axis, for a dataset of real forecasts (:mod:`fmeval.data.forecast`). Each frame's
             prediction is scored against it as one more variant, :data:`FORECAST_LEVEL`.
+        every: Metric name -> N: that metric is evaluated on every Nth frame of the whole
+            selection, counted from its first, so every shard of a selection thins it alike.
+            Every other metric runs on every frame (``dataset.slow_metrics``).
 
     Returns:
         A :class:`PipelineResult` whose ``rows`` follow :data:`RESULT_DTYPES` exactly.
@@ -286,11 +292,7 @@ def run(
     if prediction is not None and not np.array_equal(prediction.times, trajectory.times):
         raise ValueError("the prediction and its targets do not share one frame axis")
 
-    def to_analysis(frame: Frame) -> Frame:
-        """``frame`` on the analysis grid, coarsened by its own factor: a reader may hold runs
-        at several resolutions (``Trajectory.grid_at``)."""
-        return remap_frame(frame, coarsen_factor(frame.grid, analysis_resolution),
-                           method=remap_method)
+    to_analysis = partial(onto_analysis_grid, resolution=analysis_resolution, method=remap_method)
 
     # One analysis grid per run: every statistic pools frames, and a number computed on 64^2
     # cells pooled with one computed on 256^2 would be neither.
@@ -343,6 +345,9 @@ def run(
         analysis_grid=grid_size, times=trajectory.times[indices], time_origin=time_origin,
     )
 
+    # A thinned metric keeps frames by their position in the whole selection, before sharding.
+    position = {int(index): p for p, index in enumerate(indices)}
+    every = every or {}
     # This process's part of the selection; the calibration above used all of it.
     indices = selection.part(indices)
     run_columns = {**dataset.row(), "analysis_grid": grid_size, "remap_op": remap_method,
@@ -385,6 +390,8 @@ def run(
                 # zeros or NaNs is indistinguishable from a metric that ran and found
                 # nothing wrong. Reported once per run, below.
                 skipped_ensemble.add(spec.name)
+                continue
+            if position[int(index)] % every.get(spec.name, 1):
                 continue
             for field in (f for f in available if spec.accepts(f)):
                 reference = frame.fields[field]

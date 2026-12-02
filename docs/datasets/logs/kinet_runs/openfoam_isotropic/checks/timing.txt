@@ -1,0 +1,9 @@
+Throughput of pisoFoam on one Perlmutter GPU node's CPU (AMD EPYC 7763, 64 cores; the GPU unused), debug job 62160210, 2026-11-28.
+Realisation c95586 from step 0; mpirun -np 64 --bind-to core inside the Shifter image; GAMG p tolerance 1e-10, U 1e-12.
+ExecutionTime of the 2nd and last step, steps run, and the cost per step after the first:
+  r01_np64_512 (512^2 deltaT 0.625 p relTol 0.01): 0.28000000000000003 s .. 5.7300000000000004 s over 80 steps -> 0.0699 s/step
+  r0_np64_512 (512^2 deltaT 0.625 p relTol 0.0): 0.47999999999999998 s .. 10.470000000000001 s over 80 steps -> 0.1281 s/step
+  r0_np16_512 (512^2 deltaT 0.625 p relTol 0.0): 0.96999999999999997 s .. 18.969999999999999 s over 80 steps -> 0.2308 s/step
+  r01_np64_1024 (1024^2 deltaT 0.3125 p relTol 0.01): 1.8999999999999999 s .. 16.260000000000002 s over 32 steps -> 0.4787 s/step
+  r0_np64_1024 (1024^2 deltaT 0.3125 p relTol 0.0): 3.6299999999999999 s .. 26.120000000000001 s over 32 steps -> 0.7497 s/step
+Login node, serial 512^2: about 3.2 s/step (test of 16 steps, load average high).

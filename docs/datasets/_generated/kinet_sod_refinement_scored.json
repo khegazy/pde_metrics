@@ -1,0 +1,141 @@
+{
+  "channel": null,
+  "channels": [
+    "density",
+    "velocity_x",
+    "velocity_y",
+    "pressure"
+  ],
+  "columns": [
+    "reference, stored 751 x 5",
+    "candidate, stored 751 x 5"
+  ],
+  "dataset": "kinet_sod_refinement",
+  "departure_across": 1.3877780992314398e-16,
+  "frame_index": 250,
+  "lead_step": 250,
+  "lead_time": 0.3333333333333333,
+  "overrides": [],
+  "panels": {
+    "density": {
+      "difference": {
+        "candidate, stored 751 x 5": {
+          "max_abs": 0.08746443605565551,
+          "mean": -8.52660243960928e-05,
+          "rms": 0.01032475684165412
+        }
+      },
+      "field": {
+        "candidate, stored 751 x 5": {
+          "max": 1.0000000866460843,
+          "mean": 0.5619174434153091,
+          "min": 0.12483930840507093,
+          "rms": 0.6657500800563021
+        },
+        "reference, stored 751 x 5": {
+          "max": 0.9999999999999998,
+          "mean": 0.5620027094397052,
+          "min": 0.12499999999999997,
+          "rms": 0.6663311289136837
+        }
+      }
+    },
+    "pressure": {
+      "difference": {
+        "candidate, stored 751 x 5": {
+          "max_abs": 0.012628381737432842,
+          "mean": 5.9235325914970736e-05,
+          "rms": 0.0015180746683154294
+        }
+      },
+      "field": {
+        "candidate, stored 751 x 5": {
+          "max": 0.20000009822175552,
+          "mean": 0.10561527076288965,
+          "min": 0.01996154848446671,
+          "rms": 0.12878465025222374
+        },
+        "reference, stored 751 x 5": {
+          "max": 0.20000000000000004,
+          "mean": 0.10555603543697469,
+          "min": 0.019999999999999993,
+          "rms": 0.1289224999789487
+        }
+      }
+    },
+    "velocity_x": {
+      "difference": {
+        "candidate, stored 751 x 5": {
+          "max_abs": 0.1851938292941383,
+          "mean": -0.0005314134609578368,
+          "rms": 0.008865899076582036
+        }
+      },
+      "field": {
+        "candidate, stored 751 x 5": {
+          "max": 0.4156181460470444,
+          "mean": 0.14641730684849544,
+          "min": -0.0013860834928596689,
+          "rms": 0.2354289489876437
+        },
+        "reference, stored 751 x 5": {
+          "max": 0.4147694208679634,
+          "mean": 0.14694872030945325,
+          "min": 0.0,
+          "rms": 0.23706361592339042
+        }
+      }
+    },
+    "velocity_y": {
+      "difference": {
+        "candidate, stored 751 x 5": {
+          "max_abs": 0.0,
+          "mean": 0.0,
+          "rms": 0.0
+        }
+      },
+      "field": {
+        "candidate, stored 751 x 5": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "rms": 0.0
+        },
+        "reference, stored 751 x 5": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "rms": 0.0
+        }
+      }
+    }
+  },
+  "param_resolution": 751,
+  "prediction": {
+    "analysis_resolution": null,
+    "coarsening_factor": 1,
+    "drawn_grid": [
+      751,
+      5
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      751,
+      5
+    ]
+  },
+  "reference": {
+    "analysis_resolution": null,
+    "coarsening_factor": 1,
+    "drawn_grid": [
+      751,
+      5
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      751,
+      5
+    ]
+  },
+  "time": 0.3333333333333333
+}

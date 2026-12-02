@@ -1,5 +1,10 @@
 {
+  "analysis_resolution": null,
+  "coarsening_factor": 1,
   "dataset": "sod_shock_tube",
+  "drawn_grid": [
+    2048
+  ],
   "frame_index": [
     0,
     2,
@@ -90,6 +95,10 @@
       }
     }
   },
+  "remap": "block_mean",
+  "stored_grid": [
+    2048
+  ],
   "time": [
     0.1,
     0.12222222222222223,

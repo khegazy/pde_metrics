@@ -1,0 +1,3 @@
+endTime         1500;
+chunk: from 1400 to 1500 of 5500
+pisoFoam np 64 wall_s 195.8 2026-11-28T13:28:17-08:00

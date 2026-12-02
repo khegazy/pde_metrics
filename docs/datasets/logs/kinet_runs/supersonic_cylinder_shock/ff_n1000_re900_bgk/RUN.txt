@@ -1,0 +1,2 @@
+job_62317018 ff_n1000_re900_bgk simulate lane=0 rc=0 wall_s=461.14 start=1796070315.598633947 end=1796070776.733868921
+[2026-11-30 12:32:53] Rollout finished in 156.0 s (stop_reason=shutdown, accepted=2, rejects=0)

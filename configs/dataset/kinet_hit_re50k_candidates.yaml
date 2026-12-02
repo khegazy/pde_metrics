@@ -1,0 +1,23 @@
+# kinet_hit_re50k's five evaluated realisations, each scored against kinet reruns of itself
+# degraded on purpose; the fragment says what each kind of rerun is and how it is read. The
+# control, on the realisation's own 1024^2 grid from its own initial field, reproduces it to the
+# bit (candidates_checks.txt in docs/datasets/logs/kinet_runs/isotropic_1024/). Every kind but
+# grid64, for every realisation, as one sweep; then grid64 on its own grid:
+#   python evaluate.py -m 'metrics=[...]' dataset=kinet_hit_re50k_candidates \
+#       dataset.trajectory=cf7333,6729a8,3cf779,137164,f19e41 \
+#       dataset.reader.candidate=control.h5,re0.9.h5,re0.75.h5,re0.5.h5,bgk.h5,grid512.h5,grid256.h5,grid128.h5
+#   python evaluate.py -m 'metrics=[...]' dataset=kinet_hit_re50k_candidates \
+#       dataset.trajectory=cf7333,6729a8,3cf779,137164,f19e41 \
+#       dataset.reader.candidate=grid64.h5 dataset.analysis_resolution=64
+# and gather the five realisations of one kind with
+# fmeval.io.combine_runs(<folders>, stamp, across="trajectory").
+defaults:
+  - kinet_hit_re50k
+  - _isotropic_candidates
+  - _self_
+
+name: kinet_hit_re50k_candidates
+path: ${paths.data}/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim1024_candidates/${.trajectory}/reference.h5
+
+complexity:
+  label: "Re = 5\\times10^{4}, a degraded kinet rerun against its realisation"

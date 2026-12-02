@@ -1,0 +1,5 @@
+201 recorded frames, steps 1 to 8000
+non-finite (step, field): none
+density: min 0.2869 max 4.5268
+temperature: min 0.1452 max 0.3279
+--- per-100-step ranges logged by NeurDE over steps 100 to 8000 (80 lines of log.txt): density 0.2869 to 4.4859, temperature 0.1452 to 0.3279; at step 8000 density 0.3457 to 4.4747, temperature 0.1600 to 0.3279

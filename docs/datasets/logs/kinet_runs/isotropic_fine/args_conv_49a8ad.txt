@@ -1,0 +1,2 @@
+--re 25k --kinds control --keys 49a8ad --save-every 50 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/convergence/49a8ad
+--re 25k --kinds grid512 --keys 49a8ad --save-every 100 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/convergence/49a8ad

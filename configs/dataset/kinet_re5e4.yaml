@@ -1,9 +1,12 @@
-# The 167 GiB production trajectory, T=10001. The inherited reduction keeps a full run under
-# a minute; set dataset.time.reduction=1 to opt into the whole thing (~30 min).
+# The production trajectory, T=10001, 21 GB: the shear layer simulated on 2048^2 cells (kinet
+# origin/main, entropic BGK with the entropic stabiliser and equilibrium) and stored as kinet's
+# block mean onto 256^2, every step of the 256^2 clock (docs/datasets/logs/reynolds_ladder_2d.md,
+# "The reference rebuilt on a fine grid"). The inherited reduction keeps a full run under a
+# minute; set dataset.time.reduction=1 to opt into the whole thing.
 defaults:
   - _re5e4_simulation
   - _self_
 
 name: kinet_re5e4
 format: kinet_raw
-trajectory: D2Q9_shape-256-256_T-10000_H-dc804f
+trajectory: D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048

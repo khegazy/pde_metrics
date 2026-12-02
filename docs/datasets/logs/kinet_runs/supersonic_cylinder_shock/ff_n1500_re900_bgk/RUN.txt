@@ -1,0 +1,3 @@
+job_62317018 ff_n1500_re900_bgk simulate lane=3 rc=0 wall_s=1142.08 start=1796069276.950069258 end=1796070419.032150903
+[2026-11-30 12:26:47] Rollout finished in 1038.2 s (stop_reason=completed, accepted=3600, rejects=0)
+[2026-11-30 12:26:45]                 elapsed=17m 15s recent 100 steps=8.5s (85.14 ms/step) eta=0.0s

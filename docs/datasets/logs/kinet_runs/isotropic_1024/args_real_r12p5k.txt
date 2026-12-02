@@ -1,0 +1,1 @@
+--re 12p5k --kinds grid1024 --keys c5ccb2,6f3450,3c2c65,10383c,f151b4,3519ce,f3e96c,8a91f8,ad4dde,e81d9c --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/r12p5k

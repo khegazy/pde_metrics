@@ -1,0 +1,2 @@
+pisoFoam np 64 wall_s 103.3 2026-11-28T11:05:01-08:00
+/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/c95586/rollout.h5 635723776

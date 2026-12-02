@@ -1,0 +1,1 @@
+--re 50k --kinds grid512 --keys 3cf779 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_3cf779

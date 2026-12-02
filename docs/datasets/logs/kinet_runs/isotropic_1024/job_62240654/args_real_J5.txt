@@ -1,0 +1,2 @@
+--re 25k --kinds grid1024 --keys 0789a4 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/L25k
+--re 50k --kinds grid1024 --keys cf7333,6729a8 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_1024/realisations/L50k

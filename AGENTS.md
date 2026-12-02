@@ -103,11 +103,23 @@ did not evaluate it the way that field does.
   ladder on `kinet_re5e4` (`configs/degradation/default.yaml`), the miscalibration ladder on
   `synthetic_ensemble`, `sod_shock_tube` as an analytic check, the real forecasts of
   `forecast_re5e4`, scored against their targets at each prediction step
-  (`docs/datasets/reynolds_ladder_2d.md`, "Forecast pairs"), and the Reynolds ladder
-  (`dataset_family=reynolds_ladder_2d` with `-m`: `kinet_re5e4` and `kinet_re1e6` on one
-  128^2 grid, compared in report section 12; issue 011 holds its unreadable members).
-  Fixtures (`advecting_blobs`, `taylor_green_2d`) are not
-  evidence (`docs/decisions.md`). A card cites one run per experiment:
+  (`docs/datasets/reynolds_ladder_2d.md`, "Forecast pairs"). The Reynolds ladder, a family
+  sweep compared in report section 12, has no second member since `kinet_re1e6` was withdrawn
+  on 2026-11-28, so it is not an experiment today (issue 011).
+  Every dataset built under `dataset_specs/BUILD_ORDER.md` is an experiment too, registered in
+  `evidence_datasets` with its claim label (Kareem, 2026-11-26): the decaying isotropic
+  turbulence `kinet_hit_re12p5k`, `kinet_hit_re25k`, `kinet_hit_re50k`; the shear layer on
+  512^2, `kinet_re5e4_512`; the solver's Taylor–Green grid sequences
+  `kinet_taylor_green_diffusive` and `kinet_taylor_green_fixed_mach` and its Sod grid sequence
+  `kinet_sod_refinement` (the only simulated Sod tube here, never a reference: Kareem,
+  2026-11-27), scored
+  against the exact solution and read by `fmeval.analysis.observed_order`; the shear layer's
+  coarser runs against its 512^2 run on nested cells, `kinet_shear_layer_refinement`; its physical ensemble of three cases, `kinet_shear_layer_ensemble`; the bow shock upstream of a supersonic cylinder, `kinet_supersonic_cylinder`; the finite-volume solver's isentropic vortex on two grid sequences against the exact solution, `kinet_isentropic_vortex_mu1em5` and `kinet_isentropic_vortex_mu1em7`; its Sod tube rotated to 30 and 45 degrees in a square against the exact solution, `kinet_oblique_riemann_30deg` and `kinet_oblique_riemann_45deg`; its double Mach reflection, several interacting shocks with no exact answer, `kinet_double_mach_reflection`; forced, statistically stationary two-dimensional turbulence with a linear drag and an inverse and a direct range, `kinet_forced_re40k`; kinet reruns of the isotropic realisations degraded on purpose (a coarser grid, a wrong viscosity, plain BGK), each scored against the realisation it started from, `kinet_hit_re12p5k_candidates`, `kinet_hit_re25k_candidates` and `kinet_hit_re50k_candidates`; and the analytic checks `burgers`, `sedov_taylor`, `noh`, `feature_population`,
+  `transport_pairs`, `advecting_blobs`, `random_field` and `helmholtz_mixture_2d`. Each is run
+  on its own configuration's evaluated part (its window, `analysis_resolution` and
+  `exclude_degradations`), with the command-line settings listed beside `evidence_window` in
+  `configs/cards/default.yaml`. `taylor_green_2d` is a fixture, not evidence
+  (`docs/decisions.md`). A card cites one run per experiment:
   `python -m fmeval.cards evidence <name> --results <primary run> --results <run> ...` puts
   the primary run, the field-standard experiment where it exists here, in `## Performance` and
   the subsections per test, and each further run in a subsection headed with its dataset. The
@@ -178,7 +190,9 @@ Where the shared code already lives, so the search has somewhere to start:
 | Running one renderer (`draw`), and the report and card view of a run (`ReportContext.from_analysis`) | `fmeval/report/registry.py`, `fmeval/report/context.py` |
 | Generated-block markers and front matter in `card.md` (`write_block`, `has_block`, `FRONTMATTER`) | `fmeval/cards/prose.py` |
 | Bundle paths and strict JSON output (`Bundle`, `write_strict_json`) | `fmeval/cards/loader.py` |
-| The config schema, building a config into it (`build_job`), composing the config outside `hydra.main` (`compose_config`), and the card settings (`load_cards_config`) | `fmeval/config.py` |
+| The config schema, building a config into it (`build_job`), composing the config outside `hydra.main` (`compose_config`), the card settings (`load_cards_config`), and the physical problem, so the page, of a dataset config (`dataset_family`) | `fmeval/config.py` |
+| A dataset page's still figures, video of its dynamics and still of what is scored against its reference (`generate`, `video`, `scored`; `python -m fmeval.cards dynamics`), and its generated `## Metrics tested on it` (`metrics_tested_markdown`) | `fmeval/cards/dataset_figures.py`, `fmeval/cards/catalog.py` |
+| A frame on the analysis grid, as the evaluation and the dataset pictures both draw it (`onto_analysis_grid`) | `fmeval/remap.py` |
 | The repository root and the configs directory (`REPO`, `CONFIGS`) | `fmeval/__init__.py` |
 | Run-folder layout, readers and YAML (`RunFolder`, `read_results`, `read_run_meta`, `read_config`, `read_yaml`, `dump_yaml`) | `fmeval/io.py` |
 | Error-map keys (`map_key`, `parse_map_key`) | `fmeval/pipeline.py` |

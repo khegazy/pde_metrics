@@ -1,0 +1,10 @@
+{"NU_PLACEHOLDER": "0.0005912066756501768", "DELTAT_PLACEHOLDER": "0.3125", "ENDTIME_PLACEHOLDER": "5500", "WRITESTEPS_PLACEHOLDER": "320", "BOX_PLACEHOLDER": "256", "CELLS_PLACEHOLDER": "1024", "PTOL_PLACEHOLDER": "1e-10", "PRELTOL_PLACEHOLDER": "0.01", "UTOL_PLACEHOLDER": "1e-12", "OUTER_PLACEHOLDER": "1", "APP_PLACEHOLDER": "pisoFoam"}
+Traceback (most recent call last):
+  File "/pscratch/sd/k/khegazy/kinet_datasets/_provenance/openfoam_isotropic/kinet_runs/openfoam_isotropic/foam_case.py", line 399, in <module>
+    main()
+  File "/pscratch/sd/k/khegazy/kinet_datasets/_provenance/openfoam_isotropic/kinet_runs/openfoam_isotropic/foam_case.py", line 393, in main
+    coupled(args.case)
+  File "/pscratch/sd/k/khegazy/kinet_datasets/_provenance/openfoam_isotropic/kinet_runs/openfoam_isotropic/foam_case.py", line 207, in coupled
+    first, last = text.index("(", head), text.index("\n)\n", head)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found

@@ -1,0 +1,10 @@
+FAILED to lookup docker image opencfd/openfoam-default:2406
+
+Usage:
+shifter [-h|--help] [-v|--verbose] [--image=<imageType>:<imageTag>]
+    [--entrypoint[=command]] [--workdir[=/path]]
+    [-E|--clearenv] [-e|--env=<var>=<value>] [--env-file=/env/file
+    [-V|--volume=/path/to/bind:/mnt/in/image[:<flags>[,...]][;...]]
+    [-m|--module=<modulename>[,...]]
+    [-- /command/to/exec/in/shifter [args...]]
+

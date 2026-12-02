@@ -1,0 +1,28 @@
+launches:
+- started_at: '2026-11-28T07:23:58.915565+00:00'
+  run_dir: /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine/job_62135133/cg_c5ccb2/outputs/homogeneous_isotropic_turbulence/Re-50k_Ma-1en1/coarse_grain/job_261127_232357_886003
+  case_path: homogeneous_isotropic_turbulence/Re-50k_Ma-1en1
+  case_id: Re-50k_Ma-1en1
+  task: coarse_grain
+  hostname: nid003025
+  pid: 1055441
+  stamp: null
+  resume_from: null
+  slurm_job_id: '62135133'
+  slurm_job_name: isofine-pipe
+  slurm_submit_dir: /global/u2/k/khegazy/projects/metrics/fluid_metrics
+  slurm_stdout: /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine/job_62135133/cg_c5ccb2/outputs/homogeneous_isotropic_turbulence/Re-50k_Ma-1en1/coarse_grain/job_261127_232357_886003/logs/62135133/slurm.out
+  slurm_stderr: /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine/job_62135133/cg_c5ccb2/outputs/homogeneous_isotropic_turbulence/Re-50k_Ma-1en1/coarse_grain/job_261127_232357_886003/logs/62135133/slurm.err
+  hydra_overrides:
+  - case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1
+  - task=coarse_grain
+  - ++task.targets_spatial=[256,256]
+  - ++task.input_file=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/test_pipeline/raw/Re-12p5k/grid512/c5ccb2/rollout.h5
+  - ++task.tier_layout=flat
+  - ++task.output_dir=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/test_pipeline/raw/Re-12p5k/grid512/c5ccb2/tier256
+  - ++task.scheduler=threads
+  - ++case.discretization.spatial.grid=[512,512]
+  - ++case.discretization.temporal.grid=20000
+  - ++case.physics.parameters.reynolds=12500.0
+  - ++launch.device=cpu
+  - ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/test_pipeline/raw/Re-12p5k/grid512/c5ccb2/_cg_root

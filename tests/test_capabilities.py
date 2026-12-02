@@ -292,8 +292,9 @@ def test_h_minus_one_is_more_displacement_tolerant_than_the_l2_baseline(temporar
     the normalisation would be wrong, because the analytic answer is not in doubt: the
     ``|k|^-1`` weight suppresses exactly the high wavenumbers a small shift excites.
 
-    Measured through the real pipeline on the 256^2 production trajectory
-    (t = 5000..6000, vorticity), damage relative to the mean-field anchor:
+    Measured through the real pipeline on the archived 256^2 production trajectory (`dc804f`,
+    which kinet_re5e4 read until 2026-11-28 and which stays on disk; t = 5000..6000, vorticity),
+    damage relative to the mean-field anchor:
 
         displacement   1 cell   4 cells   16 cells
         mse             0.095     0.657      1.196

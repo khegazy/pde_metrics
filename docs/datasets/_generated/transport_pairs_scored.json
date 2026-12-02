@@ -1,0 +1,68 @@
+{
+  "channel": "density",
+  "columns": [
+    "reference, stored 64 x 64",
+    "candidate, stored 64 x 64"
+  ],
+  "dataset": "transport_pairs",
+  "frame_index": 20,
+  "lead_step": 20,
+  "lead_time": 10.0,
+  "overrides": [],
+  "panels": {
+    "difference": {
+      "candidate, stored 64 x 64": {
+        "max_abs": 4.476106135513014,
+        "mean": -4.85722573273506e-17,
+        "rms": 0.7114522597865658
+      },
+      "reference, stored 64 x 64": {
+        "max_abs": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      }
+    },
+    "field": {
+      "candidate, stored 64 x 64": {
+        "max": 8.064748888151989,
+        "mean": 1.2035752039526186,
+        "min": 0.3036917801486824,
+        "rms": 1.4951599602318826
+      },
+      "reference, stored 64 x 64": {
+        "max": 5.5836948367731125,
+        "mean": 1.2035752039526186,
+        "min": 1.0000000000000009,
+        "rms": 1.3535244841368723
+      }
+    }
+  },
+  "param_resolution": 64,
+  "prediction": {
+    "analysis_resolution": null,
+    "coarsening_factor": 1,
+    "drawn_grid": [
+      64,
+      64
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      64,
+      64
+    ]
+  },
+  "reference": {
+    "analysis_resolution": null,
+    "coarsening_factor": 1,
+    "drawn_grid": [
+      64,
+      64
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      64,
+      64
+    ]
+  },
+  "time": 10.0
+}

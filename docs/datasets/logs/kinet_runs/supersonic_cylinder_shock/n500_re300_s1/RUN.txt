@@ -1,0 +1,3 @@
+job_62313120 n500_re300_s1 simulate lane=1 rc=1 wall_s=135.4 start=1796065948.839545035 end=1796066084.241492413
+[2026-11-30 11:14:41] Rollout finished in 78.9 s (stop_reason=solver_stopped:nonfinite_observables, accepted=2, rejects=0)
+ERROR: rollout aborted: stop_reason='solver_stopped:nonfinite_observables'; accepted_steps=2; rejects=0

@@ -1,0 +1,28 @@
+window drift: rms difference from frame 200 over frame 200's spatial standard deviation, window x 0-143, y 6-293, and shock_mask cells flagged in the window
+frame   0 (fine step    0): density 1.2e-01, pressure 1.2e-01, velocity 3.7e-02; flagged in the window 334
+frame  10 (fine step  400): density 1.2e-01, pressure 1.2e-01, velocity 3.2e-02; flagged in the window 425
+frame  20 (fine step  800): density 9.6e-02, pressure 9.3e-02, velocity 2.5e-02; flagged in the window 434
+frame  30 (fine step 1200): density 6.8e-02, pressure 6.5e-02, velocity 1.7e-02; flagged in the window 428
+frame  40 (fine step 1600): density 5.3e-02, pressure 5.1e-02, velocity 1.4e-02; flagged in the window 420
+frame  50 (fine step 2000): density 4.2e-02, pressure 4.0e-02, velocity 1.1e-02; flagged in the window 426
+frame  60 (fine step 2400): density 3.3e-02, pressure 3.1e-02, velocity 8.4e-03; flagged in the window 432
+frame  70 (fine step 2800): density 2.5e-02, pressure 2.4e-02, velocity 6.5e-03; flagged in the window 436
+frame  80 (fine step 3200): density 2.0e-02, pressure 1.9e-02, velocity 5.1e-03; flagged in the window 430
+frame  90 (fine step 3600): density 1.5e-02, pressure 1.5e-02, velocity 3.9e-03; flagged in the window 432
+frame 100 (fine step 4000): density 1.2e-02, pressure 1.1e-02, velocity 3.0e-03; flagged in the window 430
+frame 110 (fine step 4400): density 9.0e-03, pressure 8.7e-03, velocity 2.3e-03; flagged in the window 430
+frame 120 (fine step 4800): density 6.8e-03, pressure 6.6e-03, velocity 1.8e-03; flagged in the window 424
+frame 130 (fine step 5200): density 5.1e-03, pressure 4.9e-03, velocity 1.3e-03; flagged in the window 424
+frame 140 (fine step 5600): density 3.8e-03, pressure 3.6e-03, velocity 9.7e-04; flagged in the window 428
+frame 150 (fine step 6000): density 2.7e-03, pressure 2.6e-03, velocity 7.0e-04; flagged in the window 428
+frame 160 (fine step 6400): density 1.9e-03, pressure 1.8e-03, velocity 4.9e-04; flagged in the window 426
+frame 170 (fine step 6800): density 1.2e-03, pressure 1.2e-03, velocity 3.2e-04; flagged in the window 426
+frame 180 (fine step 7200): density 7.3e-04, pressure 7.0e-04, velocity 1.9e-04; flagged in the window 428
+frame 190 (fine step 7600): density 3.2e-04, pressure 3.1e-04, velocity 8.2e-05; flagged in the window 428
+frame 200 (fine step 8000): density 0.0e+00, pressure 0.0e+00, velocity 0.0e+00; flagged in the window 428
+--- reproduction against the exploration's kept frame (ff_n2000_re1200_bgk, fine step 4000, block mean 4 x 4)
+frame 100 vs kept step 4000: density max |diff| / max 3.9e-06
+frame 100 vs kept step 4000: pressure max |diff| / max 5.5e-06
+frame 100 vs kept step 4000: velocity max |diff| / max 3.0e-06
+--- front width on the fine grid, axis rows 601-602, max-slope thickness (p2 - p1)/max dp/dx with p2 the normal-shock value, fine cells (stored cells = /4)
+fine step 4800: 3.193 (0.798); 6400: 3.115 (0.779); 8000: 3.089 (0.772)

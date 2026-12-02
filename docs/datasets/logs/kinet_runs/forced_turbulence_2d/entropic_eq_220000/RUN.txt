@@ -1,0 +1,26 @@
+# Run entropic_eq_220000
+slurm_job_id: 62135180
+sacct: 62135180|ft-enteq-full|gpu_ss11|gpu_regular|m4790_g|2026-11-27T23:02:26|2026-11-28T02:19:08|2026-11-28T03:07:23|00:48:15|COMPLETED|0:0|nid003776
+run_in_job: entropic_eq_220000 job=62135180 rc=0 wall_s=2549.72
+job_header:
+  job 62135180 on nid003776 start 2026-11-28T02:19:15-08:00
+  name, memory.total [MiB], driver_version
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  kinet worktree /pscratch/sd/k/khegazy/kinet_worktrees/forced_drag commit 6126d8d4b0ae274b16b1b0ad4c1bd98d7b020265 branch datasets/forced-drag
+  kinet worktree status (empty means clean):
+  kinet.__file__ /pscratch/sd/k/khegazy/kinet_worktrees/forced_drag/kinet/__init__.py
+  torch 2.15.0+cu132 cuda 13.2 h5py 3.16.0 numpy 2.5.4
+rollout: /pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/300fb09d/tiers/full/rollout.h5
+rollout_bytes: 25965781107
+sim_checkpoints: 
+last_step_check: kinet_rollout_status=complete kinet_last_completed_step=220000 total_pred_length=220000 last_saved_step=220000 saved_frames=441 reached_last_step=True
+rollout_timing: [2026-11-28 03:01:58] Rollout finished in 2492.1 s (stop_reason=completed, accepted=220000, rejects=0)
+steady_ms_per_step: 11.11 ms/step
+working_directory: /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence/entropic_eq_220000
+environment: source /pscratch/sd/k/khegazy/kinet_datasets/_provenance/forced_turbulence/env.sh
+command (run in the working directory by run_forced_job.sh):
+  python -m kinet.apps.simulate task=simulate case=homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d io.save_every_n=500 io.record_populations=false io.record_equilibria=false runtime_logging.every_n=5000 collision@case.collision=entropic_bgk +collision/stabilizer@case.collision.stabilizer=entropic equilibrium_closure/numeric@case.simulate_equilibrium_closure.F=entropic paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq distributed.is_distributed=false distributed.is_slurm=true 
+sbatch_exact (from /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence): sbatch --account=m4790 --constraint=gpu --qos=regular --nodes=1 --ntasks=1 --cpus-per-task=32 --gpus-per-node=1 --time=01:45:00 --job-name=ft-enteq-full --output=/pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence/slurm_%j.out /pscratch/sd/k/khegazy/kinet_datasets/_provenance/forced_turbulence/entropic_comparison/entropic_full_job.sh entropic_eq_220000 /pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/full_entropic_eq case=homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d io.save_every_n=500 io.record_populations=false io.record_equilibria=false runtime_logging.every_n=5000 collision@case.collision=entropic_bgk +collision/stabilizer@case.collision.stabilizer=entropic equilibrium_closure/numeric@case.simulate_equilibrium_closure.F=entropic

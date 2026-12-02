@@ -1,0 +1,30 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v2406 (opencfd/openfoam-default:2406). Decaying 2D turbulence rerun of a kinet
+  lattice-Boltzmann realisation, in the lattice units of its stored 256^2 grid (cell, solver
+  step); the PLACEHOLDER entries are filled by ../foam_case.py setup.
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// Time in solver steps of the stored 256^2 grid; realisation frame F is t = 10 F. A written time
+// holds U, p and phi, so pisoFoam can restart from it (startFrom latestTime).
+application     APP_PLACEHOLDER;
+startFrom       latestTime;   // a restart continues from the last written time
+startTime       0;
+stopAt          endTime;
+endTime         ENDTIME_PLACEHOLDER;
+deltaT          DELTAT_PLACEHOLDER;
+adjustTimeStep  no;
+writeControl    timeStep;
+writeInterval   WRITESTEPS_PLACEHOLDER;   // time steps between written times: U, p, phi (restartable)
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  17;           // round-trips a double exactly
+writeCompression off;
+timeFormat      general;
+timePrecision   10;
+runTimeModifiable false;

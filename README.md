@@ -23,8 +23,10 @@ readers fall back to the copy published at `paths.data_url`
 for one, and read it over HTTP byte ranges. Nothing is downloaded in full: HDF5 fetches
 only the parts it needs, so opening the 166 GiB production trajectory costs three requests
 and reading one 256² frame costs about 3 MiB. A local copy always wins when there is one.
-Both kinet trajectories are published; the Well-format copy is not — see
-[issues/034](issues/034-the-well-format-copy-is-not-published.md).
+The files `kinet_re5e4` and `kinet_re5e4_dev` read are published, with the archived run whose
+frames are `forecast_re5e4`'s targets; the Well-format copy `well_re5e4` reads is not — see
+[issues/034](issues/034-the-well-format-copy-is-not-published.md) — and nor is any other
+dataset's data.
 
 Then install into whatever environment you use. **Every command in this README is a plain
 `python` or `pytest` call**, so activate your environment first and the rest follows; nothing
@@ -100,13 +102,13 @@ one option from each **config group**, and every value can be overridden from th
 ```
 configs/
 ├── config.yaml            top level: metrics, seed, paths, analysis anchor
-├── dataset/               kinet_re5e4_dev · kinet_re5e4 · well_re5e4 · kinet_re1e6
+├── dataset/               kinet_re5e4_dev · kinet_re5e4 · well_re5e4
 │                          · synthetic_ensemble · sod_shock_tube · taylor_green_2d
 │                          (_re5e4_simulation.yaml: shared by the first three;
-│                          _reynolds_ladder_2d.yaml: shared by all four; not choices)
+│                          _reynolds_ladder_2d.yaml: inherited by it; not choices)
 ├── degradation/           default · quick · ensemble_miscalibration
 ├── report/                default · none
-└── dataset_family/        reynolds_ladder_2d   (a sweep over a family's members, with -m)
+└── dataset_family/        a sweep over a family's members, with -m (none today: issues/011)
 ```
 
 There are two different ways to change something, and the distinction matters:
@@ -144,7 +146,7 @@ here works.
 | `dataset.time.start=2000` | Skip the early, undeveloped part of the trajectory |
 | `dataset.time.max_frames=5` | Hard cap, applied after the reduction. Good for a smoke test |
 | `fields=[vorticity]` | Restrict to one field instead of all the dataset offers |
-| `analysis_grid.resolution=128` | Coarsen both fields onto a common grid before measuring |
+| `analysis_grid.resolution=128` | Coarsen both fields onto a common grid before measuring; replaces the grid a dataset states as `analysis_resolution` |
 | `degradation=quick` | A 3-axis ladder, for iterating |
 | `degradation.only=[translate_x]` | Run only these ladder entries |
 | `degradation.skip=[median_blur]` | Drop these ladder entries |
@@ -152,6 +154,8 @@ here works.
 | `degradation.ladder.<entry>.severities=[1,2,4]` | Change one entry's severity levels |
 | `+degradation.ladder.<entry>.options.<key>=<value>` | Change an operator option the config leaves at its default (`+`, because the key is not in the file) |
 | `+dataset.reader.<key>=<value>` | Change a reader option the dataset config leaves at its default |
+| `+dataset.exclude_degradations.<entry>=<reason>` | Drop a ladder entry undefined on this dataset, recorded with its reason in `run_meta.json` and the report |
+| `'+dataset.slow_metrics.<metric>={analysis_resolution: 64, every: 4}'` | Score one slow metric on a coarser grid (its own folder) or on every 4th frame |
 | `report=none` | Store no pointwise error maps, for smaller run folders |
 | `seed=1` | Change the run seed |
 | `paths.data=/path/to/data` | Point at your own data instead of the `datasets` symlink |
@@ -195,13 +199,10 @@ python evaluate.py -m metrics=[mse] dataset=kinet_re5e4_dev,well_re5e4
 Each run writes its own folder. `fmeval.io.load_runs(Path("results").glob("mse_*"))`
 concatenates them into one frame when you want to compare across datasets.
 
-A family of datasets that differ in one physical parameter is run as one sweep, which also
-gathers its members into one folder for report section 12:
-
-```bash
-python evaluate.py -m dataset_family=reynolds_ladder_2d 'metrics=[mse]' dataset.time.start=2000
-python make_report.py results/reynolds_ladder_2d_<time>
-```
+A family of datasets that differ in one physical parameter is run as one sweep
+(`python evaluate.py -m dataset_family=<name> ...`), which also gathers its members into one
+folder for report section 12. No family has two members today, so no sweep is declared
+(`issues/011`).
 
 ### Sizing a run
 

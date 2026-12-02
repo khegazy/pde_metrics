@@ -1,0 +1,3 @@
+# The convergence set, finest member: 2048^2 at Re 5e4 to the end time, saved every 50 steps of the
+# 256^2 clock. Resubmitted until it reaches its last step (kinet resumes from its checkpoint).
+conv_N2048 simulate case=doubly_periodic/shear_layer ++case.discretization.spatial.grid=[2048,2048] ++case.discretization.temporal.grid=80000 ++case.physics.parameters.reynolds=50000 ++case.lattice.use_static_weights=false ++io.save_every_n=400 ++io.record_populations=false ++io.record_equilibria=false ++io.viz.vtkhdf_sidecar=false paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/shear_fine/conv

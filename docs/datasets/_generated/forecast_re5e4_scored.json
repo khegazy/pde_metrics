@@ -1,0 +1,71 @@
+{
+  "channel": "vorticity",
+  "columns": [
+    "reference, stored 64 x 64",
+    "candidate, stored 64 x 64"
+  ],
+  "dataset": "forecast_re5e4",
+  "frame_index": 59,
+  "lead_step": 1250,
+  "lead_time": 1.1276372445109875,
+  "overrides": [
+    "analysis_grid.resolution=64"
+  ],
+  "panels": {
+    "difference": {
+      "candidate, stored 64 x 64": {
+        "max_abs": 0.004801985750101998,
+        "mean": -1.8634724839594607e-20,
+        "rms": 0.0007431638880104564
+      },
+      "reference, stored 64 x 64": {
+        "max_abs": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      }
+    },
+    "field": {
+      "candidate, stored 64 x 64": {
+        "max": 0.011757758163435422,
+        "mean": -5.421010862427522e-20,
+        "min": -0.011783054873167356,
+        "rms": 0.0017251087556974314
+      },
+      "reference, stored 64 x 64": {
+        "max": 0.015986665436868906,
+        "mean": 0.0,
+        "min": -0.01626018770989838,
+        "rms": 0.002078420080579774
+      }
+    }
+  },
+  "param_resolution": 64,
+  "prediction": {
+    "analysis_resolution": 64,
+    "coarsening_factor": 1,
+    "drawn_grid": [
+      64,
+      64
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      64,
+      64
+    ]
+  },
+  "reference": {
+    "analysis_resolution": 64,
+    "coarsening_factor": 1,
+    "drawn_grid": [
+      64,
+      64
+    ],
+    "remap": "block_mean",
+    "stored_grid": [
+      64,
+      64
+    ]
+  },
+  "time": 2.2549361978486218,
+  "trajectory": "F-906861_64_Re_50k_from_256_to_64/forecast_t0-1250"
+}

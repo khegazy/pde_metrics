@@ -203,3 +203,16 @@ def remap_frame(
         }
 
     return frame.with_fields(out, grid, members=members)
+
+
+def onto_analysis_grid(frame: Frame, resolution: int | None, *,
+                       method: RemapMethod = DEFAULT_METHOD) -> Frame:
+    """``frame`` on the analysis grid of ``resolution`` cells along its first axis.
+
+    The one way a frame reaches a metric (:func:`fmeval.pipeline.run`) and a dataset page's
+    pictures (:mod:`fmeval.cards.dataset_figures`), so a picture shows the field the metrics
+    receive.
+    The factor is the frame's own, :func:`coarsen_factor` of its grid, because a reader may hold
+    runs at several resolutions (``Trajectory.grid_at``) that share one analysis grid.
+    """
+    return remap_frame(frame, coarsen_factor(frame.grid, resolution), method=method)

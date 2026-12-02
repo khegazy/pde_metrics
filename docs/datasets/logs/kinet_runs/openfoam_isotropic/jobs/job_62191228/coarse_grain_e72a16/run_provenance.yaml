@@ -1,0 +1,29 @@
+launches:
+- started_at: '2026-11-29T01:54:11.843407+00:00'
+  run_dir: /pscratch/sd/k/khegazy/kinet_datasets/_work/openfoam_isotropic/stage_20261128_175337/cg_e72a16/outputs/homogeneous_isotropic_turbulence/Re-50k_Ma-1en1/coarse_grain/job_261128_175411_246825
+  case_path: homogeneous_isotropic_turbulence/Re-50k_Ma-1en1
+  case_id: Re-50k_Ma-1en1
+  task: coarse_grain
+  hostname: nid001417
+  pid: 2016641
+  stamp: null
+  resume_from: null
+  slurm_job_id: '62191228'
+  slurm_job_name: of_stage
+  slurm_submit_dir: /pscratch/sd/k/khegazy/kinet_datasets/_provenance/openfoam_isotropic/kinet_runs/openfoam_isotropic
+  slurm_stdout: /pscratch/sd/k/khegazy/kinet_datasets/_work/openfoam_isotropic/stage_20261128_175337/cg_e72a16/outputs/homogeneous_isotropic_turbulence/Re-50k_Ma-1en1/coarse_grain/job_261128_175411_246825/logs/62191228/slurm.out
+  slurm_stderr: /pscratch/sd/k/khegazy/kinet_datasets/_work/openfoam_isotropic/stage_20261128_175337/cg_e72a16/outputs/homogeneous_isotropic_turbulence/Re-50k_Ma-1en1/coarse_grain/job_261128_175411_246825/logs/62191228/slurm.err
+  hydra_overrides:
+  - case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1
+  - task=coarse_grain
+  - ++task.targets_spatial=[256,256]
+  - ++task.input_file=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/e72a16/rollout.h5
+  - ++task.tier_layout=flat
+  - ++task.output_dir=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/e72a16/tier256
+  - ++task.scheduler=threads
+  - ++task.temporal_factor=1
+  - ++case.discretization.spatial.grid=[512,512]
+  - ++case.discretization.temporal.grid=10000
+  - ++case.physics.parameters.reynolds=25000.0
+  - ++launch.device=cpu
+  - ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/openfoam_isotropic/Re-25k/grid512/e72a16/_cg_root

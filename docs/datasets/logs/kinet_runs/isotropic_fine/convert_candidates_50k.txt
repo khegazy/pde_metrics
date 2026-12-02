@@ -1,0 +1,45 @@
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/cf7333/grid128.h5 every=50 frames=21 11038960
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/6729a8/grid128.h5 every=50 frames=21 11038960
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/3cf779/grid128.h5 every=50 frames=21 11038960
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/137164/grid128.h5 every=50 frames=21 11038960
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/f19e41/grid128.h5 every=50 frames=21 11038960
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/cf7333/grid256.h5 every=50 frames=21 44069104
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/6729a8/grid256.h5 every=50 frames=21 44069104
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/3cf779/grid256.h5 every=50 frames=21 44069104
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/137164/grid256.h5 every=50 frames=21 44069104
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/f19e41/grid256.h5 every=50 frames=21 44069104
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/cf7333/grid64.h5 every=25 frames=21 2781424
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/6729a8/grid64.h5 every=25 frames=21 2781424
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/3cf779/grid64.h5 every=25 frames=21 2781424
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/137164/grid64.h5 every=25 frames=21 2781424
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/f19e41/grid64.h5 every=25 frames=21 2781424
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/137164/reference.h5 every=50 frames=21 44069104 equal to the realisation at stride 50
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/3cf779/reference.h5 every=50 frames=21 44069104 equal to the realisation at stride 50
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/6729a8/reference.h5 every=50 frames=21 44069104 equal to the realisation at stride 50
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/cf7333/reference.h5 every=50 frames=21 44069104 equal to the realisation at stride 50
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/f19e41/reference.h5 every=50 frames=21 44069104 equal to the realisation at stride 50
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/cf7333/control.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/6729a8/control.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/3cf779/control.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/137164/control.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/f19e41/control.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/cf7333/re0.9.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/6729a8/re0.9.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/3cf779/re0.9.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/137164/re0.9.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/f19e41/re0.9.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/cf7333/re0.5.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/6729a8/re0.5.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/3cf779/re0.5.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/137164/re0.5.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/f19e41/re0.5.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/cf7333/re0.75.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/6729a8/re0.75.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/3cf779/re0.75.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/137164/re0.75.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/f19e41/re0.75.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/cf7333/bgk.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/6729a8/bgk.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/3cf779/bgk.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/137164/bgk.h5 every=5 frames=21 176189680
+/global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_candidates/f19e41/bgk.h5 every=5 frames=21 176189680

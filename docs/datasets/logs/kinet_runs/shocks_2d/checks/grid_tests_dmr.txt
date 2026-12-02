@@ -1,0 +1,85 @@
+The exact viscous shock: 10-90 % density thickness along a row 0.288 stored cells; its 4.7 crossing lies -0.033 stored cells (along a row) from its mass centre
+A perfect (viscous) field: width excess at most 1.1e-12 cells. The sharp shock on the same rows: foot -0.086 to +0.086 cells from Eq. (1), width 0.93 to 1.60 cells, above 1.5 on 48 of 111; the viscous shock: foot -0.085 to +0.078, width 0.97 to 1.61, above 1.5 on 54
+
+(a) smallest value against the unshocked state, relative, in the window; still gas beyond x = 3.2
+  1920x480 by 4   t=0.0708: density -3.33e-16, pressure -2.22e-16; still gas within 2.2e-16
+  1920x480 by 4   t=0.1367: density -3.33e-16, pressure +0.00e+00; still gas within 1.1e-16
+  1920x480 by 4   t=0.2000: density -3.33e-16, pressure -2.22e-16; still gas within 2.2e-16
+  960x240 by 2    t=0.0708: density -2.48e-05, pressure -3.84e-05; still gas within 2.2e-16
+  960x240 by 2    t=0.1367: density -8.98e-06, pressure -1.97e-05; still gas within 2.2e-16
+  960x240 by 2    t=0.2000: density -2.23e-05, pressure -3.73e-05; still gas within 2.2e-16
+  native 480x120  t=0.0708: density -3.15e-03, pressure -3.51e-03; still gas within 2.2e-16
+  native 480x120  t=0.1368: density -4.02e-01, pressure -4.22e-03; still gas within 2.2e-16
+  native 480x120  t=0.2000: density -1.36e-03, pressure -1.36e-03; still gas within 2.0e-08
+
+(c) the estimator's response: width excess over the sharp shock at 100 offsets within a cell
+  the sharp shock's width against its offset: continuous, changing by at most 5.4 cells per cell of offset
+  the exact viscous shock: mean +0.035, range +0.004 to +0.138
+  a tanh shock 0.00 cells wide (10-90 % along a row): mean +0.000, range +0.000 to +0.000
+  a tanh shock 0.25 cells wide (10-90 % along a row): mean +0.020, range +0.000 to +0.086
+  a tanh shock 0.50 cells wide (10-90 % along a row): mean +0.078, range +0.011 to +0.274
+  a tanh shock 0.75 cells wide (10-90 % along a row): mean +0.172, range +0.043 to +0.604
+  a tanh shock 1.00 cells wide (10-90 % along a row): mean +0.298, range +0.099 to +0.898
+  a tanh shock 1.25 cells wide (10-90 % along a row): mean +0.449, range +0.177 to +1.111
+  a tanh shock 1.50 cells wide (10-90 % along a row): mean +0.620, range +0.271 to +1.284
+  a tanh shock 2.00 cells wide (10-90 % along a row): mean +1.003, range +0.743 to +1.579
+
+(b), (c) on rows 72 to 108 (y = 0.604 to 0.904), in stored cells; the checked rows listed
+  1920x480 by 4   t=0.0708
+    checked rows: lag -0.28, -0.32, -0.44, -0.64; net lag -0.28, -0.35, -0.50, -0.71; width 1.61, 1.61, 1.63, 1.53; sharp shock at Eq. (1) reads 0.93, 1.04, 1.28, 1.42; width excess +0.03, +0.01, +0.03, +0.08
+    all 37 rows: net lag -0.404 +- 0.021 (range -0.712 to -0.232); width excess +0.097 +- 0.018 (range +0.005 to +0.444); excess over the sharp shock +0.127 +- 0.022 (range +0.016 to +0.477), as a tanh shock 0.63 cells wide
+  1920x480 by 4   t=0.1367
+    checked rows: lag -0.37, -0.39, -0.53, -0.53; net lag -0.29, -0.31, -0.46, -0.49; width 1.40, 1.49, 1.59, 1.63; sharp shock at Eq. (1) reads 1.56, 1.49, 1.39, 1.24; width excess +0.29, +0.06, -0.01, +0.03
+    all 37 rows: net lag -0.495 +- 0.021 (range -0.720 to -0.277); width excess +0.095 +- 0.016 (range -0.005 to +0.365); excess over the sharp shock +0.134 +- 0.022 (range +0.005 to +0.467), as a tanh shock 0.65 cells wide
+  1920x480 by 4   t=0.2000
+    checked rows: lag -0.45, -0.64, -0.65, -0.63; net lag -0.45, -0.67, -0.71, -0.70; width 1.63, 1.59, 1.58, 1.53; sharp shock at Eq. (1) reads 0.94, 1.10, 1.32, 1.44; width excess +0.03, +0.02, +0.07, +0.09
+    all 37 rows: net lag -0.561 +- 0.019 (range -0.722 to -0.339); width excess +0.091 +- 0.015 (range +0.013 to +0.419); excess over the sharp shock +0.126 +- 0.020 (range +0.018 to +0.454), as a tanh shock 0.63 cells wide
+  960x240 by 2    t=0.0708
+    checked rows: lag -0.75, -0.81, -0.85, -1.07; net lag -0.75, -0.83, -0.90, -1.14; width 1.78, 1.59, 1.64, 1.59; sharp shock at Eq. (1) reads 0.94, 0.99, 1.26, 1.41; width excess +0.22, +0.16, +0.66, +0.02
+    all 37 rows: net lag -0.827 +- 0.023 (range -1.139 to -0.590); width excess +0.196 +- 0.034 (range +0.016 to +0.872); excess over the sharp shock +0.229 +- 0.037 (range +0.029 to +0.906), as a tanh shock 0.86 cells wide
+  960x240 by 2    t=0.1367
+    checked rows: lag -0.82, -0.97, -1.15, -1.13; net lag -0.74, -0.89, -1.09, -1.09; width 1.69, 1.64, 1.40, 1.57; sharp shock at Eq. (1) reads 1.55, 1.49, 1.39, 1.22; width excess +0.09, +0.06, +0.28, +0.60
+    all 37 rows: net lag -1.002 +- 0.024 (range -1.251 to -0.734); width excess +0.206 +- 0.033 (range +0.038 to +0.733); excess over the sharp shock +0.244 +- 0.038 (range +0.044 to +0.848), as a tanh shock 0.89 cells wide
+  960x240 by 2    t=0.2000
+    checked rows: lag -0.96, -1.08, -1.08, -1.16; net lag -0.96, -1.11, -1.14, -1.23; width 1.55, 1.55, 1.68, 1.71; sharp shock at Eq. (1) reads 0.94, 1.10, 1.32, 1.44; width excess +0.49, +0.05, +0.12, +0.11
+    all 37 rows: net lag -1.116 +- 0.015 (range -1.306 to -0.958); width excess +0.165 +- 0.028 (range -0.000 to +0.715); excess over the sharp shock +0.195 +- 0.031 (range +0.007 to +0.750), as a tanh shock 0.80 cells wide
+  native 480x120  t=0.0708
+    checked rows: lag -1.39, -1.50, -1.67, -2.14; net lag -1.40, -1.54, -1.73, -2.22; width 1.75, 1.75, 1.87, 1.66; sharp shock at Eq. (1) reads 0.94, 1.17, 1.36, 1.47; width excess +0.14, +0.15, +0.40, +0.06
+    all 37 rows: net lag -1.650 +- 0.046 (range -2.301 to -1.208); width excess +0.445 +- 0.051 (range +0.058 to +1.170); excess over the sharp shock +0.474 +- 0.056 (range +0.066 to +1.311), as a tanh shock 1.29 cells wide
+  native 480x120  t=0.1368
+    checked rows: lag -1.53, -1.76, -2.21, -2.14; net lag -1.45, -1.68, -2.14, -2.08; width 2.37, 1.74, 2.00, 1.91; sharp shock at Eq. (1) reads 1.57, 1.52, 1.44, 1.31; width excess +0.88, +0.14, +1.03, +0.94
+    all 37 rows: net lag -1.968 +- 0.042 (range -2.320 to -1.395); width excess +0.484 +- 0.058 (range -0.108 to +1.092); excess over the sharp shock +0.511 +- 0.061 (range -0.096 to +1.167), as a tanh shock 1.34 cells wide
+  native 480x120  t=0.2000
+    checked rows: lag -2.00, -2.13, -2.21, -1.99; net lag -2.01, -2.16, -2.27, -2.06; width 2.83, 1.87, 1.73, 1.94; sharp shock at Eq. (1) reads 0.94, 1.10, 1.32, 1.44; width excess +1.82, +0.33, +0.13, +0.39
+    all 37 rows: net lag -2.168 +- 0.020 (range -2.442 to -1.917); width excess +0.475 +- 0.065 (range +0.074 to +1.822); excess over the sharp shock +0.510 +- 0.070 (range +0.080 to +1.892), as a tanh shock 1.34 cells wide
+
+(d) the gas the exact solution holds at the post-shock state
+  1920x480 by 4   t=0.0708: max |rho - 8|/8 0.0491, max |p - 116.5|/116.5 0.0695, largest pressure ratio across a cell 1.048, cells the detector flags 0
+  1920x480 by 4   t=0.1367: max |rho - 8|/8 0.0412, max |p - 116.5|/116.5 0.0506, largest pressure ratio across a cell 1.028, cells the detector flags 0
+  1920x480 by 4   t=0.2000: max |rho - 8|/8 0.0358, max |p - 116.5|/116.5 0.0295, largest pressure ratio across a cell 1.013, cells the detector flags 0
+  960x240 by 2    t=0.0708: max |rho - 8|/8 0.0852, max |p - 116.5|/116.5 0.1215, largest pressure ratio across a cell 1.090, cells the detector flags 0
+  960x240 by 2    t=0.1367: max |rho - 8|/8 0.0787, max |p - 116.5|/116.5 0.0896, largest pressure ratio across a cell 1.055, cells the detector flags 0
+  960x240 by 2    t=0.2000: max |rho - 8|/8 0.0737, max |p - 116.5|/116.5 0.0538, largest pressure ratio across a cell 1.027, cells the detector flags 0
+  native 480x120  t=0.0708: max |rho - 8|/8 0.1409, max |p - 116.5|/116.5 0.1914, largest pressure ratio across a cell 1.131, cells the detector flags 0
+  native 480x120  t=0.1368: max |rho - 8|/8 0.1388, max |p - 116.5|/116.5 0.1479, largest pressure ratio across a cell 1.090, cells the detector flags 0
+  native 480x120  t=0.2000: max |rho - 8|/8 0.1229, max |p - 116.5|/116.5 0.0911, largest pressure ratio across a cell 1.046, cells the detector flags 0
+
+(e) RMS difference between successive grids in the window (all components)
+  t=0.0708 density : |960-1920| 0.1154 (2.00% of the field's RMS), |480-960| 0.2120, observed order 0.88, the finest run's estimated error 0.1378 (2.38%), with a factor of safety 3 0.4134
+  t=0.0708 pressure: |960-1920| 2.4408 (2.64% of the field's RMS), |480-960| 4.4700, observed order 0.87, the finest run's estimated error 2.9359 (3.17%), with a factor of safety 3 8.8078
+  t=0.0708 velocity: |960-1920| 0.0785 (2.15% of the field's RMS), |480-960| 0.1490, observed order 0.93, the finest run's estimated error 0.0873 (2.39%), with a factor of safety 3 0.2618
+      density: mildest levels whose rmse is below the estimate: additive_noise 0.0039, band_attenuate 0.1179, bias 0.0386, coarsen_bandlimited 0.1083, gain 0.0386, multiplicative_noise 0.0006, translate_subpixel 0.0351
+      pressure: mildest levels whose rmse is below the estimate: additive_noise 0.0753, band_attenuate 2.5379, bias 0.7511, coarsen_bandlimited 2.5820, gain 0.7511, multiplicative_noise 0.0092, translate_subpixel 0.7701
+      velocity: mildest levels whose rmse is below the estimate: additive_noise 0.0028, bias 0.0284, coarsen_bandlimited 0.0608, gain 0.0284, multiplicative_noise 0.0004, translate_subpixel 0.0267
+  t=0.1367 density : |960-1920| 0.1390 (1.70% of the field's RMS), |480-960| 0.2291, observed order 0.72, the finest run's estimated error 0.2143 (2.62%), with a factor of safety 3 0.6430
+  t=0.1367 pressure: |960-1920| 3.1215 (2.18% of the field's RMS), |480-960| 5.1392, observed order 0.72, the finest run's estimated error 4.8288 (3.38%), with a factor of safety 3 14.4864
+  t=0.1367 velocity: |960-1920| 0.0970 (2.11% of the field's RMS), |480-960| 0.1592, observed order 0.71, the finest run's estimated error 0.1516 (3.29%), with a factor of safety 3 0.4547
+      density: mildest levels whose rmse is below the estimate: additive_noise 0.0047, band_attenuate 0.1416, bias 0.0469, coarsen_bandlimited 0.1323, gain 0.0469, multiplicative_noise 0.0008, translate_subpixel 0.0387
+      pressure: mildest levels whose rmse is below the estimate: additive_noise 0.0988, band_attenuate 3.3803, bias 0.9954, coarsen_bandlimited 3.2763, gain 0.9954, median_blur 4.2083, multiplicative_noise 0.0144, translate_subpixel 0.9240
+      velocity: mildest levels whose rmse is below the estimate: additive_noise 0.0029, band_attenuate 0.0987, bias 0.0286, coarsen 0.1285, coarsen_bandlimited 0.0646, gain 0.0286, median_blur 0.1119, multiplicative_noise 0.0005, translate_subpixel 0.0278
+  t=0.2000 density : |960-1920| 0.1550 (1.48% of the field's RMS), |480-960| 0.2652, observed order 0.77, the finest run's estimated error 0.2180 (2.08%), with a factor of safety 3 0.6541
+  t=0.2000 pressure: |960-1920| 3.6436 (1.89% of the field's RMS), |480-960| 6.2500, observed order 0.78, the finest run's estimated error 5.0935 (2.65%), with a factor of safety 3 15.2806
+  t=0.2000 velocity: |960-1920| 0.1096 (2.05% of the field's RMS), |480-960| 0.1873, observed order 0.77, the finest run's estimated error 0.1547 (2.90%), with a factor of safety 3 0.4640
+      density: mildest levels whose rmse is below the estimate: additive_noise 0.0045, band_attenuate 0.1557, bias 0.0451, coarsen_bandlimited 0.1544, gain 0.0451, median_blur 0.2170, multiplicative_noise 0.0010, translate_subpixel 0.0422
+      pressure: mildest levels whose rmse is below the estimate: additive_noise 0.1045, band_attenuate 3.8455, bias 1.0437, coarsen_bandlimited 3.8948, gain 1.0437, median_blur 3.8210, multiplicative_noise 0.0193, translate_subpixel 1.0581
+      velocity: mildest levels whose rmse is below the estimate: additive_noise 0.0022, band_attenuate 0.1049, bias 0.0225, coarsen 0.1372, coarsen_bandlimited 0.0690, gain 0.0225, median_blur 0.1074, multiplicative_noise 0.0005, translate_subpixel 0.0289

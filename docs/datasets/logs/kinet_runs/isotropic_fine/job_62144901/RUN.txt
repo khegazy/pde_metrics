@@ -1,0 +1,32 @@
+# Isotropic candidates job 62144901
+slurm_job_id: 62144901
+sacct: 62144901|isofine-real-dbg-3cf779|gpu_ss11|gpu_debug|m4790_g|2026-11-28T04:52:34|2026-11-28T05:31:47|2026-11-28T05:53:13|00:21:26|COMPLETED|0:0|nid003133
+sbatch_exact (from /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine): sbatch --account=m4790 --constraint=gpu --qos=debug --nodes=1 --ntasks=1 --cpus-per-task=32 --gpus-per-node=1 --time=00:30:00 --job-name=isofine-real-dbg-3cf779 --export=ALL,P=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine,ENV_SH=/pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/env.sh --output=/pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine/slurm_%j.out /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/run_realisations_job.sh 50k 512 /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_3cf779 /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512 /global/cfs/cdirs/m4790/Data/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/sys_Re-50k_Ma-1en1_sim512_step0 3cf779
+args_file: /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/args_real_dbg_3cf779.txt (copied here)
+kinet: e67a1136e8a0312d21070b6ccd48c2de195afa1c branch ; uncommitted changes: none
+torch: 2.15.0+cu132
+environment: source /pscratch/sd/k/khegazy/kinet_datasets/_provenance/isotropic_fine/env.sh   # kinet .venv unchanged, KINET_PROJECT, caches on scratch
+working_directory: /pscratch/sd/k/khegazy/kinet_datasets/_work/isotropic_fine/job_62144901
+steps (rc and wall time from the Slurm output of run_realisations_job.sh):
+  job 62144901 on nid003133 start 2026-11-28T05:32:28-08:00 Re 50k (50000.0) grid 512
+  name, memory.total [MiB], driver_version
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  kinet e67a1136e8a0312d21070b6ccd48c2de195afa1c dirty=0
+  3cf779 simulate rc=0 wall_s=301
+  3cf779 coarse_grain rc=0 wall_s=842
+  3cf779 thin rc=0 wall_s=78
+  3cf779 step0 rc=0 bytes=8402968
+  3cf779 convert+check rc=0 wall_s=17 frames 1001 nonfinite [] steps_ok True ok True
+  3cf779 deleted /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_3cf779/Re-50k/grid512/3cf779/rollout.h5 (and its hard link rollout.vtkhdf) bytes=83910136668; kept /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_3cf779/Re-50k/grid512/3cf779/tier256/rollout_coarse-256-256.h5
+  job end 2026-11-28T05:53:13-08:00
+invocation 1:
+  command: --re 50k --kinds grid512 --keys 3cf779 --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_3cf779
+  kind grid512: grid 512^2, Re 50000 (reference 50000 x 1.0), collision entropic, steps 20000, io.save_every_n 2; device NVIDIA A100-SXM4-40GB; kinet commit recorded by the driver e67a1136e8a0312d21070b6ccd48c2de195afa1c; simulator build 7.88 s
+    composed config: job_62144901/Re-50k_grid512.json; overrides: case=homogeneous_isotropic_turbulence/Re-50k_Ma-1en1 ++case.discretization.spatial.grid=[512,512] ++case.discretization.temporal.grid=20000 ++case.physics.parameters.reynolds=50000.0 ++case.physics.parameters.initialization_policy=equilibrium ++case.lattice.use_static_weights=true ++io.save_every_n=2 ++io.record_populations=false ++io.record_equilibria=false ++launch.device=cuda ++launch.compile=true task=simulate ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_3cf779/Re-50k/grid512/_kinet_data_root
+    runs (reference key | stop_reason | status | last saved step | saved frames | reached | IC max diff rho, u | rollout wall s | bytes | path | error):
+      3cf779 | completed | complete | 20000 | 10001 | True | 5.551115123125783e-16, 1.691355389077387e-16 | 244.88 | 83910136668 | /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/realisations/dbg_3cf779/Re-50k/grid512/3cf779/rollout.h5 | None
+every run reached its last step: True
+checkpoints: the driver deletes <run>/sim_checkpoints after each run; remaining: none

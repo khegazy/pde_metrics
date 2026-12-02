@@ -1,12 +1,14 @@
-# The same simulation as kinet_re5e4, in the PolymathicAI Well container: float32,
-# macroscopic fields only, 15.7 GB instead of 167 GiB. Reading it through a different
-# reader must reproduce the raw file exactly -- see the marked "data" test
-# test_raw_and_well_readers_agree_on_the_same_simulation, which is what validates the
-# data abstraction against ground truth rather than against a fixture.
+# The same simulation as kinet_re5e4, in the PolymathicAI Well container: float32, density,
+# velocity and vorticity only, 10.5 GB instead of 21 GB. Written from kinet_re5e4's file by
+# docs/datasets/logs/kinet_runs/shear_layer_fine/write_well_copy.py, in the layout of the
+# archived run's Well copy. Reading it through a different reader must reproduce the raw file
+# exactly -- see the marked "data" test test_raw_and_well_readers_agree_on_the_same_simulation,
+# which is what validates the data abstraction against ground truth rather than against a
+# fixture.
 defaults:
   - _re5e4_simulation
   - _self_
 
 name: well_re5e4
 format: well
-trajectory: D2Q9_shape-256-256_T-10000_H-dc804f_well-format
+trajectory: D2Q9_shape-256-256_T-10000_H-3534c871_cg-2048_well-format

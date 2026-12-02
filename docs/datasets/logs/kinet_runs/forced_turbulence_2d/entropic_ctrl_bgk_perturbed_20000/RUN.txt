@@ -1,0 +1,26 @@
+# Run entropic_ctrl_bgk_perturbed_20000
+slurm_job_id: 62135617
+sacct: 62135617|ft-bgk-pert|gpu_ss11|gpu_debug|m4790_g|2026-11-27T23:27:28|2026-11-27T23:36:21|2026-11-27T23:39:26|00:03:05|COMPLETED|0:0|nid002761
+run_in_job: entropic_ctrl_bgk_perturbed_20000 job=62135617 rc=0 wall_s=156.03
+job_header:
+  job 62135617 on nid002761 start 2026-11-27T23:36:30-08:00
+  name, memory.total [MiB], driver_version
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  NVIDIA A100-SXM4-40GB, 40960 MiB, 580.196.07
+  kinet worktree /pscratch/sd/k/khegazy/kinet_worktrees/forced_drag commit 6126d8d4b0ae274b16b1b0ad4c1bd98d7b020265 branch datasets/forced-drag
+  kinet worktree status (empty means clean):
+  kinet.__file__ /pscratch/sd/k/khegazy/kinet_worktrees/forced_drag/kinet/__init__.py
+  torch 2.15.0+cu132 cuda 13.2 h5py 3.16.0 numpy 2.5.4
+rollout: /pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/debug_bgk_perturbed/homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d/c4f4d4bc/tiers/full/rollout.h5
+rollout_bytes: 2115781207
+sim_checkpoints: 
+last_step_check: kinet_rollout_status=complete kinet_last_completed_step=20000 total_pred_length=20000 last_saved_step=20000 saved_frames=41 reached_last_step=True
+rollout_timing: [2026-11-27 23:39:23] Rollout finished in 93.2 s (stop_reason=completed, accepted=20000, rejects=0)
+steady_ms_per_step: 3.31 ms/step
+working_directory: /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence/entropic_ctrl_bgk_perturbed_20000
+environment: source /pscratch/sd/k/khegazy/kinet_datasets/_provenance/forced_turbulence/env.sh
+command (run in the working directory by run_forced_job.sh):
+  python -m kinet.apps.simulate task=simulate case=homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d case.discretization.temporal.grid=20000 io.save_every_n=500 io.record_populations=false io.record_equilibria=false runtime_logging.every_n=5000 case.physics.forcing_term.terms.0.variance=2.5500001e-11 paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/debug_bgk_perturbed distributed.is_distributed=false distributed.is_slurm=true 
+sbatch_exact (from /pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence): sbatch --account=m4790 --constraint=gpu --qos=debug --nodes=1 --ntasks=1 --cpus-per-task=32 --gpus-per-node=1 --time=00:30:00 --output=/pscratch/sd/k/khegazy/kinet_datasets/_work/forced_turbulence/slurm_%j.out --job-name=ft-bgk-pert /pscratch/sd/k/khegazy/kinet_datasets/_provenance/forced_turbulence/run_forced_job.sh entropic_ctrl_bgk_perturbed_20000 /pscratch/sd/k/khegazy/kinet_datasets/forced_turbulence/_entropic_check/debug_bgk_perturbed case=homogeneous_isotropic_turbulence/Re-40k_Ma-1en1_forced_drag_2d case.discretization.temporal.grid=20000 io.save_every_n=500 io.record_populations=false io.record_equilibria=false runtime_logging.every_n=5000 case.physics.forcing_term.terms.0.variance=2.5500001e-11

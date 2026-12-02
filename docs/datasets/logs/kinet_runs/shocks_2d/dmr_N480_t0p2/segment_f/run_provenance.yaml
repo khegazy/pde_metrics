@@ -1,0 +1,27 @@
+launches:
+- started_at: '2026-11-30T06:51:37.767070+00:00'
+  run_dir: /pscratch/sd/k/khegazy/kinet_datasets/_work/shocks_2d/dmr_fine/dmr_N480_t0p2_f/outputs/double_mach_reflection/default/simulate/job_261129_225133_861213
+  case_path: double_mach_reflection/default
+  case_id: default
+  task: simulate
+  hostname: nid003944
+  pid: 1358347
+  stamp: null
+  resume_from: null
+  slurm_job_id: '62253211'
+  slurm_job_name: kinet-dmr480
+  slurm_submit_dir: /pscratch/sd/k/khegazy/kinet_datasets/_work/shocks_2d/dmr_fine
+  slurm_stdout: /pscratch/sd/k/khegazy/kinet_datasets/_work/shocks_2d/dmr_fine/dmr_N480_t0p2_f/outputs/double_mach_reflection/default/simulate/job_261129_225133_861213/logs/62253211/slurm.out
+  slurm_stderr: /pscratch/sd/k/khegazy/kinet_datasets/_work/shocks_2d/dmr_fine/dmr_N480_t0p2_f/outputs/double_mach_reflection/default/simulate/job_261129_225133_861213/logs/62253211/slurm.err
+  hydra_overrides:
+  - task=simulate
+  - case=double_mach_reflection/default
+  - ++case.discretization.spatial.grid=[1920,480]
+  - ++case.io.save_every_n=4
+  - ++case.io.record_populations=false
+  - ++case.io.record_equilibria=false
+  - ++case.io.compression=null
+  - ++case.runtime_logging.every_n=100
+  - ++paths.data_root=/pscratch/sd/k/khegazy/kinet_datasets/shocks_2d/double_mach_reflection
+  - ++distributed.is_distributed=false
+  - ++distributed.is_slurm=true

@@ -25,13 +25,13 @@ These block criteria that are designed and implemented but cannot be exercised.
 | [002](002-shocklet-dataset.md) | No shocklet-populated compressible turbulence | accepted, scheduled |
 | [003](003-ensemble-data.md) | CRPS and spread-to-skill need ensembles — estimators built and validated on a synthetic ensemble; physical data is [004](004-independent-realizations.md) | low |
 | [004](004-independent-realizations.md) | Only one seed per configuration | medium |
+| [151](151-double-mach-reflection-not-free-of-artifacts.md) | The double Mach reflection's stored field, a run four times as fine block-averaged, still carries numerical artifacts (a lag under two thirds of a cell, bands of 2 %) | medium |
 | [037](037-increment-flatness-has-no-damage-scale.md) | The increment flatness is zero over zero on the mean-field anchor, so it alone has no damage scale | low |
 | [005](005-3d-and-cost-extrapolation.md) | All data is two-dimensional | low |
 | [034](034-the-well-format-copy-is-not-published.md) | The Well-format copy is not published, so that reader's HTTP path is only covered by a fixture | low |
-| [011](011-cross-dataset-comparison.md) | Four members of the Reynolds ladder cannot be read; the ladder runs on Re = 5e4 and 1e6 | medium |
+| [011](011-cross-dataset-comparison.md) | The Reynolds ladder has one member, Re = 5e4: four cannot be read and Re = 1e6 was withdrawn | medium |
 | [084](084-weak-residual-needs-consecutive-states.md) | Residual of the equations in weak form needs states one solver step apart | high |
 | [085](085-inviscid-invariants-need-other-data.md) | Helicity, potential vorticity and information transfer need data the repository does not have | unset |
-| [086](086-winding-angle-is-untestable.md) | Winding angle and Poincaré index: no experiment changes the vortices in a known way | high |
 | [087](087-velocity-channel-analysis-needs-a-projected-reference.md) | Velocity channel analysis needs a projected reference | unset |
 | [088](088-log-density-width-needs-supersonic-data.md) | Width of the log-density distribution needs supersonic isothermal turbulence and the sound speed | unset |
 | [089](089-wall-bounded-diagnostics-need-wall-data.md) | Wall-bounded flow diagnostics need a dataset with walls | unset |
@@ -68,6 +68,9 @@ Designed, hooks in place, not built.
 | [081](081-modal-decompositions-need-trajectories.md) | Modal decompositions need time-resolved trajectories | unset |
 | [082](082-pair-correlation-waits-on-features.md) | Pair-correlation function of features waits on feature extraction | medium |
 | [083](083-predictive-uncertainty-needs-the-model.md) | Quality of predictive uncertainty needs a surrogate that reports uncertainty | unset |
+| [147](147-no-analysis-reads-the-order-of-several-candidate-runs.md) | No analysis reads whether a metric orders several candidate runs (the degraded isotropic reruns) as their degradation does | medium |
+| [149](149-observed-order-pairs-adaptive-step-runs-only-at-their-end-time.md) | `observed_order` pairs grids only at equal times, so runs with an adaptive time step (kinet's PonD vortex and oblique Riemann sequences) give their order at their end time only | low |
+| [150](150-flux-plateau-is-not-read-against-the-injection-and-drag-rates.md) | The forced dataset's energy flux is not read against its measured injection and drag rates, so the field's known answer is an observation, not a check | unset |
 
 ## Method and calibration
 
@@ -77,7 +80,6 @@ Designed, hooks in place, not built.
 | [042](042-rank-interval-block-length-is-half-the-estimate.md) | The rank-correlation interval's fixed 10-frame blocks are half the estimated decorrelation, and its generator is shared across groups | medium |
 | [039](039-h1-seminorm-is-not-monotone-under-coarsening.md) | Under `coarsen_bandlimited`, density is out of order in some frames for several metrics, unexplained; the `coarsen` decisions themselves are acted on | low |
 | [041](041-subpixel-shift-drops-the-nyquist-mode.md) | A fractional Fourier shift drops the Nyquist mode of an even grid; negligible on the production data | low |
-| [044](044-synthetic-ensemble-ignores-the-run-seed.md) | The synthetic ensemble is generated from its own seed, so `seed=` does not change a synthetic run and the ensemble cards cite a seed that had no effect; needs a decision | low |
 | [046](046-wavenumber-magnitude-is-anisotropic-on-non-square-domains.md) | The wavenumber magnitude counts cycles across each axis's own length, so a cutoff is anisotropic on a non-square domain, and a wall on only some axes makes a square grid non-square; needs a decision on the definition of `\|k\|` | low |
 | [047](047-signed-field-transport-has-no-chosen-formulation.md) | Transport between signed fields: which of the four formulations to use | high |
 | [048](048-sliced-wasserstein-measure-is-undefined.md) | Sliced Wasserstein distance: what measure is sliced, on a periodic domain | high |
@@ -114,6 +116,7 @@ Designed, hooks in place, not built.
 | [137](137-log-spectral-distance-is-undefined-on-empty-shells.md) | A log-spectral distance has sources but is undefined on the shells a prediction or the anchor empties; not built | unset |
 | [138](138-relative-h1-has-two-implementations-in-its-field.md) | The neural-operator relative H1 error has two implementations in its field (the library's centred differences, the MNO authors' spectral weights), and the papers do not say which produced their tables | unset |
 | [139](139-multiplicative-noise-makes-density-negative.md) | `multiplicative_noise` at its harshest severity makes density negative in some cells, where `wasserstein` is undefined, so that level scores NaN | unset |
+| [148](148-gaussian-impostor-draws-phases-per-channel.md) | `gaussian_impostor` draws its phases per channel, so a divergence-free velocity comes out about a quarter divergent (measured 0.18 to 0.28 over ten seeds) | medium |
 
 ## Technical debt
 
@@ -131,6 +134,7 @@ Designed, hooks in place, not built.
 | [100](100-site-shows-citations-as-raw-text.md) | The documentation site shows a card's citations as raw `[@key]` and `\bibliography`, and a bundle's three reference lists disagree | medium |
 | [107](107-increment-flatness-drops-a-non-finite-channel.md) | `increment_flatness` silently scores the other channels when one channel holds a NaN or an infinity | low |
 | [108](108-field-gallery-hides-the-cell-a-maximum-map-is-about.md) | The report's field gallery clips the colour scale at the 0.995 quantile, saturating the worst cell a `max` map is about, and captions every map as a per-cell share | low |
+| [153](153-field-drawing-ignores-the-grid-origin.md) | The shared field drawing ignores the grid's origin, so the axis values of a dataset video whose domain does not start at zero are shifted (two committed videos) | low |
 | [109](109-pointwise-controls-accept-broadcastable-shapes.md) | `mae`, `mse` and `rmse` return a number for shapes numpy can broadcast, and the contract test's mismatch cannot broadcast | low |
 | [113](113-not-monotone-declaration-passes-on-round-off.md) | A metric falsely declaring `monotone_under_smoothing=False` passes the contract test when Spearman's rho is 0.9999999999999999 | low |
 | [114](114-cost-warning-ignores-grid-and-maps-are-computed-twice.md) | The cost warning counts frames, not grid cells, and a stored map is computed beside its metric | low |

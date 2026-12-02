@@ -1,0 +1,1 @@
+--re 50k --kinds bgk --grid 512 --save-every 200 --record-stability --out /pscratch/sd/k/khegazy/kinet_datasets/isotropic_fine/candidates

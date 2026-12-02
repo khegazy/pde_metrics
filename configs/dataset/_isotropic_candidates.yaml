@@ -1,0 +1,66 @@
+# Shared by the degraded solver runs of decaying two-dimensional isotropic turbulence
+# (dataset_specs/BUILD_ORDER.md step 20; dataset_specs/05_initial_conditions_and_degraded_solver_runs.md,
+# Options B and C). Each of the five evaluated realisations of a Reynolds number (the sweep line
+# of kinet_hit_re<Re>) was rerun by kinet from its own initial field, degraded in one stated way,
+# and the rerun is scored as a prediction against that realisation: `predictions()` of the
+# kinet_raw reader, which evaluate.py scores in place of the degradation ladder (the anchor, the
+# realisation's spatial mean, is kept). Solver runs degraded on purpose; no machine-learning model
+# is involved. The realisations are simulated on 1024^2 and stored on 256^2 (_decaying_isotropic_2d).
+# The kind of rerun is chosen with dataset.reader.candidate=<kind>.h5:
+#   control.h5                      the realisation's own settings on its own 1024^2 grid, from the
+#                                   same initial field: it reproduces the realisation
+#   re0.9.h5, re0.75.h5, re0.5.h5   on 1024^2, the Reynolds number times 0.9, 0.75 or 0.5 (a wrong
+#                                   viscosity)
+#   bgk.h5                          on 1024^2, plain BGK collision instead of entropic BGK
+#   grid512.h5                      512^2 cells, from the realisation's initial field carried to
+#                                   512^2 (the same field as the realisation's run, one grid coarser)
+#   grid256.h5, grid128.h5,         256^2, 128^2 or 64^2 cells, started from the realisation's
+#   grid64.h5                       stored step-0 fields block-averaged; grid64 also needs
+#                                   dataset.analysis_resolution=64
+#   openfoam.h5                     Re 2.5e4 only: not kinet but OpenFOAM's incompressible
+#                                   finite-volume pisoFoam, on 512^2 from grid512's initial velocity,
+#                                   stored on 256^2 by kinet's coarse graining; its density is
+#                                   exactly 1 (the anchor), so it is scored with
+#                                   fields=[velocity,vorticity] (docs/datasets/decaying_isotropic_2d.md)
+# The 1024^2 and 512^2 kinds are stored on their own grids and the harness block-averages them to
+# the analysis grid, as kinet's coarse graining reduced the realisation; the coarser grid kinds keep
+# their own grids, and openfoam.h5 is already reduced to 256^2.
+#
+# Files: ${paths.data}/kinet/homogeneous_isotropic_turbulence/weakly_compressible_isoT_fluids/
+# sys_Re-<Re>_Ma-1en1_sim1024_candidates/<key>/{reference,<kind>}.h5, written by
+# docs/datasets/logs/kinet_runs/isotropic_candidates/convert_candidates.py: each holds frames 0, 50,
+# ..., 1000 of the realisation's clock, 21 frames. reference.h5 is the realisation itself at that
+# stride, bitwise equal to kinet_hit_re<Re>'s file at those frames; it sits beside the candidates so
+# that one candidate file name serves all five realisations and their runs combine with
+# `fmeval.io.combine_runs(..., across="trajectory")`. The runs, their configurations and the jobs'
+# own checks are in docs/datasets/logs/kinet_runs/isotropic_1024/ (the README section "The 1024^2
+# isotropic realisations"); the reasoning in docs/datasets/logs/decaying_isotropic_2d.md, sections 8
+# and 10.
+#
+# cell: 1 reads every run in cells and solver steps of the 256^2 grid: a candidate's cell is 256/N
+# of them (kinet_raw's `candidate`; 0.25 for a 1024^2 rerun), so it spans the same domain, and the
+# clock, the solver step of each frame times its cell, is the same on every grid (frame k is step
+# 500 k of the 256^2 grid). The realisations record no lattice scales, which `box` would need.
+#
+# WHAT PART IS EVALUATED (2026-11-27; measured costs and reasons in
+# docs/datasets/logs/decaying_isotropic_2d.md, section 7): frames 3 to 11, which are the
+# realisations' frames 150 to 550 every 50th, the window and stride of _decaying_isotropic_2d, on
+# the same 128 analysis grid (64 for grid64). Frame 0 (the shared start) and frames 12 to 20 (the
+# condensate) are stored but not evaluated: they cost little on disk, and dataset.time.start=0
+# dataset.time.stop=null reads them.
+defaults:
+  - _decaying_isotropic_2d
+
+reader:
+  cell: 1.0
+  candidate: grid128.h5
+
+time:
+  start: 3
+  stop: 12
+  reduction: 1
+
+notes: "Decaying 2D isotropic turbulence, Ma=0.1: a kinet rerun degraded on purpose (coarser grid,
+  wrong viscosity or plain BGK), or at Re 2.5e4 an OpenFOAM incompressible rerun, from a
+  realisation's initial field, scored against that realisation; cells and solver steps of the
+  256^2 grid. See docs/datasets/decaying_isotropic_2d.md."

@@ -1,0 +1,3 @@
+job_62316206 diag_n2000_re1200_bgk simulate lane=0 rc=1 wall_s=863.41 start=1796067942.913412240 end=1796068806.323517871
+[2026-11-30 12:00:02] Rollout finished in 764.6 s (stop_reason=solver_stopped:nonfinite_observables, accepted=54, rejects=0)
+ERROR: rollout aborted: stop_reason='solver_stopped:nonfinite_observables'; accepted_steps=54; rejects=0

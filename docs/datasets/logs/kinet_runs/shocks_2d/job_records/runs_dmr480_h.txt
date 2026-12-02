@@ -1,0 +1,1 @@
+dmr_N480_t0p2_h /pscratch/sd/k/khegazy/kinet_datasets/shocks_2d/double_mach_reflection case=double_mach_reflection/default case.discretization.spatial.grid=[1920,480] io.save_every_n=4 io.record_populations=false io.record_equilibria=false io.compression=null runtime_logging.every_n=100 io.compact_after_trim=false io.async_drain.margin_s=1500
